@@ -12264,6 +12264,11 @@ main:not(.case-study) .case-index {
   .footer__copyright {
     font-size: 14px;
   }
+
+  /* Room under the copyright so the floating back-to-top button never covers it. */
+  .footer {
+    padding-bottom: 96px;
+  }
 }
 
 /* Skills index: category headings without the rule underneath. */
