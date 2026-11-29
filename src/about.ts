@@ -61,6 +61,7 @@ export const about = {
       place: "Brainstorm Force",
       color: "#0279BB",
       logo: "/assets/companies/brainstorm-force.png",
+      logoFills: true,
       body: "Designed for Astra and Spectra, then the CartFlows family, redesigning Cart Abandonment Recovery, launching ModernCart and helping build ForceUI.",
       tags: [
         { label: "Astra" },
@@ -70,18 +71,6 @@ export const about = {
         { label: "Cart Abandonment Recovery" },
         { label: "ForceUI" },
       ],
-    },
-    {
-      period: "May 2021 to Oct 2021",
-      title: "UI/UX Designer, intern",
-      place: "Indie Spirit Technologies",
-      color: "#00164E",
-      logo: "/assets/companies/indie-spirit.png",
-    },
-    {
-      period: "Nov 2020 to Apr 2021",
-      title: "Graphic Designer, intern",
-      place: "Tactii",
     },
   ] satisfies WorkItem[],
   education: [
