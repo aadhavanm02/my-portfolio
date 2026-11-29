@@ -448,5 +448,5 @@ export const playgroundBuildLog: Record<string, string[]> = {
   quanvas: ["2026-11-22"],
 };
 
-// The grid stays off the live site until the log has enough real days to be worth showing.
-export const showBuildLog = import.meta.env.DEV;
+// Set to false to hide the grid.
+export const showBuildLog = true;
