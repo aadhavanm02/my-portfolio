@@ -82,8 +82,8 @@ const ndaStoragePrefix = "portfolio-nda-unlocked-until";
 const ndaUnlockDurationMs = 60 * 60 * 1000;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const videoSpeeds = [0.75, 1, 1.25, 1.5, 2];
-// The site's primary accent (Flamingo). Keep in sync with --brand in styles.css.
-const siteBrand = "#F06434";
+// The site's own accent is black. Keep in sync with --brand in styles.css.
+const siteBrand = "#171717";
 const contactEmail = "aadhavanm.design@gmail.com";
 const linkedInUrl = "https://www.linkedin.com/in/aadhavan-m/";
 const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${contactEmail}`;
@@ -2960,31 +2960,27 @@ function SkillArt({ type }: { type: SkillVisual }) {
 
 // A skill takes a case study's brand color only when every proof comes from that one branded
 // case study. Mixed proofs, or proofs from unbranded case studies, keep the site's Flamingo orange.
-function skillBrand(skill: Skill) {
-  const brands = skill.proofs.map((proof) => projects.find((item) => item.slug === proof.study)?.brand);
-
-  return brands.length > 0 && brands.every((brand) => brand && brand === brands[0]) ? brands[0] : undefined;
+function studyBrand(slug: string) {
+  return projects.find((item) => item.slug === slug)?.brand ?? siteBrand;
 }
 
 function SkillCard({ skill }: { skill: Skill }) {
-  const brand = skillBrand(skill);
-
   return (
-    <article
-      className={`skill-card${brand ? " brand-scope" : ""}`}
-      id={skill.id}
-      style={brand ? { ["--brand" as string]: brand } : undefined}
-    >
+    <article className="skill-card" id={skill.id}>
       <div className="skill-card__visual">
         <SkillArt type={skill.visual} />
       </div>
       <div className="skill-card__body">
-        <span className="case-tag">{skill.group}</span>
+        <p className="skill-card__group">{skill.group}</p>
         <h2>{skill.name}</h2>
         <p className="skill-card__definition">{skill.definition}</p>
         <ul className="skill-proofs">
           {skill.proofs.map((proof) => (
-            <li key={proof.text}>
+            <li
+              className="brand-scope"
+              key={proof.text}
+              style={{ ["--brand" as string]: studyBrand(proof.study) }}
+            >
               <a href={withBasePath(`/work/${proof.study}#${proof.section}`)}>
                 <span className="skill-proof__source">
                   {studyName(proof.study)} · {proof.sectionLabel}
@@ -3003,7 +2999,6 @@ function SkillCard({ skill }: { skill: Skill }) {
 function SkillsPage() {
   const [group, setGroup] = useState<"All" | SkillGroup>("All");
   const visible = group === "All" ? skills : skills.filter((skill) => skill.group === group);
-  const proofCount = skills.reduce((total, skill) => total + skill.proofs.length, 0);
 
   return (
     <>
@@ -3011,22 +3006,10 @@ function SkillsPage() {
 
       <main className="page">
         <section className="page-hero">
-          <p className="section-eyebrow">Skills</p>
           <h1>
             Skills, with <span>receipts.</span>
           </h1>
           <p>Every skill here links back to the moment in a case study where I used it.</p>
-          <div className="page-hero__stats">
-            <span>
-              <strong>{skills.length}</strong> skills
-            </span>
-            <span>
-              <strong>{projects.length}</strong> case studies
-            </span>
-            <span>
-              <strong>{proofCount}</strong> proofs
-            </span>
-          </div>
         </section>
 
         <div className="skill-filters" role="group" aria-label="Filter skills">
@@ -3448,7 +3431,6 @@ function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item:
 
 function PlaygroundPage() {
   const [activeItem, setActiveItem] = useState<PlaygroundItem | null>(null);
-  const liveCount = playgroundItems.filter((item) => item.status === "live").length;
   // On a phone, open the project itself full screen, like opening an app; back returns here.
   // On larger screens it plays in a window on this page.
   function playItem(item: PlaygroundItem) {
@@ -3466,21 +3448,10 @@ function PlaygroundPage() {
 
       <main className="page">
         <section className="page-hero">
-          <p className="section-eyebrow">Playground</p>
           <h1>
             Things I've built to <span>think with.</span>
           </h1>
           <p>Small tools and experiments, built with AI-assisted coding. Press play to use them right here.</p>
-          <div className="page-hero__stats">
-            <span>
-              <strong>{liveCount}</strong> playable now
-            </span>
-            {playgroundItems.length > liveCount ? (
-              <span>
-                <strong>{playgroundItems.length - liveCount}</strong> on the way
-              </span>
-            ) : null}
-          </div>
         </section>
 
         <div className="pg-grid">
