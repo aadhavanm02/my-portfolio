@@ -13,18 +13,8 @@ export type FullShot = {
   crop: [number, number, number, number];
 };
 
-// A handwritten note pointing at part of a screenshot. `box` is [x, y, width, height] in percent of
-// the image. On a single screenshot the note sits at the `side`, level with the box; in a row, notes
-// are numbered under the screenshots.
-export type Annotation = {
-  text: string;
-  box?: [number, number, number, number];
-  side?: "left" | "right";
-};
-
 export type MediaFrame = {
   src: string;
-  notes?: Annotation[];
   // Natural size in pixels, so the layout is stable before the image loads.
   size: [number, number];
   label?: string;
@@ -57,8 +47,6 @@ export type MediaItem = {
   phone?: boolean;
   // Draws a browser window bar on top. Full desktop screenshots get one automatically.
   browser?: boolean;
-  // Handwritten notes on a single screenshot.
-  notes?: Annotation[];
 };
 
 export type CardItem = {
@@ -2140,18 +2128,11 @@ const expenzo: CaseStudy = {
         {
           title: "A home that answers “how's this month going?”",
           noticed: "Owners wanted to see money in and out at a glance, and most finance apps open on a summary card.",
-          did: "Put total balance, this month's income and expense, and the latest transactions on home, with scanning in the middle of the bottom bar.",
+          did: "Put total balance, this month's income and expense, and the latest transactions on home, with scanning in the middle of the bottom bar and a plus button to add income or an expense by hand.",
           why: "The most frequent job sits under the thumb, and the numbers that matter are the first thing on screen.",
           before: "Records spread across paper and Excel.",
           after: "Income, expense and recent activity on one screen.",
-          media: {
-            ...exShot("Home, with this month's numbers and scanning in the middle of the bottom bar.", "home"),
-            notes: [
-              { text: "This month's income and expense, first thing on screen", side: "left", box: [3, 15, 94, 28] },
-              { text: "Add income or an expense by hand", side: "right", box: [86, 79, 13, 9] },
-              { text: "Scanning sits right under the thumb", side: "right", box: [41, 91, 18, 8] },
-            ],
-          },
+          media: exShot("Home, with this month's numbers and scanning in the middle of the bottom bar.", "home"),
         },
         {
           title: "Categories that fit the business",
@@ -2160,7 +2141,7 @@ const expenzo: CaseStudy = {
           why: "Reports only help when the buckets match how the owner thinks.",
           before: "Every printing cost filed under “Material”.",
           after: "“Printing Supply”, made in a few taps.",
-          media: exRow("Choosing a category, creating one, and the expense saved with it.", { ...ex("record-category-sheet", "Select category"), notes: [{ text: "A new category is one tap away", box: [89, 50, 10, 6] }] }, ex("add-category", "Add category"), ex("record-category", "Saved")),
+          media: exRow("Choosing a category, creating one, and the expense saved with it.", ex("record-category-sheet", "Select category"), ex("add-category", "Add category"), ex("record-category", "Saved")),
         },
         {
           title: "Bills that repeat themselves",
@@ -2169,7 +2150,7 @@ const expenzo: CaseStudy = {
           why: "Anything predictable shouldn't need typing twice.",
           before: "The same bill entered every month.",
           after: "Set once, logged automatically.",
-          media: exRow("Picking a repeat interval for the internet bill.", ex("repeat-edit", "Edit expense"), { ...ex("repeat-edit-sheet", "Repeat by week, month or year"), notes: [{ text: "Set once, it logs itself every week, month or year", box: [2, 81, 96, 17] }] }),
+          media: exRow("Picking a repeat interval for the internet bill.", ex("repeat-edit", "Edit expense"), ex("repeat-edit-sheet", "Repeat by week, month or year")),
         },
         {
           title: "Analytics with real filters",
@@ -2178,7 +2159,7 @@ const expenzo: CaseStudy = {
           why: "Owners check by month for GST and by category to see where money goes.",
           before: "Fixed weekly, monthly or yearly lists.",
           after: "Dates, types and categories to filter by.",
-          media: exRow("The Analytic Report and its Filter page.", { ...ex("analytics", "Analytic Report"), notes: [{ text: "Filter by dates, type and category", box: [3, 15, 21, 6] }, { text: "Month arrows on the right, within the thumb's reach", box: [52, 15, 46, 6] }] }, ex("filter", "Filter")),
+          media: exRow("The Analytic Report and its Filter page.", ex("analytics", "Analytic Report"), ex("filter", "Filter")),
         },
         {
           title: "A way forward when scanning fails",
@@ -2187,7 +2168,7 @@ const expenzo: CaseStudy = {
           why: "Trust comes from handling the misses well, not from promising there won't be any.",
           before: "A failed scan meant starting over.",
           after: "Add it by hand, receipt attached.",
-          media: exRow("The failure notification, the choice, and the form with the receipt attached.", ex("failed-notified", "Failure notification"), { ...ex("failed-popup", "Add manually or retake"), notes: [{ text: "Add it by hand or retake, never a dead end", box: [7, 55, 86, 17] }] }, ex("record-empty", "Receipt attached")),
+          media: exRow("The failure notification, the choice, and the form with the receipt attached.", ex("failed-notified", "Failure notification"), ex("failed-popup", "Add manually or retake"), ex("record-empty", "Receipt attached")),
         },
       ],
     },
@@ -2241,20 +2222,15 @@ const expenzo: CaseStudy = {
         {
           label: "Ambiguities",
           title: "Turning questions into research",
-          body: "Before designing further, I wrote down everything I didn't know about how small businesses keep their books and file GST, then answered each question through reading, the five apps and the interviews.",
-          details: [
-            "The answers ended up on screen. A GST filing needs the invoice number, date, party, GST number and tax amounts, so the expense form asks for exactly those. A sale inside the state splits 18% into 9% central and 9% state tax, while one across states is a single 18%, so the form asks which applies. Cash spends often have no invoice at all, so those fields can stay empty.",
+          body: "Before designing further, I wrote down everything I didn't know about how small businesses keep their books and file GST, then answered each question through reading, the five apps and the interviews. Each answer ended up on screen.",
+          bullets: [
+            "**Should an expense tracker track income too?** Yes. Owners wanted money in and out in one place, so the app records both.",
+            "**What does a GST filing report contain?** The invoice number, date, party, GST number and tax amounts, so the expense form asks for exactly those.",
+            "**Why does 18% GST show up as 9% and 9%?** A sale inside the state splits into 9% central and 9% state tax, while one across states is a single 18%, so the form asks which applies.",
+            "**Should a scan block the screen?** No. A month of receipts means many scans, so scanning runs in the background.",
+            "**What if a receipt has no invoice or GST number?** Cash spends often have none, so those fields can stay empty.",
           ],
-          media: {
-            ...exShot("The expense form with the tax type sheet open, and the questions it answered.", "record-tax"),
-            notes: [
-              { text: "Should an expense tracker track income too?", side: "left" },
-              { text: "What does a GST filing report contain?", side: "left", box: [3, 47, 93, 10] },
-              { text: "Should a scan block the screen?", side: "right", box: [52, 15, 38, 20] },
-              { text: "What if a receipt has no invoice or GST number?", side: "right", box: [3, 57, 93, 10] },
-              { text: "Why does 18% GST show up as 9% and 9%?", side: "left", box: [2, 82, 96, 16] },
-            ],
-          },
+          media: exShot("The expense form with the tax type sheet open, where 18% GST splits into 9% central and 9% state.", "record-tax"),
         },
         {
           label: "Competitors",
