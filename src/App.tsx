@@ -3227,8 +3227,8 @@ function AboutPage() {
                 style={item.color ? { ["--job" as string]: item.color } : undefined}
               >
                 <div className="about-job__top">
-                  <span className="about-job__mark" aria-hidden="true">
-                    {item.place.charAt(0)}
+                  <span className={`about-job__mark${item.logo ? " has-logo" : ""}${item.logoFills ? " fills" : ""}`} aria-hidden="true">
+                    {item.logo ? <img alt="" src={resolveSrc(item.logo)} /> : item.place.charAt(0)}
                   </span>
                   <span className="about-job__period">{item.period}</span>
                 </div>
@@ -3238,9 +3238,7 @@ function AboutPage() {
                 {item.tags ? (
                   <div className="about-job__tags">
                     {item.tags.map((tag) => (
-                      <span key={tag.label} style={tag.color ? { ["--tag" as string]: tag.color } : undefined}>
-                        {tag.label}
-                      </span>
+                      <span key={tag.label}>{tag.label}</span>
                     ))}
                   </div>
                 ) : null}

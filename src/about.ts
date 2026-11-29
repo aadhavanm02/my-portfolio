@@ -4,15 +4,19 @@
 
 export type AboutFact = { label: string; value: string | null };
 
-// A tag on a work entry. `color` is that product's brand color.
-export type WorkTag = { label: string; color?: string };
+// A tag on a work entry. Tags take the company's color.
+export type WorkTag = { label: string };
 
 export type WorkItem = {
   period: string;
   title: string;
   place: string;
-  // The company's brand color, used for its mark and tags. Left out, it stays neutral.
+  // The company's brand color, taken from its logo. Its tags use it too. Left out, it stays neutral.
   color?: string;
+  // The company's logo (public/assets/companies/). Left out, its initial shows instead.
+  logo?: string;
+  // The logo is already a filled square app icon, so it fills the whole mark.
+  logoFills?: boolean;
   body?: string;
   tags?: WorkTag[];
 };
@@ -21,13 +25,6 @@ export type EducationItem = { period: string; school: string; degree: string };
 
 export type Hobby = { title: string; body: string; icon: "sketch" | "chess" | "camera" | "travel" };
 
-// Brand colors taken from each product's own logo or brand page.
-const brand = {
-  superfans: "#915EE9",
-  astra: "#5C2EDE",
-  spectra: "#5733FF",
-  cartflows: "#F06434",
-};
 
 export const about = {
   // Shown large at the top of the page.
@@ -47,33 +44,39 @@ export const about = {
       period: "Aug 2025 to Present",
       title: "Product Designer",
       place: "Superfans.io",
-      color: brand.superfans,
+      color: "#915EE9",
+      logo: "/assets/companies/superfans.png",
+      logoFills: true,
       body: "Redesigning the merchant dashboard of a no-code mobile app builder used by 5,000+ Shopify brands, and building its design system across web, iOS and Android.",
       tags: [
-        { label: "Merchant dashboard", color: brand.superfans },
-        { label: "Design system", color: brand.superfans },
-        { label: "Social Feed", color: brand.superfans },
-        { label: "Push notifications", color: brand.superfans },
+        { label: "Merchant dashboard" },
+        { label: "Design system" },
+        { label: "Social Feed" },
+        { label: "Push notifications" },
       ],
     },
     {
       period: "Sep 2022 to Aug 2025",
       title: "Product Designer",
       place: "Brainstorm Force",
+      color: "#0279BB",
+      logo: "/assets/companies/brainstorm-force.png",
       body: "Designed for Astra and Spectra, then the CartFlows family, redesigning Cart Abandonment Recovery, launching ModernCart and helping build ForceUI.",
       tags: [
-        { label: "Astra", color: brand.astra },
-        { label: "Spectra", color: brand.spectra },
-        { label: "CartFlows", color: brand.cartflows },
-        { label: "ModernCart", color: brand.cartflows },
-        { label: "Cart Abandonment Recovery", color: brand.cartflows },
-        { label: "ForceUI", color: brand.cartflows },
+        { label: "Astra" },
+        { label: "Spectra" },
+        { label: "CartFlows" },
+        { label: "ModernCart" },
+        { label: "Cart Abandonment Recovery" },
+        { label: "ForceUI" },
       ],
     },
     {
       period: "May 2021 to Oct 2021",
       title: "UI/UX Designer, intern",
       place: "Indie Spirit Technologies",
+      color: "#00164E",
+      logo: "/assets/companies/indie-spirit.png",
     },
     {
       period: "Nov 2020 to Apr 2021",
