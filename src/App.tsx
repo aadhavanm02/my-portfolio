@@ -3224,6 +3224,8 @@ function PlaygroundPlayer({ item, onClose }: { item: PlaygroundItem; onClose: ()
             {item.note ? <span>{item.note}</span> : null}
           </div>
           <div className="pg-player__actions">
+            {!item.phoneApp ? (
+              <>
             <button
               aria-label={isFull ? "Exit full view" : "Full view"}
               aria-pressed={isFull}
@@ -3242,6 +3244,8 @@ function PlaygroundPlayer({ item, onClose }: { item: PlaygroundItem; onClose: ()
               <ArrowSquareOut aria-hidden="true" size={18} weight="bold" />
               <span>Open full page</span>
             </a>
+              </>
+            ) : null}
             <button aria-label={`Close ${item.title}`} onClick={onClose} ref={closeRef} type="button">
               <X aria-hidden="true" size={20} weight="bold" />
             </button>
@@ -3551,16 +3555,18 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
               </p>
               <p>{study.demoNote}</p>
             </div>
-            <div className="pg-study__demo-actions">
-              <button className="button button--secondary" onClick={() => setIsDemoFull(true)} type="button">
-                <ArrowsOutSimple aria-hidden="true" size={16} weight="bold" />
-                Full view
-              </button>
-              <a className="button button--secondary" href={appSrc} rel="noreferrer" target="_blank">
-                Open full page
-                <ArrowUpRight aria-hidden="true" size={16} weight="bold" />
-              </a>
-            </div>
+            {!item.phoneApp ? (
+              <div className="pg-study__demo-actions">
+                <button className="button button--secondary" onClick={() => setIsDemoFull(true)} type="button">
+                  <ArrowsOutSimple aria-hidden="true" size={16} weight="bold" />
+                  Full view
+                </button>
+                <a className="button button--secondary" href={appSrc} rel="noreferrer" target="_blank">
+                  Open full page
+                  <ArrowUpRight aria-hidden="true" size={16} weight="bold" />
+                </a>
+              </div>
+            ) : null}
           </div>
           <div className="pg-study__demo-frame" style={{ height: study.demoHeight ?? 940 }}>
             {/* Only one copy runs at a time: the walkthrough steps aside while the full view is open. */}

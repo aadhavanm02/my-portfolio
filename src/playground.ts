@@ -20,6 +20,8 @@ export type PlaygroundItem = {
   src?: string;
   // The app on its own, without the walkthrough panel, for "Open full page".
   appSrc?: string;
+  // A phone app: it only makes sense inside its phone frame, so there is no full view or full page.
+  phoneApp?: boolean;
   // Screenshot shown as the animated preview (public/assets/playground/...).
   preview?: string;
   // Animated mock used for template items that have no playable build yet.
@@ -213,7 +215,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "pill",
     tags: ["Health", "Mobile", "Accessibility"],
     src: "/playground/projects/strip/index.html",
-    appSrc: "/playground/projects/strip/app/index.html",
+    phoneApp: true,
     preview: "/assets/playground/strip.jpg?v=2",
     note: "The working app: scan a prescription or a strip, pop a pocket to log a dose. Photos are read by Gemini.",
     study: {
@@ -284,7 +286,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "canvas",
     tags: ["AI", "Mobile", "Working app"],
     src: "/playground/projects/quanvas/index.html",
-    appSrc: "/playground/projects/quanvas/app/index.html",
+    phoneApp: true,
     preview: "/assets/playground/quanvas.jpg",
     note: "The working app, with live AI look-ups, recipes and photo answers from Gemini.",
     study: {
