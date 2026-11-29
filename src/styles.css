@@ -11812,3 +11812,59 @@ main:not(.case-study) .case-index {
     font-size: 20px;
   }
 }
+
+/* Playground previews: the app screens on their own, filling the cover. No browser frame. */
+.pg-preview {
+  padding: 0;
+  background: var(--color-neutral-100);
+  perspective: none;
+}
+
+.pg-preview__frame,
+.pg-preview:hover .pg-preview__frame,
+.pg-preview:focus-visible .pg-preview__frame {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.pg-preview__screen {
+  height: 100%;
+}
+
+.pg-preview__screen img {
+  object-position: 50% 0%;
+  transition: transform 0.6s ease;
+  transform-origin: 50% 0%;
+}
+
+.pg-preview:hover .pg-preview__screen img,
+.pg-preview:focus-visible .pg-preview__screen img {
+  object-position: 50% 0%;
+  transform: scale(1.03);
+}
+
+.pg-preview__play,
+.pg-preview:hover .pg-preview__play,
+.pg-preview:focus-visible .pg-preview__play {
+  transform: translate(-50%, -50%);
+}
+
+.pg-preview:hover .pg-preview__play,
+.pg-preview:focus-visible .pg-preview__play {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+@media (hover: none) {
+  .pg-preview__screen img {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .pg-preview {
+    padding: 0;
+  }
+}

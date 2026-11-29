@@ -63,7 +63,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     tags: ["3D", "Web and phone", "Reading"],
     src: "/playground/projects/library/index.html",
     appSrc: "/playground/projects/library/app/index.html",
-    preview: "/assets/playground/library.jpg",
+    preview: "/assets/playground/library/hall.webp",
     note: "Real-time 3D takes a few seconds to open, and works best on a recent phone or laptop.",
     study: {
       kind: "Concept · 3D web app for desktop and phone",
@@ -146,7 +146,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     tags: ["AI", "Web and Android", "Two-sided"],
     src: "/playground/projects/shortlist/index.html",
     appSrc: "/playground/projects/shortlist/app/index.html",
-    preview: "/assets/playground/shortlist.jpg?v=2",
+    preview: "/assets/playground/shortlist-app.webp",
     note: "The working app on web and iPhone, with live AI resume reading, tailoring and refining.",
     study: {
       kind: "Concept · web and Android",
