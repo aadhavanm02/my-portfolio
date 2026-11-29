@@ -11733,3 +11733,29 @@ main:not(.case-study) .case-index {
     font-size: 18px;
   }
 }
+
+/* Skills list sits in a white box, like the detail beside it. */
+.skills-index {
+  gap: 20px;
+  padding: 20px 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.skills-index__heading {
+  padding: 4px 10px 10px;
+}
+
+.skills-index__group + .skills-index__group {
+  padding-top: 4px;
+}
+
+@media (max-width: 899px) {
+  .skills-index {
+    padding: 16px 10px;
+  }
+
+  .skills-index li .skill-detail {
+    border: 1px solid var(--color-neutral-200);
+  }
+}
