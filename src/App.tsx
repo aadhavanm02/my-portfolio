@@ -3513,51 +3513,28 @@ function PlaygroundPreview({ item, onPlay }: { item: PlaygroundItem; onPlay: (it
 
 function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item: PlaygroundItem) => void }) {
   const isLive = item.status === "live";
+  const days = (playgroundBuildLog[item.id] ?? []).length;
 
   return (
-    <article className={`pg-card pg-card--${item.status}`} id={item.id}>
+    <article className={`pg-card pg-card--minimal pg-card--${item.status}`} id={item.id}>
       <div className="pg-card__cover">
         <PlaygroundPreview item={item} onPlay={onPlay} />
       </div>
 
       <div className="pg-card__body">
-        <span className={`pg-status pg-status--${item.status}`}>
-          {isLive ? (
-            <>
-              <span className="pg-live-dot" aria-hidden="true" />
-              Playable here
-            </>
-          ) : (
-            "Coming soon"
-          )}
-        </span>
         <h2>{item.title}</h2>
         <p className="pg-card__tagline">{item.tagline}</p>
-        <p className="pg-card__description">{item.description}</p>
-        <div className="pg-card__tags">
-          {item.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
+        <div className="pg-card__meta">
+          <span className="pg-card__days">
+            {days ? `${days} build ${days === 1 ? "day" : "days"}` : isLive ? "" : "Coming soon"}
+          </span>
+          {isLive ? (
+            <button className="button button--secondary pg-card__demo" onClick={() => onPlay(item)} type="button">
+              <Play aria-hidden="true" size={14} weight="fill" />
+              Play demo
+            </button>
+          ) : null}
         </div>
-        {isLive ? (
-          <div className="pg-card__footer">
-            <div className="pg-card__buttons">
-              {item.study ? (
-                <a className="button" href={withBasePath(`/playground/${item.id}`)}>
-                  Read the case study
-                  <ArrowRight aria-hidden="true" size={16} weight="bold" />
-                </a>
-              ) : null}
-              <button className={item.study ? "button button--secondary" : "button"} onClick={() => onPlay(item)} type="button">
-                <Play aria-hidden="true" size={16} weight="fill" />
-                {item.study ? "Play demo" : "Play in browser"}
-              </button>
-            </div>
-            {item.note ? <small>{item.note}</small> : null}
-          </div>
-        ) : (
-          <p className="pg-card__pending">{item.pending}</p>
-        )}
       </div>
     </article>
   );

@@ -11759,3 +11759,56 @@ main:not(.case-study) .case-index {
     border: 1px solid var(--color-neutral-200);
   }
 }
+
+/* Minimal playground cards: title, one line, build days and Play demo. */
+.pg-card--minimal .pg-card__body {
+  gap: 6px;
+  padding: 20px 24px 22px;
+}
+
+.pg-card--minimal h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.pg-card--minimal .pg-card__tagline {
+  color: var(--color-body-muted);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+}
+
+.pg-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.pg-card__days {
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.pg-card--minimal .pg-card__demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  .pg-card--minimal .pg-card__body {
+    padding: 16px 18px 18px;
+  }
+
+  .pg-card--minimal h2 {
+    font-size: 20px;
+  }
+}
