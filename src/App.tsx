@@ -2946,6 +2946,46 @@ function SkillArt({ type }: { type: SkillVisual }) {
           ))}
         </div>
       );
+    case "interview":
+      return (
+        <div className="art art--interview">
+          <span className="art-chat art-chat--ask">What do you use for your books today?</span>
+          <span className="art-chat art-chat--reply">A notebook, and Excel at month end</span>
+        </div>
+      );
+    case "testing":
+      return (
+        <div className="art art--testing">
+          <div className="art-test__head">
+            <strong>Task 9 of 14</strong>
+            <span>3 testers</span>
+          </div>
+          <div className="art-test__bar">
+            <i />
+          </div>
+          <div className="art-test__dots">
+            <span className="is-pass" />
+            <span className="is-pass" />
+            <span className="is-stuck" />
+          </div>
+        </div>
+      );
+    case "mobile":
+      return (
+        <div className="art art--mobile">
+          <div className="art-mobile__phone">
+            <div className="art-mobile__note">
+              <Check aria-hidden="true" size={12} weight="bold" />
+              <span>
+                <b>Scan complete</b>
+                <small>₹1,240 · Office supplies</small>
+              </span>
+            </div>
+            <div className="art-mobile__row" />
+            <div className="art-mobile__row" />
+          </div>
+        </div>
+      );
     case "writing":
       return (
         <div className="art art--writing">
@@ -2976,6 +3016,9 @@ const skillVisualStudy: Record<SkillVisual, string> = {
   moderation: "superfans-social-feed",
   onboarding: "superfans-social-feed",
   qa: "superfans-social-feed",
+  interview: "expenzo",
+  testing: "expenzo",
+  mobile: "expenzo",
 };
 
 function studyBrand(slug: string) {
