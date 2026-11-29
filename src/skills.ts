@@ -18,7 +18,10 @@ export type SkillVisual =
   | "feed"
   | "moderation"
   | "onboarding"
-  | "qa";
+  | "qa"
+  | "interview"
+  | "testing"
+  | "mobile";
 
 export type SkillProof = {
   study: string;
@@ -93,6 +96,33 @@ export const skills: Skill[] = [
     ],
   },
   {
+    id: "mobile-app-design",
+    name: "Mobile app design",
+    group: "UX & Interaction",
+    definition: "Designing for a phone in someone's hand, where every tap and every wait counts.",
+    visual: "mobile",
+    proofs: [
+      {
+        study: "expenzo",
+        section: "critical-decisions",
+        sectionLabel: "Decision 01",
+        text: "Moved receipt scanning to the background with a notification, so owners never wait on a pop-up.",
+      },
+      {
+        study: "expenzo",
+        section: "critical-decisions",
+        sectionLabel: "Decision 02",
+        text: "Cut the scanning pop-up to the buttons each moment needs, with Add Manually and Retake only when a scan fails.",
+      },
+      {
+        study: "superfans-social-feed",
+        section: "solution",
+        sectionLabel: "Solution",
+        text: "Designed a shoppable short video feed inside brand apps, with comments, replies and shoppers posting their own videos.",
+      },
+    ],
+  },
+  {
     id: "data-visualization",
     name: "Dashboard & data design",
     group: "Visual & Systems",
@@ -132,6 +162,54 @@ export const skills: Skill[] = [
         sectionLabel: "Design System",
         text: "Rebuilt a whole admin on ForceUI patterns like sub-menus, drawers, status chips and setting cards.",
       },
+      {
+        study: "expenzo",
+        section: "design-system",
+        sectionLabel: "Design System",
+        text: "Set up text styles, colours and components from scratch, with green and red kept only for money in and out.",
+      },
+    ],
+  },
+  {
+    id: "user-research",
+    name: "User interviews",
+    group: "Research & Strategy",
+    definition: "Talking to the people who have the problem, and looking at what they use today.",
+    visual: "interview",
+    proofs: [
+      {
+        study: "expenzo",
+        section: "process",
+        sectionLabel: "Process",
+        text: "Interviewed five business owners, from a printing company to a 40-room hostel, about how they keep their books.",
+      },
+      {
+        study: "expenzo",
+        section: "learnings",
+        sectionLabel: "Learnings",
+        text: "Learned more from one expense book and one auditor sheet than from any article, and designed around them.",
+      },
+    ],
+  },
+  {
+    id: "usability-testing",
+    name: "Usability testing",
+    group: "Research & Strategy",
+    definition: "Watching people use a design, then fixing what got in their way.",
+    visual: "testing",
+    proofs: [
+      {
+        study: "expenzo",
+        section: "process",
+        sectionLabel: "Process",
+        text: "Gave three people a 14-step task, which showed Expense and Income as tabs was the wrong pattern.",
+      },
+      {
+        study: "expenzo",
+        section: "process",
+        sectionLabel: "Process",
+        text: "Added onboarding with tutorial videos after a tester with no finance background didn't know where to start.",
+      },
     ],
   },
   {
@@ -158,6 +236,12 @@ export const skills: Skill[] = [
         section: "the-problem",
         sectionLabel: "The Problem",
         text: "Compared Tapcart's integration-based shoppable video with a native feed where shoppers post and comment.",
+      },
+      {
+        study: "expenzo",
+        section: "the-problem",
+        sectionLabel: "The Problem",
+        text: "Used five expense apps and found only one could scan receipts, and none exported files ready for an accountant.",
       },
     ],
   },
