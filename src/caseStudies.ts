@@ -1841,7 +1841,7 @@ const superfansSocialFeed: CaseStudy = {
 
 // ---------- Expenzo screenshots ----------
 // Exported from the project's Figma file at 2x. Bump when replaced.
-const EX_VERSION = "2026-11-22b";
+const EX_VERSION = "2026-11-29";
 
 const exSizes = {
   splash: [784, 1700], reminder: [784, 1700], home: [784, 1700], camera: [784, 1700], scanning: [784, 1700],
