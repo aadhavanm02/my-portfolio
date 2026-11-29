@@ -3868,16 +3868,29 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
 
 function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  // How far to lift the button so it stops above the footer instead of covering it.
+  const [lift, setLift] = useState(0);
 
   useEffect(() => {
     function update() {
       setIsVisible(window.scrollY > 500);
+      const footer = document.querySelector(".footer");
+      const button = document.querySelector<HTMLElement>(".back-to-top-fab");
+      if (!footer || !button) return;
+      // Keep a 16px gap between the button and the top of the footer.
+      const baseBottom = parseFloat(getComputedStyle(button).bottom) || 24;
+      const overlap = window.innerHeight - baseBottom - footer.getBoundingClientRect().top + 16;
+      setLift(Math.max(0, Math.round(overlap)));
     }
 
     update();
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (
@@ -3886,6 +3899,7 @@ function BackToTop() {
       aria-label="Back to top"
       className={`back-to-top-fab${isVisible ? " is-visible" : ""}`}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      style={lift ? { marginBottom: lift } : undefined}
       tabIndex={isVisible ? 0 : -1}
       type="button"
     >
