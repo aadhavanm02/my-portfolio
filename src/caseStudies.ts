@@ -643,7 +643,7 @@ const cartAbandonment: CaseStudy = {
   brand: "#F06434",
   cardTitle: "Cart Abandonment Recovery",
   cardSummary:
-    "An admin that finally shows store owners the sales the plugin wins back. Three plain tabs of numbers became a visual dashboard, searchable reports and detailed email logs.",
+    "An admin that finally shows store owners the sales the plugin wins back, with a visual dashboard and detailed reports.",
   proof: "300K+ active installs, redesigned end to end",
   tone: "peach",
   image: "/assets/cart-abandonment.png?v=2026-11-17",
@@ -992,7 +992,7 @@ const modernCart: CaseStudy = {
   brand: "#F06434",
   cardTitle: "ModernCart, a side cart",
   cardSummary:
-    "A side cart that keeps shoppers browsing instead of leaving the page. Store owners shape it from a task-based dashboard, and it suggests products shoppers are likely to add.",
+    "A side cart that keeps shoppers browsing instead of leaving the page, and suggests products they are likely to add.",
   proof: "60K+ active installs, launch-ready in one week",
   tone: "peach",
   image: "/assets/modern-cart.png?v=2026-11-17c",
@@ -1566,7 +1566,7 @@ const superfansSocialFeed: CaseStudy = {
   brand: "#915EE9",
   cardTitle: "Social Feed for Superfans",
   cardSummary:
-    "A video feed shoppers can buy from, and merchants can moderate. It lives inside the apps of 5,000+ Shopify brands, so each brand gets a shoppable feed of its own.",
+    "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
   proof: "TikTok-style shopping inside every brand's own app",
   tone: "violet",
   image: "/assets/superfans/overview.webp?v=2026-11-26",
@@ -2034,7 +2034,7 @@ const expenzo: CaseStudy = {
   brand: "#3F6E4E",
   cardTitle: "Expenzo, an expense tracker",
   cardSummary:
-    "Scan a receipt, get the GST details filled in, export it for the accountant. Made for business owners who keep a month of paper receipts until filing time.",
+    "Scan a receipt, get the GST details filled in, and export a month of expenses for the accountant.",
   proof: "5 owner interviews, 3 usability tests",
   tone: "peach",
   image: "/assets/expenzo/card.png?v=2026-11-22b",
