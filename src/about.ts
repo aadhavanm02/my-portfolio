@@ -96,7 +96,7 @@ export const about = {
     { src: "/assets/travel/india-gate.webp", caption: "India Gate, Delhi", size: [1280, 962] },
     { src: "/assets/travel/pichavaram.webp", caption: "Pichavaram", size: [1280, 962] },
     { src: "/assets/travel/kutralam.webp", caption: "Kutralam, Tenkasi", size: [960, 722] },
-    { src: "/assets/travel/humayuns-tomb.webp", caption: "New Delhi", size: [1280, 962] },
+    { src: "/assets/travel/humayuns-tomb.webp", caption: "Humayun's Tomb, Delhi", size: [1280, 962] },
     { src: "/assets/travel/tenkasi.webp", caption: "Tenkasi", size: [962, 722] },
     { src: "/assets/travel/pollachi.webp", caption: "Pollachi", size: [960, 720] },
     { src: "/assets/travel/marina-beach.webp", caption: "Marina Beach, Chennai", size: [960, 720] },

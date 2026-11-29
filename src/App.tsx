@@ -1735,16 +1735,7 @@ function Header() {
 function SiteFooter() {
   return (
     <footer className="footer">
-      <nav aria-label="Footer sections">
-        {navLinks.map((link) => (
-          <a aria-current={isActiveNavLink(link) ? "page" : undefined} href={navHref(link)} key={link}>
-            {link}
-          </a>
-        ))}
-      </nav>
-      <a className="footer__social" href={linkedInUrl} rel="noreferrer" target="_blank">
-        LinkedIn
-      </a>
+      <p className="footer__copyright">© {new Date().getFullYear()} Aadhavan M. All rights reserved.</p>
     </footer>
   );
 }
