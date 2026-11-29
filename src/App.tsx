@@ -2960,6 +2960,24 @@ function SkillArt({ type }: { type: SkillVisual }) {
 
 // A skill takes a case study's brand color only when every proof comes from that one branded
 // case study. Mixed proofs, or proofs from unbranded case studies, keep the site's Flamingo orange.
+// The case study each skill visual is drawn from. The visual takes that study's color.
+const skillVisualStudy: Record<SkillVisual, string> = {
+  nav: "cart-abandonment-recovery",
+  chart: "cart-abandonment-recovery",
+  layers: "cart-abandonment-recovery",
+  interaction: "modern-cart",
+  research: "modern-cart",
+  cart: "modern-cart",
+  options: "modern-cart",
+  timeline: "modern-cart",
+  devices: "modern-cart",
+  writing: "modern-cart",
+  feed: "superfans-social-feed",
+  moderation: "superfans-social-feed",
+  onboarding: "superfans-social-feed",
+  qa: "superfans-social-feed",
+};
+
 function studyBrand(slug: string) {
   return projects.find((item) => item.slug === slug)?.brand ?? siteBrand;
 }
@@ -2967,7 +2985,10 @@ function studyBrand(slug: string) {
 function SkillCard({ skill }: { skill: Skill }) {
   return (
     <article className="skill-card" id={skill.id}>
-      <div className="skill-card__visual">
+      <div
+        className="skill-card__visual brand-scope"
+        style={{ ["--brand" as string]: studyBrand(skillVisualStudy[skill.visual]) }}
+      >
         <SkillArt type={skill.visual} />
       </div>
       <div className="skill-card__body">

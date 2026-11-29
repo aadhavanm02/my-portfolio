@@ -11089,6 +11089,45 @@ main:not(.case-study) .case-index {
   margin-top: 0;
 }
 
+/* A soft gray gradient behind the visual; the visual itself uses its case study's color. */
 .skill-card__visual {
-  background: var(--color-neutral-100);
+  background: linear-gradient(160deg, var(--color-neutral-50) 0%, var(--color-neutral-200) 100%);
+}
+
+/* Skill visuals carry their case study's color, so the black pieces take the brand too. */
+.skill-card__visual .art-pill--after,
+.skill-card__visual .art-cart__item em,
+.skill-card__visual .art--timeline span.is-launch {
+  background: var(--color-peach-500);
+  color: #ffffff;
+}
+
+.skill-card__visual .art-device {
+  border-color: var(--color-peach-500);
+}
+
+.skill-card__visual .art-chart__top {
+  stroke: var(--color-peach-300);
+}
+
+.skill-card__visual .dot-top {
+  background: var(--color-peach-300);
+}
+
+.skill-card__visual .art--layers span:nth-child(1) {
+  background: var(--color-peach-500);
+  color: #ffffff;
+}
+
+.skill-card__visual .art--layers span:nth-child(2) {
+  background: var(--color-peach-200);
+}
+
+.skill-card__visual .art--layers span:nth-child(3) {
+  background: var(--color-peach-100);
+}
+
+.skill-card__visual .art-qa__row b,
+.skill-card__visual .art-nav__bar .is-active {
+  font-weight: var(--font-weight-bold);
 }
