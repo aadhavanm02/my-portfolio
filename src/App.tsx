@@ -3180,7 +3180,6 @@ function AboutPage() {
       <main className="page about-page">
         <section className="about-hero">
           <div className="about-hero__text">
-            <p className="section-eyebrow">About</p>
             <h1>{about.headline}</h1>
             <p>{about.intro}</p>
           </div>

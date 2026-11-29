@@ -12264,3 +12264,9 @@ main:not(.case-study) .case-index {
 .skills-index__heading {
   border-bottom: 0;
 }
+
+/* Page headings are fully black: no gray second half. */
+.hero h1 span,
+.page-hero h1 span {
+  color: inherit;
+}
