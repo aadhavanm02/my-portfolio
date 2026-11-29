@@ -434,3 +434,19 @@ const allPlaygroundItems: PlaygroundItem[] = [
 
 // What the Playground page shows. Hidden items stay in the code.
 export const playgroundItems = allPlaygroundItems.filter((item) => !item.hidden);
+
+// Build log for the Playground grid: the days work happened on each project, as YYYY-MM-DD.
+// Only dates backed by a commit or saved files are listed. Add more as you remember them.
+export const playgroundBuildLog: Record<string, string[]> = {
+  "ai-interview-practice": ["2026-06-27", "2026-06-28", "2026-11-28"],
+  "sop-assistant": ["2026-07-05", "2026-08-28"],
+  shortlist: ["2026-11-18"],
+  "photos-to-3d": ["2026-11-03"],
+  "virtual-try-on": ["2026-11-11"],
+  library: ["2026-11-22"],
+  strip: ["2026-11-22", "2026-11-23"],
+  quanvas: ["2026-11-22"],
+};
+
+// The grid stays off the live site until the log has enough real days to be worth showing.
+export const showBuildLog = import.meta.env.DEV;

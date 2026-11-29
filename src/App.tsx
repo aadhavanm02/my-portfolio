@@ -74,7 +74,7 @@ import {
 import { skillGroups, skills, type Skill, type SkillGroup, type SkillVisual } from "./skills";
 import { about } from "./about";
 import { logoPath } from "./logoPath";
-import { playgroundItems, type PlaygroundIcon, type PlaygroundItem } from "./playground";
+import { playgroundBuildLog, playgroundItems, showBuildLog, type PlaygroundIcon, type PlaygroundItem } from "./playground";
 
 const navLinks = ["Work", "Skills", "Playground", "About"];
 const ndaPassword = "0511";
@@ -3025,44 +3025,76 @@ function studyBrand(slug: string) {
   return projects.find((item) => item.slug === slug)?.brand ?? siteBrand;
 }
 
-function SkillCard({ skill }: { skill: Skill }) {
+function SkillDetail({ skill }: { skill: Skill }) {
   return (
-    <article className="skill-card" id={skill.id}>
+    <article className="skill-detail" aria-live="polite">
       <div
-        className="skill-card__visual brand-scope"
+        className="skill-card__visual skill-detail__visual brand-scope"
         style={{ ["--brand" as string]: studyBrand(skillVisualStudy[skill.visual]) }}
       >
         <SkillArt type={skill.visual} />
       </div>
-      <div className="skill-card__body">
+      <div className="skill-detail__body">
         <p className="skill-card__group">{skill.group}</p>
         <h2>{skill.name}</h2>
-        <p className="skill-card__definition">{skill.definition}</p>
-        <ul className="skill-proofs">
-          {skill.proofs.map((proof) => (
+        <p className="skill-detail__definition">{skill.definition}</p>
+        <ol className="skill-receipts">
+          {skill.proofs.map((proof, index) => (
             <li
               className="brand-scope"
               key={proof.text}
               style={{ ["--brand" as string]: studyBrand(proof.study) }}
             >
               <a href={withBasePath(`/work/${proof.study}#${proof.section}`)}>
-                <span className="skill-proof__source">
-                  {studyName(proof.study)} · {proof.sectionLabel}
+                <span className="skill-receipt__num">{pad(index)}</span>
+                <span className="skill-receipt__main">
+                  <span className="skill-proof__source">
+                    {studyName(proof.study)} · {proof.sectionLabel}
+                  </span>
+                  <span className="skill-proof__text">{proof.text}</span>
                 </span>
-                <span className="skill-proof__text">{proof.text}</span>
-                <ArrowRight aria-hidden="true" className="skill-proof__arrow" size={16} weight="bold" />
+                <ArrowRight aria-hidden="true" className="skill-proof__arrow" size={18} weight="bold" />
               </a>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </article>
   );
 }
 
+function useNarrow(query: string) {
+  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches);
+  useEffect(() => {
+    const list = window.matchMedia(query);
+    const update = () => setMatches(list.matches);
+    update();
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
+
 function SkillsPage() {
-  const [group, setGroup] = useState<"All" | SkillGroup>("All");
-  const visible = group === "All" ? skills : skills.filter((skill) => skill.group === group);
+  const initial = () => {
+    const id = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    return skills.some((skill) => skill.id === id) ? id : skills.find((skill) => skill.group === skillGroups[0])!.id;
+  };
+  const [activeId, setActiveId] = useState(initial);
+  const [closed, setClosed] = useState<SkillGroup[]>([]);
+  const narrow = useNarrow("(max-width: 899px)");
+  const active = skills.find((skill) => skill.id === activeId) ?? skills.find((skill) => skill.group === skillGroups[0])!;
+
+  function choose(id: string) {
+    // On a phone the open skill closes when tapped again.
+    const next = narrow && id === activeId ? "" : id;
+    setActiveId(next);
+    window.history.replaceState(null, "", next ? `#${next}` : window.location.pathname);
+  }
+
+  function toggleGroup(group: SkillGroup) {
+    setClosed((list) => (list.includes(group) ? list.filter((item) => item !== group) : [...list, group]));
+  }
 
   return (
     <>
@@ -3076,18 +3108,56 @@ function SkillsPage() {
           <p>Every skill here links back to the moment in a case study where I used it.</p>
         </section>
 
-        <div className="skill-filters" role="group" aria-label="Filter skills">
-          {(["All", ...skillGroups] as const).map((item) => (
-            <button aria-pressed={group === item} key={item} onClick={() => setGroup(item)} type="button">
-              {item}
-            </button>
-          ))}
-        </div>
+        <div className="skills-browser">
+          <nav className="skills-index" aria-label="Skills">
+            {skillGroups.map((group) => {
+              const isOpen = !closed.includes(group);
+              const items = skills.filter((skill) => skill.group === group);
+              return (
+                <section className="skills-index__group" key={group}>
+                  <button
+                    aria-expanded={isOpen}
+                    className="skills-index__heading"
+                    onClick={() => toggleGroup(group)}
+                    type="button"
+                  >
+                    <span>{group}</span>
+                    <small>{items.length}</small>
+                    <CaretRight aria-hidden="true" className="skills-index__caret" size={14} weight="bold" />
+                  </button>
+                  {isOpen ? (
+                    <ul>
+                      {items.map((skill) => (
+                        <li id={skill.id} key={skill.id}>
+                          <button
+                            aria-current={skill.id === activeId ? "true" : undefined}
+                            aria-expanded={narrow ? skill.id === activeId : undefined}
+                            className="skills-index__item"
+                            onClick={() => choose(skill.id)}
+                            type="button"
+                          >
+                            <span>{skill.name}</span>
+                            <span className="skills-index__dots" aria-hidden="true">
+                              {skill.proofs.map((proof) => (
+                                <i key={proof.text} style={{ background: studyBrand(proof.study) }} />
+                              ))}
+                            </span>
+                          </button>
+                          {narrow && skill.id === activeId ? <SkillDetail skill={skill} /> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
+          </nav>
 
-        <div className="skill-grid">
-          {visible.map((skill) => (
-            <SkillCard key={skill.id} skill={skill} />
-          ))}
+          {!narrow ? (
+            <div className="skills-panel">
+              <SkillDetail key={active.id} skill={active} />
+            </div>
+          ) : null}
         </div>
 
         <ContactPanel id="skills-contact-title" />
@@ -3493,6 +3563,97 @@ function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item:
   );
 }
 
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function isoDay(date: Date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+// A year of building as a grid, one square per day, darker on days more projects moved.
+function BuildLog() {
+  const byDay = new Map<string, string[]>();
+  for (const item of playgroundItems) {
+    for (const day of playgroundBuildLog[item.id] ?? []) {
+      byDay.set(day, [...(byDay.get(day) ?? []), item.title]);
+    }
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(today);
+  start.setDate(start.getDate() - 7 * 52 - today.getDay());
+  const weeks: Date[][] = [];
+  for (let cursor = new Date(start); cursor <= today; ) {
+    const week: Date[] = [];
+    for (let d = 0; d < 7 && cursor <= today; d++) {
+      week.push(new Date(cursor));
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    weeks.push(week);
+  }
+  const daysBuilt = [...byDay.keys()].filter((day) => day >= isoDay(start)).length;
+  const [hover, setHover] = useState<{ day: string; titles: string[] } | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // On narrow screens the grid scrolls sideways; start at the most recent weeks.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
+  const latest = [...byDay.keys()].sort().pop();
+  const shown = hover ?? (latest ? { day: latest, titles: byDay.get(latest) ?? [] } : null);
+  const fmt = (day: string) => {
+    const [y, m, d] = day.split("-").map(Number);
+    return `${d} ${monthNames[m - 1]} ${y}`;
+  };
+
+  return (
+    <section className="build-log" aria-label="Build log">
+      <div className="build-log__head">
+        <strong>
+          {daysBuilt} build {daysBuilt === 1 ? "day" : "days"} in the last year
+        </strong>
+        <span>
+          {monthNames[start.getMonth()]} {start.getFullYear()} to {monthNames[today.getMonth()]} {today.getFullYear()}
+        </span>
+      </div>
+      <div className="build-log__scroll" ref={scrollRef}>
+        <div className="build-log__months" aria-hidden="true">
+          {weeks.map((week, index) => {
+            const first = week[0];
+            const show = first.getDate() <= 7 && index > 0;
+            return <span key={isoDay(first)}>{show ? monthNames[first.getMonth()] : ""}</span>;
+          })}
+        </div>
+        <div className="build-log__grid" role="img" aria-label={`${daysBuilt} days with work on playground projects in the last year`}>
+          {weeks.map((week) => (
+            <div className="build-log__week" key={isoDay(week[0])}>
+              {week.map((date) => {
+                const day = isoDay(date);
+                const titles = byDay.get(day) ?? [];
+                const level = Math.min(titles.length, 4);
+                return (
+                  <i
+                    className={`build-log__day${level ? ` is-l${level}` : ""}${shown?.day === day ? " is-shown" : ""}`}
+                    key={day}
+                    onMouseEnter={() => (titles.length ? setHover({ day, titles }) : undefined)}
+                    title={titles.length ? `${fmt(day)}: ${titles.join(", ")}` : undefined}
+                  />
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="build-log__foot">
+        <p>{shown ? <><b>{fmt(shown.day)}</b> · {shown.titles.join(", ")}</> : null}</p>
+        <div className="build-log__legend" aria-hidden="true">
+          Less <i className="build-log__day" /><i className="build-log__day is-l1" /><i className="build-log__day is-l2" /><i className="build-log__day is-l3" /><i className="build-log__day is-l4" /> More
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function PlaygroundPage() {
   const [activeItem, setActiveItem] = useState<PlaygroundItem | null>(null);
   // On a phone, open the project itself full screen, like opening an app; back returns here.
@@ -3517,6 +3678,8 @@ function PlaygroundPage() {
           </h1>
           <p>Small tools and experiments, built with AI-assisted coding. Press play to use them right here.</p>
         </section>
+
+        {showBuildLog ? <BuildLog /> : null}
 
         <div className="pg-grid">
           {playgroundItems.map((item) => (
