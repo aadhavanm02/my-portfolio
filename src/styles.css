@@ -12236,3 +12236,31 @@ main:not(.case-study) .case-index {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+
+/* Footer: a single copyright line (page links live in the header). */
+.footer {
+  justify-content: flex-start;
+}
+
+.footer__copyright {
+  margin: 0;
+  color: var(--color-neutral-500);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer__copyright {
+    font-size: 14px;
+  }
+}
+
+/* Skills index: category headings without the rule underneath. */
+.skills-index__heading {
+  border-bottom: 0;
+}
