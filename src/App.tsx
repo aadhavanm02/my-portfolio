@@ -65,7 +65,6 @@ import {
 } from "@phosphor-icons/react";
 import {
   caseStudies,
-  type Annotation,
   type CaseSection,
   type CaseStudy,
   type DecisionItem,
@@ -877,105 +876,30 @@ function StatusTag({ status }: { status?: MediaItem["status"] }) {
   );
 }
 
-// A rounded box in the brand color over part of a screenshot, numbered to match its note.
-function AnnoBoxes({ notes, start }: { notes: Annotation[]; start: number }) {
-  return (
-    <>
-      {notes.map((note, index) =>
-        note.box ? (
-          <span
-            aria-hidden="true"
-            className="anno-box"
-            key={note.text}
-            style={{
-              left: `${note.box[0]}%`,
-              top: `${note.box[1]}%`,
-              width: `${note.box[2]}%`,
-              height: `${note.box[3]}%`,
-            }}
-          >
-            <i>{start + index + 1}</i>
-          </span>
-        ) : null,
-      )}
-    </>
-  );
-}
-
-// A hand-drawn arrow from a side note toward the screenshot.
-function AnnoArrow({ side }: { side: "left" | "right" }) {
-  return (
-    <svg aria-hidden="true" className={`anno-arrow anno-arrow--${side}`} viewBox="0 0 64 24">
-      <path d="M2 14 C 18 4, 40 4, 58 12" fill="none" />
-      <path d="M50 6 L 59 12 L 50 18" fill="none" />
-    </svg>
-  );
-}
-
 function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   const [open, setOpen] = useState<MediaFrame | null>(null);
-  const frames: MediaFrame[] =
-    item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full, notes: item.notes }] : []);
-  const allNotes = thumb ? [] : frames.flatMap((frame) => frame.notes ?? []);
-  // A single screenshot with notes gets them beside it, level with what they point at.
-  const sideNotes = !item.row && allNotes.length > 0;
-  const noteCenter = (note: Annotation, index: number) =>
-    note.box ? note.box[1] + note.box[3] / 2 : ((index + 0.5) / allNotes.length) * 100;
-  let counter = 0;
+  const frames: MediaFrame[] = item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full }] : []);
 
   return (
-    <figure
-      className={`shot${item.row ? " shot--row" : ""}${item.stack ? " shot--stack" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}${allNotes.length ? " shot--anno" : ""}${sideNotes ? " shot--anno-side" : ""}`}
-    >
+    <figure className={`shot${item.row ? " shot--row" : ""}${item.stack ? " shot--stack" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}`}>
       <div className="shot-stage">
         <div className="shot-stage__frames" style={{ ["--n" as string]: frames.length }}>
-          {frames.map((frame, index) => {
-            const start = counter;
-            counter += thumb ? 0 : frame.notes?.length ?? 0;
-            return (
-              <div
-                className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? " shot-stage__item--phone" : ""}`}
-                key={`${frame.src}-${index}`}
-                style={{ ["--a" as string]: frame.size[0] / frame.size[1] }}
-              >
-                <div className="anno-wrap">
-                  <ShotImage browser={hasBrowserBar(frame, item)} caption={item.alt ?? item.caption} frame={frame} onOpen={setOpen} />
-                  {!thumb && frame.notes ? <AnnoBoxes notes={frame.notes} start={start} /> : null}
-                  {sideNotes
-                    ? (["left", "right"] as const).map((side) => (
-                        <div aria-hidden="true" className={`anno-side anno-side--${side}`} key={side}>
-                          {allNotes.map((note, noteIndex) =>
-                            (note.side ?? "right") === side ? (
-                              <p className="anno-note" key={note.text} style={{ top: `${noteCenter(note, noteIndex)}%` }}>
-                                <span>{note.text}</span>
-                                {note.box ? <AnnoArrow side={side} /> : null}
-                              </p>
-                            ) : null,
-                          )}
-                        </div>
-                      ))
-                    : null}
-                </div>
-                {frame.label || frame.status ? (
-                  <span className="shot-stage__label">
-                    <StatusTag status={frame.status} />
-                    {frame.label}
-                  </span>
-                ) : null}
-              </div>
-            );
-          })}
+          {frames.map((frame, index) => (
+            <div
+              className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? " shot-stage__item--phone" : ""}`}
+              key={`${frame.src}-${index}`}
+              style={{ ["--a" as string]: frame.size[0] / frame.size[1] }}
+            >
+              <ShotImage browser={hasBrowserBar(frame, item)} caption={item.alt ?? item.caption} frame={frame} onOpen={setOpen} />
+              {frame.label || frame.status ? (
+                <span className="shot-stage__label">
+                  <StatusTag status={frame.status} />
+                  {frame.label}
+                </span>
+              ) : null}
+            </div>
+          ))}
         </div>
-        {allNotes.length ? (
-          <ol className="anno-list">
-            {allNotes.map((note, index) => (
-              <li key={note.text}>
-                <i>{index + 1}</i>
-                <span>{note.text}</span>
-              </li>
-            ))}
-          </ol>
-        ) : null}
         {item.caption ? (
           <figcaption className="shot-stage__caption">
             <StatusTag status={item.status} />
