@@ -17,6 +17,8 @@ import {
   type VideoHTMLAttributes,
 } from "react";
 import {
+  AirplaneTilt,
+  GraduationCap,
   ArrowRight,
   ArrowUp,
   Desktop,
@@ -3177,6 +3179,7 @@ function AboutPage() {
     sketch: <PencilLine size={26} weight="bold" />,
     chess: <Horse size={26} weight="bold" />,
     camera: <Camera size={26} weight="bold" />,
+    travel: <AirplaneTilt size={26} weight="bold" />,
   };
 
   return (
@@ -3213,59 +3216,56 @@ function AboutPage() {
 
         <section className="about-section">
           <div className="case-section-heading">
-            <p>Journey</p>
-            <h2>Where I've been</h2>
+            <p>Work</p>
+            <h2>Where I've worked</h2>
           </div>
-          <ol className="about-journey">
-            {about.journey.map((item) => (
-              <li className={item.placeholder ? "is-placeholder" : ""} key={item.title}>
-                <span className="about-journey__dot" aria-hidden="true" />
-                <div>
-                  <span className="about-journey__period">{item.period ?? <Placeholder label="Dates to be added" />}</span>
-                  <h3>
-                    {item.title}
-                    {item.place ? <span> · {item.place}</span> : null}
-                  </h3>
-                  <p>{item.body}</p>
-                  {item.tags ? (
-                    <div className="about-tags">
-                      {item.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </div>
-                  ) : null}
+          <div className="about-work">
+            {about.work.map((item) => (
+              <article
+                className={`about-job${item.body ? "" : " about-job--short"}`}
+                key={item.place}
+                style={item.color ? { ["--job" as string]: item.color } : undefined}
+              >
+                <div className="about-job__top">
+                  <span className="about-job__mark" aria-hidden="true">
+                    {item.place.charAt(0)}
+                  </span>
+                  <span className="about-job__period">{item.period}</span>
                 </div>
-              </li>
+                <h3>{item.place}</h3>
+                <p className="about-job__role">{item.title}</p>
+                {item.body ? <p className="about-job__body">{item.body}</p> : null}
+                {item.tags ? (
+                  <div className="about-job__tags">
+                    {item.tags.map((tag) => (
+                      <span key={tag.label} style={tag.color ? { ["--tag" as string]: tag.color } : undefined}>
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </article>
             ))}
-          </ol>
+          </div>
         </section>
 
         <section className="about-section">
           <div className="case-section-heading">
-            <p>How I work</p>
-            <h2>A few things I believe</h2>
+            <p>Education</p>
+            <h2>Where I studied</h2>
           </div>
-          <ol className="case-learnings">
-            {about.principles.map((item, index) => (
-              <li key={item.title}>
-                <span className="case-index">{pad(index)}</span>
+          <div className="about-education">
+            {about.education.map((item) => (
+              <article className="about-school" key={item.school}>
+                <span className="about-school__icon" aria-hidden="true">
+                  <GraduationCap size={26} weight="bold" />
+                </span>
                 <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+                  <h3>{item.degree}</h3>
+                  <p>{item.school}</p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="about-section">
-          <div className="case-section-heading">
-            <p>Focus</p>
-            <h2>What I spend my time on</h2>
-          </div>
-          <div className="about-focus">
-            {about.focus.map((item) => (
-              <span key={item}>{item}</span>
+                <span className="about-job__period">{item.period}</span>
+              </article>
             ))}
           </div>
         </section>
@@ -3283,6 +3283,30 @@ function AboutPage() {
                 <p>{hobby.body}</p>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="about-section">
+          <div className="case-section-heading">
+            <p>Travel</p>
+            <h2>Places I've been</h2>
+          </div>
+          <div className="about-gallery">
+            {about.travel.length > 0
+              ? about.travel.map((photo) => (
+                  <figure className="about-gallery__item" key={photo.src}>
+                    <img alt={photo.caption} loading="lazy" src={resolveSrc(photo.src)} />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))
+              : Array.from({ length: 6 }, (_, index) => (
+                  <figure className={`about-gallery__item is-empty is-shape-${index % 3}`} key={index}>
+                    <span aria-hidden="true">
+                      <Camera size={22} weight="bold" />
+                    </span>
+                    <figcaption>Photo coming soon</figcaption>
+                  </figure>
+                ))}
           </div>
         </section>
 

@@ -4,78 +4,97 @@
 
 export type AboutFact = { label: string; value: string | null };
 
-export type JourneyItem = {
-  period: string | null;
+// A tag on a work entry. `color` is that product's brand color.
+export type WorkTag = { label: string; color?: string };
+
+export type WorkItem = {
+  period: string;
   title: string;
-  place: string | null;
-  body: string;
-  tags?: string[];
-  placeholder?: boolean;
+  place: string;
+  // The company's brand color, used for its mark and tags. Left out, it stays neutral.
+  color?: string;
+  body?: string;
+  tags?: WorkTag[];
 };
 
-export type Principle = { title: string; body: string };
+export type EducationItem = { period: string; school: string; degree: string };
 
-export type Hobby = { title: string; body: string; icon: "sketch" | "chess" | "camera" };
+export type Hobby = { title: string; body: string; icon: "sketch" | "chess" | "camera" | "travel" };
+
+// Brand colors taken from each product's own logo or brand page.
+const brand = {
+  superfans: "#915EE9",
+  astra: "#5C2EDE",
+  spectra: "#5733FF",
+  cartflows: "#F06434",
+};
 
 export const about = {
   // Shown large at the top of the page.
   headline: "I design products people can understand at a glance, and systems teams can build on.",
   intro:
-    "I'm Aadhavan, a Senior Product Designer at Superfans.io with 4+ years of experience. Before that, I spent three years at Brainstorm Force designing WordPress and WooCommerce products used by hundreds of thousands of stores, from Astra and Spectra to CartFlows, ModernCart and Cart Abandonment Recovery.",
+    "I'm Aadhavan, a Product Designer at Superfans.io with 4+ years of experience. Before that, I spent three years at Brainstorm Force designing WordPress and WooCommerce products used by hundreds of thousands of stores, from Astra and Spectra to CartFlows, ModernCart and Cart Abandonment Recovery.",
   // Put a photo in public/assets (e.g. /assets/aadhavan.jpg) and set it here.
   photo: "/assets/aadhavan.jpg" as string | null,
   facts: [
-    { label: "Role", value: "Senior Product Designer" },
+    { label: "Role", value: "Product Designer" },
     { label: "Experience", value: "4+ years" },
     { label: "Currently", value: "Superfans.io" },
     { label: "Based in", value: "Chennai, India" },
   ] satisfies AboutFact[],
-  journey: [
+  work: [
     {
       period: "Aug 2025 to Present",
-      title: "Senior Product Designer",
+      title: "Product Designer",
       place: "Superfans.io",
-      body: "Redesigning the merchant dashboard end to end for a no-code mobile app builder. Full-time, remote from Chennai.",
-      tags: ["Merchant dashboard", "No-code", "Mobile apps"],
+      color: brand.superfans,
+      body: "Redesigning the merchant dashboard of a no-code mobile app builder used by 5,000+ Shopify brands, and building its design system across web, iOS and Android.",
+      tags: [
+        { label: "Merchant dashboard", color: brand.superfans },
+        { label: "Design system", color: brand.superfans },
+        { label: "Social Feed", color: brand.superfans },
+        { label: "Push notifications", color: brand.superfans },
+      ],
     },
     {
       period: "Sep 2022 to Aug 2025",
       title: "Product Designer",
       place: "Brainstorm Force",
-      body: "Designed for products like Astra and Spectra, then the CartFlows family, shipping the end-to-end redesign of Cart Abandonment Recovery and launching ModernCart. Helped build ForceUI, the shared design system, and received a Certificate of Recognition.",
-      tags: ["Astra", "Spectra", "CartFlows", "ModernCart", "Cart Abandonment Recovery", "ForceUI"],
+      body: "Designed for Astra and Spectra, then the CartFlows family, redesigning Cart Abandonment Recovery, launching ModernCart and helping build ForceUI.",
+      tags: [
+        { label: "Astra", color: brand.astra },
+        { label: "Spectra", color: brand.spectra },
+        { label: "CartFlows", color: brand.cartflows },
+        { label: "ModernCart", color: brand.cartflows },
+        { label: "Cart Abandonment Recovery", color: brand.cartflows },
+        { label: "ForceUI", color: brand.cartflows },
+      ],
     },
     {
       period: "May 2021 to Oct 2021",
-      title: "UI/UX Designer",
+      title: "UI/UX Designer, intern",
       place: "Indie Spirit Technologies",
-      body: "Internship, remote from Chennai.",
     },
     {
       period: "Nov 2020 to Apr 2021",
-      title: "Graphic Designer",
-      place: "Tactii (formerly TalentAccurate)",
-      body: "Internship, remote for a Toronto-based team.",
+      title: "Graphic Designer, intern",
+      place: "Tactii",
     },
+  ] satisfies WorkItem[],
+  education: [
     {
-      period: null,
-      title: "Education",
-      place: null,
-      body: "Degree, college and anything that shaped how you got into design.",
-      placeholder: true,
+      period: "Aug 2018 to Jun 2022",
+      school: "St. Joseph's College of Engineering, Tamil Nadu",
+      degree: "B.E. Computer Science Engineering",
     },
-  ] satisfies JourneyItem[],
-  // Taken from the case study learnings.
-  principles: [
-    { title: "Bring options, not verdicts.", body: "Clear trade-offs make ideas easier to decide on, whichever way it goes." },
-    { title: "Let the content choose the pattern.", body: "A quick edit and a detailed read need different homes." },
-    { title: "A visible gap beats a clever interaction.", body: "Show what matters without making people hunt for it." },
-    { title: "Know the system's rules well.", body: "That's how you know when bending one is worth it." },
-  ] satisfies Principle[],
-  focus: ["User research", "Usability testing", "Design systems", "Interaction design", "Dashboards", "AI-assisted prototyping"],
+  ] satisfies EducationItem[],
   hobbies: [
+    { title: "Travelling", body: "New places, new routines, and a camera roll full of them.", icon: "travel" },
+    { title: "Photography", body: "Practice in framing, light and noticing details.", icon: "camera" },
     { title: "Sketching", body: "Where most ideas start, before any pixels.", icon: "sketch" },
     { title: "Chess", body: "Thinking a few moves ahead, on the board and in flows.", icon: "chess" },
-    { title: "Photography", body: "Practice in framing, light and noticing details.", icon: "camera" },
   ] satisfies Hobby[],
+  // Travel photos for the gallery. Add files to public/assets/travel/ and list them here.
+  // Until then the gallery shows empty frames.
+  travel: [] as Array<{ src: string; caption: string; size: [number, number] }>,
 };
