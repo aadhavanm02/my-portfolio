@@ -11041,18 +11041,14 @@ main:not(.case-study) .case-index {
   color: var(--color-neutral-400);
 }
 
-/* Contact panel: light gray accents, white on hover. Inside a case study it uses the study's color. */
+/* Contact panel: light gray accents, white on hover. The same on every page, case studies included. */
 .contact-panel {
   --cta-accent: var(--color-neutral-300);
   --cta-hover-bg: #ffffff;
   --cta-hover-ink: var(--color-neutral-950);
 }
 
-.brand-scope .contact-panel {
-  --cta-accent: var(--color-peach-300);
-  --cta-hover-bg: var(--color-peach-500);
-  --cta-hover-ink: #ffffff;
-}
+
 
 .contact-panel__eyebrow,
 .contact-panel--split h2 span {
