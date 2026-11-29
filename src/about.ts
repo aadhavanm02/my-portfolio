@@ -86,7 +86,19 @@ export const about = {
     { title: "Sketching", body: "Where most ideas start, before any pixels.", icon: "sketch" },
     { title: "Chess", body: "Thinking a few moves ahead, on the board and in flows.", icon: "chess" },
   ] satisfies Hobby[],
-  // Travel photos for the gallery. Add files to public/assets/travel/ and list them here.
-  // Until then the gallery shows empty frames.
-  travel: [] as Array<{ src: string; caption: string; size: [number, number] }>,
+  // Travel photos for the gallery, from Instagram (@_aadhavanm_). Files live in public/assets/travel/.
+  travel: [
+    { src: "/assets/travel/lodhi-garden.webp", caption: "Lodhi Garden, Delhi", size: [1080, 1440] },
+    { src: "/assets/travel/hyderabad.webp", caption: "Charminar, Hyderabad", size: [1280, 962] },
+    { src: "/assets/travel/kodaikanal.webp", caption: "Kodaikanal", size: [1280, 962] },
+    { src: "/assets/travel/taj-mahal.webp", caption: "Taj Mahal, Agra", size: [1280, 962] },
+    { src: "/assets/travel/kerala.webp", caption: "Azhimala, Kerala", size: [960, 722] },
+    { src: "/assets/travel/india-gate.webp", caption: "India Gate, Delhi", size: [1280, 962] },
+    { src: "/assets/travel/pichavaram.webp", caption: "Pichavaram", size: [1280, 962] },
+    { src: "/assets/travel/kutralam.webp", caption: "Kutralam, Tenkasi", size: [960, 722] },
+    { src: "/assets/travel/humayuns-tomb.webp", caption: "New Delhi", size: [1280, 962] },
+    { src: "/assets/travel/tenkasi.webp", caption: "Tenkasi", size: [962, 722] },
+    { src: "/assets/travel/pollachi.webp", caption: "Pollachi", size: [960, 720] },
+    { src: "/assets/travel/marina-beach.webp", caption: "Marina Beach, Chennai", size: [960, 720] },
+  ] as Array<{ src: string; caption: string; size: [number, number] }>,
 };
