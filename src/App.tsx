@@ -1735,6 +1735,13 @@ function Header() {
 function SiteFooter() {
   return (
     <footer className="footer">
+      <nav aria-label="Footer sections">
+        {navLinks.map((link) => (
+          <a aria-current={isActiveNavLink(link) ? "page" : undefined} href={navHref(link)} key={link}>
+            {link}
+          </a>
+        ))}
+      </nav>
       <p className="footer__copyright">© {new Date().getFullYear()} Aadhavan M. All rights reserved.</p>
     </footer>
   );

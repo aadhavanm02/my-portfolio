@@ -12237,9 +12237,10 @@ main:not(.case-study) .case-index {
   text-underline-offset: 3px;
 }
 
-/* Footer: a single copyright line (page links live in the header). */
+/* Footer: page links on the left, copyright on the right.
+   On phones the links sit on top and the copyright is centred below. */
 .footer {
-  justify-content: flex-start;
+  justify-content: space-between;
 }
 
 .footer__copyright {
@@ -12251,8 +12252,13 @@ main:not(.case-study) .case-index {
 
 @media (max-width: 767px) {
   .footer {
+    flex-direction: column;
     justify-content: center;
     text-align: center;
+  }
+
+  .footer nav {
+    justify-content: center;
   }
 
   .footer__copyright {
