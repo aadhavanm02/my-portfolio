@@ -11019,3 +11019,76 @@ main img {
     text-align: left;
   }
 }
+
+/* =====================================================================
+   Black is the site's brand. Pages outside a case study use shades of
+   black and gray; each case study keeps its own color (brand-scope).
+   ===================================================================== */
+:root {
+  --brand: #171717;
+}
+
+/* Hero headings: the second half is gray, like the Work page hero. */
+.page-hero h1 span {
+  color: var(--color-muted);
+}
+
+/* Numbers outside a case study are gray, not black. */
+main:not(.case-study) .case-index {
+  color: var(--color-neutral-400);
+}
+
+/* Contact panel: light gray accents, white on hover. Inside a case study it uses the study's color. */
+.contact-panel {
+  --cta-accent: var(--color-neutral-300);
+  --cta-hover-bg: #ffffff;
+  --cta-hover-ink: var(--color-neutral-950);
+}
+
+.brand-scope .contact-panel {
+  --cta-accent: var(--color-peach-300);
+  --cta-hover-bg: var(--color-peach-500);
+  --cta-hover-ink: #ffffff;
+}
+
+.contact-panel__eyebrow,
+.contact-panel--split h2 span {
+  color: var(--cta-accent);
+}
+
+.contact-panel a.contact-row:focus-visible {
+  outline-color: var(--cta-accent);
+}
+
+.contact-panel a.contact-row:hover .contact-row__arrow,
+.contact-panel a.contact-row:focus-visible .contact-row__arrow {
+  border-color: var(--cta-hover-bg);
+  background: var(--cta-hover-bg);
+  color: var(--cta-hover-ink);
+}
+
+@media (hover: none) {
+  .contact-panel a.contact-row:hover .contact-row__arrow {
+    border-color: rgb(255 255 255 / 22%);
+    background: transparent;
+    color: inherit;
+  }
+}
+
+/* Skills: the group sits above the title as gray text, and the visual sits on a soft gray. */
+.skill-card__group {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.skill-card h2 {
+  margin-top: 0;
+}
+
+.skill-card__visual {
+  background: var(--color-neutral-100);
+}

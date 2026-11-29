@@ -173,8 +173,8 @@ export type CaseSection = SectionBase &
 
 export type CaseStudy = {
   slug: string;
-  // Optional brand color. Leave it out to use the site's Flamingo orange. When set, every
-  // accent inside the case study (tags, numbers, highlights, the contents rail) uses it.
+  // The case study's brand color. Every accent inside it (tags, numbers, highlights, the
+  // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
   cardTitle: string;
   cardSummary: string;
@@ -640,6 +640,7 @@ const modernCartDecisions: DecisionItem[] = [
 
 const cartAbandonment: CaseStudy = {
   slug: "cart-abandonment-recovery",
+  brand: "#F06434",
   cardTitle: "Cart Abandonment Recovery",
   cardSummary:
     "An admin that finally shows store owners the sales the plugin wins back.",
@@ -986,6 +987,7 @@ const cartAbandonment: CaseStudy = {
 
 const modernCart: CaseStudy = {
   slug: "modern-cart",
+  brand: "#F06434",
   cardTitle: "ModernCart, a side cart",
   cardSummary:
     "A side cart that keeps shoppers browsing instead of leaving the page.",
