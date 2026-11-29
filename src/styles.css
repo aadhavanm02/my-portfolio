@@ -12185,3 +12185,25 @@ main:not(.case-study) .case-index {
 .about-job__mark.has-logo.fills img {
   object-fit: cover;
 }
+
+/* Travel photos: a soft shade under the caption so it reads on any photo. */
+.about-gallery__item:not(.is-empty)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgb(0 0 0 / 45%));
+  pointer-events: none;
+}
+
+.about-gallery__item figcaption {
+  z-index: 1;
+}
+
+.about-gallery__item img {
+  transition: transform 0.5s ease;
+}
+
+.about-gallery__item:hover img {
+  transform: scale(1.04);
+}
