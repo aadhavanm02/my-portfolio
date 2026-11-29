@@ -3464,12 +3464,6 @@ function PlaygroundPreview({ item, onPlay }: { item: PlaygroundItem; onPlay: (it
 
   const frame = (
     <div className="pg-preview__frame" ref={frameRef}>
-      <div className="pg-preview__chrome" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <span>{item.title}</span>
-      </div>
       <div className="pg-preview__screen">
         {item.preview ? (
           <img alt="" loading="lazy" src={resolveSrc(item.preview)} />
