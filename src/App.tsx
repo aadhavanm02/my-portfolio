@@ -1652,6 +1652,12 @@ function CaseSectionContent({ section }: { section: CaseSection }) {
             <RichText text={section.intro} />
           </span>
         ) : null}
+        {section.kind === "system" && section.highlight ? (
+          <aside className="case-highlight">
+            <h3>{section.highlight.title}</h3>
+            <p>{section.highlight.body}</p>
+          </aside>
+        ) : null}
         {section.story ? (
           <div className="case-story">
             {section.story.map((block, index) => (
