@@ -10958,3 +10958,64 @@ main img {
 .more-case__media .more-case__screens img {
   border-radius: 12% / 5.5%;
 }
+
+/* Design system highlight: a tinted panel under the section intro, like a decision's heading panel. */
+.case-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: var(--color-peach-bg);
+}
+
+.case-section-heading .case-highlight h3 {
+  margin: 0;
+  color: var(--color-peach-600);
+  font-family: var(--font-body, inherit);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.case-section-heading .case-highlight p {
+  margin: 0;
+  max-width: none;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .case-highlight {
+    margin-top: 20px;
+    padding: 18px 20px;
+  }
+
+  .case-section-heading .case-highlight p {
+    font-size: 19px;
+  }
+}
+
+/* Small tablets: keep the levels as a pyramid, but wide enough to read, with the label above the text. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .case-levels div {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .case-levels div:nth-child(1) { width: 70% !important; }
+  .case-levels div:nth-child(2) { width: 80% !important; }
+  .case-levels div:nth-child(3) { width: 90% !important; }
+  .case-levels div:nth-child(4) { width: 100% !important; }
+
+  .case-levels span {
+    text-align: left;
+  }
+}

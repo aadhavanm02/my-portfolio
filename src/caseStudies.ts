@@ -154,6 +154,8 @@ export type CaseSection = SectionBase &
     | { kind: "decisions"; items: DecisionItem[] }
     | {
         kind: "system";
+        // A highlighted panel under the intro.
+        highlight?: CardItem;
         levels?: CardItem[];
         // Screenshots of the system itself, shown under the levels.
         levelsMedia?: MediaItem;
@@ -793,6 +795,10 @@ const cartAbandonment: CaseStudy = {
       title: "Built on ForceUI, a system I helped create",
       intro:
         "Cart Abandonment Recovery sits in the CartFlows family, next to ModernCart. Rebuilding it on ForceUI, Brainstorm Force's shared design system, means a store owner moving between these plugins finds the same layout, the same controls and the same behavior.",
+      highlight: {
+        title: "My first design system",
+        body: "ForceUI is the first design system I helped build. I designed its atoms and molecules, and every screen in Cart Abandonment Recovery is made from them.",
+      },
       story: [
         {
           label: "Why ForceUI existed",
@@ -801,11 +807,38 @@ const cartAbandonment: CaseStudy = {
         {
           label: "My part in creating it",
           text: [
-            "I worked on its atoms and molecules, while other designers built the larger patterns and templates. The ModernCart case study walks through those levels.",
+            "While I designed the atoms and molecules, other designers built the larger patterns and templates. Together they make the four levels below.",
             "One rule kept Figma and code in sync. Nobody changed a component on their own. If something needed to change, it went through a ticket, so the two never drifted apart. The developers also kept a React Storybook of every component, which we used as a reference for how and where each one should be used.",
           ],
         },
       ],
+      levels: [
+        {
+          title: "Atoms",
+          body: "The smallest pieces, like buttons, toggles, badges, inputs and dropdowns. In Cart Abandonment Recovery they are the status chips, the toggles on each setting and the buttons.",
+        },
+        {
+          title: "Molecules",
+          body: "Atoms combined into a reusable unit, like a toggle with its label and description, or the date picker on the dashboard.",
+        },
+        {
+          title: "Patterns",
+          body: "Larger sections that repeat across products, like the top bar, side drawers, tables and cards. The product navigation, the email drawer and the report tables come from here.",
+        },
+        {
+          title: "Templates",
+          body: "Full page layouts. The dashboard and the Settings pages follow ForceUI's admin templates, with product navigation on top and cards of content below.",
+        },
+      ],
+      levelsMedia: {
+        caption: "",
+        alt: "Pages from the ForceUI library in Figma, from atoms to molecules.",
+        row: [
+          { src: "/assets/modern-cart/forceui/buttons.webp?v=2026-11-20", size: [440, 625], label: "Atoms: Buttons", full: { src: "/assets/modern-cart/forceui/full-buttons.webp?v=2026-11-20", size: [1432, 1008], crop: [0.317, 0.0744, 0.3073, 0.62] } },
+          { src: "/assets/modern-cart/forceui/input.webp?v=2026-11-20", size: [432, 414], label: "Atoms: Input Base", full: { src: "/assets/modern-cart/forceui/full-input.webp?v=2026-11-20", size: [1425, 999], crop: [0.4477, 0.0511, 0.3032, 0.4144] } },
+          { src: "/assets/modern-cart/forceui/date-picker.webp?v=2026-11-20", size: [705, 626], label: "Molecules: Date Picker", full: { src: "/assets/modern-cart/forceui/full-date-picker.webp?v=2026-11-20", size: [1430, 900], crop: [0.0636, 0.1133, 0.493, 0.6956] } },
+        ],
+      },
       patterns: [
         {
           title: "Top navigation",
