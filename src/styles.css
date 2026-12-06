@@ -12276,3 +12276,18 @@ main:not(.case-study) .case-index {
 .page-hero h1 span {
   color: inherit;
 }
+
+/* Playground cards: a quiet link to the write-up, where one exists. */
+.pg-card__story {
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pg-card__story:hover,
+.pg-card__story:focus-visible {
+  color: var(--color-peach-500);
+}
