@@ -644,7 +644,7 @@ const cartAbandonment: CaseStudy = {
   cardTitle: "Cart Abandonment Recovery",
   cardSummary:
     "An admin that finally shows store owners the sales the plugin wins back, with a visual dashboard and detailed reports.",
-  proof: "300K+ active installs, redesigned end to end",
+  proof: "Redesigned end to end for a plugin with 300K+ active installs",
   tone: "peach",
   image: "/assets/cart-abandonment.png?v=2026-11-17",
   imageClass: "project-image--cart",
@@ -982,7 +982,7 @@ const cartAbandonment: CaseStudy = {
       before: "Three plain tabs, six numbers with no chart, and no way to search or export a report",
       beforeStat: { value: "3 tabs", label: "Report, Follow-Up Emails, Settings" },
       after: "A dashboard, reports, logs, new channels and a Pro popup",
-      stat: { value: "300K+", label: "Active installs today" },
+      stat: { value: "5", label: "New areas shipped, on top of the redesign" },
     },
   ],
 };
@@ -998,7 +998,7 @@ const modernCart: CaseStudy = {
   image: "/assets/modern-cart.png?v=2026-11-17c",
   imageClass: "project-image--modern",
   browserUrl: "dnk-store.com/wp-admin · ModernCart",
-  headline: "How an unreleased side cart grew to 60K+ stores by keeping shoppers adding more to their carts",
+  headline: "Making an unreleased side cart launch-ready in one week, then designing the features that took it to Pro",
   hook: "ModernCart had been built by developers and left unreleased. Then the PM decided it would go live in one week.",
   summary:
     "ModernCart adds a side cart to WooCommerce stores, so shoppers can see and change their order from any page without leaving it. The features worked, but nobody had designed them around the owners who set it up or the people buying with it.",
@@ -1567,7 +1567,7 @@ const superfansSocialFeed: CaseStudy = {
   cardTitle: "Social Feed for Superfans",
   cardSummary:
     "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
-  proof: "TikTok-style shopping inside every brand's own app",
+  proof: "Both sides shipped, app and dashboard, in 10 months",
   tone: "violet",
   image: "/assets/superfans/overview.webp?v=2026-11-26",
   imageClass: "project-image--superfans",
@@ -1930,6 +1930,7 @@ const expenzoDecisions: DecisionItem[] = [
     ],
     reasoning: [
       "Zoho Expense lets people keep using the app while a receipt is read, and that answered my ambiguity about whether the overlay should block the screen. Merging the rows and adding a notification removed the trip to a status page.",
+      "Reading a receipt is an AI guess, and it can be wrong. So a finished scan never saves on its own. It opens Record Expense with every field filled in, and the owner checks it before it counts. The automation does the typing, the person keeps the final say.",
     ],
     next: [
       "I merged both statuses into a single row, added “Receipt autoscanning completed” and “Receipt auto scanning failed” notifications, and sent successful scans directly to Record Expense.",

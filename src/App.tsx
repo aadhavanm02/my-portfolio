@@ -2141,7 +2141,7 @@ function HomePage() {
               {about.photo ? <img className="hero__photo" src={assetPath(about.photo)} alt="Aadhavan M" /> : null}
               <div className="hero__name">
                 <strong>Aadhavan M</strong>
-                <span>Product Designer at Superfans</span>
+                <span>Product Designer, ecommerce. 4+ years on Shopify and WooCommerce products used by 300K+ stores.</span>
               </div>
             </div>
             <h1 id="hero-title">
@@ -3526,7 +3526,6 @@ function PlaygroundPreview({ item, onPlay }: { item: PlaygroundItem; onPlay: (it
 
 function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item: PlaygroundItem) => void }) {
   const isLive = item.status === "live";
-  const days = (playgroundBuildLog[item.id] ?? []).length;
 
   return (
     <article className={`pg-card pg-card--minimal pg-card--${item.status}`} id={item.id}>
@@ -3538,9 +3537,13 @@ function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item:
         <h2>{item.title}</h2>
         <p className="pg-card__tagline">{item.tagline}</p>
         <div className="pg-card__meta">
-          <span className="pg-card__days">
-            {days ? `${days} build ${days === 1 ? "day" : "days"}` : isLive ? "" : "Coming soon"}
-          </span>
+          {item.study ? (
+            <a className="pg-card__story" href={withBasePath(`/playground/${item.id}`)}>
+              How I designed it
+            </a>
+          ) : (
+            <span className="pg-card__days">{isLive ? "" : "Coming soon"}</span>
+          )}
           {isLive ? (
             <button className="button button--secondary pg-card__demo" onClick={() => onPlay(item)} type="button">
               <Play aria-hidden="true" size={14} weight="fill" />
