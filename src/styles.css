@@ -378,13 +378,17 @@ button {
 }
 
 @media (max-width: 760px) {
+  /* Phones: photo on top, name and role below, so a wrapping role line
+     doesn't leave the photo floating beside it. */
   .hero__id {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 16px;
   }
 
   .hero .hero__photo {
-    width: 68px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
   }
 
   .hero__name strong {
