@@ -2141,7 +2141,7 @@ function HomePage() {
               {about.photo ? <img className="hero__photo" src={assetPath(about.photo)} alt="Aadhavan M" /> : null}
               <div className="hero__name">
                 <strong>Aadhavan M</strong>
-                <span>Product Designer, ecommerce. 4+ years on Shopify and WooCommerce products used by 300K+ stores.</span>
+                <span>Product Designer with 4+ years of experience</span>
               </div>
             </div>
             <h1 id="hero-title">
