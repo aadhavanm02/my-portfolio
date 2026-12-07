@@ -1391,7 +1391,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-11-26";
+const SF_VERSION = "2026-12-07";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1400,7 +1400,13 @@ const sfSizes = {
   "ac-except": [1920, 1428],
   "ac-only": [1920, 1428],
   banner: [1920, 1280],
+  "d-builder": [1920, 1428],
+  "d-empty": [1920, 1511],
   "d-error": [1920, 1545],
+  "d-header": [1920, 1428],
+  "d-shorts": [1920, 1428],
+  "d-tab": [1920, 1428],
+  "d-table": [1920, 1428],
   "d-grid": [1920, 1428],
   "d-import": [1920, 1428],
   "d-link": [1920, 1428],
@@ -1411,6 +1417,8 @@ const sfSizes = {
   "d-single": [1920, 1428],
   log: [1334, 3184],
   "m-multi": [1920, 1428],
+  "m-v1": [1920, 1428],
+  "m-v2": [1920, 1428],
   "m-reported": [1920, 1428],
   "m-review": [1920, 1428],
   "m-reviewed": [1920, 1428],
@@ -1455,7 +1463,7 @@ const sfRow = (caption: string, ...row: MediaFrame[]): MediaItem => ({ caption, 
 
 const superfansDecisions: DecisionItem[] = [
   {
-    title: "Why the dashboard shows posts as a grid, not a table",
+    title: "Why the dashboard went visual, not a builder or a table",
     hook: "A feed of short videos is about what you see. Our first two dashboard layouts made merchants read instead.",
     before: [
       "The Superfans dashboard already had a familiar pattern from the app builder, a side panel of blocks with a properties panel for editing. The obvious start was to reuse it for Social Feed.",
@@ -1474,7 +1482,7 @@ const superfansDecisions: DecisionItem[] = [
       },
       {
         title: "A visual layout inspired by short video apps",
-        body: "A grid of thumbnails to scan, and a single post view with a phone preview and the comments beside it. Less like the rest of the dashboard, but it matched the content.",
+        body: "One post at a time in a phone preview, with its details or comments beside it, plus a grid of thumbnails to scan. Less like the rest of the dashboard, but it matched the content.",
         chosen: true,
       },
     ],
@@ -1485,31 +1493,34 @@ const superfansDecisions: DecisionItem[] = [
       "I designed the grid view and the single post view, and recorded the change in the version log as “Removed tabular layout to make it more visual. Added grid view and single view.”",
     ],
     result: [
-      "The grid and single post view became the base for everything that followed in the dashboard, from comments to Instagram import.",
+      "The single post view and the grid became the base for everything that followed in the dashboard, from comments to Instagram import.",
     ],
-    media: [{ ...sfShot("The grid view that shipped.", "d-grid"), status: "shipped" }],
+    media: [
+      sfRow("The builder layout and the table of posts were dropped. The visual layout shipped, one post in the preview with its details beside it.", sf("d-builder", "Builder layout", "dropped"), sf("d-table", "Table of posts", "dropped"), sf("d-newpost", "Visual layout", "shipped")),
+    ],
   },
   {
-    title: "Why we improved the post view instead of redesigning it",
-    hook: "We found a better design. We still didn't ship it, and that was the right call.",
+    title: "Why we made Edit easier to find instead of redesigning the post view",
+    hook: "Editing a post was tucked inside a three dot menu above the comments. Merchants needed to see that it was there.",
     before: [
-      "Opening a post in the dashboard showed the comments first. To edit the post itself, merchants had to find the menu inside the comments panel.",
+      "Opening a post in the dashboard showed the video with its comments beside it. The only way to edit the post was a three dot menu at the top of the comments panel.",
+      "With a long thread of comments next to it, that menu was easy to miss, and nothing told merchants it was where they could change the post. We needed a way to make editing visible without losing the comments.",
     ],
-    turningIntro: "There were three options.",
+    turningIntro: "We tried a few different styles.",
     options: [
       {
+        title: "Tabs for Edit Post and Comments",
+        body: "Two tabs above the panel, so editing is always one visible click away.",
+        dropped: "It added another layer to a simple screen, and merchants lost sight of the comments while editing.",
+      },
+      {
         title: "A YouTube Shorts style view",
-        body: "Just the video, with a menu to edit the post and a comment icon to open comments. Clean, and the team liked it.",
+        body: "Just the video, with a menu beside it to edit the post and a comment icon to open comments. Clean, and the team liked it.",
         dropped: "It meant redoing a view that was finished and about to go live.",
       },
       {
-        title: "Tabs for Edit Post and Comments",
-        body: "Easy to switch between the two jobs.",
-        dropped: "It added another layer to a simple screen.",
-      },
-      {
         title: "Improve the existing view",
-        body: "Keep the layout and make editing easier to reach. Less ambitious, but it could ship on time.",
+        body: "Keep the layout, and give the post its own header above the comments, so the post's actions sit with the post instead of inside the comments.",
         chosen: true,
       },
     ],
@@ -1517,10 +1528,13 @@ const superfansDecisions: DecisionItem[] = [
       "We chose to improve the existing view. The feature was close to release, and a bigger redesign would have delayed it for a gain we could add later.",
     ],
     next: [
-      "I added a simple header to the post with its title, when it was posted, likes and comments, and a menu for Edit, Copy Post ID, Hide and Delete. I also explored showing post metrics (CTR, unique views, likes, comments) in the same header.",
+      "I added a header to the post with its title, when it was posted, likes and comments, and its own menu for Edit, Copy Post ID, Hide and Delete. I also explored showing post metrics (CTR, unique views, likes, comments) in the same header.",
     ],
-    result: ["The improved header shipped. The metrics version is a next step the team may add later."],
-    media: [{ ...sfShot("The single post view with the improved header that shipped.", "d-single"), status: "shipped" }],
+    result: ["The header shipped, and editing now reads as part of the post. The metrics version is a next step the team may add later."],
+    media: [
+      sfRow("Before, Edit Post sat inside the menu above the comments. Tabs were the first style we tried.", sf("d-single", "Before"), sf("d-tab", "Tabs", "dropped")),
+      sfRow("The YouTube Shorts style view, and the post header that shipped.", sf("d-shorts", "YouTube Shorts style", "dropped"), sf("d-header", "Post header", "shipped")),
+    ],
   },
   {
     title: "Why moderation uses a dropdown, not tick and cross buttons",
@@ -1557,7 +1571,9 @@ const superfansDecisions: DecisionItem[] = [
       "The PM signed off on the updated design the next day, and the dropdown version shipped.",
       "A tick could mean “reviewed” or “visible”, and a written label removes that guess, even if it costs one more click.",
     ],
-    media: [{ ...sfShot("The status dropdown that shipped, in the Reported tab.", "m-reported"), status: "shipped" }],
+    media: [
+      sfRow("The first version with three tabs and colored tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
+    ],
   },
 ];
 
@@ -1575,7 +1591,7 @@ const superfansSocialFeed: CaseStudy = {
   headline: "Bringing shoppable short video to Superfans, the app builder behind 5,000+ Shopify brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
-    "Superfans is a mobile app platform for Shopify and Shopify Plus brands. Social Feed adds a short video feed to a brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I designed both sides of the feature, from the first wireframes to design QA on the built product.",
+    "Superfans is a mobile app platform for Shopify Plus brands. Social Feed adds a short video feed to a brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I designed both sides of the feature, from the first wireframes to design QA on the built product.",
   lead: [
     "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
   ],
@@ -1598,22 +1614,24 @@ const superfansSocialFeed: CaseStudy = {
       eyebrow: "The Problem",
       title: "Brands were selling on social platforms, not in their own apps",
       intro:
-        "Brands on Superfans have their own shopping apps, but much of their selling and engagement happens elsewhere. They post videos on Instagram and TikTok, run live sales on social platforms, and send shoppers back and forth between apps. Inside their own app, there was no place for that kind of content.",
+        "Brands on Superfans have their own shopping apps, but much of their selling and engagement happens elsewhere.",
       story: [
         {
-          label: "The business goal",
-          text: "Social Feed was part of a wider Community push at Superfans, and the product spec set three goals for it. Bring shoppers back every day with fresh content from the brand, collect first hand data through interactive blocks like quizzes and preference pickers, and connect content to sales so every video can lead to a product or a collection.",
+          label: "The business problem",
+          text: "Brands post videos on Instagram and TikTok, run live sales on social platforms, and send shoppers back and forth between apps. Inside their own app, there was no place for that kind of content. Shoppers had no reason to open the app unless they already meant to buy, and the attention brands earned with video went to other platforms.",
         },
       ],
-      note: {
-        title: "What competitors offered",
-        body: "Tapcart, a competing app platform, offers shoppable video mainly through third party integrations such as Tolstoy's “For You” feed and Yotpo's shoppable Instagram gallery. That content is curated by the brand, and shoppers don't post or comment inside the app. We set out to build a native feed that works as a community, where shoppers take part.",
-      },
+      goalsIntro: "Social Feed was part of a wider Community push at Superfans. The product spec set three goals for it.",
+      goals: [
+        { title: "Bring shoppers back every day", body: "Fresh content from the brand gives shoppers a reason to open the app when they aren't shopping." },
+        { title: "Collect first hand data", body: "Interactive blocks like polls and this or that questions tell the brand what its shoppers like." },
+        { title: "Connect content to sales", body: "Every video can lead to a product or a collection, so watching turns into buying." },
+      ],
       mapping: [
         ["Brand apps had no place for video content", "Bring a shoppable video feed into the app", "Work on both iOS and Android"],
         ["Merchants lacked time to create new content", "Let them reuse their Instagram videos", "Ship parts while others were still in design"],
         ["Shopper posts and comments needed control", "Give merchants moderation and access tools", "Merchants control anything shoppers post"],
-        ["Social features are new to brand apps", "Introduce the feed clearly to shoppers", "Fit existing brand apps and the Superfans dashboard"],
+        ["Shoppers needed to find the new feed", "Give the feed its own tab in the app", "Fit existing brand apps and the Superfans dashboard"],
       ],
     },
     {
@@ -1622,7 +1640,7 @@ const superfansSocialFeed: CaseStudy = {
       nav: "Final Solution",
       eyebrow: "Final Solution",
       title: "How a brand's short video becomes a sale in the app",
-      intro: "Social Feed has two sides, the dashboard where a brand fills and looks after its feed, and the app where shoppers watch, shop and post. Both people are made up for this story.",
+      intro: "One brand fills its feed from the dashboard. One shopper watches, buys and posts in the app. Both people are made up for this story.",
       story: [
         {
           text: [
@@ -1651,52 +1669,52 @@ const superfansSocialFeed: CaseStudy = {
         {
           area: "App",
           title: "Watch, shop and answer in one feed",
-          noticed: "Brand apps had no place for video, and a video that can't be bought from is just entertainment.",
+          noticed: "Shoppers already know how to scroll a vertical video feed. What they couldn't do was buy the thing in the video without leaving the app they were watching in.",
           did: "Added a Feed tab to the bottom bar that opens a full screen vertical feed. Each post carries a product tag that opens the product page in one tap, plus likes, comments and an expandable caption. Polls and this or that questions fill a slot like a video, so brands collect first hand answers inside the scroll.",
           why: "Shoppers already know this pattern, and buying and answering are built into it.",
           after: "Watching, buying and answering in one feed.",
           highlights: ["Feed tab", "Product tag", "Polls", "This or that"],
-          media: sfRow("The feed with the Feed tab, a product tag on a post, and the expanded caption.", sf("p-feed"), sf("u-posted"), sf("p-caption")),
+          media: sfRow("The feed with the Feed tab, and a product tag on a post.", sf("p-feed"), sf("u-posted")),
         },
         {
           area: "App",
           title: "Comments that feel complete",
           noticed: "Comments are where a community forms, so half a system wouldn't do.",
-          did: "Designed replies, editing, deleting with confirmation, reporting with a reason, an empty state and avatar variations. Anything opened from a notification is highlighted, with a back button.",
-          why: "Covering every state makes the conversation feel trustworthy.",
+          did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. The person who posted a video can report a comment on it, with a reason. The comment is hidden from the thread straight away and sent to the brand's dashboard, where the brand reviews it and either makes it visible again or keeps it hidden. Anything opened from a notification is highlighted, with a back button.",
+          why: "Covering every state makes the conversation feel trustworthy, and a reported comment disappears before it can do more harm.",
           after: "A complete comments system, down to notifications.",
-          highlights: ["Replies", "Edit and delete", "Report with reason", "Highlighted from notifications"],
-          media: sfRow("Comments, reporting with a reason, the confirmation and a highlighted comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-highlight")),
+          highlights: ["Replies", "Edit and delete", "Report with reason", "Hidden until reviewed"],
+          media: sfRow("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
         },
         {
           area: "Posting",
           title: "Posting, from the feed or a product page",
           noticed: "Shoppers needed a simple way to share, and the best moment to post about a product is while looking at it.",
-          did: "Covered choosing media, captions, tagging several products and a preview, then every state after sharing, from under review to rejected, published or failed to upload. A feed icon on the product page starts a post with that item already tagged.",
+          did: "A shopper picks a photo or video, writes a caption, tags the products in it and shares. The post then goes under review, and the flow covers every state after that, from rejected to published or failed to upload. A feed icon on the product page starts a post with that item already tagged.",
           why: "A shopper always knows what happened to their post, and posting about a product takes one step less.",
           after: "A full posting flow, also one tap away on the product page.",
-          highlights: ["Multiple product tags", "Under review", "Upload failed", "Product pre-tagged"],
-          media: sfRow("Tagging products, the preview, under review, and posting from a product page.", sf("u-multi"), sf("u-preview"), sf("u-review"), sf("pdp-post")),
-        },
-        {
-          area: "Onboarding",
-          title: "Introducing the feed",
-          noticed: "A feed is new in a shopping app, so shoppers need to discover it.",
-          did: "Designed a swipe up hint, an “Introducing Social Feed” sheet, a section on the product page, onboarding prompts, and a banner covering explore, engage, shop and share.",
-          why: "Light hints where shoppers already are beat a long tutorial.",
-          after: "Light entry points that explain the feed where shoppers already are.",
-          highlights: ["Swipe up hint", "Intro sheet", "Feed section on the PDP", "Feature banner"],
-          media: { ...sfRow("The Introducing Social Feed sheet, the version on the product page, and the feature banner.", sf("o-sheet"), sf("o-pdp"), sf("banner")), phone: false },
+          highlights: ["Pick media", "Caption", "Tag products", "Under review"],
+          media: sfRow("Picking media, writing a caption, tagging products, and the post under review.", sf("u-picker", "1. Pick media"), sf("u-caption", "2. Caption"), sf("u-multi", "3. Tag products"), sf("u-review", "4. Under review")),
         },
         {
           area: "Dashboard",
           title: "Merchant posts, new or from Instagram",
           noticed: "Merchants needed one place to set up a post, and shouldn't have to create content twice.",
-          did: "Designed a New Post panel with media upload, description, redirection, like and comment toggles and visibility beside a live phone preview. Merchants can also link Instagram and import several posts at once from their own or tagged posts.",
+          did: "Designed a New Post panel that starts empty, with a drag and drop area for photos and videos and a phone preview beside it. As the merchant adds media, a description, redirection, like and comment toggles and visibility, the preview fills in. Merchants can also link Instagram and import several posts at once from their own or tagged posts.",
           why: "Seeing the result while editing removes guesswork, and what brands already have fills the feed in a few clicks.",
           after: "New posts with a live preview, or existing Instagram videos in a few clicks.",
           highlights: ["Live preview", "Redirection", "Instagram import", "Multi-select"],
-          media: sfRow("The New Post panel with its preview, and the Instagram import modal.", sf("d-newpost"), sf("d-import")),
+          media: sfRow("The empty New Post panel before anything is uploaded, and the Instagram import modal.", sf("d-empty"), sf("d-import")),
+        },
+        {
+          area: "Moderation",
+          title: "Feed moderation",
+          noticed: "Once shoppers could post and comment, brands needed to deal with what got reported without watching the feed all day.",
+          did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Reported items are hidden automatically. A status dropdown on each row lets the brand make an item visible again or keep it hidden, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
+          why: "Hiding first keeps the community safe, and the brand still makes the final call.",
+          after: "One place to review everything reported, with a clear decision for each item.",
+          highlights: ["Auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
+          media: sfRow("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
         },
         {
           area: "Access",
@@ -1715,7 +1733,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "A grid over a table, shipping over perfect, a dropdown over buttons",
+      title: "A visual layout over a table, a clearer post view, a dropdown over buttons",
       items: superfansDecisions,
     },
     {
@@ -1749,32 +1767,42 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "The spec",
           title: "Starting from the PM's spec",
-          body: "The idea came from Instagram Reels and TikTok, where brands show products inside a stream of videos. The PM's spec split the work into two releases, first a brand-run feed with imports, likes, comments and reporting, then shopper posting with the moderation it needs.",
-          details: ["It also fixed rules like vertical 9:16 media, 3 to 60 second videos and a 500 character comment limit."],
-          media: { ...sfShot("The four things shoppers do in the feed, explore, engage, shop and share.", "banner"), caption: "", browser: false },
+          body: "The idea came from Instagram Reels and TikTok, where brands show products inside a stream of videos. The PM's spec split the work into two releases. The first was a feed run by the brand, with Instagram imports, likes, comments and reporting. The second let shoppers post, with the moderation that needs.",
+          details: ["It also fixed rules like vertical 9:16 media, 3 to 60 second videos and a 500 character comment limit, which shaped every screen that followed."],
+          media: { ...sfRow("Release one, the brand's feed, and release two, shoppers posting.", sf("p-feed", "Release 1, brand feed"), sf("u-picker", "Release 2, shoppers post")), caption: "" },
+        },
+        {
+          label: "Competitors",
+          title: "What competitors offered",
+          body: "Tapcart, a competing app platform, offers shoppable video mainly through third party integrations such as Tolstoy's “For You” feed and Yotpo's shoppable Instagram gallery. That content is curated by the brand, and shoppers don't post or comment inside the app.",
+          details: ["That gap set the direction. We set out to build a native feed that works as a community, where shoppers take part instead of only watching."],
         },
         {
           label: "Shopper feed",
           title: "The shopper feed first",
-          body: "The app came first. It went through three versions before the feed was marked ready for development.",
+          body: "The app came first, because it is what shoppers see and what brands sell to. I started from the full screen vertical feed, then worked out everything that sits on top of a video, the product tag, likes, comments, the caption and the Feed tab in the bottom bar.",
+          details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development."],
           media: { ...sfRow("The feed and a single post in the app.", sf("p-feed", "Feed"), sf("a-post", "Post")), caption: "" },
         },
         {
           label: "Dashboard",
           title: "The dashboard, built alongside",
-          body: "While the app was in development, the dashboard went from its first layouts to the grid, comments, Instagram import and post properties.",
-          media: { ...sfShot("The dashboard grid of posts.", "d-grid"), caption: "" },
+          body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one we kept.",
+          details: ["From there it grew to comments, the grid view, Instagram import with multi-select, post properties, and loading and error states for uploads."],
+          media: { ...sfShot("The single post view in the dashboard.", "d-header"), caption: "" },
         },
         {
           label: "Shoppers posting",
-          title: "Shoppers posting, and onboarding",
-          body: "The second release let shoppers post, from the feed or a product page, with onboarding that introduces the feed the first time they open it.",
-          media: { ...sfRow("Picking media to post, and the onboarding swipe.", sf("u-picker", "Pick media"), sf("o-swipe", "Onboarding")), caption: "" },
+          title: "Shoppers posting",
+          body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview.",
+          details: ["I also covered what can go wrong, like unsupported or too large files, and every state after sharing, from under review to rejected, published or failed to upload."],
+          media: { ...sfRow("Picking media to post, and the post under review.", sf("u-picker", "Pick media"), sf("u-review", "Under review")), caption: "" },
         },
         {
           label: "Moderation",
           title: "Moderation and access",
-          body: "Once shoppers could post, merchants needed control. This stage covered reported content, reviews, feed settings and who can see the feed.",
+          body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed to hide reported content automatically, it became two tabs with a status dropdown on each row.",
+          details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer segments."],
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
         {
@@ -1796,9 +1824,13 @@ const superfansSocialFeed: CaseStudy = {
       id: "future-scope",
       nav: "Future Scope",
       eyebrow: "Future Scope",
-      title: "Analytics, new blocks and a second look at the post view",
+      title: "Onboarding, analytics and new blocks",
       tag: "Next",
       items: [
+        {
+          title: "Introducing the feed to shoppers",
+          body: "A swipe up hint, an “Introducing Social Feed” sheet, a feed section on the product page and a feature banner are designed and not live yet. Light hints where shoppers already are, instead of a long tutorial.",
+        },
         {
           title: "Post metrics for merchants",
           body: "CTR, unique views, likes and comments in the post header, so merchants see which videos actually lead to sales.",
@@ -1811,6 +1843,10 @@ const superfansSocialFeed: CaseStudy = {
           title: "A cleaner post view",
           body: "The YouTube Shorts style post view we liked but didn't ship is worth revisiting now that the feature is live.",
         },
+      ],
+      media: [
+        sfRow("The onboarding designs waiting to ship, the swipe up hint, the intro sheet and the feed section on the product page.", sf("o-swipe"), sf("o-sheet"), sf("o-pdp")),
+        { ...sfShot("The feature banner.", "banner"), browser: false },
       ],
     },
     {

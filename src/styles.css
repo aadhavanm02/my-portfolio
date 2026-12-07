@@ -12295,3 +12295,12 @@ main:not(.case-study) .case-index {
 .pg-card__story:focus-visible {
   color: var(--color-peach-500);
 }
+
+/* Lists inside a decision's steps read as bullet points. */
+.case-flow__body > ul {
+  list-style: disc;
+}
+
+.case-flow__body > ul li::marker {
+  color: var(--brand, var(--color-ink));
+}
