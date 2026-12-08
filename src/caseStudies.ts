@@ -1391,13 +1391,17 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-07";
+const SF_VERSION = "2026-12-08";
 
 const sfSizes = {
   "a-comment": [750, 1627],
   "a-feed": [750, 1627],
   "a-post": [750, 1627],
   "ac-except": [1920, 1428],
+  "ac-v1": [1920, 1974],
+  "ac-v2": [1920, 1428],
+  "c-v1": [750, 1626],
+  competitors: [1920, 980],
   "ac-only": [1920, 1428],
   banner: [1920, 1280],
   "d-builder": [1920, 1428],
@@ -1452,6 +1456,7 @@ const sfSizes = {
   "u-review": [750, 1626],
   "u-search": [750, 1626],
   "u-unsupported": [750, 1626],
+  "u-v1": [750, 1626],
 } as const;
 
 type SfShot = keyof typeof sfSizes;
@@ -1774,36 +1779,37 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "Competitors",
           title: "What competitors offered",
-          body: "Tapcart, a competing app platform, offers shoppable video mainly through third party integrations such as Tolstoy's “For You” feed and Yotpo's shoppable Instagram gallery. That content is curated by the brand, and shoppers don't post or comment inside the app.",
-          details: ["That gap set the direction. We set out to build a native feed that works as a community, where shoppers take part instead of only watching."],
+          body: "Shoppable video was everywhere, but always run by the brand. Tapcart, the closest app platform, adds a “For You” video feed through Tolstoy as an integration block. Videowise and Firework put shoppable videos on the web store and the Shop app, and import Instagram and TikTok clips. Yotpo shows a gallery of customer photos that the brand picks, mostly sent in with reviews.",
+          details: ["None of them let shoppers post or comment inside the brand's own app. Instagram and TikTok do, but there the platform runs the community, not the brand. That gap set the direction: a native feed where shoppers take part, with the brand in control of moderation."],
+          media: { ...sfShot("What each competitor offered, next to what we set out to build.", "competitors"), caption: "" },
         },
         {
           label: "Shopper feed",
           title: "The shopper feed first",
           body: "The app came first, because it is what shoppers see and what brands sell to. I started from the full screen vertical feed, then worked out everything that sits on top of a video, the product tag, likes, comments, the caption and the Feed tab in the bottom bar.",
-          details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development."],
-          media: { ...sfRow("The feed and a single post in the app.", sf("p-feed", "Feed"), sf("a-post", "Post")), caption: "" },
+          details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development. Between January and June the comments sheet moved to bigger like buttons, the shopper's own avatar next to the input and an (Edited) label, and lost the separate send button."],
+          media: { ...sfRow("The feed, and the comments sheet in January next to the June version.", sf("p-feed", "Feed"), sf("c-v1", "Comments, January"), sf("p-comments", "Comments, June")), caption: "" },
         },
         {
           label: "Dashboard",
           title: "The dashboard, built alongside",
           body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one we kept.",
           details: ["From there it grew to comments, the grid view, Instagram import with multi-select, post properties, and loading and error states for uploads."],
-          media: { ...sfShot("The single post view in the dashboard.", "d-header"), caption: "" },
+          media: { ...sfRow("The single post view, and importing posts from Instagram.", sf("d-header", "Post view"), sf("d-import", "Instagram import")), caption: "" },
         },
         {
           label: "Shoppers posting",
           title: "Shoppers posting",
-          body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview.",
+          body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview. The first version on 22 June had separate video and photo pickers, a crop preview for 1:1, 9:16 and 16:9, and one tagged product. It became one picker for both, vertical media only, and up to five tagged products.",
           details: ["I also covered what can go wrong, like unsupported or too large files, and every state after sharing, from under review to rejected, published or failed to upload."],
-          media: { ...sfRow("Picking media to post, and the post under review.", sf("u-picker", "Pick media"), sf("u-review", "Under review")), caption: "" },
+          media: { ...sfRow("The first picker next to the final one, and the post under review.", sf("u-v1", "First version, 22 June"), sf("u-picker", "Final picker"), sf("u-review", "Under review")), caption: "" },
         },
         {
           label: "Moderation",
           title: "Moderation and access",
           body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed to hide reported content automatically, it became two tabs with a status dropdown on each row.",
-          details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer segments."],
-          media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
+          details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer segments. The first version on 8 September stacked three radio options under each question, nine cards on one page. By 25 September each question was a single dropdown with a tag picker under it."],
+          media: { ...sfRow("Access controls on 8 September next to the version that shipped on 25 September.", sf("ac-v1", "First version", "dropped"), sf("ac-v2", "Shipped", "shipped")), caption: "" },
         },
         {
           label: "Reviews",

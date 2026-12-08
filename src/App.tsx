@@ -766,13 +766,10 @@ function ShotLightbox({ frame, caption, onClose, zoomable = true }: { frame: Med
   );
 }
 
-// Full desktop screenshots sit in a browser window. Crops, phone screens and other images do not.
-function hasBrowserBar(frame: MediaFrame, item?: MediaItem) {
-  if (frame.browser !== undefined) return frame.browser;
-  if (item?.browser !== undefined) return item.browser;
-  if (item?.phone || frame.full) return false;
-  const ratio = frame.size[0] / frame.size[1];
-  return ratio >= 1.25 && ratio <= 2;
+// Screenshots inside the case study sections have no browser window bar, so they stay easy to read.
+// The bar appears only on the hero at the top, the walkthrough video and the work cards.
+function hasBrowserBar(_frame: MediaFrame, _item?: MediaItem) {
+  return false;
 }
 
 // The address shown in the browser bar, set per case study (for example "dnk-store.com/wp-admin · ModernCart").
