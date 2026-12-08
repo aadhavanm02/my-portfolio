@@ -38,6 +38,8 @@ export type MediaItem = {
   row?: MediaFrame[];
   // Stack the row's screenshots one above the other, each at full width.
   stack?: boolean;
+  // Show the row's screenshots two per line, in a grid (four make a 2 by 2).
+  grid?: boolean;
   // Take the full width of a group instead of sharing a row.
   wide?: boolean;
   full?: FullShot;
@@ -116,6 +118,8 @@ export type ProcessStep = {
   // A plain bullet list under the text.
   bullets?: string[];
   media?: MediaItem;
+  // A second image under the first, for example screenshots under a comparison table.
+  moreMedia?: MediaItem;
 };
 
 type SectionBase = {
@@ -1266,7 +1270,8 @@ const modernCart: CaseStudy = {
             "[Side Cart & Checkout](https://woocommerce.com/products/side-cart-checkout/)",
             "[Flycart](https://wordpress.org/plugins/woo-fly-cart/)",
           ],
-          media: {
+          media: { caption: "", alt: "What each competitor offered, from its listing in 2025, next to ModernCart after the review. Not listed means the listing didn't mention it.", src: "/assets/modern-cart/competitors/table.webp?v=2026-12-08", size: [1910, 802] },
+          moreMedia: {
             caption: "",
             alt: "Three of the competitor plugins I reviewed, from their WordPress.org pages.",
             row: [
@@ -1400,8 +1405,10 @@ const sfSizes = {
   "ac-except": [1920, 1428],
   "ac-v1": [1920, 1974],
   "ac-v2": [1920, 1428],
+  "ac-v11": [1920, 1428],
+  "ac-v20": [1920, 1428],
   "c-v1": [750, 1626],
-  competitors: [1920, 980],
+  competitors: [1910, 692],
   "ac-only": [1920, 1428],
   banner: [1920, 1280],
   "d-builder": [1920, 1428],
@@ -1537,8 +1544,16 @@ const superfansDecisions: DecisionItem[] = [
     ],
     result: ["The header shipped, and editing now reads as part of the post. The metrics version is a next step the team may add later."],
     media: [
-      sfRow("Before, Edit Post sat inside the menu above the comments. Tabs were the first style we tried.", sf("d-single", "Before"), sf("d-tab", "Tabs", "dropped")),
-      sfRow("The YouTube Shorts style view, and the post header that shipped.", sf("d-shorts", "YouTube Shorts style", "dropped"), sf("d-header", "Post header", "shipped")),
+      {
+        ...sfRow(
+          "Top left, the post view before, with Edit Post hidden in the three dot menu above the comments. Top right, tabs for Edit Post and Comments. Bottom left, the YouTube Shorts style view with the video alone and a menu beside it. Bottom right, the post header that shipped, with the post's own menu for Edit, Copy Post ID, Hide and Delete.",
+          sf("d-single", "Before"),
+          sf("d-tab", "Tabs", "dropped"),
+          sf("d-shorts", "YouTube Shorts style", "dropped"),
+          sf("d-header", "Post header", "shipped"),
+        ),
+        grid: true,
+      },
     ],
   },
   {
@@ -1578,6 +1593,54 @@ const superfansDecisions: DecisionItem[] = [
     ],
     media: [
       sfRow("The first version with three tabs and colored tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
+    ],
+  },
+  {
+    title: "Why access controls became one dropdown per question",
+    hook: "Access controls went through four versions in three weeks, more review rounds than any other screen in Social Feed.",
+    before: [
+      "Brands needed to decide three things, who can see the feed, who can post and who can like, comment and reply. Each question had the same three answers, everyone, everyone except some customers, or only some customers, picked with customer tags.",
+      "The first version on 8 September gave every answer its own card with a description, so the page showed nine cards with a tag picker, a blue note and an orange warning opening inside them. It was clear, but long, and the same words repeated three times.",
+    ],
+    turningIntro: "Each round fixed part of it.",
+    options: [
+      {
+        title: "Radio cards, 8 September",
+        body: "Three cards per question, each with a description, and the tag picker opening inside the chosen card.",
+        dropped: "Nine cards for three choices made a long, repetitive page.",
+      },
+      {
+        title: "A dropdown with notes, 9 September",
+        body: "One dropdown per question, which made the page much shorter.",
+        dropped: "The blue login note and the orange warning still showed under every question, so three of each were on screen at once.",
+      },
+      {
+        title: "Inline radio buttons, 24 September",
+        body: "The three answers in one line, with the login note moved into a tooltip and the warning turned into plain helper text.",
+        dropped: "Nine radio buttons were back on the page. The next round returned to a dropdown and kept the tooltip and helper text.",
+      },
+      {
+        title: "A dropdown with a tag button, 25 September",
+        body: "One dropdown per question, an Add Customer Tag button under it, plain helper text, and the login note in a tooltip.",
+        chosen: true,
+      },
+    ],
+    reasoning: [
+      "The last version kept what worked from each round, the short page from the dropdown and the quiet notes from the inline version. Each question now takes three lines instead of a block of cards and banners.",
+    ],
+    next: ["I then designed what shoppers see in the app for each setting, full access, posting restricted, two options for when commenting is restricted, both restricted, no access and a prompt to log in."],
+    result: ["The 25 September version shipped as Feed Access Controls in the dashboard."],
+    media: [
+      {
+        ...sfRow(
+          "Top left, radio cards on 8 September. Top right, a dropdown with notes under every question on 9 September. Bottom left, inline radio buttons with the note in a tooltip on 24 September. Bottom right, the dropdown with an Add Customer Tag button that shipped on 25 September.",
+          sf("ac-v1", "Radio cards", "dropped"),
+          sf("ac-v11", "Dropdown with notes", "dropped"),
+          sf("ac-v20", "Inline radio buttons", "dropped"),
+          sf("ac-v2", "Shipped", "shipped"),
+        ),
+        grid: true,
+      },
     ],
   },
 ];
@@ -1738,7 +1801,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "A visual layout over a table, a clearer post view, a dropdown over buttons",
+      title: "A visual layout over a table, a clearer post view, and two dropdowns over buttons",
       items: superfansDecisions,
     },
     {
@@ -1808,8 +1871,8 @@ const superfansSocialFeed: CaseStudy = {
           label: "Moderation",
           title: "Moderation and access",
           body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed to hide reported content automatically, it became two tabs with a status dropdown on each row.",
-          details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer segments. The first version on 8 September stacked three radio options under each question, nine cards on one page. By 25 September each question was a single dropdown with a tag picker under it."],
-          media: { ...sfRow("Access controls on 8 September next to the version that shipped on 25 September.", sf("ac-v1", "First version", "dropped"), sf("ac-v2", "Shipped", "shipped")), caption: "" },
+          details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer tags. Access controls went through four versions, covered in the decisions above."],
+          media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
         {
           label: "Reviews",
@@ -1835,7 +1898,7 @@ const superfansSocialFeed: CaseStudy = {
       items: [
         {
           title: "Introducing the feed to shoppers",
-          body: "A swipe up hint, an “Introducing Social Feed” sheet, a feed section on the product page and a feature banner are designed and not live yet. Light hints where shoppers already are, instead of a long tutorial.",
+          body: "A swipe up hint, an “Introducing Social Feed” sheet and a feed section on the product page are designed and not live yet. Light hints where shoppers already are, instead of a long tutorial.",
         },
         {
           title: "Post metrics for merchants",
@@ -1852,7 +1915,6 @@ const superfansSocialFeed: CaseStudy = {
       ],
       media: [
         sfRow("The onboarding designs waiting to ship, the swipe up hint, the intro sheet and the feed section on the product page.", sf("o-swipe"), sf("o-sheet"), sf("o-pdp")),
-        { ...sfShot("The feature banner.", "banner"), browser: false },
       ],
     },
     {
@@ -2282,7 +2344,8 @@ const expenzo: CaseStudy = {
           details: [
             "Zoho Expense showed background scanning, Zenmoney repeat transactions, Bookipi tutorial videos after sign-up, and FinArt and Axio reading bank SMS. Only Zoho could scan receipts, and none of them exported a GST-ready file.",
           ],
-          media: { ...exRow("Two of the apps I studied, Zoho Expense and Bookipi.", ex("zoho", "Zoho Expense"), ex("bookipi", "Bookipi")), browser: false },
+          media: { caption: "", alt: "What each app offered, next to Expenzo.", src: "/assets/expenzo/competitors.webp?v=2026-12-08", size: [1910, 771] },
+          moreMedia: { ...exRow("Two of the apps I studied, Zoho Expense and Bookipi.", ex("zoho", "Zoho Expense"), ex("bookipi", "Bookipi")), browser: false },
         },
         {
           label: "Interviews",

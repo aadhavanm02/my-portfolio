@@ -878,7 +878,7 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   const frames: MediaFrame[] = item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full }] : []);
 
   return (
-    <figure className={`shot${item.row ? " shot--row" : ""}${item.stack ? " shot--stack" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}`}>
+    <figure className={`shot${item.row ? " shot--row" : ""}${item.stack ? " shot--stack" : ""}${item.grid ? " shot--grid" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}`}>
       <div className="shot-stage">
         <div className="shot-stage__frames" style={{ ["--n" as string]: frames.length }}>
           {frames.map((frame, index) => (
@@ -1514,6 +1514,11 @@ function ProcessView({ section }: { section: Extract<CaseSection, { kind: "proce
               {step.media ? (
                 <div className="case-process__media">
                   <MediaGroup items={[step.media]} />
+                </div>
+              ) : null}
+              {step.moreMedia ? (
+                <div className="case-process__media">
+                  <MediaGroup items={[step.moreMedia]} />
                 </div>
               ) : null}
               </div>

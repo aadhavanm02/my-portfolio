@@ -3258,6 +3258,13 @@ button {
   gap: 16px;
 }
 
+/* Four ideas sit two by two instead of three and one. */
+@media (min-width: 768px) {
+  .case-future:has(> article:nth-of-type(4):last-of-type) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .case-future article {
   display: flex;
   flex-direction: column;
@@ -8158,22 +8165,22 @@ a.more-case:hover .more-case__link svg {
   margin-bottom: 40px;
 }
 
+/* Same heading and text size as "The business problem" block above it. */
 .case-goals__label {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--color-muted);
-  font-size: 13px;
+  margin: 0 0 10px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  line-height: 1.35;
 }
 
 .case-goals__intro {
   max-width: none;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   color: var(--color-body-muted);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
 }
 
 .case-goals ol {
@@ -8235,10 +8242,6 @@ a.more-case:hover .more-case__link svg {
 @media (max-width: 767px) {
   .case-goals {
     margin-bottom: 28px;
-  }
-
-  .case-goals__intro {
-    font-size: 14px;
   }
 
   .case-goals li {
@@ -12303,4 +12306,24 @@ main:not(.case-study) .case-index {
 
 .case-flow__body > ul li::marker {
   color: var(--brand, var(--color-ink));
+}
+
+/* Four screenshots in one container, two per line. */
+.shot--grid .shot-stage__frames,
+.shot--grid.shot--row:not(.shot--thumb) .shot-stage__frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: visible;
+}
+
+.shot--grid .shot-stage__item,
+.shot--grid.shot--row:not(.shot--thumb) .shot-stage__item {
+  width: auto;
+}
+
+@media (max-width: 560px) {
+  .shot--grid .shot-stage__frames,
+  .shot--grid.shot--row:not(.shot--thumb) .shot-stage__frames {
+    grid-template-columns: 1fr;
+  }
 }
