@@ -216,7 +216,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     tags: ["Health", "Mobile", "Accessibility"],
     src: "/playground/projects/strip/index.html",
     phoneApp: true,
-    preview: "/assets/playground/strip.jpg?v=2",
+    preview: "/assets/playground/strip.webp?v=2",
     note: "The working app: scan a prescription or a strip, pop a pocket to log a dose. Photos are read by Gemini.",
     study: {
       kind: "Concept · mobile app",
@@ -287,7 +287,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     tags: ["AI", "Mobile", "Working app"],
     src: "/playground/projects/quanvas/index.html",
     phoneApp: true,
-    preview: "/assets/playground/quanvas.jpg",
+    preview: "/assets/playground/quanvas.webp",
     note: "The working app, with live AI look-ups, recipes and photo answers from Gemini.",
     study: {
       kind: "Working prototype · mobile",
@@ -360,7 +360,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     appSrc: "/playground/projects/product-3d/app/index.html",
     // Hidden for now: Photos to 3D is shown instead.
     hidden: true,
-    preview: "/assets/playground/product-3d.jpg",
+    preview: "/assets/playground/product-3d.webp",
     note: "The 3D model is about 8 MB, so it takes a moment on first load.",
   },
   {
@@ -373,7 +373,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "cube",
     tags: ["3D", "Computer vision", "Ecommerce"],
     src: "/playground/projects/photos-to-3d/index.html",
-    preview: "/assets/playground/photos-to-3d.jpg",
+    preview: "/assets/playground/photos-to-3d.webp",
     note: "Loads an image model on first use, so it can take a moment.",
   },
   {
@@ -386,7 +386,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "shirt",
     tags: ["AI", "Ecommerce", "Mobile"],
     src: "/playground/projects/try-on/index.html",
-    preview: "/assets/playground/virtual-try-on.jpg",
+    preview: "/assets/playground/virtual-try-on.webp",
     note: "Runs on a free AI server, so a result takes 30 to 90 seconds.",
   },
   {
@@ -401,7 +401,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     src: "/playground/projects/weave-notebook/index.html",
     // Hidden for now: too niche for most visitors.
     hidden: true,
-    preview: "/assets/playground/weave-notebook.jpg",
+    preview: "/assets/playground/weave-notebook.webp",
     note: "Saves only in your browser.",
   },
   {
@@ -414,7 +414,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "chat",
     tags: ["AI", "Search", "Internal tool"],
     src: "/playground/projects/sop-assistant/index.html",
-    preview: "/assets/playground/sop-assistant.jpg",
+    preview: "/assets/playground/sop-assistant.webp",
     note: "Demo with a made-up coffee chain handbook; summaries run in your browser.",
   },
   {
@@ -427,7 +427,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "exam",
     tags: ["AI", "Learning", "Full stack"],
     src: "/playground/projects/ai-interview/index.html",
-    preview: "/assets/playground/ai-interview-practice.jpg",
+    preview: "/assets/playground/ai-interview-practice.webp",
     note: "Demo version: uses sample questions and scores answers in your browser.",
   },
 ];

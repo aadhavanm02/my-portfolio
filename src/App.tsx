@@ -221,7 +221,6 @@ function ImageCarousel({ images }: { images: Array<{ alt: string; src: string }>
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
-  const activeImage = images[activeIndex];
   const lightboxImage = lightboxIndex === null ? null : images[lightboxIndex];
 
   useEffect(() => {
@@ -274,7 +273,7 @@ function ImageCarousel({ images }: { images: Array<{ alt: string; src: string }>
         <button className="image-carousel__stage" onClick={() => openLightbox(activeIndex)} type="button">
           <div className="image-carousel__track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
             {images.map((image) => (
-              <img alt={image.alt} key={image.src} src={image.src} />
+              <img alt={image.alt} decoding="async" key={image.src} loading="lazy" src={image.src} />
             ))}
           </div>
         </button>
@@ -856,7 +855,7 @@ function ZoomImage({ alt, src, browser, zoomable = true }: { alt: string; src: s
         type="button"
       >
         {browser ? <BrowserBar /> : null}
-        <img alt={alt} ref={imgRef} src={resolveSrc(src)} />
+        <img alt={alt} decoding="async" loading="lazy" ref={imgRef} src={resolveSrc(src)} />
       </button>
       {open ? <ShotLightbox caption={alt} frame={open} onClose={() => setOpen(null)} zoomable={zoomable} /> : null}
     </>
@@ -2198,7 +2197,7 @@ function HomePage() {
                       <CardVideo playing={playing === project.key} poster={resolveSrc("/assets/videos/modern-cart-card.jpg?v=2026-11-21")} src={resolveSrc("/assets/videos/modern-cart-card.mp4?v=2026-11-28")} />
                     ) : (
                       <>
-                        <img src={resolveSrc(project.image)} alt="" />
+                        <img alt="" decoding="async" loading="lazy" src={resolveSrc(project.image)} />
                         <ShotMotion kind={project.key} playing={playing === project.key} />
                       </>
                     )}
@@ -3227,7 +3226,7 @@ function AboutPage() {
               >
                 <div className="about-job__top">
                   <span className={`about-job__mark${item.logo ? " has-logo" : ""}${item.logoFills ? " fills" : ""}`} aria-hidden="true">
-                    {item.logo ? <img alt="" src={resolveSrc(item.logo)} /> : item.place.charAt(0)}
+                    {item.logo ? <img alt="" loading="lazy" src={resolveSrc(item.logo)} /> : item.place.charAt(0)}
                   </span>
                   <span className="about-job__period">{item.period}</span>
                 </div>

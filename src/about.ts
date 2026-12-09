@@ -31,8 +31,8 @@ export const about = {
   headline: "I design products people can understand at a glance, and systems teams can build on.",
   intro:
     "I'm Aadhavan, a Product Designer at Superfans.io with 4+ years of experience. Before that, I spent three years at Brainstorm Force designing WordPress and WooCommerce products used by hundreds of thousands of stores, from Astra and Spectra to CartFlows, ModernCart and Cart Abandonment Recovery.",
-  // Put a photo in public/assets (e.g. /assets/aadhavan.jpg) and set it here.
-  photo: "/assets/aadhavan.jpg" as string | null,
+  // Put a photo in public/assets (e.g. /assets/aadhavan.webp) and set it here.
+  photo: "/assets/aadhavan.webp" as string | null,
   facts: [
     { label: "Role", value: "Product Designer" },
     { label: "Experience", value: "4+ years" },
