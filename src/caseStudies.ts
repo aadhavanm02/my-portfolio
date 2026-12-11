@@ -1400,7 +1400,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-08";
+const SF_VERSION = "2026-12-11";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1824,9 +1824,7 @@ const superfansSocialFeed: CaseStudy = {
         { title: "Posting and the dashboard", body: "The file selector with its loading and error states, product tagging, and the panel for new and imported posts." },
       ],
       gallery: [
-        { caption: "", alt: "App components, poll and this or that blocks before and after answering, and the comments sheet.", row: [{ src: "/assets/superfans/ds-polls.webp?v=2026-11-28", size: [2000, 1757], label: "Poll blocks", browser: false }, { src: "/assets/superfans/ds-comments.webp?v=2026-11-28", size: [2000, 1095], label: "Comments", browser: false }], wide: true },
-        { caption: "", alt: "Dashboard components, the post properties panel, a comment with its reported state, and the Add new menu.", row: [{ src: "/assets/superfans/ds-modal.webp?v=2026-11-28", size: [2000, 1487], label: "Post properties", browser: false }, { src: "/assets/superfans/ds-comment.webp?v=2026-11-28", size: [944, 1244], label: "Comment states", browser: false }, { src: "/assets/superfans/ds-cta.webp?v=2026-11-28", size: [1080, 572], label: "Add new menu", browser: false }], wide: true },
-        { caption: "", alt: "Posting components, the file selector states and product tagging.", row: [{ src: "/assets/superfans/ds-files.webp?v=2026-11-28", size: [2000, 738], label: "File selector states", browser: false }, { src: "/assets/superfans/ds-tag.webp?v=2026-11-28", size: [1660, 792], label: "Tag products", browser: false }], wide: true },
+        { caption: "", alt: "All the Social Feed components in one frame. Poll and this or that blocks, the comments sheet and replies, the post properties panel, comment states, the Add new menu, file selector states and product tagging.", src: "/assets/superfans/ds-all.webp?v=2026-12-11", size: [3000, 2363], browser: false, wide: true },
       ],
     },
     {
