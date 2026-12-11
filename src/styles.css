@@ -1,4 +1,21 @@
 @import "tailwindcss";
+
+/* Fonts are served from this site (Latin only), so no request waits on Google. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/my-portfolio/fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("/my-portfolio/fonts/figtree-latin.woff2") format("woff2");
+}
 /* Keep Tailwind from scanning the large playground builds (models, wasm) for class names. */
 @source not "../public/playground";
 

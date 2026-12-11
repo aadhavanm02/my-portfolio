@@ -96,6 +96,13 @@ function withBasePath(path: string) {
   return `${basePath}${path}`;
 }
 
+// Links to pages end in a slash, the address each page is published at, so a click needs no redirect.
+function pageHref(path: string) {
+  const [route, hash] = path.split("#");
+  const withSlash = route.endsWith("/") ? route : `${route}/`;
+  return withBasePath(withSlash) + (hash !== undefined ? `#${hash}` : "");
+}
+
 function assetPath(path: string) {
   return withBasePath(path);
 }
@@ -141,7 +148,7 @@ function navHref(link: string) {
     return withBasePath("/");
   }
 
-  return withBasePath(`/${link.toLowerCase()}`);
+  return pageHref(`/${link.toLowerCase()}`);
 }
 
 function isActiveNavLink(link: string) {
@@ -211,6 +218,22 @@ function LogoMark() {
       </g>
     </svg>
   );
+}
+
+// Work card images also come in a 1000px wide copy (name-1000.webp), so phones skip the full size file.
+const cardWidths: Record<string, number> = {
+  "/assets/cart-abandonment.webp": 1945,
+  "/assets/modern-cart.webp": 1546,
+  "/assets/superfans/overview.webp": 2560,
+  "/assets/expenzo/card.webp": 2188,
+};
+
+function cardSrcSet(src: string) {
+  const [path, query] = src.split("?");
+  const full = cardWidths[path];
+  if (full === undefined) return undefined;
+  const small = resolveSrc(`${path.replace(".webp", "-1000.webp")}${query ? `?${query}` : ""}`);
+  return `${small} 1000w, ${resolveSrc(src)} ${full}w`;
 }
 
 function resolveSrc(src: string) {
@@ -2139,7 +2162,7 @@ function HomePage() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero__intro">
             <div className="hero__id">
-              {about.photo ? <img className="hero__photo" src={assetPath(about.photo)} alt="Aadhavan M" /> : null}
+              {about.photo ? <img className="hero__photo" src={assetPath(about.photo.replace(".webp", "-200.webp"))} alt="Aadhavan M" /> : null}
               <div className="hero__name">
                 <strong>Aadhavan M</strong>
                 <span>Product Designer with 4+ years of experience</span>
@@ -2177,7 +2200,7 @@ function HomePage() {
                       <p>{project.summary}</p>
                     </div>
                     {project.href ? (
-                      <a className="button" href={withBasePath(project.href)}>
+                      <a className="button" href={pageHref(project.href)}>
                         Read More
                       </a>
                     ) : (
@@ -2197,7 +2220,7 @@ function HomePage() {
                       <CardVideo playing={playing === project.key} poster={resolveSrc("/assets/videos/modern-cart-card.jpg?v=2026-11-21")} src={resolveSrc("/assets/videos/modern-cart-card.mp4?v=2026-11-28")} />
                     ) : (
                       <>
-                        <img alt="" decoding="async" loading="lazy" src={resolveSrc(project.image)} />
+                        <img alt="" decoding="async" loading="lazy" sizes="(max-width: 900px) 100vw, 1140px" src={resolveSrc(project.image)} srcSet={cardSrcSet(project.image)} />
                         <ShotMotion kind={project.key} playing={playing === project.key} />
                       </>
                     )}
@@ -2314,7 +2337,7 @@ function MoreCaseStudies({ current }: { current: CaseStudy }) {
         {others.map((item) => (
           <a
             className="more-case brand-scope"
-            href={withBasePath(`/work/${item.slug}`)}
+            href={pageHref(`/work/${item.slug}`)}
             key={item.slug}
             // Each card uses its own case study's brand, not the page it sits on.
             style={{ ["--brand" as string]: item.brand ?? siteBrand }}
@@ -2324,7 +2347,7 @@ function MoreCaseStudies({ current }: { current: CaseStudy }) {
               {item.previewScreens ? (
                 <span className="more-case__screens">
                   {item.previewScreens.map((src) => (
-                    <img alt="" key={src} loading="lazy" src={resolveSrc(src)} />
+                    <img alt="" decoding="async" key={src} loading="lazy" sizes="(max-width: 900px) 100vw, 560px" src={resolveSrc(src)} srcSet={cardSrcSet(src)} />
                   ))}
                 </span>
               ) : (
@@ -3046,7 +3069,7 @@ function SkillDetail({ skill }: { skill: Skill }) {
               key={proof.text}
               style={{ ["--brand" as string]: studyBrand(proof.study) }}
             >
-              <a href={withBasePath(`/work/${proof.study}#${proof.section}`)}>
+              <a href={pageHref(`/work/${proof.study}#${proof.section}`)}>
                 <span className="skill-receipt__num">{pad(index)}</span>
                 <span className="skill-receipt__main">
                   <span className="skill-proof__source">
@@ -3539,7 +3562,7 @@ function PlaygroundCard({ item, onPlay }: { item: PlaygroundItem; onPlay: (item:
         <p className="pg-card__tagline">{item.tagline}</p>
         <div className="pg-card__meta">
           {item.study ? (
-            <a className="pg-card__story" href={withBasePath(`/playground/${item.id}`)}>
+            <a className="pg-card__story" href={pageHref(`/playground/${item.id}`)}>
               How I designed it
             </a>
           ) : (
@@ -3717,7 +3740,7 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
       <Header />
 
       <main className="page pg-study">
-        <a className="case-back" href={withBasePath("/playground")}>
+        <a className="case-back" href={pageHref("/playground")}>
           ← All playground
         </a>
 
