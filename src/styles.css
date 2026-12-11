@@ -11141,8 +11141,10 @@ canvas {
   background: linear-gradient(rgb(0 0 0 / 28%), transparent);
 }
 
+/* Icons only, on a soft shade so they read over light and dark posts alike. */
 .sf-proto__bar {
   bottom: 0;
+  background: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 38%));
 }
 
 .sf-proto__post {
