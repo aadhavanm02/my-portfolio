@@ -1013,7 +1013,8 @@ function TagToPdpPhone({ canPlay }: { canPlay: boolean }) {
   const [isTapping, setIsTapping] = useState(false);
   const [isPdpScrolled, setIsPdpScrolled] = useState(false);
 
-  // The loop, slow: wait, tap the tag, open the product page, scroll gently down it, then go back.
+  // The loop, slow: wait, tap the tag, open the product page at its top, scroll gently to the bottom,
+  // then go back. The page jumps back to its top only after it has slid out of view.
   useEffect(() => {
     if (!canPlay) return;
     const timers: number[] = [];
@@ -1026,9 +1027,9 @@ function TagToPdpPhone({ canPlay }: { canPlay: boolean }) {
         setIsTapping(false);
         setIsPdpOpen(true);
       });
-      at(4600, () => setIsPdpScrolled(true));
-      at(10400, () => setIsPdpOpen(false));
-      at(12400, play);
+      at(4400, () => setIsPdpScrolled(true));
+      at(12000, () => setIsPdpOpen(false));
+      at(14000, play);
     };
     play();
     return () => timers.forEach((timer) => window.clearTimeout(timer));
