@@ -1400,7 +1400,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-11";
+const SF_VERSION = "2026-12-11b";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1660,7 +1660,7 @@ const superfansSocialFeed: CaseStudy = {
   image: "/assets/superfans/overview.webp?v=2026-11-26",
   imageClass: "project-image--superfans",
   browserUrl: "superfans.io/dashboard · Social Feed",
-  headline: "Bringing shoppable short video to Superfans, the app builder behind 5,000+ Shopify brands",
+  headline: "A shoppable video feed for Superfans that brought in 15+ new brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
     "Superfans, formerly Vajro, turns a Shopify store into its own native iOS and Android shopping app, built with drag and drop and no code. More than 5,000 brands have built their apps on it, and it is rated 4.9 on the Shopify App Store. Brands use it to send push notifications, run app only drops and host live sales. Its newer focus is giving shoppers a reason to open the app on the days they don't buy too, with streaks, games and a community. Social Feed is the heart of that community, a short video feed inside each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
