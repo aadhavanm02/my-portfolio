@@ -931,57 +931,172 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   );
 }
 
-// Social Feed prototype: an iPhone with the feed inside. Scroll between posts, tap the product tag
-// on the sweatshirt to open its product page, and close it to return to the feed.
+// Social Feed prototype: two iPhones that play on their own. The first scrolls through posts in the
+// feed. The second taps the product tag on the sweatshirt post and opens its product page. Both can
+// also be used by hand, which pauses the autoplay.
 const SF_PROTO = "2026-12-11";
-const feedPosts = [
-  { src: `/assets/superfans/p-feed.webp?v=${SF_PROTO}`, alt: "A FIGS video post in the feed, with a Shop Valentine's Day tag, likes and comments." },
-  {
-    src: `/assets/superfans/u-posted.webp?v=${SF_PROTO}`,
-    alt: "A shopper's post of the Essential Black Crewneck Sweatshirt, with its product tag.",
-    tag: "Shop the Essential Black Crewneck Sweatshirt",
-  },
+const feedReels = [
+  { src: "p-feed", alt: "A FIGS video post in the feed, with a Shop Valentine's Day tag." },
+  { src: "u-posted", alt: "A shopper's post of the Essential Black Crewneck Sweatshirt." },
+  { src: "a-post", alt: "A post tagged with the UNSN Eclipse Super Shoe." },
 ];
+const protoSrc = (name: string) => resolveSrc(`/assets/superfans/${name}.webp?v=${SF_PROTO}`);
 
-function FeedPrototype() {
-  const [isPdpOpen, setIsPdpOpen] = useState(false);
-  const [hasTapped, setHasTapped] = useState(false);
+// Runs only while the element is on screen and the visitor hasn't asked for less motion.
+function usePlayWhenVisible<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+  const [canPlay, setCanPlay] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => setCanPlay(entry.isIntersecting), { threshold: 0.5 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, canPlay] as const;
+}
+
+function IphoneFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="sf-proto__device">
+      <div className="iphone">
+        <div className="iphone__screen">{children}</div>
+        <span aria-hidden="true" className="iphone__island" />
+      </div>
+    </div>
+  );
+}
+
+function FeedScrollPhone() {
+  const [rootRef, canPlay] = usePlayWhenVisible<HTMLDivElement>();
+  const feedRef = useRef<HTMLDivElement | null>(null);
+  const [isHeld, setIsHeld] = useState(false);
+
+  useEffect(() => {
+    if (!canPlay || isHeld) return;
+    const timer = window.setInterval(() => {
+      const feed = feedRef.current;
+      if (!feed) return;
+      const page = feed.clientHeight;
+      const next = Math.round(feed.scrollTop / page) + 1;
+      feed.scrollTo({ top: next >= feedReels.length ? 0 : next * page, behavior: "smooth" });
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, [canPlay, isHeld]);
+
+  return (
+    <div className="sf-proto__phone" ref={rootRef}>
+      <IphoneFrame>
+        <div
+          aria-label="The feed. Scroll for the next post."
+          className="sf-proto__feed"
+          onPointerDown={() => setIsHeld(true)}
+          onWheel={() => setIsHeld(true)}
+          ref={feedRef}
+          role="region"
+          tabIndex={0}
+        >
+          {feedReels.map((reel) => (
+            <div className="sf-proto__post" key={reel.src}>
+              <img alt={reel.alt} decoding="async" draggable={false} loading="lazy" src={protoSrc(reel.src)} />
+            </div>
+          ))}
+        </div>
+      </IphoneFrame>
+      <p className="sf-proto__label">
+        <span>1</span> Swipe the feed
+      </p>
+    </div>
+  );
+}
+
+function TagToPdpPhone() {
+  const [rootRef, canPlay] = usePlayWhenVisible<HTMLDivElement>();
   const pdpRef = useRef<HTMLDivElement | null>(null);
+  const [isPdpOpen, setIsPdpOpen] = useState(false);
+  const [isTapping, setIsTapping] = useState(false);
+  const [isHeld, setIsHeld] = useState(false);
+
+  // The loop: wait, tap the tag, open the product page, scroll down it, then go back to the post.
+  useEffect(() => {
+    if (!canPlay || isHeld) return;
+    const timers: number[] = [];
+    const at = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
+    const play = () => {
+      pdpRef.current?.scrollTo({ top: 0 });
+      setIsPdpOpen(false);
+      at(1400, () => setIsTapping(true));
+      at(2000, () => {
+        setIsTapping(false);
+        setIsPdpOpen(true);
+      });
+      at(3000, () => {
+        const pdp = pdpRef.current;
+        pdp?.scrollTo({ top: pdp.scrollHeight * 0.32, behavior: "smooth" });
+      });
+      at(5400, () => setIsPdpOpen(false));
+      at(6600, play);
+    };
+    play();
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [canPlay, isHeld]);
 
   function openPdp() {
-    setHasTapped(true);
-    setIsPdpOpen(true);
+    setIsHeld(true);
+    setIsTapping(false);
     pdpRef.current?.scrollTo({ top: 0 });
+    setIsPdpOpen(true);
   }
 
   return (
-    <figure className="sf-proto">
-      <div className="sf-proto__device">
-      <div className="iphone">
-        <div className="iphone__screen">
-          <div aria-label="Social Feed prototype. Scroll for the next post." className="sf-proto__feed" role="region" tabIndex={0}>
-            {feedPosts.map((post) => (
-              <div className="sf-proto__post" key={post.src}>
-                <img alt={post.alt} decoding="async" draggable={false} loading="lazy" src={resolveSrc(post.src)} />
-                {post.tag ? (
-                  <button aria-label={post.tag} className={`sf-proto__tag${hasTapped ? "" : " is-hinting"}`} onClick={openPdp} type="button" />
-                ) : null}
-              </div>
-            ))}
-          </div>
-          <div aria-hidden={!isPdpOpen} className={`sf-proto__pdp${isPdpOpen ? " is-open" : ""}`} ref={pdpRef}>
-            <div className="sf-proto__pdp-page">
-              <img alt="The product page for the Essential Black Crewneck Sweatshirt." decoding="async" draggable={false} loading="lazy" src={resolveSrc(`/assets/superfans/pdp-full.webp?v=${SF_PROTO}`)} />
-              <button aria-label="Close the product page" className="sf-proto__close" onClick={() => setIsPdpOpen(false)} tabIndex={isPdpOpen ? 0 : -1} type="button" />
-            </div>
+    <div className="sf-proto__phone" ref={rootRef}>
+      <IphoneFrame>
+        <div className="sf-proto__post">
+          <img alt={feedReels[1].alt} decoding="async" draggable={false} loading="lazy" src={protoSrc("u-posted")} />
+          <button
+            aria-label="Shop the Essential Black Crewneck Sweatshirt"
+            className={`sf-proto__tag${isTapping ? " is-tapping" : ""}`}
+            onClick={openPdp}
+            type="button"
+          />
+        </div>
+        <div
+          aria-hidden={!isPdpOpen}
+          className={`sf-proto__pdp${isPdpOpen ? " is-open" : ""}`}
+          onPointerDown={() => setIsHeld(true)}
+          onWheel={() => setIsHeld(true)}
+          ref={pdpRef}
+        >
+          <div className="sf-proto__pdp-page">
+            <img alt="The product page for the Essential Black Crewneck Sweatshirt." decoding="async" draggable={false} loading="lazy" src={protoSrc("pdp-full")} />
+            <button
+              aria-label="Close the product page"
+              className="sf-proto__close"
+              onClick={() => {
+                setIsHeld(true);
+                setIsPdpOpen(false);
+              }}
+              tabIndex={isPdpOpen ? 0 : -1}
+              type="button"
+            />
           </div>
         </div>
-        <span aria-hidden="true" className="iphone__island" />
+      </IphoneFrame>
+      <p className="sf-proto__label">
+        <span>2</span> Tap the product tag
+      </p>
+    </div>
+  );
+}
+
+function FeedPrototype() {
+  return (
+    <figure className="sf-proto">
+      <div className="sf-proto__phones">
+        <FeedScrollPhone />
+        <TagToPdpPhone />
       </div>
-      </div>
-      <figcaption className="sf-proto__caption">
-        {isPdpOpen ? "The product page. Scroll it, or tap the cross to go back to the feed." : "Try it. Scroll the feed, then tap the product tag on the sweatshirt."}
-      </figcaption>
+      <figcaption className="sf-proto__caption">Both phones play on their own. Scroll or tap either one to try it yourself.</figcaption>
     </figure>
   );
 }
