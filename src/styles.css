@@ -11203,13 +11203,11 @@ canvas {
   transform: none;
 }
 
-/* A slow, gentle scroll down the product page. */
-.sf-proto__pdp img {
-  transition: transform 4.2s cubic-bezier(0.45, 0, 0.25, 1);
-}
-
+/* A slow, gentle scroll from the top of the product page to the bottom. Only the scroll down is
+   animated; going back to the top happens instantly while the page is hidden. */
 .sf-proto__pdp img.is-scrolled {
-  transform: translateY(-34%);
+  transform: translateY(-61.2%);
+  transition: transform 6s cubic-bezier(0.45, 0, 0.35, 1);
 }
 
 
