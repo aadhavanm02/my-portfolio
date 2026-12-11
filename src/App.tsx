@@ -931,10 +931,11 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   );
 }
 
-// Social Feed animation: two iPhones that play on a loop. The first scrolls through posts in the
-// feed. The second taps the product tag on the sweatshirt post and opens its product page.
-const SF_PROTO = "2026-12-11";
-const feedReels = ["p-feed", "u-posted", "a-post"];
+// Social Feed animation: two iPhones that play slowly on a loop. The first scrolls through posts in
+// the feed, from videos to polls. The second taps the product tag on the sweatshirt post and opens its
+// product page. The feed's status bar and bottom bar stay put while the posts move under them.
+const SF_PROTO = "2026-12-11b";
+const FEED_POSTS = 7;
 const protoSrc = (name: string) => resolveSrc(`/assets/superfans/${name}.webp?v=${SF_PROTO}`);
 
 // Plays only while the element is on screen and the visitor hasn't asked for less motion.
@@ -963,57 +964,71 @@ function IphoneFrame({ children }: { children: ReactNode }) {
 }
 
 function FeedScrollPhone({ canPlay }: { canPlay: boolean }) {
-  const feedRef = useRef<HTMLDivElement | null>(null);
+  // Which post is showing. One past the last is a copy of the first, so the loop never jumps back.
+  const [post, setPost] = useState(0);
+  const [isSnapping, setIsSnapping] = useState(false);
 
   useEffect(() => {
     if (!canPlay) return;
     const timer = window.setInterval(() => {
-      const feed = feedRef.current;
-      if (!feed) return;
-      const page = feed.clientHeight;
-      const next = Math.round(feed.scrollTop / page) + 1;
-      feed.scrollTo({ top: next >= feedReels.length ? 0 : next * page, behavior: "smooth" });
-    }, 2600);
+      setIsSnapping(false);
+      setPost((current) => current + 1);
+    }, 3800);
     return () => window.clearInterval(timer);
   }, [canPlay]);
 
   return (
     <IphoneFrame>
-      <div className="sf-proto__feed" ref={feedRef}>
-        {feedReels.map((reel) => (
-          <div className="sf-proto__post" key={reel}>
-            <img alt="" decoding="async" draggable={false} loading="lazy" src={protoSrc(reel)} />
-          </div>
-        ))}
+      <div className="sf-proto__window">
+        <div
+          className={`sf-proto__strip${isSnapping ? " is-snapping" : ""}`}
+          onTransitionEnd={() => {
+            if (post >= FEED_POSTS) {
+              setIsSnapping(true);
+              setPost(0);
+            }
+          }}
+          style={{ transform: `translateY(${-post * 100}%)` }}
+        >
+          {Array.from({ length: FEED_POSTS + 1 }, (_, index) => (
+            <div
+              className="sf-proto__slide"
+              key={index}
+              style={{
+                backgroundImage: `url("${protoSrc("feed-strip")}")`,
+                backgroundPosition: `0 ${((index % FEED_POSTS) / (FEED_POSTS - 1)) * 100}%`,
+              }}
+            />
+          ))}
+        </div>
       </div>
+      <img alt="" className="sf-proto__top" draggable={false} src={protoSrc("feed-top")} />
+      <img alt="" className="sf-proto__bar" draggable={false} src={protoSrc("feed-bar")} />
     </IphoneFrame>
   );
 }
 
 function TagToPdpPhone({ canPlay }: { canPlay: boolean }) {
-  const pdpRef = useRef<HTMLDivElement | null>(null);
   const [isPdpOpen, setIsPdpOpen] = useState(false);
   const [isTapping, setIsTapping] = useState(false);
+  const [isPdpScrolled, setIsPdpScrolled] = useState(false);
 
-  // The loop: wait, tap the tag, open the product page, scroll down it, then go back to the post.
+  // The loop, slow: wait, tap the tag, open the product page, scroll gently down it, then go back.
   useEffect(() => {
     if (!canPlay) return;
     const timers: number[] = [];
     const at = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
     const play = () => {
-      pdpRef.current?.scrollTo({ top: 0 });
       setIsPdpOpen(false);
-      at(1400, () => setIsTapping(true));
-      at(2000, () => {
+      at(1200, () => setIsPdpScrolled(false));
+      at(2200, () => setIsTapping(true));
+      at(3000, () => {
         setIsTapping(false);
         setIsPdpOpen(true);
       });
-      at(3000, () => {
-        const pdp = pdpRef.current;
-        pdp?.scrollTo({ top: pdp.scrollHeight * 0.32, behavior: "smooth" });
-      });
-      at(5400, () => setIsPdpOpen(false));
-      at(6600, play);
+      at(4600, () => setIsPdpScrolled(true));
+      at(10400, () => setIsPdpOpen(false));
+      at(12400, play);
     };
     play();
     return () => timers.forEach((timer) => window.clearTimeout(timer));
@@ -1025,8 +1040,15 @@ function TagToPdpPhone({ canPlay }: { canPlay: boolean }) {
         <img alt="" decoding="async" draggable={false} loading="lazy" src={protoSrc("u-posted")} />
         <span className={`sf-proto__tag${isTapping ? " is-tapping" : ""}`} />
       </div>
-      <div className={`sf-proto__pdp${isPdpOpen ? " is-open" : ""}`} ref={pdpRef}>
-        <img alt="" decoding="async" draggable={false} loading="lazy" src={protoSrc("pdp-full")} />
+      <div className={`sf-proto__pdp${isPdpOpen ? " is-open" : ""}`}>
+        <img
+          alt=""
+          className={isPdpScrolled ? "is-scrolled" : undefined}
+          decoding="async"
+          draggable={false}
+          loading="lazy"
+          src={protoSrc("pdp-full")}
+        />
       </div>
     </IphoneFrame>
   );
@@ -1036,7 +1058,7 @@ function FeedPrototype() {
   const [rootRef, canPlay] = usePlayWhenVisible<HTMLDivElement>();
   return (
     <div
-      aria-label="Animation of the feed scrolling through posts, and a tap on a product tag opening its product page."
+      aria-label="Animation of the feed scrolling through videos and polls, and a tap on a product tag opening its product page."
       className="shot-stage sf-proto"
       ref={rootRef}
       role="img"
