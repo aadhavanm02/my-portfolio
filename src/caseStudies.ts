@@ -1726,9 +1726,9 @@ const superfansSocialFeed: CaseStudy = {
       video: {
         kind: "video",
         caption: "",
-        alt: "Social Feed walkthrough. Riya fills the feed from the dashboard, then Karan watches, shops, comments and posts in the app.",
-        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-11-28",
-        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-11-28b",
+        alt: "Social Feed walkthrough. Riya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Riya reviews what was reported.",
+        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-12",
+        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-12b",
       },
       lanes: [],
     },
