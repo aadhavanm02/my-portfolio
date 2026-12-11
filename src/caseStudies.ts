@@ -84,6 +84,8 @@ export type ChangeItem = {
   // Short key points shown as chips.
   highlights?: string[];
   media?: MediaItem;
+  // An interactive prototype shown in place of the media.
+  prototype?: "sf-feed";
 };
 
 export type DecisionOption = {
@@ -181,6 +183,8 @@ export type CaseStudy = {
   // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
   cardTitle: string;
+  // Phone screenshots sit inside an iPhone frame.
+  iphoneFrames?: boolean;
   cardSummary: string;
   proof: string;
   tone: ProjectTone;
@@ -1426,7 +1430,6 @@ const sfSizes = {
   "d-newpost": [1920, 1527],
   "d-reports": [1920, 1428],
   "d-single": [1920, 1428],
-  log: [1334, 3184],
   "m-multi": [1920, 1428],
   "m-v1": [1920, 1428],
   "m-v2": [1920, 1428],
@@ -1647,6 +1650,7 @@ const superfansDecisions: DecisionItem[] = [
 
 const superfansSocialFeed: CaseStudy = {
   slug: "superfans-social-feed",
+  iphoneFrames: true,
   brand: "#915EE9",
   cardTitle: "Social Feed for Superfans",
   cardSummary:
@@ -1659,7 +1663,7 @@ const superfansSocialFeed: CaseStudy = {
   headline: "Bringing shoppable short video to Superfans, the app builder behind 5,000+ Shopify brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
-    "Superfans is a mobile app platform for Shopify Plus brands. Social Feed adds a short video feed to a brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I designed both sides of the feature, from the first wireframes to design QA on the built product.",
+    "Superfans, formerly Vajro, turns a Shopify store into its own native iOS and Android shopping app, built with drag and drop and no code. More than 5,000 brands have built their apps on it, and it is rated 4.9 on the Shopify App Store. Brands use it to send push notifications, run app only drops and host live sales. Its newer focus is giving shoppers a reason to open the app on the days they don't buy too, with streaks, games and a community. Social Feed is the heart of that community, a short video feed inside each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I designed both sides of the feature, from the first wireframes to design QA on the built product.",
   lead: [
     "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
   ],
@@ -1742,6 +1746,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "Shoppers already know this pattern, and buying and answering are built into it.",
           after: "Watching, buying and answering in one feed.",
           highlights: ["Feed tab", "Product tag", "Polls", "This or that"],
+          prototype: "sf-feed",
           media: sfRow("The feed with the Feed tab, and a product tag on a post.", sf("p-feed"), sf("u-posted")),
         },
         {
@@ -1875,15 +1880,9 @@ const superfansSocialFeed: CaseStudy = {
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
         {
-          label: "Reviews",
-          title: "Versions and reviews",
-          body: "Every change was reviewed by the design team, the PM and the CEO, with a version log on the canvas. Access controls took the most rounds, moving from three repetitive radio options to the live dropdown.",
-          media: { ...sfShot("The version log cards from the design file.", "log"), caption: "" },
-        },
-        {
-          label: "Design QA",
-          title: "Design QA",
-          body: "Once each area was built, I reviewed it against the designs and logged every issue with a screenshot and the matching design for developers to fix. Most were visual, like spacing, alignment and states that didn't match.",
+          label: "Reviews and QA",
+          title: "Reviews, then design QA on the built app",
+          body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Access controls took the most rounds, four versions in three weeks. Once each area was built, I checked it against the designs and logged every issue with a screenshot and the matching design for developers to fix. Most were visual, like spacing, alignment and states that didn't match.",
           media: { ...sfShot("The design QA sheet, each issue next to its design.", "qa"), caption: "", browser: false },
         },
       ],
