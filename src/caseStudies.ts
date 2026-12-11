@@ -737,7 +737,7 @@ const cartAbandonment: CaseStudy = {
       items: [
         {
           area: "Emails",
-          title: "Follow-up emails that show results",
+          title: "Emails that show which ones bring shoppers back",
           noticed: "Store owners couldn't tell which emails brought shoppers back, and editing one meant a long WordPress form on its own page.",
           did: "Put sent count, open, click, conversion and unsubscribe rates beside each template. Editing moved into a drawer beside the list, with subject, body, timing, coupon, test email and a simple rule builder.",
           why: "Owners can spot the template doing most of the work and tune the rest without losing their place.",
@@ -748,7 +748,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           area: "Reports",
-          title: "Reports you can search and export",
+          title: "Reports to search, filter and export abandoned carts",
           noticed: "The old cart table had bulk actions and little else.",
           did: "Gave the Email Report search, a status filter, a date picker, Export, a country column, colored chips and row actions. A new Product Report shows which items are abandoned and won back most.",
           why: "Owners can find any cart and take the numbers wherever they need them.",
@@ -759,7 +759,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           area: "Settings",
-          title: "Settings split by topic",
+          title: "Settings in six groups, each explained in one line",
           noticed: "Settings sat on one endless page, full of role and status checkbox columns.",
           did: "Added a left sub-menu with six groups, turned tracking into a toggle and checkboxes into multi-select chips, and gave each setting a card with a one-line explanation. Admin alerts, Recovery Report emails and GDPR are new.",
           why: "Small groups and plain explanations make a big settings area feel light.",
@@ -770,7 +770,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           area: "Integrations",
-          title: "More ways to reach shoppers",
+          title: "SMS, WhatsApp and webhooks to reach beyond email",
           noticed: "Email was the only channel, yet not every shopper reads their inbox.",
           did: "Added Integrations with Webhook, SMS, WhatsApp and OttoKit, each on its own page with an enable toggle.",
           why: "Owners can follow up wherever their shoppers actually reply.",
@@ -781,7 +781,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           area: "Pro",
-          title: "Upgrade to Pro",
+          title: "Pro features shown across five areas of the plugin",
           noticed: "Free users needed to see what Pro adds without losing anything they use.",
           did: "Designed how Pro appears across five areas. All of it shipped, including a Pro card where the Product Report sits on the Dashboard and PRO badges with blurred numbers beside email templates.",
           why: "Showing the upgrade beside the feature sells it without blocking anyone.",
@@ -889,32 +889,32 @@ const cartAbandonment: CaseStudy = {
       steps: [
         {
           label: "Research",
-          title: "Learning from other recovery plugins",
+          title: "Learning from other recovery plugins before designing",
           body: "Before any design, the team researched what the plugin was missing, and I was part of it. We studied competing recovery plugins, including YITH Recover Abandoned Cart and VillaTheme, and collected their screens on a References board in Figma.",
           media: caShot("Where we started, the old plugin's email editor in a long WordPress form.", "old-editor"),
         },
         {
           label: "Feature list",
-          title: "Agreeing on what to build",
+          title: "Agreeing on a feature list with the PM and developers",
           body: "Everything we wanted to add went into a shared sheet, and the team decided what made the cut. That list became my brief, agreed up front with the PM and developers.",
           media: { ...caRow("Two features that made the list, new recovery channels and the email capture popup.", ca("integrations-webhook", "New channels"), ca("popups-list", "Email capture popup")), caption: "" },
         },
         {
           label: "Full design",
-          title: "Designing it all first",
+          title: "Designing the whole admin before any build started",
           body: "I designed the whole admin before any build started, so every page shared one navigation, one layout and one set of ForceUI patterns. Then the team split the work into two phases.",
           media: caShot("The Dashboard, designed with the rest of the admin before the build began.", "dashboard-overview"),
         },
         {
           label: "Phase 1",
-          title: "Shipping the core admin",
+          title: "Shipping the dashboard, emails, reports and settings",
           body: "The core admin came first, with Dashboard, Follow Up Emails with the rule engine and coupons, Reports, Integrations and Settings.",
           points: ["Dashboard", "Follow Up Emails", "Reports", "Integrations", "Settings"],
           media: { ...caRow("Phase 1 screens, the Follow Up Reports table and General settings.", ca("email-report-top", "Reports"), ca("settings-general", "Settings")), caption: "" },
         },
         {
           label: "Phase 2",
-          title: "Popup Templates, and where the plan changed",
+          title: "Popup templates, and why they moved to Spectra",
           body: "I first designed popup editing inside the plugin itself, as a drawer with a live preview, text, colors and the “No thanks” option. In discussion, the team decided to open popups in Spectra, Brainstorm Force's page builder, where store owners can customize every detail visually. The plugin keeps the popup's settings, rules and coupons.",
           details: [
             "It wasn't a choice I disagreed with, just one I didn't expect. Spectra already does visual editing well, and reusing it lets the two plugins work together.",
@@ -927,7 +927,7 @@ const cartAbandonment: CaseStudy = {
       ],
       notes: [
         {
-          title: "Decisions made together",
+          title: "Decisions made with the PM and developers",
           body: "Most decisions came out of discussions with the PM and developers, like the Reports dropdown and the full-page Email Logs. I shared versions, we talked through the trade-offs, and I updated the designs. The feedback on the finished work was positive.",
         },
       ],
@@ -1088,7 +1088,7 @@ const modernCart: CaseStudy = {
       title: "From scattered settings to a cart that suggests",
       items: [
         {
-          title: "Settings grouped by task",
+          title: "Five tabs, each with one job for the store owner",
           noticed: "Store owners had to hunt across tabs for basic settings.",
           did: "Split the dashboard into five tabs with one job each, My Account, General, Text Label, Floating Cart Icon and Styling.",
           why: "When every tab has a single purpose, owners know where to look before they click.",
@@ -1097,7 +1097,7 @@ const modernCart: CaseStudy = {
           media: { caption: "", alt: "The dashboard tabs one after another, My Account, General, Text Label, Floating Cart Icon and Styling, each scrolled through.", src: "/assets/videos/modern-cart-tabs.mp4?v=2026-11-20c", size: [1546, 964] },
         },
         {
-          title: "Cart text that sounds like the store",
+          title: "Every word in the cart editable to match the store",
           noticed: "The wording was fixed, so every cart sounded the same.",
           did: "Made every shopper-facing word editable in Text Label, from the heading to the free shipping line, with each field prefilled.",
           why: "Good defaults mean owners only change what they care about.",
@@ -1110,7 +1110,7 @@ const modernCart: CaseStudy = {
           ),
         },
         {
-          title: "The floating cart in its own tab",
+          title: "A tab for the floating cart icon, with presets",
           noticed: "The icon shoppers see on every page was buried inside General.",
           did: "Gave it a dedicated tab with position, hide when empty and presets. Custom upload came from my competitor review and shipped later.",
           why: "Settings should be as easy to find as the thing they control is to see.",
@@ -1119,7 +1119,7 @@ const modernCart: CaseStudy = {
           media: mcShot("Position, hide when empty, and preset icons in their own tab.", "floating-icon-card"),
         },
         {
-          title: "Styling that's safe to try",
+          title: "Styling with resets and defaults, so changes are safe",
           noticed: "Owners hesitate to restyle the cart when they're unsure they can undo it.",
           did: "Grouped Styling into four areas, added a reset to every swatch, showed defaults under number fields and put units inside inputs.",
           why: "An easy way back makes bold changes feel safe.",
@@ -1132,7 +1132,7 @@ const modernCart: CaseStudy = {
           ),
         },
         {
-          title: "A clearer coupon field and order summary",
+          title: "A tidier coupon field and an order summary with savings",
           noticed: "My first collapsible “Got a Discount Code?” row didn't feel like applying anything, as the CEO pointed out in a review. Shoppers also couldn't see what made up their total.",
           did: "Turned the coupon into a link that opens into a field with a button and shows the active code as a removable tag. The summary now lists shipping, tax, subtotal and savings.",
           why: "Shoppers always see which discount is on and what they will pay, so nothing surprises them at checkout.",
@@ -1251,7 +1251,7 @@ const modernCart: CaseStudy = {
       steps: [
         {
           label: "Week 1",
-          title: "Getting it ready to publish",
+          title: "Making the existing plugin feel finished in a week",
           body: "The PM wanted ModernCart published within a week. There was no time to redesign from scratch, so the goal was to make what existed feel finished.",
           details: [
             "I rebuilt the screens with ForceUI components, then reviewed the developer build with the PM. I logged 20 to 30 issues in a shared Google Sheet, each with a screenshot and a note on spacing, alignment, type, color or responsiveness.",
@@ -1262,7 +1262,7 @@ const modernCart: CaseStudy = {
         },
         {
           label: "After launch",
-          title: "Learning from five competitors",
+          title: "Using five competing cart plugins as a store owner",
           body: "With the product live, the question changed from “is it ready?” to “what should it do next?” The company bought licenses for five competing cart plugins. I installed each one on a demo site and used it as a store owner would, comparing settings, features and how much store owners could customize.",
           details: [
             "That review shaped most of what came next, from preset cart icons and custom icon upload to cart position controls, style options for the cart, header and order summary, and product suggestions in the cart.",
@@ -1287,7 +1287,7 @@ const modernCart: CaseStudy = {
         },
         {
           label: "Tickets",
-          title: "Turning ideas into tickets",
+          title: "Turning competitor ideas into Jira tickets",
           body: "My competitor review turned into a list of ideas. I shared them with the team, the PM decided the order, and I wrote a Jira ticket for each one with a description and the designs. The Figma file followed the same structure, one section per ticket. These ideas from that list shipped.",
           bullets: [
             "Product suggestions inside the cart, later reused in the popup cart",
@@ -1307,7 +1307,7 @@ const modernCart: CaseStudy = {
         },
         {
           label: "No wireframes",
-          title: "Why no wireframes, and why I built from ForceUI",
+          title: "Designing in high fidelity with ForceUI, no wireframes",
           body: "ForceUI already had the pieces I needed, so I worked in high fidelity from the start. Sketching boxes would have meant redrawing components that already existed. The trade-off was less room to explore wild ideas early, which is why the competitor review mattered so much.",
           media: mcRow(
             "A ForceUI component page, and a settings card built from those parts.",
@@ -1317,7 +1317,7 @@ const modernCart: CaseStudy = {
         },
         {
           label: "Assumptions",
-          title: "What I assumed, and would test next",
+          title: "What I assumed, and how I would test it next",
           body: "There were no interviews or usability tests, so a few choices rest on assumptions I'd want to test. Shoppers who open the cart are still in shopping mode, store owners want to change the cart's look and words without touching code, and defaults shown next to each setting make owners more willing to experiment.",
           media: mcRow(
             "The three choices those assumptions shaped.",
@@ -1663,7 +1663,7 @@ const superfansSocialFeed: CaseStudy = {
   headline: "A shoppable video feed for Superfans that brought in 15+ new brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
-    "Superfans, formerly Vajro, turns a Shopify store into its own native iOS and Android shopping app, built with drag and drop and no code. More than 5,000 brands have built their apps on it, and it is rated 4.9 on the Shopify App Store. Brands use it to send push notifications, run app only drops and host live sales. Its newer focus is giving shoppers a reason to open the app on the days they don't buy too, with streaks, games and a community. Social Feed is the heart of that community, a short video feed inside each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
+    "Superfans is a mobile app builder for Shopify brands. Social Feed adds a short video feed to each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
     "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. Superfans built a Social Feed demo in each prospect's own brand style, and more than 15 brands have signed up for a monthly plan after seeing it.",
     "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
@@ -1741,7 +1741,7 @@ const superfansSocialFeed: CaseStudy = {
       items: [
         {
           area: "App",
-          title: "Watch, shop and answer in one feed",
+          title: "A vertical feed where shoppers watch, buy and answer",
           noticed: "Shoppers already know how to scroll a vertical video feed. What they couldn't do was buy the thing in the video without leaving the app they were watching in.",
           did: "Added a Feed tab to the bottom bar that opens a full screen vertical feed. Each post carries a product tag that opens the product page in one tap, plus likes, comments and an expandable caption. Polls and this or that questions fill a slot like a video, so brands collect first hand answers inside the scroll.",
           why: "Shoppers already know this pattern, and buying and answering are built into it.",
@@ -1752,7 +1752,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           area: "App",
-          title: "Comments that feel complete",
+          title: "Comments with replies, reporting and every state",
           noticed: "Comments are where a community forms, so half a system wouldn't do.",
           did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. The person who posted a video can report a comment on it, with a reason. Vulgar or clearly offensive comments are hidden from the thread straight away. Milder reports stay visible and go to the brand's dashboard, where the brand decides whether to keep the comment up or hide it. Anything opened from a notification is highlighted, with a back button.",
           why: "Covering every state makes the conversation feel trustworthy. The worst comments disappear before they can do harm, and a simple disagreement isn't silenced on one report.",
@@ -1762,7 +1762,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           area: "Posting",
-          title: "Posting, from the feed or a product page",
+          title: "Shoppers post from the feed or a product page",
           noticed: "Shoppers needed a simple way to share, and the best moment to post about a product is while looking at it.",
           did: "A shopper picks a photo or video, writes a caption, tags the products in it and shares. The post then goes under review, and the flow covers every state after that, from rejected to published or failed to upload. A feed icon on the product page starts a post with that item already tagged.",
           why: "A shopper always knows what happened to their post, and posting about a product takes one step less.",
@@ -1772,7 +1772,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           area: "Dashboard",
-          title: "Merchant posts, new or from Instagram",
+          title: "Merchant posts with a live preview, or from Instagram",
           noticed: "Merchants needed one place to set up a post, and shouldn't have to create content twice.",
           did: "Designed a New Post panel that starts empty, with a drag and drop area for photos and videos and a phone preview beside it. As the merchant adds media, a description, redirection, like and comment toggles and visibility, the preview fills in. Merchants can also link Instagram and import several posts at once from their own or tagged posts.",
           why: "Seeing the result while editing removes guesswork, and what brands already have fills the feed in a few clicks.",
@@ -1782,7 +1782,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           area: "Moderation",
-          title: "Feed moderation",
+          title: "One list to review everything shoppers report",
           noticed: "Once shoppers could post and comment, brands needed to deal with what got reported without watching the feed all day.",
           did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Vulgar or clearly offensive items are hidden automatically, and everything else stays visible until the brand decides. A status dropdown on each row lets the brand keep an item visible or hide it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
           why: "The worst content is gone at once, and for everything else the brand makes the call.",
@@ -1792,7 +1792,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           area: "Access",
-          title: "Who can see the feed",
+          title: "Access controls for who can view, post and comment",
           noticed: "Some brands want the feed open to everyone, others only to certain customers.",
           did: "Designed Feed Access Controls with Everyone, Everyone except specific customers, or Only specific customers, using segments. Restricted shoppers see clear app states for posting, commenting or both.",
           why: "When access is limited, shoppers should know why instead of hitting a wall.",
@@ -1838,49 +1838,49 @@ const superfansSocialFeed: CaseStudy = {
       steps: [
         {
           label: "The spec",
-          title: "Starting from the PM's spec",
+          title: "Starting from the PM's spec and its two releases",
           body: "The idea came from Instagram Reels and TikTok, where brands show products inside a stream of videos. The PM's spec split the work into two releases. The first was a feed run by the brand, with Instagram imports, likes, comments and reporting. The second let shoppers post, with the moderation that needs.",
           details: ["It also fixed rules like vertical 9:16 media, 3 to 60 second videos and a 500 character comment limit, which shaped every screen that followed."],
           media: { ...sfRow("Release one, the brand's feed, and release two, shoppers posting.", sf("p-feed", "Release 1, brand feed"), sf("u-picker", "Release 2, shoppers post")), caption: "" },
         },
         {
           label: "Competitors",
-          title: "What competitors offered",
+          title: "What competitors offered, and the gap they left",
           body: "Shoppable video was everywhere, but always run by the brand. Tapcart, the closest app platform, adds a “For You” video feed through Tolstoy as an integration block. Videowise and Firework put shoppable videos on the web store and the Shop app, and import Instagram and TikTok clips. Yotpo shows a gallery of customer photos that the brand picks, mostly sent in with reviews.",
           details: ["None of them let shoppers post or comment inside the brand's own app. Instagram and TikTok do, but there the platform runs the community, not the brand. That gap set the direction: a native feed where shoppers take part, with the brand in control of moderation."],
           media: { ...sfShot("What each competitor offered, next to what we set out to build.", "competitors"), caption: "" },
         },
         {
           label: "Shopper feed",
-          title: "The shopper feed first",
+          title: "Designing the shopper feed first, then comments",
           body: "The app came first, because it is what shoppers see and what brands sell to. I started from the full screen vertical feed, then worked out everything that sits on top of a video, the product tag, likes, comments, the caption and the Feed tab in the bottom bar.",
           details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development. Between the first version and the one that shipped, the comments sheet moved to bigger like buttons, the shopper's own avatar next to the input and an (Edited) label, and lost the separate send button."],
           media: { ...sfRow("The feed, and the first comments sheet next to the shipped one.", sf("p-feed", "Feed"), sf("c-v1", "Comments, first version"), sf("p-comments", "Comments, shipped")), caption: "" },
         },
         {
           label: "Dashboard",
-          title: "The dashboard, built alongside",
+          title: "The dashboard, designed while the app was being built",
           body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one we kept.",
           details: ["From there it grew to comments, the grid view, Instagram import with multi-select, post properties, and loading and error states for uploads."],
           media: { ...sfRow("The single post view, and importing posts from Instagram.", sf("d-header", "Post view"), sf("d-import", "Instagram import")), caption: "" },
         },
         {
           label: "Shoppers posting",
-          title: "Shoppers posting",
+          title: "Letting shoppers post, from picker to review",
           body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview. The first version had separate video and photo pickers, a crop preview for 1:1, 9:16 and 16:9, and one tagged product. It became one picker for both, vertical media only, and up to five tagged products.",
           details: ["I also covered what can go wrong, like unsupported or too large files, and every state after sharing, from under review to rejected, published or failed to upload."],
           media: { ...sfRow("The first picker next to the final one, and the post under review.", sf("u-v1", "First version"), sf("u-picker", "Final picker"), sf("u-review", "Under review")), caption: "" },
         },
         {
           label: "Moderation",
-          title: "Moderation and access",
+          title: "Moderation and access, as shoppers began to post",
           body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed so that only vulgar or clearly offensive content is hidden automatically, and the rest waits for the brand, it became two tabs with a status dropdown on each row.",
           details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer tags. Access controls went through four versions, covered in the decisions above."],
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
         {
           label: "Reviews and QA",
-          title: "Reviews, then design QA on the built app",
+          title: "Reviews with the team, then QA on the built app",
           body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Access controls took the most rounds, four versions in three weeks. Once each area was built, I checked it against the designs and logged every issue with a screenshot and the matching design for developers to fix. Most were visual, like spacing, alignment and states that didn't match.",
           media: { ...sfShot("The design QA sheet, each issue next to its design.", "qa"), caption: "", browser: false },
         },
@@ -2229,7 +2229,7 @@ const expenzo: CaseStudy = {
       title: "From a pile of receipts to records an accountant can file",
       items: [
         {
-          title: "A home that answers “how's this month going?”",
+          title: "A home that shows how this month is going at a glance",
           noticed: "Owners wanted to see money in and out at a glance, and most finance apps open on a summary card.",
           did: "Put total balance, this month's income and expense, and the latest transactions on home, with scanning in the middle of the bottom bar and a plus button to add income or an expense by hand.",
           why: "The most frequent job sits under the thumb, and the numbers that matter are the first thing on screen.",
@@ -2238,7 +2238,7 @@ const expenzo: CaseStudy = {
           media: exShot("Home, with this month's numbers and scanning in the middle of the bottom bar.", "home"),
         },
         {
-          title: "Categories that fit the business",
+          title: "Categories each business can create and colour",
           noticed: "Interviewees track costs like rent, materials and fuel their own way, and a fixed list never quite fits.",
           did: "Offered common categories in a sheet, plus a “+” to create one, with its own icon colour and a choice of expense or income.",
           why: "Reports only help when the buckets match how the owner thinks.",
@@ -2247,7 +2247,7 @@ const expenzo: CaseStudy = {
           media: exRow("Choosing a category, creating one, and the expense saved with it.", ex("record-category-sheet", "Select category"), ex("add-category", "Add category"), ex("record-category", "Saved")),
         },
         {
-          title: "Bills that repeat themselves",
+          title: "Repeating bills, added once by week, month or year",
           noticed: "Utilities, wages, rent and internet come every month, and owners enter them again each time. Kumar asked for this directly.",
           did: "Added a repeat option to any transaction, by week, month or year, borrowing the idea from Zenmoney.",
           why: "Anything predictable shouldn't need typing twice.",
@@ -2256,7 +2256,7 @@ const expenzo: CaseStudy = {
           media: exRow("Picking a repeat interval for the internet bill.", ex("repeat-edit", "Edit expense"), ex("repeat-edit-sheet", "Repeat by week, month or year")),
         },
         {
-          title: "Analytics with real filters",
+          title: "Analytics with a weekly chart and real filters",
           noticed: "Testers wanted specific dates and categories, not just week, month or year.",
           did: "Gave the Analytic Report a weekly income and expense chart, a summary, month navigation on the right for the thumb, and a Filter page.",
           why: "Owners check by month for GST and by category to see where money goes.",
@@ -2265,7 +2265,7 @@ const expenzo: CaseStudy = {
           media: exRow("The Analytic Report and its Filter page.", ex("analytics", "Analytic Report"), ex("filter", "Filter")),
         },
         {
-          title: "A way forward when scanning fails",
+          title: "A way forward when a receipt won't scan",
           noticed: "OCR struggles with poor photos and handwriting, and Kalim had already given up on one inaccurate scanner.",
           did: "Designed a failure notification and pop-up with Add Manually or Retake Receipt, which opens the form with the receipt photo already attached.",
           why: "Trust comes from handling the misses well, not from promising there won't be any.",
@@ -2324,7 +2324,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Ambiguities",
-          title: "Turning questions into research",
+          title: "Turning unknowns about GST into research questions",
           body: "Before designing further, I wrote down everything I didn't know about how small businesses keep their books and file GST, then answered each question through reading, the five apps and the interviews. Each answer ended up on screen.",
           bullets: [
             "**Should an expense tracker track income too?** Yes. Owners wanted money in and out in one place, so the app records both.",
@@ -2337,7 +2337,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Competitors",
-          title: "Studying five apps",
+          title: "Studying five expense apps for ideas and gaps",
           body: "I used [Bookipi](https://play.google.com/store/apps/details?id=expense.tracker.income.receipt.budget), [FinArt](https://play.google.com/store/apps/details?id=com.finart), [Zoho Expense](https://play.google.com/store/apps/details?id=com.zoho.expense), [Zenmoney](https://play.google.com/store/apps/details?id=ru.zenmoney.androidsub) and [Axio](https://play.google.com/store/apps/details?id=com.daamitt.walnut.app) as a business owner would, noting what each did well and what was missing.",
           details: [
             "Zoho Expense showed background scanning, Zenmoney repeat transactions, Bookipi tutorial videos after sign-up, and FinArt and Axio reading bank SMS. Only Zoho could scan receipts, and none of them exported a GST-ready file.",
@@ -2347,7 +2347,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Interviews",
-          title: "Talking to five business owners",
+          title: "Interviewing five business owners about their books",
           body: "I started with a printing-company owner and then interviewed four more, an IT services owner, a valve manufacturer that exports 99% of its output, a 40-room hostel owner and a car travel operator.",
           details: [
             "Everyone mixed paper and Excel, and the bigger businesses added Tally. Manual entry, lost receipts and the monthly GST rush came up again and again.",
@@ -2362,7 +2362,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "First cut",
-          title: "The first full version",
+          title: "The first full version, built around filing day",
           body: "I designed the first high-fidelity screens around Ravi's filing-day journey, with research notes pinned next to each decision.",
           details: [
             "Home borrowed the balance card that Axio and Zoho Expense open with. Scanning moved from a floating button into the middle of the bottom bar, so it was always one tap away. The expense form copied the fields of the owners' ledgers, and the Analytic Report charted income against expense week by week.",
@@ -2371,7 +2371,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Testing",
-          title: "Self-review and three usability tests",
+          title: "A self-review and three usability tests",
           body: "I reviewed the first cut against consistency, clarity and affordance, had teammates critique it, and gave three people a 14-step task to complete.",
           details: [
             "Abrar, with no finance background, didn't know where to start after logging in, which led to onboarding with tutorial videos. Ajay liked the B2B and B2C export and recurring transactions, and asked for bulk import from Excel. Kalim wanted Tally integration and automatic GST calculation.",
@@ -2386,7 +2386,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Final",
-          title: "Covering the edges",
+          title: "Covering the moments around the main journey",
           body: "Beyond the main journey, the final prototype covers the moments around it.",
           details: [
             "A failed scan sends a notification and a pop-up to add the expense by hand or retake the photo, with the receipt already attached to the form. Income or an expense can be added by hand from the plus button, with a receipt from the camera or the phone's files. New users sign in with Google or Apple, allow SMS and location, and get short tutorial videos on home.",
@@ -2395,7 +2395,7 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Next",
-          title: "A concept, and what I'd test next",
+          title: "A concept, and what I would test next",
           body: "Expenzo was never built or released, so there are no usage numbers. What it shows is the research behind each choice and how testing changed the design.",
           details: [
             "Next I'd test whether owners trust a scan enough to skip checking every field, and whether the B2B and B2C groupings match how different accountants want their files.",
