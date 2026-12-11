@@ -931,6 +931,61 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   );
 }
 
+// Social Feed prototype: an iPhone with the feed inside. Scroll between posts, tap the product tag
+// on the sweatshirt to open its product page, and close it to return to the feed.
+const SF_PROTO = "2026-12-11";
+const feedPosts = [
+  { src: `/assets/superfans/p-feed.webp?v=${SF_PROTO}`, alt: "A FIGS video post in the feed, with a Shop Valentine's Day tag, likes and comments." },
+  {
+    src: `/assets/superfans/u-posted.webp?v=${SF_PROTO}`,
+    alt: "A shopper's post of the Essential Black Crewneck Sweatshirt, with its product tag.",
+    tag: "Shop the Essential Black Crewneck Sweatshirt",
+  },
+];
+
+function FeedPrototype() {
+  const [isPdpOpen, setIsPdpOpen] = useState(false);
+  const [hasTapped, setHasTapped] = useState(false);
+  const pdpRef = useRef<HTMLDivElement | null>(null);
+
+  function openPdp() {
+    setHasTapped(true);
+    setIsPdpOpen(true);
+    pdpRef.current?.scrollTo({ top: 0 });
+  }
+
+  return (
+    <figure className="sf-proto">
+      <div className="sf-proto__device">
+      <div className="iphone">
+        <div className="iphone__screen">
+          <div aria-label="Social Feed prototype. Scroll for the next post." className="sf-proto__feed" role="region" tabIndex={0}>
+            {feedPosts.map((post) => (
+              <div className="sf-proto__post" key={post.src}>
+                <img alt={post.alt} decoding="async" draggable={false} loading="lazy" src={resolveSrc(post.src)} />
+                {post.tag ? (
+                  <button aria-label={post.tag} className={`sf-proto__tag${hasTapped ? "" : " is-hinting"}`} onClick={openPdp} type="button" />
+                ) : null}
+              </div>
+            ))}
+          </div>
+          <div aria-hidden={!isPdpOpen} className={`sf-proto__pdp${isPdpOpen ? " is-open" : ""}`} ref={pdpRef}>
+            <div className="sf-proto__pdp-page">
+              <img alt="The product page for the Essential Black Crewneck Sweatshirt." decoding="async" draggable={false} loading="lazy" src={resolveSrc(`/assets/superfans/pdp-full.webp?v=${SF_PROTO}`)} />
+              <button aria-label="Close the product page" className="sf-proto__close" onClick={() => setIsPdpOpen(false)} tabIndex={isPdpOpen ? 0 : -1} type="button" />
+            </div>
+          </div>
+        </div>
+        <span aria-hidden="true" className="iphone__island" />
+      </div>
+      </div>
+      <figcaption className="sf-proto__caption">
+        {isPdpOpen ? "The product page. Scroll it, or tap the cross to go back to the feed." : "Try it. Scroll the feed, then tap the product tag on the sweatshirt."}
+      </figcaption>
+    </figure>
+  );
+}
+
 const isShot = (item: MediaItem) => Boolean(item.row || (item.src && item.size));
 
 function MediaPlaceholder({ className = "", item }: { className?: string; item: MediaItem }) {
@@ -1186,7 +1241,7 @@ function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solu
         {section.items.map((item, index) => (
           <article className={`case-feature${index % 2 ? " case-feature--flip" : ""}`} key={item.title}>
             <div className="case-feature__media">
-              {item.media ? <MediaGroup items={[item.media]} /> : null}
+              {item.prototype === "sf-feed" ? <FeedPrototype /> : item.media ? <MediaGroup items={[item.media]} /> : null}
             </div>
 
             <div className={`case-feature__body${item.did ? " case-feature__body--story" : ""}`}>
@@ -2513,7 +2568,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
       <Header />
 
       <main
-        className={`case-study${project.brand ? " brand-scope" : ""}`}
+        className={`case-study${project.brand ? " brand-scope" : ""}${project.iphoneFrames ? " case-study--iphone" : ""}`}
         style={project.brand ? { ["--brand" as string]: project.brand } : undefined}
       >
         <nav
