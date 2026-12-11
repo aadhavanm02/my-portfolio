@@ -934,7 +934,7 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
 // Social Feed animation: two iPhones that play slowly on a loop. The first scrolls through posts in
 // the feed, from videos to polls. The second taps the product tag on the sweatshirt post and opens its
 // product page. The feed's status bar and bottom bar stay put while the posts move under them.
-const SF_PROTO = "2026-12-11b";
+const SF_PROTO = "2026-12-11c";
 const FEED_POSTS = 7;
 const protoSrc = (name: string) => resolveSrc(`/assets/superfans/${name}.webp?v=${SF_PROTO}`);
 
