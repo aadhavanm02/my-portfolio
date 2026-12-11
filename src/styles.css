@@ -11105,25 +11105,45 @@ canvas {
   transform: translateZ(0);
 }
 
-.sf-proto__feed,
+/* The feed: a column of posts that moves up one post at a time, slowly, under fixed bars. */
+.sf-proto__window,
 .sf-proto__pdp {
   position: absolute;
   inset: 0;
-  overflow-y: hidden;
-  pointer-events: none;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
+  overflow: hidden;
 }
 
-.sf-proto__feed::-webkit-scrollbar,
-.sf-proto__pdp::-webkit-scrollbar {
-  display: none;
+.sf-proto__strip {
+  height: 100%;
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.sf-proto__feed {
-  scroll-snap-type: y mandatory;
+.sf-proto__strip.is-snapping {
+  transition: none;
 }
 
+.sf-proto__slide {
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+}
+
+.sf-proto__top,
+.sf-proto__bar {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  width: 100%;
+}
+
+.sf-proto__top {
+  top: 0;
+  background: linear-gradient(rgb(0 0 0 / 28%), transparent);
+}
+
+.sf-proto__bar {
+  bottom: 0;
+}
 
 .sf-proto__post {
   position: relative;
@@ -11158,7 +11178,7 @@ canvas {
 
 /* The autoplay tap: a press and a ring, like a finger on the tag. */
 .sf-proto__tag.is-tapping {
-  animation: sf-tag-tap 0.6s ease-out;
+  animation: sf-tag-tap 0.8s ease-out;
   background: rgb(255 255 255 / 22%);
 }
 
@@ -11174,13 +11194,20 @@ canvas {
   z-index: 2;
   background: #fff;
   transform: translateX(100%);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  visibility: hidden;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .sf-proto__pdp.is-open {
   transform: none;
-  visibility: visible;
+}
+
+/* A slow, gentle scroll down the product page. */
+.sf-proto__pdp img {
+  transition: transform 4.2s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.sf-proto__pdp img.is-scrolled {
+  transform: translateY(-34%);
 }
 
 
@@ -11188,7 +11215,9 @@ canvas {
 
 
 @media (prefers-reduced-motion: reduce) {
-  .sf-proto__pdp {
+  .sf-proto__pdp,
+  .sf-proto__pdp img,
+  .sf-proto__strip {
     transition: none;
   }
 }
