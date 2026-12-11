@@ -1669,10 +1669,10 @@ const superfansSocialFeed: CaseStudy = {
     "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
   ],
   stats: [
-    { value: "2 to 3 months", label: "Core design, then ongoing" },
-    { value: "5,000+", label: "Brands build on Superfans" },
-    { value: "4.9", label: "From 898 App Store reviews" },
-    { value: "Only designer", label: "From spec to design QA" },
+    { value: "2 to 3 months", label: "Core design" },
+    { value: "15+", label: "New brands after launch" },
+    { value: "4.9", label: "898 reviews" },
+    { value: "Only designer", label: "Spec to QA" },
   ],
   meta: [],
   hero: {
@@ -1940,7 +1940,7 @@ const superfansSocialFeed: CaseStudy = {
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
       after: "Videos to shop, comments, shopper posts and tools to keep it safe, and a demo that wins new brands",
-      stat: { value: "15+", label: "Brands signed up after a Social Feed demo" },
+      stat: { value: "15+", label: "New brands after launch" },
     },
   ],
 };
