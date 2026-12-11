@@ -1563,7 +1563,7 @@ const superfansDecisions: DecisionItem[] = [
     title: "Why moderation uses a dropdown, not tick and cross buttons",
     hook: "I argued for the faster design. After several rounds of debate, the team chose a different one, and I designed that one.",
     before: [
-      "The spec first said reported content should stay visible while it waited for review, like on Instagram and TikTok. Then the flow changed. Reported content is now hidden automatically, and the brand reviews it afterwards. So merchants needed a quick way to decide, item by item, whether something goes back to visible or stays hidden.",
+      "The spec first said reported content should stay visible while it waited for review, like on Instagram and TikTok. Then the flow changed. Vulgar or clearly offensive content is now hidden automatically, and milder reports stay visible until the brand reviews them. So merchants needed a quick way to decide, item by item, whether something stays visible or gets hidden.",
     ],
     turningIntro: "There were two options.",
     options: [
@@ -1655,7 +1655,7 @@ const superfansSocialFeed: CaseStudy = {
   cardTitle: "Social Feed for Superfans",
   cardSummary:
     "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
-  proof: "Both sides shipped, app and dashboard, in 10 months",
+  proof: "15+ brands signed up after a Social Feed demo",
   tone: "violet",
   image: "/assets/superfans/overview.webp?v=2026-11-26",
   imageClass: "project-image--superfans",
@@ -1663,15 +1663,16 @@ const superfansSocialFeed: CaseStudy = {
   headline: "Bringing shoppable short video to Superfans, the app builder behind 5,000+ Shopify brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
-    "Superfans, formerly Vajro, turns a Shopify store into its own native iOS and Android shopping app, built with drag and drop and no code. More than 5,000 brands have built their apps on it, and it is rated 4.9 on the Shopify App Store. Brands use it to send push notifications, run app only drops and host live sales. Its newer focus is giving shoppers a reason to open the app on the days they don't buy too, with streaks, games and a community. Social Feed is the heart of that community, a short video feed inside each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I designed both sides of the feature, from the first wireframes to design QA on the built product.",
+    "Superfans, formerly Vajro, turns a Shopify store into its own native iOS and Android shopping app, built with drag and drop and no code. More than 5,000 brands have built their apps on it, and it is rated 4.9 on the Shopify App Store. Brands use it to send push notifications, run app only drops and host live sales. Its newer focus is giving shoppers a reason to open the app on the days they don't buy too, with streaks, games and a community. Social Feed is the heart of that community, a short video feed inside each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
+    "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. Superfans built a Social Feed demo in each prospect's own brand style, and more than 15 brands have signed up for a monthly plan after seeing it.",
     "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
   ],
   stats: [
-    { value: "10 months", label: "January to October 2026" },
-    { value: "2 sides", label: "Shopper app and dashboard" },
-    { value: "iOS, Android", label: "Plus the merchant dashboard" },
-    { value: "Designer", label: "From the start, with a PM" },
+    { value: "2 to 3 months", label: "Core design, then ongoing" },
+    { value: "5,000+", label: "Brands build on Superfans" },
+    { value: "4.9", label: "From 898 App Store reviews" },
+    { value: "Only designer", label: "From spec to design QA" },
   ],
   meta: [],
   hero: {
@@ -1717,7 +1718,7 @@ const superfansSocialFeed: CaseStudy = {
         {
           text: [
             "**Riya** manages the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops with them. The video follows both of them.",
-            "Riya links the brand's Instagram and brings in two recent videos, then publishes one of her own with a sweatshirt tagged. The grid shows every post at a glance, and when a comment is reported it stays hidden until she reviews it.",
+            "Riya links the brand's Instagram and brings in two recent videos, then publishes one of her own with a sweatshirt tagged. The grid shows every post at a glance, and when a comment is reported, anything vulgar or clearly offensive disappears straight away, while milder reports stay up until she decides.",
             "Karan finds a new Feed tab in the app. A video shows the sweatshirt he's been eyeing with the product tagged right on it, so he adds it to his cart in one tap. He asks about sizing in the comments, and a week later posts a video of his own from the product page, already tagged.",
           ],
         },
@@ -1753,10 +1754,10 @@ const superfansSocialFeed: CaseStudy = {
           area: "App",
           title: "Comments that feel complete",
           noticed: "Comments are where a community forms, so half a system wouldn't do.",
-          did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. The person who posted a video can report a comment on it, with a reason. The comment is hidden from the thread straight away and sent to the brand's dashboard, where the brand reviews it and either makes it visible again or keeps it hidden. Anything opened from a notification is highlighted, with a back button.",
-          why: "Covering every state makes the conversation feel trustworthy, and a reported comment disappears before it can do more harm.",
+          did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. The person who posted a video can report a comment on it, with a reason. Vulgar or clearly offensive comments are hidden from the thread straight away. Milder reports stay visible and go to the brand's dashboard, where the brand decides whether to keep the comment up or hide it. Anything opened from a notification is highlighted, with a back button.",
+          why: "Covering every state makes the conversation feel trustworthy. The worst comments disappear before they can do harm, and a simple disagreement isn't silenced on one report.",
           after: "A complete comments system, down to notifications.",
-          highlights: ["Replies", "Edit and delete", "Report with reason", "Hidden until reviewed"],
+          highlights: ["Replies", "Edit and delete", "Report with reason", "Brand decides"],
           media: sfRow("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
         },
         {
@@ -1783,10 +1784,10 @@ const superfansSocialFeed: CaseStudy = {
           area: "Moderation",
           title: "Feed moderation",
           noticed: "Once shoppers could post and comment, brands needed to deal with what got reported without watching the feed all day.",
-          did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Reported items are hidden automatically. A status dropdown on each row lets the brand make an item visible again or keep it hidden, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
-          why: "Hiding first keeps the community safe, and the brand still makes the final call.",
+          did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Vulgar or clearly offensive items are hidden automatically, and everything else stays visible until the brand decides. A status dropdown on each row lets the brand keep an item visible or hide it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
+          why: "The worst content is gone at once, and for everything else the brand makes the call.",
           after: "One place to review everything reported, with a clear decision for each item.",
-          highlights: ["Auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
+          highlights: ["Offensive content auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
           media: sfRow("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
         },
         {
@@ -1833,9 +1834,9 @@ const superfansSocialFeed: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "How it came together over ten months",
+      title: "Two releases in under three months, then steady improvements",
       intro:
-        "Social Feed didn't arrive in one release. It grew in stages, each building on the last, while earlier parts were already being built.",
+        "Social Feed didn't arrive in one release. The designs for release one and release two were ready within two to three months of starting in January. After a short gap before development began, the feature kept improving in phases, and it still does.",
       steps: [
         {
           label: "The spec",
@@ -1855,8 +1856,8 @@ const superfansSocialFeed: CaseStudy = {
           label: "Shopper feed",
           title: "The shopper feed first",
           body: "The app came first, because it is what shoppers see and what brands sell to. I started from the full screen vertical feed, then worked out everything that sits on top of a video, the product tag, likes, comments, the caption and the Feed tab in the bottom bar.",
-          details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development. Between January and June the comments sheet moved to bigger like buttons, the shopper's own avatar next to the input and an (Edited) label, and lost the separate send button."],
-          media: { ...sfRow("The feed, and the comments sheet in January next to the June version.", sf("p-feed", "Feed"), sf("c-v1", "Comments, January"), sf("p-comments", "Comments, June")), caption: "" },
+          details: ["Then came the comments, with replies, editing, deleting, reporting and empty states. The feed went through three versions before it was marked ready for development. Between the first version and the one that shipped, the comments sheet moved to bigger like buttons, the shopper's own avatar next to the input and an (Edited) label, and lost the separate send button."],
+          media: { ...sfRow("The feed, and the first comments sheet next to the shipped one.", sf("p-feed", "Feed"), sf("c-v1", "Comments, first version"), sf("p-comments", "Comments, shipped")), caption: "" },
         },
         {
           label: "Dashboard",
@@ -1868,14 +1869,14 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "Shoppers posting",
           title: "Shoppers posting",
-          body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview. The first version on 22 June had separate video and photo pickers, a crop preview for 1:1, 9:16 and 16:9, and one tagged product. It became one picker for both, vertical media only, and up to five tagged products.",
+          body: "The second release let shoppers post, from the feed or from a product page. The flow starts with storage access and a file picker, then a caption, product tagging and a preview. The first version had separate video and photo pickers, a crop preview for 1:1, 9:16 and 16:9, and one tagged product. It became one picker for both, vertical media only, and up to five tagged products.",
           details: ["I also covered what can go wrong, like unsupported or too large files, and every state after sharing, from under review to rejected, published or failed to upload."],
-          media: { ...sfRow("The first picker next to the final one, and the post under review.", sf("u-v1", "First version, 22 June"), sf("u-picker", "Final picker"), sf("u-review", "Under review")), caption: "" },
+          media: { ...sfRow("The first picker next to the final one, and the post under review.", sf("u-v1", "First version"), sf("u-picker", "Final picker"), sf("u-review", "Under review")), caption: "" },
         },
         {
           label: "Moderation",
           title: "Moderation and access",
-          body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed to hide reported content automatically, it became two tabs with a status dropdown on each row.",
+          body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed so that only vulgar or clearly offensive content is hidden automatically, and the rest waits for the brand, it became two tabs with a status dropdown on each row.",
           details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer tags. Access controls went through four versions, covered in the decisions above."],
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
@@ -1921,7 +1922,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "learnings",
       nav: "Learnings",
       eyebrow: "Learnings",
-      title: "What ten months on a social feature taught me",
+      title: "What a social feature taught me",
       items: [
         { title: "Let the content decide the layout.", body: "Short videos needed a visual grid, not the builder layout or a table." },
         { title: "Shipping on time is part of the design.", body: "We improved the post view and saved the better idea for later." },
@@ -1938,8 +1939,8 @@ const superfansSocialFeed: CaseStudy = {
       title: "From a shopping app to a place to hang out",
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
-      after: "Videos to shop, comments, shopper posts and tools to keep it safe",
-      stat: { value: "Shipped", label: "Across the app and the dashboard, in ten months" },
+      after: "Videos to shop, comments, shopper posts and tools to keep it safe, and a demo that wins new brands",
+      stat: { value: "15+", label: "Brands signed up after a Social Feed demo" },
     },
   ],
 };
