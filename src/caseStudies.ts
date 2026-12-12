@@ -644,6 +644,43 @@ const modernCartDecisions: DecisionItem[] = [
       ),
     ],
   },
+  {
+    title: "Why every style setting got a way back to its default",
+    hook: "Styling is where store owners make the cart match their store. If they pick a color and don't like it, how do they get back?",
+    before: [
+      "Owners hesitate to restyle the cart when they're unsure they can undo it. A color picked by mistake, or a width typed without knowing whether it meant pixels or percent, could leave the cart looking wrong.",
+    ],
+    turningIntro: "It came down to two approaches.",
+    options: [
+      {
+        title: "Plain fields, like most settings pages",
+        body: "Fewer things on screen. But once a value changes, the original is gone, and a bare number doesn't say what it measures.",
+        dropped: "Owners would be left guessing, and many would leave Styling alone.",
+      },
+      {
+        title: "A way back on every setting",
+        body: "A reset beside each color, the default written under each number and the unit inside the field. A little more on screen, but every change can be undone.",
+        chosen: true,
+      },
+    ],
+    reasoning: [
+      "It's a basic detail, but an easy way back makes bold changes feel safe. An owner who knows one click restores the default is more likely to try a new color at all.",
+      "I also grouped the tab into four areas, Colors, Icon Style, Width and Miscellaneous, so owners find a setting by what it changes.",
+    ],
+    next: [
+      "Every color got a reset icon. Every number field shows its default below it, like “Default width: 450px”, with its unit (px, % or ms) inside the field. Fitting the unit in took a small change to ForceUI's input, explained in the Design System section.",
+    ],
+    result: [
+      "It shipped with the Styling tab. Owners can try any color or width knowing the default is one click away.",
+    ],
+    media: [
+      mcRow(
+        "Reset buttons on colors, and defaults and units on number fields.",
+        mc("styling-colors", "Reset on every color"),
+        mc("styling-width", "Defaults and units"),
+      ),
+    ],
+  },
 ];
 
 const cartAbandonment: CaseStudy = {
@@ -1134,19 +1171,6 @@ const modernCart: CaseStudy = {
           media: mcShot("Position, hide when empty, and preset icons in their own tab.", "floating-icon-card"),
         },
         {
-          title: "Styling with resets and defaults, so changes are safe",
-          noticed: "Owners hesitate to restyle the cart when they're unsure they can undo it.",
-          did: "Grouped Styling into four areas, added a reset to every swatch, showed defaults under number fields and put units inside inputs.",
-          why: "An easy way back makes bold changes feel safe.",
-          before: "Owners hesitated to change what they couldn't undo.",
-          after: "Grouped, resettable, defaults in view.",
-          media: mcRow(
-            "Reset buttons on colors, and defaults and units on number fields.",
-            mc("styling-colors", "Reset on every color"),
-            mc("styling-width", "Defaults and units"),
-          ),
-        },
-        {
           title: "A tidier coupon field and an order summary with savings",
           noticed: "My first collapsible “Got a Discount Code?” row didn't feel like applying anything, as the CEO pointed out in a review. Shoppers also couldn't see what made up their total.",
           did: "Turned the coupon into a link that opens into a field with a button and shows the active code as a removable tag. The summary now lists shipping, tax, subtotal and savings.",
@@ -1203,7 +1227,7 @@ const modernCart: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Locked or hidden, plain or suggestive, side or center",
+      title: "Locked or hidden, plain or suggestive, side or center, bare or resettable",
       items: modernCartDecisions,
     },
     {
