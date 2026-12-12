@@ -11221,3 +11221,39 @@ canvas {
     transition: none;
   }
 }
+
+/* ---------- Overview metrics: every value and every label styled alike; the live link reads as a link ---------- */
+.case-stats strong,
+.case-stats div:first-child strong,
+.case-facts .case-stats strong,
+.case-facts .case-stats div:first-child strong {
+  color: var(--color-ink, inherit);
+  font-weight: var(--font-weight-semibold);
+}
+
+.case-stats span {
+  color: var(--color-muted);
+  font-weight: var(--font-weight-regular, 400);
+}
+
+.case-stats span * {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.case-stats span a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-peach-500);
+  text-underline-offset: 3px;
+}
+
+.case-stats span a::after {
+  content: " ↗";
+}
+
+.case-stats span a:hover,
+.case-stats span a:focus-visible {
+  color: var(--color-peach-700);
+}
