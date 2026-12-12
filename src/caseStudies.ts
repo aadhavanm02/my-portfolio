@@ -1538,7 +1538,7 @@ const superfansDecisions: DecisionItem[] = [
       "The single post view and the grid became the base for everything that followed in the dashboard, from comments to Instagram import.",
     ],
     media: [
-      sfRow("The builder layout and the table of posts were dropped. The visual layout shipped, one post in the preview with its details beside it.", sf("d-builder", "Builder layout", "dropped"), sf("d-table", "Table of posts", "dropped"), sf("d-newpost", "Visual layout", "shipped")),
+      sfRowBare("The builder layout and the table of posts were dropped. The visual layout shipped, one post in the preview with its details beside it.", sf("d-builder", "Builder layout", "dropped"), sf("d-table", "Table of posts", "dropped"), sf("d-newpost", "Visual layout", "shipped")),
     ],
   },
   {
@@ -1559,6 +1559,7 @@ const superfansDecisions: DecisionItem[] = [
         title: "A YouTube Shorts style view",
         body: "Just the video, with a menu beside it to edit the post and a comment icon to open comments. Clean, and the team liked it.",
         dropped: "It meant redoing a view that was finished and about to go live.",
+        badge: "My proposal",
       },
       {
         title: "Improve the existing view",
@@ -1574,16 +1575,12 @@ const superfansDecisions: DecisionItem[] = [
     ],
     result: ["The header shipped, and editing now reads as part of the post. The metrics version is a next step the team may add later."],
     media: [
-      {
-        ...sfRow(
-          "Top left, the post view before, with Edit Post hidden in the three dot menu above the comments. Top right, tabs for Edit Post and Comments. Bottom left, the YouTube Shorts style view with the video alone and a menu beside it. Bottom right, the post header that shipped, with the post's own menu for Edit, Copy Post ID, Hide and Delete.",
-          sf("d-single", "Before"),
-          sf("d-tab", "Tabs", "dropped"),
-          sf("d-shorts", "YouTube Shorts style", "dropped"),
-          sf("d-header", "Post header", "shipped"),
-        ),
-        grid: true,
-      },
+      sfRowBare(
+        "Tabs for Edit Post and Comments, the YouTube Shorts style view with the video alone and a menu beside it, and the post header that shipped, with the post's own menu for Edit, Copy Post ID, Hide and Delete.",
+        sf("d-tab", "Tabs", "dropped"),
+        sf("d-shorts", "YouTube Shorts style", "dropped"),
+        sf("d-header", "Post header", "shipped"),
+      ),
     ],
   },
   {
@@ -1622,7 +1619,7 @@ const superfansDecisions: DecisionItem[] = [
       "A tick could mean “reviewed” or “visible”, and a written label removes that guess, even if it costs one more click.",
     ],
     media: [
-      sfRow("The first version with three tabs and colored tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
+      sfRowBare("The first version with three tabs and colored tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
     ],
   },
   {
@@ -1648,9 +1645,10 @@ const superfansDecisions: DecisionItem[] = [
         title: "Inline radio buttons, 24 September",
         body: "The three answers in one line, with the login note moved into a tooltip and the warning turned into plain helper text.",
         dropped: "Nine radio buttons were back on the page. The next round returned to a dropdown and kept the tooltip and helper text.",
+        badge: "My proposal",
       },
       {
-        title: "A dropdown with a tag button, 25 September",
+        title: "A dropdown with a tag button, the final round",
         body: "One dropdown per question, an Add Customer Tag button under it, plain helper text, and the login note in a tooltip.",
         chosen: true,
       },
@@ -1659,11 +1657,11 @@ const superfansDecisions: DecisionItem[] = [
       "The last version kept what worked from each round, the short page from the dropdown and the quiet notes from the inline version. Each question now takes three lines instead of a block of cards and banners.",
     ],
     next: ["I then designed what shoppers see in the app for each setting, full access, posting restricted, two options for when commenting is restricted, both restricted, no access and a prompt to log in."],
-    result: ["The 25 September version shipped as Feed Access Controls in the dashboard."],
+    result: ["The final version shipped as Feed Access Controls in the dashboard."],
     media: [
       {
-        ...sfRow(
-          "Top left, radio cards on 8 September. Top right, a dropdown with notes under every question on 9 September. Bottom left, inline radio buttons with the note in a tooltip on 24 September. Bottom right, the dropdown with an Add Customer Tag button that shipped on 25 September.",
+        ...sfRowBare(
+          "Top left, radio cards on 8 September. Top right, a dropdown with notes under every question on 9 September. Bottom left, inline radio buttons with the note in a tooltip on 24 September. Bottom right, the dropdown with an Add Customer Tag button that shipped.",
           sf("ac-v1", "Radio cards", "dropped"),
           sf("ac-v11", "Dropdown with notes", "dropped"),
           sf("ac-v20", "Inline radio buttons", "dropped"),

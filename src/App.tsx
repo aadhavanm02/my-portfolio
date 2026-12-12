@@ -1554,7 +1554,6 @@ function DecisionCard({ decision, index }: { decision: DecisionItem; index: numb
 
       {decision.media ? (
         <div className="case-decision__media">
-          <span className="case-decision__media-label">The designs</span>
           <MediaGroup items={decision.media} />
         </div>
       ) : null}
