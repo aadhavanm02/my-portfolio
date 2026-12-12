@@ -1500,6 +1500,8 @@ const sfIsPhone = (size: readonly [number, number]) => size[1] > size[0] * 1.6;
 const sf = (name: SfShot, label?: string, status?: MediaFrame["status"]): MediaFrame => ({ src: `/assets/superfans/${name}.webp?v=${SF_VERSION}`, size: [...sfSizes[name]] as [number, number], label, status });
 const sfShot = (caption: string, name: SfShot): MediaItem => ({ caption, alt: caption, src: sf(name).src, size: sf(name).size, phone: sfIsPhone(sfSizes[name]) });
 const sfRow = (caption: string, ...row: MediaFrame[]): MediaItem => ({ caption, alt: caption, row, phone: row.every((f) => sfIsPhone(f.size)) });
+// Same row, with the description kept only as alt text and no caption under the images.
+const sfRowBare = (alt: string, ...row: MediaFrame[]): MediaItem => ({ ...sfRow(alt, ...row), caption: "" });
 
 const superfansDecisions: DecisionItem[] = [
   {
@@ -1782,7 +1784,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "Covering every state makes the conversation feel trustworthy. The worst comments disappear before they can do harm, and a simple disagreement isn't silenced on one report.",
           after: "A complete comments system, down to notifications.",
           highlights: ["Replies", "Edit and delete", "Report with reason", "Brand decides"],
-          media: sfRow("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
+          media: sfRowBare("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
         },
         {
           area: "Posting",
@@ -1792,7 +1794,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "A shopper always knows what happened to their post, and posting about a product takes one step less.",
           after: "A full posting flow, also one tap away on the product page.",
           highlights: ["Pick media", "Caption", "Tag products", "Under review"],
-          media: sfRow("Picking media, writing a caption, tagging products, and the post under review.", sf("u-picker", "1. Pick media"), sf("u-caption", "2. Caption"), sf("u-multi", "3. Tag products"), sf("u-review", "4. Under review")),
+          media: sfRowBare("Picking media, writing a caption, tagging products, and the post under review.", sf("u-picker"), sf("u-caption"), sf("u-multi"), sf("u-review")),
         },
         {
           area: "Dashboard",
@@ -1802,7 +1804,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "Seeing the result while editing removes guesswork, and what brands already have fills the feed in a few clicks.",
           after: "New posts with a live preview, or existing Instagram videos in a few clicks.",
           highlights: ["Live preview", "Redirection", "Instagram import", "Multi-select"],
-          media: sfRow("The empty New Post panel before anything is uploaded, and the Instagram import modal.", sf("d-empty"), sf("d-import")),
+          media: sfRowBare("The empty New Post panel before anything is uploaded, and the Instagram import modal.", sf("d-empty"), sf("d-import")),
         },
         {
           area: "Moderation",
@@ -1812,7 +1814,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "The worst content is gone at once, and for everything else the brand makes the call.",
           after: "One place to review everything reported, with a clear decision for each item.",
           highlights: ["Offensive content auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
-          media: sfRow("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
+          media: sfRowBare("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
         },
         {
           area: "Access",
@@ -1821,7 +1823,7 @@ const superfansSocialFeed: CaseStudy = {
           did: "Designed Feed Access Controls with Everyone, Everyone except specific customers, or Only specific customers, using segments. Restricted shoppers see clear app states for posting, commenting or both.",
           why: "When access is limited, shoppers should know why instead of hitting a wall.",
           after: "Brands decide who can view, post and comment, and the app explains it.",
-          media: { ...sfRow("Access control options, and the restricted views in the app.", sf("ac-only"), sf("a-comment"), sf("a-feed")), phone: false },
+          media: { ...sfRowBare("Access control options, and the restricted views in the app.", sf("ac-only"), sf("a-comment"), sf("a-feed")), phone: false },
           highlights: ["Everyone", "Everyone except", "Only specific customers", "Restricted states"],
         },
       ],
