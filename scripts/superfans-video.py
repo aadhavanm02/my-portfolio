@@ -1,9 +1,10 @@
 # Renders the Social Feed walkthrough video from the screenshots in public/assets/superfans.
 # Usage: python3 scripts/superfans-video.py public/assets/superfans public/assets/videos/superfans-walkthrough.mp4 [--preview 2,40]
-import sys, math, subprocess
+import os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 A = sys.argv[1]
+AVATARS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogue", "avatars")
 OUT = sys.argv[2]
 args = sys.argv[3:]
 W, H, FPS = 1920, 1080, 30
@@ -153,20 +154,62 @@ def tap(canvas, at, t, t0, origin):
         d.ellipse((px - rr, py - rr, px + rr, py + rr), outline=(255, 255, 255, int(200 * (1 - q))), width=4)
     canvas.alpha_composite(layer)
 
-def caption(canvas, text, t, dur):
+F_NAME = font(22, "Semibold")
+AV = {}
+
+def avatar(who, size=84):
+    if who not in AV:
+        im = Image.open(f"{AVATARS}/{who.lower()}.webp").convert("RGB").resize((size * 2, size * 2), Image.LANCZOS)
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, size * 2 - 1, size * 2 - 1), fill=255)
+        ring = Image.new("RGBA", (size * 2 + 12, size * 2 + 12), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).ellipse((0, 0, size * 2 + 11, size * 2 + 11), fill=(240, 232, 222, 255))
+        ring.paste(im, (6, 6), mask)
+        AV[who] = ring.resize((size + 6, size + 6), Image.LANCZOS)
+    return AV[who]
+
+def wrap(text, f, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        test = (cur + " " + w).strip()
+        if f.getlength(test) <= width or not cur:
+            cur = test
+        else:
+            lines.append(cur); cur = w
+    lines.append(cur)
+    return lines
+
+def caption(canvas, text, t, dur, who=""):
+    # The line the person says, next to their round profile picture.
     if not text:
         return
     a = ease(seg(t, 0.15, 0.6)) * (1 - ease(seg(t, dur - 0.35, dur)))
     if a <= 0:
         return
-    d0 = ImageDraw.Draw(canvas)
-    bb = d0.textbbox((0, 0), text, font=F_CAP)
-    tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    pw, ph = tw + 64, 72
-    x, y = (W - pw) // 2, 990 - 6 * (1 - a)
+    lines = wrap(text, F_CAP, 1180 if who else 1400)
+    tw = max(F_CAP.getlength(l) for l in lines)
+    av = 84 if who else 0
+    inner = tw + (av + 22 if who else 0)
+    pw = int(inner + 52)
+    name_h = 30 if who else 0
+    text_h = 44 * len(lines)
+    ph = int(max(av + 44, name_h + text_h + 40, 72 if not who else 112))
+    x, y = (W - pw) // 2, 1074 - ph + 6 * (1 - a)
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-    d.rounded_rectangle((x, y, x + pw, y + ph), 20, fill=(10, 8, 18, int(205 * a)))
-    d.text((x + 32 - bb[0], y + (ph - th) / 2 - bb[1]), text, font=F_CAP, fill=(255, 255, 255, int(255 * a)))
+    d.rounded_rectangle((x, y, x + pw, y + ph), 26, fill=(10, 8, 18, int(225 * a)))
+    if who:
+        im = avatar(who).copy()
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+        layer.alpha_composite(im, (int(x + 23), int(y + (ph - im.size[1]) / 2)))
+        tx, ty = x + 26 + av + 22, y + (ph - name_h - text_h) / 2
+        d.text((tx, ty), who.upper(), font=F_NAME, fill=(186, 160, 255, int(255 * a)))
+        ty += name_h
+        for l in lines:
+            d.text((tx, ty), l, font=F_CAP, fill=(255, 255, 255, int(255 * a))); ty += 44
+    else:
+        ty = y + (ph - text_h) / 2
+        for l in lines:
+            d.text(((W - F_CAP.getlength(l)) / 2, ty), l, font=F_CAP, fill=(255, 255, 255, int(255 * a))); ty += 44
     canvas.alpha_composite(layer)
 
 def side_tag(canvas, who):
@@ -292,7 +335,7 @@ def phone_scene(dur, screen_fn, cap, who, taps=()):
             tap(canvas, at, t, t0, o)
     return Scene(dur, draw, cap, who)
 
-def desk_scene(dur, name, focus, cap, who="Riya"):
+def desk_scene(dur, name, focus, cap, who="Aditya"):
     def draw(canvas, t):
         desk_frame(canvas, img(name), focus, t, dur)
     return Scene(dur, draw, cap, who)
@@ -313,34 +356,34 @@ def title_scene(dur, title, sub, behind):
     return Scene(dur, draw)
 
 S = []
-S.append(title_scene(4.0, "Riya's feed. Karan's cart.", "A Social Feed walkthrough", "d-single"))
-# Riya, the dashboard
-S.append(desk_scene(4.6, "d-link", (0.5, 0.5, 1.0, 0.56, 0.45, 1.18), "Riya runs the shopping app for a scrubs brand on Superfans."))
-S.append(desk_scene(5.0, "d-import", (0.5, 0.5, 1.0, 0.6, 0.4, 1.28), "She links Instagram and brings in two recent videos."))
-S.append(desk_scene(5.6, "d-newpost", (0.5, 0.5, 1.0, 0.66, 0.42, 1.3), "Then she adds a post of her own, tags the sweatshirt and checks the preview."))
+S.append(title_scene(4.0, "Aditya's feed. Karan's cart.", "A Social Feed walkthrough", "d-single"))
+# Aditya, the dashboard
+S.append(desk_scene(4.6, "d-link", (0.5, 0.5, 1.0, 0.56, 0.45, 1.18), "I'm Aditya. I run the shopping app for a scrubs brand on Superfans."))
+S.append(desk_scene(5.0, "d-import", (0.5, 0.5, 1.0, 0.6, 0.4, 1.28), "I link Instagram and bring in two recent videos."))
+S.append(desk_scene(5.6, "d-newpost", (0.5, 0.5, 1.0, 0.66, 0.42, 1.3), "Then I add a post of my own, tag the sweatshirt and check the preview."))
 S.append(desk_scene(4.0, "d-grid", (0.5, 0.5, 1.0, 0.55, 0.4, 1.12), "Every post sits in one grid."))
 S.append(desk_scene(4.6, "d-single", (0.5, 0.5, 1.0, 0.62, 0.42, 1.22), "Opening a post shows the video beside its comments."))
-S.append(desk_scene(5.0, "ac-only", (0.5, 0.5, 1.0, 0.42, 0.33, 1.35), "She decides who can see the feed, post and comment."))
+S.append(desk_scene(5.0, "ac-only", (0.5, 0.5, 1.0, 0.42, 0.33, 1.35), "I decide who can see the feed, post and comment."))
 S.append(desk_scene(4.6, "m-settings", (0.5, 0.5, 1.0, 0.64, 0.26, 1.3), "And when reported content should hide on its own."))
 # Karan, the app
-S.append(phone_scene(4.2, s_static("p-feed"), "Karan opens the app and finds a new Feed tab.", "Karan", taps=[((0.5, 0.965), 1.4)]))
-S.append(phone_scene(3.4, s_static("o-swipe"), "A short hint shows he can swipe up for more.", "Karan"))
-S.append(phone_scene(9.0, s_feed_scroll([(0, 0), (2.6, 1), (4.6, 2), (6.6, 3)], move=1.5), "He scrolls through videos, and answers a quick poll on the way.", "Karan", taps=[((0.3, 0.722), 7.6)]))
-S.append(phone_scene(4.4, s_sequence([(0, "p-feed"), (2.1, "p-caption")]), "He likes a post and opens the full caption.", "Karan", taps=[((0.915, 0.69), 0.9), ((0.68, 0.887), 1.8)]))
-S.append(phone_scene(9.2, s_pdp(1.8, scroll=(3.2, 8.4, 0.62)), "A video shows the sweatshirt he's been eyeing. One tap on the tag opens it.", "Karan", taps=[((0.35, 0.80), 1.8)]))
-S.append(phone_scene(4.6, s_sheet("p-feed", "p-comments", 1.0), "He asks about sizing in the comments.", "Karan", taps=[((0.915, 0.765), 0.7)]))
-S.append(phone_scene(4.0, s_static("p-highlight"), "Later, a notification brings him straight back to the reply.", "Karan"))
+S.append(phone_scene(4.2, s_static("p-feed"), "I'm Karan. I open the app and find a new Feed tab.", "Karan", taps=[((0.5, 0.965), 1.4)]))
+S.append(phone_scene(3.4, s_static("o-swipe"), "A short hint shows I can swipe up for more.", "Karan"))
+S.append(phone_scene(9.0, s_feed_scroll([(0, 0), (2.6, 1), (4.6, 2), (6.6, 3)], move=1.5), "I scroll through videos and answer a quick poll on the way.", "Karan", taps=[((0.3, 0.722), 7.6)]))
+S.append(phone_scene(4.4, s_sequence([(0, "p-feed"), (2.1, "p-caption")]), "I like a post and open the full caption.", "Karan", taps=[((0.915, 0.69), 0.9), ((0.68, 0.887), 1.8)]))
+S.append(phone_scene(9.2, s_pdp(1.8, scroll=(3.2, 8.4, 0.62)), "A video shows the sweatshirt I've been eyeing. One tap on the tag opens it.", "Karan", taps=[((0.35, 0.80), 1.8)]))
+S.append(phone_scene(4.6, s_sheet("p-feed", "p-comments", 1.0), "I ask about sizing in the comments.", "Karan", taps=[((0.915, 0.765), 0.7)]))
+S.append(phone_scene(4.0, s_static("p-highlight"), "Later, a notification brings me straight back to the reply.", "Karan"))
 S.append(phone_scene(8.4, s_sequence([(0, "pdp-feed"), (1.6, "u-picker"), (3.6, "pdp-post"), (6.0, "u-review")]),
-                     "A week later, he posts his own video from the product page, already tagged.", "Karan",
+                     "A week later, I post my own video from the product page, already tagged.", "Karan",
                      taps=[((0.5, 0.66), 1.0), ((0.27, 0.62), 2.9), ((0.5, 0.87), 5.4)]))
-S.append(phone_scene(4.0, s_static("u-posted"), "Once the brand approves it, his post goes live in the feed.", "Karan"))
-S.append(phone_scene(4.2, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, he's told it couldn't be published.", "Karan"))
-S.append(phone_scene(6.0, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "The person who posted a video can report a comment on it, with a reason.", "Karan",
+S.append(phone_scene(4.0, s_static("u-posted"), "Once the brand approves it, my post goes live in the feed.", "Karan"))
+S.append(phone_scene(4.2, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, I'm told it couldn't be published.", "Karan"))
+S.append(phone_scene(6.0, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "On a video I posted, I can report a comment and give a reason.", "Karan",
                      taps=[((0.1, 0.53), 1.0), ((0.5, 0.915), 2.5)]))
-S.append(phone_scene(4.2, s_static("a-feed"), "Shoppers the brand has restricted see why, instead of a blank screen.", "Karan"))
-# Back to Riya
-S.append(desk_scene(5.4, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Vulgar or offensive comments hide at once. Milder ones wait for Riya."))
-S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "She opens each one and decides whether it stays up or is hidden."))
+S.append(phone_scene(4.2, s_static("a-feed"), "If the brand ever restricts me, I see why instead of a blank screen.", "Karan"))
+# Back to Aditya
+S.append(desk_scene(5.4, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Vulgar or offensive comments hide at once. Milder ones wait for me."))
+S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "I open each one and decide whether it stays up or is hidden."))
 S.append(desk_scene(4.0, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
 S.append(title_scene(4.6, "Shopping that feels like scrolling", "Social Feed for Superfans", "d-single"))
 
@@ -356,7 +399,7 @@ def scene_frame(i, lt):
     c = BG.convert("RGBA")
     sc.draw(c, lt)
     side_tag(c, sc.who)
-    caption(c, sc.cap, lt, sc.dur)
+    caption(c, sc.cap, lt, sc.dur, sc.who)
     return c.convert("RGB")
 
 def frame_at(T):

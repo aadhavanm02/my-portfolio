@@ -1,0 +1,134 @@
+{
+ "avatars": "scripts/dialogue/avatars",
+ "names": {
+  "ravi": "Ravi"
+ },
+ "lines": [
+  [
+   1.75,
+   4.2,
+   null,
+   "This is a story about one business owner and one deadline.",
+   "This is a story about one business owner and one deadline."
+  ],
+  [
+   4.25,
+   6.45,
+   "ravi",
+   "I'm Ravi. I run a small printing business.",
+   "Ravi runs a small printing business."
+  ],
+  [
+   6.5,
+   10.8,
+   "ravi",
+   "Every month, I type my receipts into a notebook and an Excel sheet.",
+   "Every month, he types his receipts into a notebook and an Excel sheet."
+  ],
+  [
+   10.95,
+   13.0,
+   "ravi",
+   "This month, I'm trying Expenzo.",
+   "This month, he tries Expenzo."
+  ],
+  [
+   13.9,
+   20.3,
+   "ravi",
+   "On filing day, I gather the month's receipts and open Expenzo on my phone.",
+   "On filing day, he gathers the month's receipts, and opens Expenzo on his phone."
+  ],
+  [
+   20.4,
+   26.3,
+   "ravi",
+   "I tap the scan button in the middle of the bar and photograph the first receipt.",
+   "He taps the scan button in the middle of the bar, and photographs the first receipt."
+  ],
+  [
+   26.4,
+   28.4,
+   "ravi",
+   "I don't have to sit and wait.",
+   "He doesn't have to sit and wait."
+  ],
+  [
+   28.5,
+   32.3,
+   "ravi",
+   "I tap Wait for Autoscan and keep going.",
+   "He taps Wait for Autoscan, and keeps going."
+  ],
+  [
+   32.4,
+   35.1,
+   "ravi",
+   "A notification says the receipt is read.",
+   "A notification says the receipt is read."
+  ],
+  [
+   35.2,
+   42.3,
+   "ravi",
+   "One tap opens the expense, already filled in, from the invoice number to the GST details.",
+   "One tap opens the expense, already filled in, from the invoice number to the GST details."
+  ],
+  [
+   42.4,
+   45.1,
+   "ravi",
+   "Materials doesn't really fit my business.",
+   "Materials doesn't really fit his business."
+  ],
+  [
+   45.2,
+   50.0,
+   "ravi",
+   "So I create a new category, Printing Supply, and save.",
+   "So he creates a new category, Printing Supply, and saves."
+  ],
+  [
+   50.2,
+   54.6,
+   "ravi",
+   "In Analytics, I notice the internet bill comes every single month.",
+   "In Analytics, he notices the internet bill comes every single month."
+  ],
+  [
+   54.7,
+   58.0,
+   "ravi",
+   "So I set it to repeat on its own.",
+   "So he sets it to repeat on its own."
+  ],
+  [
+   58.1,
+   64.5,
+   "ravi",
+   "Last, I pick the dates and the transactions, and export one file for my accountant.",
+   "Last, he picks the dates and the transactions, and exports one file for his accountant."
+  ],
+  [
+   64.6,
+   65.45,
+   "ravi",
+   "No notebook.",
+   "No notebook."
+  ],
+  [
+   65.5,
+   67.35,
+   "ravi",
+   "No typing every bill by hand.",
+   "No typing every bill by hand."
+  ],
+  [
+   67.45,
+   71.1,
+   null,
+   "That's the filing day Expenzo was designed for.",
+   "That's the filing day Expenzo was designed for."
+  ]
+ ]
+}
