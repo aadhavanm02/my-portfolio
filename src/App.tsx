@@ -1213,7 +1213,7 @@ function ProblemView({ section }: { section: Extract<CaseSection, { kind: "probl
         <div className="case-mapping__head" aria-hidden="true">
           <span>Challenge</span>
           <span />
-          <span>Design goal</span>
+          <span>Business goal</span>
           {hasConstraints ? <span>Constraint</span> : null}
         </div>
         {section.mapping.map(([challenge, goal, constraint]) => (
@@ -1224,7 +1224,7 @@ function ProblemView({ section }: { section: Extract<CaseSection, { kind: "probl
             </p>
             <ArrowRight aria-label="becomes" size={22} weight="bold" />
             <p>
-              {hasConstraints ? <span className="case-mapping__label">Design goal</span> : null}
+              {hasConstraints ? <span className="case-mapping__label">Business goal</span> : null}
               {goal}
             </p>
             {hasConstraints ? (
