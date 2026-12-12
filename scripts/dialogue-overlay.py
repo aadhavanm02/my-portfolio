@@ -3,7 +3,7 @@
 # rename the side tag in the top left and the name in the opening title.
 # Usage: python3 scripts/dialogue-overlay.py SCRIPT.json IN.mp4 OUT.mp4 [--preview 5,20,40]
 import json, math, subprocess, sys
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageMath, ImageStat
 
 cfg = json.load(open(sys.argv[1]))
 SRC, OUT = sys.argv[2], sys.argv[3]
@@ -57,47 +57,192 @@ def avatar(name, size):
     return avatars[key]
 
 
-# Pre-build each line's box as an RGBA image.
+# Pre-build each line's box as an RGBA image, with the same padding on every side.
+PAD = 22
+AV = 84
+GAP = 20
 lines = []
 for item in cfg["lines"]:
     start, end, who, text = item[:4]
     lines.append({"start": start, "end": end, "who": who, "text": text, "old": item[4] if len(item) > 4 else ""})
 
-for i, ln in enumerate(lines):
-    old = ln["old"]
-    old_w = max([F_OLD.getlength(l) for l in wrap(old, F_OLD, 1480)] + [0]) + 150 if old else 0
+for ln in lines:
     who = ln["who"]
-    text_lines = wrap(ln["text"], F_TEXT, 1180 if who else 1400)
+    text_lines = wrap(ln["text"], F_TEXT, 1120 if who else 1300)
     text_w = max(F_TEXT.getlength(l) for l in text_lines)
-    av = 84 if who else 0
-    pad = 22
-    inner_w = text_w + (av + 22 if who else 0)
-    box_w = int(max(inner_w + pad * 2 + 8, old_w, 560))
-    name_h = 30 if who else 0
-    text_h = 44 * len(text_lines)
-    box_h = int(max(av + pad * 2, name_h + text_h + pad * 2 - 4, 112))
+    # Ink heights, so the block is centred on what the eye sees rather than on the line boxes.
+    name_h = 26 if who else 0
+    text_h = 44 * (len(text_lines) - 1) + 28
+    block_h = name_h + (8 if who else 0) + text_h
+    av = AV + 6 if who else 0
+    content_w = (av + GAP if who else 0) + text_w
+    box_w = int(round(content_w + PAD * 2 + (6 if who else 4)))
+    box_h = int(round(max(av, block_h) + PAD * 2))
     im = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, box_w - 1, box_h - 1), radius=26, fill=BOX + (250,))
-    x0 = (box_w - inner_w) / 2
+    d.rounded_rectangle((0, 0, box_w - 1, box_h - 1), radius=min(28, box_h // 2), fill=BOX + (245,))
     if who:
-        a = avatar(who, av)
-        im.alpha_composite(a, (int(x0) - 3, int((box_h - a.size[1]) / 2)))
-        tx = x0 + av + 22
-        ty = (box_h - name_h - text_h) / 2
-        d.text((tx, ty), cfg["names"][who].upper(), font=F_NAME, fill=ORANGE)
-        ty += name_h
+        im.alpha_composite(avatar(who, AV), (PAD, (box_h - av) // 2))
+        tx = PAD + av + GAP
+        ty = (box_h - block_h) / 2
+        d.text((tx, ty), cfg["names"][who].upper(), font=F_NAME, fill=ORANGE, anchor="lt")
+        ty += name_h + 8
         for l in text_lines:
-            d.text((tx, ty), l, font=F_TEXT, fill=(255, 255, 255))
+            d.text((tx, ty + 28), l, font=F_TEXT, fill=(255, 255, 255), anchor="ls")
             ty += 44
     else:
         ty = (box_h - text_h) / 2
         for l in text_lines:
-            d.text(((box_w - F_TEXT.getlength(l)) / 2, ty), l, font=F_TEXT, fill=(255, 255, 255))
+            d.text((box_w / 2, ty + 28), l, font=F_TEXT, fill=(255, 255, 255), anchor="ms")
             ty += 44
     ln["img"] = im
 
-BOTTOM = 1074
+BOTTOM = 1016
+
+
+# ---------- removing the old burned-in captions ----------
+# The old caption is a dark pill (about 80% opaque) with white text, centred, ending at y 1035.
+# Behind the pill the picture can be recovered by undoing the blend; under the letters it is
+# filled in from the pixels around them.
+PILL_C = (9.0, 10.2, 12.6)
+PILL_A = 0.806
+PILL_BOTTOM = 1035
+OLD_WRAP = 1300
+_grabs = {}
+
+
+def grab_gray(t):
+    if t not in _grabs:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+        _grabs[t] = Image.frombytes("L", (W, H), raw)
+    return _grabs[t]
+
+
+def pill_for(ln):
+    if "pill" in ln:
+        return ln["pill"]
+    # The old line break isn't known, so try each possible one and keep the one whose letters match the video.
+    frames = [grab_gray(round(ln["start"] + (ln["end"] - ln["start"]) * k, 3)) for k in (0.3, 0.5, 0.7)]
+    options = {}
+    for wpx in range(900, 1560, 10):
+        ls = wrap(ln["old"], F_OLD, wpx)
+        if len(ls) <= 2:
+            options[tuple(ls)] = 1
+    best, old_lines = -1, None
+    for ls in options:
+        m = Image.new("L", (W, H), 0)
+        md = ImageDraw.Draw(m)
+        b0 = 1008 - 50 * (len(ls) - 1)
+        for i, l in enumerate(ls):
+            md.text((960, b0 + 50 * i), l, font=F_OLD, fill=255, anchor="ms")
+        m = m.point(lambda v: 255 if v > 160 else 0)
+        sc = sum(ImageStat.Stat(fr, m).mean[0] for fr in frames)
+        if sc > best:
+            best, old_lines = sc, list(ls)
+    widest = max(F_OLD.getlength(l) for l in old_lines)
+    hw = int(widest / 2 + 34)
+    top = PILL_BOTTOM - 81 - 50 * (len(old_lines) - 1)
+    box = (960 - hw, top, 960 + hw, PILL_BOTTOM)
+    m = 16
+    wb = (box[0] - m, box[1] - m, box[2] + m, min(H, box[3] + m))
+    ww, wh = wb[2] - wb[0], wb[3] - wb[1]
+    shape = Image.new("L", (ww, wh), 0)
+    ImageDraw.Draw(shape).rounded_rectangle((m, m, m + box[2] - box[0], m + box[3] - box[1]), radius=22, fill=255)
+    glyphs = Image.new("L", (ww, wh), 0)
+    gd = ImageDraw.Draw(glyphs)
+    base = 1008 - 50 * (len(old_lines) - 1)
+    for i, l in enumerate(old_lines):
+        gd.text((960 - wb[0], base + 50 * i - wb[1]), l, font=F_OLD, fill=255, anchor="ms")
+    core = glyphs.point(lambda v: 255 if v > 128 else 0)
+    # Measure the letters from the video itself too, in case they sit a pixel or two off.
+    seen = Image.new("L", (ww, wh), 0)
+    for fr in frames:
+        g = fr.crop(wb)
+        seen = ImageChops.lighter(seen, g.point(lambda v: 255 if v > 90 else 0))
+    seen = ImageChops.multiply(seen, shape.filter(ImageFilter.MinFilter(9)))
+    text = ImageChops.lighter(glyphs.point(lambda v: 255 if v > 0 else 0), seen).filter(ImageFilter.MaxFilter(3))
+    ring = ImageChops.subtract(shape.filter(ImageFilter.MaxFilter(15)), shape.filter(ImageFilter.MinFilter(9)))
+    holes = ImageChops.lighter(ImageChops.multiply(text, shape), ring)
+    ln["pill"] = {"box": box, "wb": wb, "shape": shape, "text": text, "core": core, "holes": holes,
+                  "cols": list(range(box[0] + 26, box[2] - 26, 3))}
+    return ln["pill"]
+
+
+def pill_alpha(frame_l, p):
+    # How strongly the old pill shows in this frame: compare just inside its bottom edge with just below it.
+    vals = []
+    for x in p["cols"]:
+        out = (frame_l.getpixel((x, PILL_BOTTOM + 4)) + frame_l.getpixel((x, PILL_BOTTOM + 6))) / 2
+        if out > 90:
+            inn = (frame_l.getpixel((x, PILL_BOTTOM - 4)) + frame_l.getpixel((x, PILL_BOTTOM - 6))) / 2
+            vals.append((out - inn) / (PILL_A * (out - 12)))
+    if len(vals) >= 25:
+        vals.sort()
+        return max(0.0, min(1.0, vals[len(vals) // 2]))
+    # Mostly dark behind the pill: read the brightness of the letters instead.
+    g = frame_l.crop(p["wb"])
+    st = ImageStat.Stat(g, p["core"])
+    if not st.count[0]:
+        return 0.0
+    return max(0.0, min(1.0, (st.mean[0] - 14) / 225))
+
+
+def lut(a):
+    k = PILL_A * a
+    return sum(([max(0, min(255, int(round((v - k * c) / (1 - k))))) for v in range(256)] for c in PILL_C), [])
+
+
+def remove_pill(frame, p, a):
+    wb = p["wb"]
+    crop = frame.crop(wb)
+    rec = crop.point(lut(a))
+    # Undoing the blend multiplies colour noise about five times; keep the brightness, soften the tint.
+    y, cb, cr = rec.convert("YCbCr").split()
+    soften = [128 + (v - 128) * 0.55 for v in range(256)]
+    rec = Image.merge("YCbCr", (y, cb.point(soften), cr.point(soften))).convert("RGB")
+    rec = Image.composite(rec, crop, p["shape"])
+    # Where the pill sat over dark background, un-blending only shows noise, so fill it from around instead.
+    dark = crop.convert("L").filter(ImageFilter.GaussianBlur(8)).point(lambda v: 255 if v < 24 else 0)
+    holes_now = ImageChops.lighter(p["holes"], ImageChops.multiply(dark.filter(ImageFilter.MaxFilter(5)), p["shape"]))
+    # Letters in this very frame: anything brighter than the picture under the pill could ever be.
+    k = PILL_A * a
+    thr = k * 10 + (1 - k) * 255 + 12
+    over = crop.convert("L").point(lambda v: 255 if v > thr else 0)
+    over = ImageChops.multiply(over.filter(ImageFilter.MaxFilter(3)), p["shape"])
+    holes_now = ImageChops.lighter(holes_now, over)
+    known = ImageChops.invert(holes_now)
+    holes = Image.composite(Image.new("RGB", crop.size), rec, ImageChops.invert(known))
+    fill = fill_ok = None
+    for r in ((1, 5), (2, 12), (6, 26), (26, 26), (70, 70)):
+        num = holes.filter(ImageFilter.GaussianBlur(r)).split()
+        den = known.filter(ImageFilter.GaussianBlur(r))
+        layer = Image.merge("RGB", [ImageMath.unsafe_eval("convert(a * 255 / max(b, 1), 'L')", a=n, b=den) for n in num])
+        ok = den.point(lambda v: 255 if v > 8 else 0)
+        if fill is None:
+            fill, fill_ok = layer, ok
+        else:
+            fill = Image.composite(fill, layer, fill_ok)
+            fill_ok = ImageChops.lighter(fill_ok, ok)
+    out = Image.composite(fill, rec, holes_now)
+    frame.paste(out, wb[:2])
+    return frame
+
+
+def remove_old_captions(frame, t):
+    lum = frame.convert("L")
+    found = []
+    for ln in lines:
+        if ln["old"] and ln["start"] - 3.5 <= t <= ln["end"] + 2.0:
+            p = pill_for(ln)
+            found.append((pill_alpha(lum, p), p))
+    if not found:
+        return frame
+    found.sort(key=lambda f: -f[0])
+    # The clearest caption is the one on screen; a second one only counts if it is plainly there too.
+    for i, (a, p) in enumerate(found):
+        if (i == 0 and a > 0.12) or a > 0.6:
+            frame = remove_pill(frame, p, a)
+    return frame
 
 
 def line_at(t):
@@ -222,6 +367,8 @@ def fix_title(frame, t):
 
 
 def process(frame, t):
+    if not (title_cfg and t < title_cfg["static"]):
+        frame = remove_old_captions(frame, t)
     if title_cfg:
         frame = fix_title(frame, t)
     frame = frame.convert("RGBA")
@@ -243,25 +390,26 @@ def process(frame, t):
     return frame.convert("RGB")
 
 
-if preview:
-    for t in preview:
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
-        process(Image.frombytes("RGB", (W, H), raw), t).save(f"{OUT}-{t:05.1f}.jpg", quality=85)
-    sys.exit()
+if __name__ == "__main__":
+    if preview:
+        for t in preview:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+            process(Image.frombytes("RGB", (W, H), raw), t).save(f"{OUT}-{t:05.1f}.jpg", quality=85)
+        sys.exit()
 
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
-enc = subprocess.Popen(
-    ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-     "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT],
-    stdin=subprocess.PIPE,
-)
-n = 0
-while True:
-    raw = dec.stdout.read(W * H * 3)
-    if len(raw) < W * H * 3:
-        break
-    enc.stdin.write(process(Image.frombytes("RGB", (W, H), raw), n / FPS).tobytes())
-    n += 1
-enc.stdin.close()
-enc.wait()
-print("frames", n)
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+         "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT],
+        stdin=subprocess.PIPE,
+    )
+    n = 0
+    while True:
+        raw = dec.stdout.read(W * H * 3)
+        if len(raw) < W * H * 3:
+            break
+        enc.stdin.write(process(Image.frombytes("RGB", (W, H), raw), n / FPS).tobytes())
+        n += 1
+    enc.stdin.close()
+    enc.wait()
+    print("frames", n)

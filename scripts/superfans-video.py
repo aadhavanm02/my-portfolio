@@ -115,27 +115,43 @@ def fit_screen(im):
 DESK_H = 900
 DESK_R = 16
 _desk_shadow = {}
+CARD_SS = 1.45  # cards are built this much larger than their resting size, so zooming in stays sharp
+
+def desk_card(im):
+    key = id(im)
+    if key not in _desk_shadow:
+        w = round(DESK_H * im.width / im.height)
+        if w > 1640:
+            w = 1640
+        h = round(w * im.height / im.width)
+        bw, bh = round(w * CARD_SS), round(h * CARD_SS)
+        card = im.convert("RGB").resize((bw, bh), Image.LANCZOS).convert("RGBA")
+        card.putalpha(rounded_mask((bw, bh), DESK_R * CARD_SS))
+        sh, pad = shadow((w, h), DESK_R, 30, 160)
+        _desk_shadow[key] = (w, h, card, sh, pad)
+    return _desk_shadow[key]
+
 def desk_frame(canvas, im, focus, t, dur):
-    """Fit a dashboard screenshot on stage and zoom slowly toward a focus point.
+    """Show a dashboard screenshot as a window, and move the camera in on a focus point:
+    the whole window grows and slides so that point drifts toward the middle of the frame.
     focus = (cx0, cy0, z0, cx1, cy1, z1) in normalised coords."""
-    w = round(DESK_H * im.width / im.height)
-    if w > 1640:
-        w = 1640
-    h = round(w * im.height / im.width)
+    w, h, card, sh, pad = desk_card(im)
     cx0, cy0, z0, cx1, cy1, z1 = focus
     k = ease_io(seg(t, 0.25, dur - 0.2))
     cx, cy, z = cx0 + (cx1 - cx0) * k, cy0 + (cy1 - cy0) * k, z0 + (z1 - z0) * k
-    cw, ch = im.width / z, im.height / z
-    x0 = min(max(cx * im.width - cw / 2, 0), im.width - cw)
-    y0 = min(max(cy * im.height - ch / 2, 0), im.height - ch)
-    view = im.resize((w, h), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
-    key = (w, h)
-    if key not in _desk_shadow:
-        _desk_shadow[key] = (shadow(key, DESK_R, 30, 160), rounded_mask(key, DESK_R))
-    (sh, pad), mask = _desk_shadow[key]
-    x, y = (W - w) // 2, max(36, (1000 - h) // 2)
-    canvas.alpha_composite(sh, (x - pad, y - pad))
-    canvas.paste(view, (x, y), mask)
+    x, y = (W - w) / 2, max(36, (1000 - h) / 2)
+    # The focus point where it sits at rest, and where the camera brings it.
+    fx, fy = x + cx * w, y + cy * h
+    zk = 0 if z1 == z0 else (z - min(z0, z1)) / abs(z1 - z0)
+    tx, ty = fx + (W / 2 - fx) * 0.6 * zk, fy + (500 - fy) * 0.6 * zk
+    nx, ny = tx - (fx - x) * z, ty - (fy - y) * z
+    nw, nh = round(w * z), round(h * z)
+    s2 = sh.resize((round(sh.width * z), round(sh.height * z)), Image.BILINEAR)
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    layer.paste(s2, (round(nx - pad * z), round(ny - pad * z)), s2)
+    view = card.resize((nw, nh), Image.BILINEAR)
+    layer.paste(view, (round(nx), round(ny)), view)
+    canvas.alpha_composite(layer)
 
 # ---------- overlays ----------
 def tap(canvas, at, t, t0, origin):
@@ -179,38 +195,48 @@ def wrap(text, f, width):
     lines.append(cur)
     return lines
 
+_CAP = {}
+
+def caption_box(text, who):
+    # The same box as the other walkthroughs: even padding, picture, name, then the line.
+    key = (text, who)
+    if key in _CAP:
+        return _CAP[key]
+    PAD, AVS, GAP = 22, 84, 20
+    lines = wrap(text, F_CAP, 1120 if who else 1300)
+    text_w = max(F_CAP.getlength(l) for l in lines)
+    name_h = 26 if who else 0
+    text_h = 44 * (len(lines) - 1) + 28
+    block_h = name_h + (8 if who else 0) + text_h
+    av = AVS + 6 if who else 0
+    bw = int(round((av + GAP if who else 0) + text_w + PAD * 2 + (6 if who else 4)))
+    bh = int(round(max(av, block_h) + PAD * 2))
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), min(28, bh // 2), fill=(14, 11, 22, 240))
+    if who:
+        im.alpha_composite(avatar(who), (PAD, (bh - av) // 2))
+        tx, ty = PAD + av + GAP, (bh - block_h) / 2
+        d.text((tx, ty), who.upper(), font=F_NAME, fill=(186, 160, 255), anchor="lt")
+        ty += name_h + 8
+        for l in lines:
+            d.text((tx, ty + 28), l, font=F_CAP, fill=(255, 255, 255), anchor="ls"); ty += 44
+    else:
+        ty = (bh - text_h) / 2
+        for l in lines:
+            d.text((bw / 2, ty + 28), l, font=F_CAP, fill=(255, 255, 255), anchor="ms"); ty += 44
+    _CAP[key] = im
+    return im
+
 def caption(canvas, text, t, dur, who=""):
-    # The line the person says, next to their round profile picture.
     if not text:
         return
     a = ease(seg(t, 0.15, 0.6)) * (1 - ease(seg(t, dur - 0.35, dur)))
     if a <= 0:
         return
-    lines = wrap(text, F_CAP, 1180 if who else 1400)
-    tw = max(F_CAP.getlength(l) for l in lines)
-    av = 84 if who else 0
-    inner = tw + (av + 22 if who else 0)
-    pw = int(inner + 52)
-    name_h = 30 if who else 0
-    text_h = 44 * len(lines)
-    ph = int(max(av + 44, name_h + text_h + 40, 72 if not who else 112))
-    x, y = (W - pw) // 2, 1074 - ph + 6 * (1 - a)
-    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-    d.rounded_rectangle((x, y, x + pw, y + ph), 26, fill=(10, 8, 18, int(225 * a)))
-    if who:
-        im = avatar(who).copy()
-        im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
-        layer.alpha_composite(im, (int(x + 23), int(y + (ph - im.size[1]) / 2)))
-        tx, ty = x + 26 + av + 22, y + (ph - name_h - text_h) / 2
-        d.text((tx, ty), who.upper(), font=F_NAME, fill=(186, 160, 255, int(255 * a)))
-        ty += name_h
-        for l in lines:
-            d.text((tx, ty), l, font=F_CAP, fill=(255, 255, 255, int(255 * a))); ty += 44
-    else:
-        ty = y + (ph - text_h) / 2
-        for l in lines:
-            d.text(((W - F_CAP.getlength(l)) / 2, ty), l, font=F_CAP, fill=(255, 255, 255, int(255 * a))); ty += 44
-    canvas.alpha_composite(layer)
+    im = caption_box(text, who)
+    if a < 1:
+        im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+    canvas.alpha_composite(im, ((W - im.width) // 2, int(1016 - im.height + 6 * (1 - a))))
 
 def side_tag(canvas, who):
     if not who:
@@ -220,7 +246,7 @@ def side_tag(canvas, who):
     text = f"{who.upper()}'S SIDE"
     bb = d.textbbox((0, 0), text, font=F_TAG)
     x, y = 48, 40
-    d.rounded_rectangle((x, y, x + bb[2] + 62, y + 48), 24, fill=(255, 255, 255, 30), outline=(255, 255, 255, 60), width=1)
+    d.rounded_rectangle((x, y, x + bb[2] + 62, y + 48), 24, fill=(22, 16, 36, 255), outline=(70, 58, 100, 255), width=1)
     d.ellipse((x + 20, y + 18, x + 32, y + 30), fill=(160, 120, 255, 255))
     d.text((x + 44, y + 24 - (bb[1] + bb[3]) / 2), text, font=F_TAG, fill=(255, 255, 255, 235))
     canvas.alpha_composite(layer)
