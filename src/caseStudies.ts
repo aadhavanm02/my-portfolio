@@ -684,16 +684,25 @@ const cartAbandonment: CaseStudy = {
       eyebrow: "The Problem",
       title: "A recovery plugin that couldn't show what it recovered",
       intro:
-        "Cart Abandonment Recovery worked. It tracked abandoned carts and sent follow-up emails. But its admin still looked like a plain WordPress settings page, and it was falling behind competing recovery plugins.",
+        "Cart Abandonment Recovery worked. It tracked abandoned carts and sent follow-up emails, but it couldn't show store owners what any of that was worth.",
       story: [
         {
+          label: "The user problem",
+          text: "Owners saw six totals on one page, with no chart to tell them whether recovery was improving or which emails brought shoppers back. Finding one cart meant scrolling a table with no search, and none of it could be exported.",
+        },
+        {
           label: "The business problem",
-          text: "For a store owner, the only reason to use a recovery plugin is the revenue it brings back. If they can't see that clearly, they can't trust it, tune it, or justify paying for more. For Brainstorm Force, that meant two things, keeping the free plugin competitive and giving store owners a clear reason to upgrade to Pro.",
+          text: "The admin still looked like a plain WordPress settings page, while competing recovery plugins offered dashboards and reports. For Brainstorm Force, a plugin that hid its own results was harder to keep installed and gave owners no reason to pay for Pro.",
         },
         {
           label: "Why it was worth solving",
-          text: "Every cart that isn't recovered is a sale lost after the shopper had already picked what to buy. When the admin hides which emails work, owners leave the defaults on and stop checking, so more of those sales slip away. Once recovered revenue is visible and rising, owners rely on the plugin and keep it installed, and that number makes the case for Pro better than any upgrade banner.",
+          text: "Every cart that isn't recovered is a sale lost after the shopper had already picked what to buy. When owners can't see which emails work, they leave the defaults on and stop checking, so more of those sales slip away. Once recovered revenue is in view, the plugin proves its own value, and that number sells Pro better than any upgrade banner.",
         },
+      ],
+      goals: [
+        { title: "Show what recovery earns", body: "Revenue at risk, revenue recovered and email results in view the moment owners open the plugin." },
+        { title: "Keep the free plugin competitive", body: "An admin that matches what other recovery plugins offer, so owners stay." },
+        { title: "Give owners a reason to upgrade", body: "Pro features shown where they add value, so the upgrade explains itself." },
       ],
       media: caShot("The old Report page, with six number cards and a plain table.", "old-report"),
       mapping: [
@@ -1037,16 +1046,22 @@ const modernCart: CaseStudy = {
         "With launch a week away, the cart had to work for two groups at once, the store owners setting it up and the shoppers using it.",
       story: [
         {
+          label: "The user problem",
+          text: "Store owners had to hunt through scattered tabs, with options like the floating cart buried in General. Shoppers who opened an empty cart found one line of text and nowhere to go, and a full cart was only a list with no reason to keep browsing.",
+        },
+        {
           label: "The business problem",
-          text: "WooCommerce's default cart sends shoppers to a separate cart page, which breaks their flow right when they are about to buy. Side cart plugins fix this by opening the cart on the page shoppers are already on, and competitors were already selling them. Brainstorm Force wanted ModernCart in that market as part of the CartFlows family. For the business, that meant two things, more shoppers finishing checkout and a higher average order value.",
+          text: "WooCommerce's default cart sends shoppers to a separate page right when they are about to buy. Side cart plugins fix this by opening the cart where shoppers already are, and competitors were already selling them. Brainstorm Force wanted ModernCart in that market as part of the CartFlows family.",
         },
         {
           label: "Why it was worth solving",
-          text: [
-            "Store owners who can't find their way around the settings leave the cart on its defaults, or never switch it on. Shoppers who open an empty cart and find one line of text have nowhere to go, even though that is exactly when they are looking for something to buy. A full cart that is only a list gives them no reason to keep browsing either.",
-            "Each of those costs the store a sale. A badly set up cart loses shoppers at the last step, and every empty cart that shows nothing is a missed chance to add one more item. For Brainstorm Force, a cart that owners could set up in minutes was also what would win installs and good reviews against side carts that were already on the market.",
-          ],
+          text: "A cart owners can't set up stays on its defaults or never gets switched on, and every empty cart that shows nothing is a missed chance at one more item. Against side carts already on the market, a setup owners could finish in minutes was also what would win installs and good reviews.",
         },
+      ],
+      goals: [
+        { title: "More shoppers finishing checkout", body: "The cart opens on the page, so buying never breaks the flow." },
+        { title: "Bigger orders", body: "Product suggestions in the cart, whether it's empty or full." },
+        { title: "Installs and good reviews", body: "Settings simple enough for owners to set up without help." },
       ],
       mapping: [
         ["Scattered settings, with options like the floating cart buried in General", "Settings grouped around owners' tasks", "Build on the existing developer build"],
@@ -1690,8 +1705,16 @@ const superfansSocialFeed: CaseStudy = {
         "Brands on Superfans have their own shopping apps, but much of their selling and engagement happens elsewhere.",
       story: [
         {
+          label: "The user problem",
+          text: "Shoppers had no reason to open a brand's app unless they already meant to buy. Merchants were already making videos for Instagram and TikTok, but had no time to create more content for an app with nowhere to show it.",
+        },
+        {
           label: "The business problem",
-          text: "Brands post videos on Instagram and TikTok, run live sales on social platforms, and send shoppers back and forth between apps. Inside their own app, there was no place for that kind of content. Shoppers had no reason to open the app unless they already meant to buy, and the attention brands earned with video went to other platforms.",
+          text: "Brands post videos on Instagram and TikTok, run live sales on social platforms, and send shoppers back and forth between apps. Inside their own app there was no place for that content, so the attention brands earned with video went to other platforms.",
+        },
+        {
+          label: "Why it was worth solving",
+          text: "A shopper who watches on Instagram buys on Instagram's terms, or not at all. For Superfans, an app that shoppers open only to check out is hard for a brand to justify paying for each month. Something worth opening without a purchase in mind makes the app worth keeping.",
         },
       ],
       goalsIntro: "Social Feed was part of a wider Community push at Superfans. The product spec set three goals for it.",
@@ -2174,20 +2197,26 @@ const expenzo: CaseStudy = {
         "Small business owners keep their own records, usually in a mix of paper ledgers, receipts and Excel. Every month, someone has to turn that pile into numbers an accountant can file.",
       story: [
         {
-          label: "What I heard",
+          label: "The user problem",
           text: [
             "Kalim runs an IT services company and enters every expense twice, once in Excel and once in Tally. For GST, “it's often a rush at the end of the month to organize everything properly and submit it on time.”",
             "Raja runs eight cars for a travel business. Fuel and maintenance go into a paper ledger, income into Excel, and when the two don't match, finding the mistake “can take hours.”",
           ],
         },
         {
-          label: "The business goal",
-          text: "The app had four jobs for a business. Save the owner time on repetitive entry, cut errors by reading receipts instead of retyping them, show clearly where the money goes each month, and keep records ready for GST in the format an accountant files.",
+          label: "The business problem",
+          text: "Tools exist, but they aren't built for these owners. Raja thought Tally looked too complicated to start with, and most of the expense apps I studied couldn't read a receipt or produce what an accountant files for GST. That left room for a simple app shaped around how small businesses actually file.",
         },
         {
           label: "Why it was worth solving",
           text: "Missed entries and wrong categories lead to inaccurate reports, and inaccurate GST records can mean penalties. Owners also lose time they'd rather spend running the business.",
         },
+      ],
+      goals: [
+        { title: "Save time", body: "Less repetitive typing for the owner." },
+        { title: "Fewer errors", body: "Read receipts instead of retyping them." },
+        { title: "Clear spending", body: "Show where the money goes each month." },
+        { title: "Ready for GST", body: "Records in the format an accountant files." },
       ],
       mapping: [
         ["Typing receipts in by hand", "Scan a receipt and review what it read", "OCR is never 100% accurate"],
