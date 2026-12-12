@@ -1839,9 +1839,35 @@ const superfansSocialFeed: CaseStudy = {
       id: "design-system",
       nav: "Design System",
       eyebrow: "Design System",
-      title: "New components for the app and the dashboard",
+      title: "Built on Supernova, the design system I created",
       intro:
-        "Social Feed needed parts the Superfans app builder didn't have yet. I built each one as a Figma component with a variant for every state, so developers could build a state once and reuse it across the feed, posting and the dashboard.",
+        "The Superfans dashboard runs on Supernova, a design system I built on my own. Social Feed's dashboard screens started from its parts, and I built the pieces it was missing as new components.",
+      highlight: {
+        title: "A system I built end to end",
+        body: "I created Supernova by myself, from colors, type and spacing to around 1,500 components and variants across 18 component pages.",
+      },
+      story: [
+        {
+          label: "What's inside",
+          text: [
+            "Gray, brand, error, warning and success color scales, with gray in light and dark modes and every swatch marked with its AA or AAA contrast. A Figtree type scale from 12px to 72px with 88 text styles, an 18 step spacing scale and seven shadow levels.",
+            "On top of these sit the components, from buttons, inputs, toggles and checkboxes to tables, date pickers, modals, tabs and file upload, plus the Superfans sidebar and top navigation. Buttons alone have 437 variants across four sizes, five styles, icon positions, a destructive version and four states.",
+          ],
+        },
+        {
+          label: "What Social Feed added",
+          text: "Social Feed needed parts Supernova didn't have yet. I built each one as a component with a variant for every state, so developers could build a state once and reuse it across the feed, posting and the dashboard.",
+        },
+      ],
+      levelsMedia: {
+        caption: "",
+        alt: "Pages from the Supernova library in Figma. The color scales with contrast ratings, the Figtree type scale, and every button variant.",
+        row: [
+          { src: "/assets/superfans/supernova/colors.webp?v=2026-12-13", size: [2400, 1207], label: "Colors" },
+          { src: "/assets/superfans/supernova/type.webp?v=2026-12-13", size: [1586, 972], label: "Type scale" },
+          { src: "/assets/superfans/supernova/buttons.webp?v=2026-12-13", size: [2400, 1790], label: "Buttons" },
+        ],
+      },
       patterns: [
         { title: "Feed blocks", body: "Video posts, image carousels, polls and this or that questions, each sized to fill one slot in the feed." },
         { title: "Comments", body: "A comment, its replies, likes and actions, plus the reported state merchants see in the dashboard." },
