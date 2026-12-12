@@ -1,0 +1,189 @@
+{
+ "avatars": "scripts/dialogue/avatars",
+ "names": {
+  "karthik": "Karthik",
+  "rohan": "Rohan"
+ },
+ "tag": {
+  "text": "KARTHIK'S SIDE",
+  "ranges": [
+   [
+    11.3,
+    49.6
+   ],
+   [
+    70.2,
+    80.6
+   ]
+  ]
+ },
+ "title": {
+  "old": "Kavya's store. Rohan's cart.",
+  "oldbox": [
+   387,
+   440,
+   1534,
+   521
+  ],
+  "text": "Karthik's store. Rohan's cart.",
+  "clean": 0.0,
+  "static": 11.3,
+  "end": 11.9
+ },
+ "lines": [
+  [
+   1.75,
+   3.5,
+   null,
+   "This is a story about one store and one shopper.",
+   "This is a story about one store and one shopper."
+  ],
+  [
+   3.6,
+   6.5,
+   "karthik",
+   "I'm Karthik. I run Leaf and Loom, a small home decor store.",
+   "Kavya runs Leaf and Loom, a small home decor store."
+  ],
+  [
+   6.75,
+   8.2,
+   "rohan",
+   "I'm Rohan, and I'm about to shop there.",
+   "Rohan is about to shop there."
+  ],
+  [
+   8.3,
+   11.5,
+   null,
+   "And between them sits Cart Abandonment Recovery.",
+   "And between them sits Cart Abandonment Recovery."
+  ],
+  [
+   12.5,
+   14.3,
+   "karthik",
+   "I start on the Dashboard.",
+   "Kavya starts on the Dashboard."
+  ],
+  [
+   14.5,
+   20.6,
+   "karthik",
+   "Six numbers show what's at risk and what came back. One chart compares the two, day by day.",
+   "Six numbers show what's at risk and what came back, and one chart compares the two, day by day."
+  ],
+  [
+   21.4,
+   22.9,
+   "karthik",
+   "Then my follow-up emails.",
+   "Then her follow-up emails."
+  ],
+  [
+   23.0,
+   29.6,
+   "karthik",
+   "Each one shows how many were sent, opened and clicked, so I know which email brings shoppers back.",
+   "Each one shows how many were sent, opened and clicked, so she can see which email brings shoppers back."
+  ],
+  [
+   30.4,
+   34.3,
+   "karthik",
+   "I open the first email in a drawer, with the list still in view.",
+   "She opens the first email in a drawer, with the list still in view."
+  ],
+  [
+   34.4,
+   40.1,
+   "karthik",
+   "I check the timing and turn on a rule, so the coupon only goes to the right shoppers.",
+   "She checks the timing, and turns on a rule, so the coupon only goes to the right shoppers."
+  ],
+  [
+   41.0,
+   42.5,
+   "karthik",
+   "Last, the email popup.",
+   "Last, the email popup."
+  ],
+  [
+   43.6,
+   49.4,
+   "karthik",
+   "It asks for an email when someone adds to cart. I keep it optional, with a No thanks link.",
+   "It asks for an email when someone adds to cart, and she keeps it optional, with a No thanks link."
+  ],
+  [
+   49.9,
+   51.6,
+   null,
+   "Now, Rohan.",
+   "Now, Rohan."
+  ],
+  [
+   51.75,
+   56.5,
+   "rohan",
+   "I add a lamp to my cart, and the popup asks for my email.",
+   "He adds a lamp to his cart, and the popup asks for his email."
+  ],
+  [
+   56.6,
+   59.3,
+   "rohan",
+   "I'm not ready, so I close it and keep browsing.",
+   "He's not ready, so he closes it and keeps browsing."
+  ],
+  [
+   59.4,
+   64.1,
+   "rohan",
+   "At checkout I enter my email, then get distracted and close the tab.",
+   "At checkout, he enters his email, then gets distracted and closes the tab."
+  ],
+  [
+   64.2,
+   70.1,
+   "rohan",
+   "Thirty minutes later, Karthik's reminder arrives with a link back to my cart.",
+   "Thirty minutes later, the reminder Kavya set up arrives, with a link back to his cart."
+  ],
+  [
+   70.9,
+   75.3,
+   "rohan",
+   "So I come back and buy.",
+   "He comes back and buys."
+  ],
+  [
+   75.4,
+   80.4,
+   "karthik",
+   "I filter the report and open his cart. I see the emails it got, the addresses and every item.",
+   "On her side, Kavya filters the report and opens his cart: the emails it got, the addresses, and every item."
+  ],
+  [
+   81.6,
+   83.2,
+   "karthik",
+   "I never had to guess what was working.",
+   "Kavya never had to guess what was working."
+  ],
+  [
+   83.25,
+   84.8,
+   "rohan",
+   "And I got my lamp.",
+   "Rohan came back for his lamp."
+  ],
+  [
+   85.0,
+   88.1,
+   null,
+   "That's the recovery plugin it was designed to be.",
+   "That's the recovery plugin it was designed to be."
+  ]
+ ]
+}

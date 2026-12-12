@@ -759,18 +759,18 @@ const cartAbandonment: CaseStudy = {
       story: [
         {
           text: [
-            "**Kavya** runs Leaf & Loom, a small home decor store on WooCommerce, with Cart Abandonment Recovery Pro. **Rohan** is browsing her store for a new lamp. The video follows both of them.",
-            "Kavya turns recovery on and sets up the follow-up emails that go out after a cart is left. Back on the dashboard she sees how much revenue could still be recovered, how much has come back, and which emails shoppers open and click.",
-            "Rohan adds a lamp, reaches checkout and leaves. Later her email reminds him what's waiting, and one click takes him back to his cart to finish the order.",
+            "**Karthik** runs Leaf & Loom, a small home decor store on WooCommerce, with Cart Abandonment Recovery Pro. **Rohan** is browsing his store for a new lamp. The video follows both of them.",
+            "Karthik turns recovery on and sets up the follow-up emails that go out after a cart is left. Back on the dashboard he sees how much revenue could still be recovered, how much has come back, and which emails shoppers open and click.",
+            "Rohan adds a lamp, reaches checkout and leaves. Later Karthik's email reminds him what's waiting, and one click takes him back to his cart to finish the order.",
           ],
         },
       ],
       video: {
         kind: "video",
         caption: "",
-        alt: "Cart Abandonment Recovery walkthrough: Kavya sets up her store's recovery, then Rohan leaves and comes back.",
-        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-11-17",
-        poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-12-12",
+        alt: "Cart Abandonment Recovery walkthrough: Karthik sets up his store's recovery, then Rohan leaves and comes back.",
+        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-12-12d",
+        poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-12-12d",
       },
       lanes: [],
     },
@@ -1117,8 +1117,8 @@ const modernCart: CaseStudy = {
       story: [
         {
           text: [
-            "**Meera** runs DNK, a small clothing and footwear store on WooCommerce. **Arjun** is shopping there for a new pair of shoes. The video follows both of them.",
-            "Meera works through the dashboard one tab at a time. She switches the cart on, rewrites the empty cart message in her store's voice, places the floating cart icon and matches the colors to her brand.",
+            "**Vikram** runs DNK, a small clothing and footwear store on WooCommerce. **Arjun** is shopping there for a new pair of shoes. The video follows both of them.",
+            "Vikram works through the dashboard one tab at a time. He switches the cart on, rewrites the empty cart message in his store's voice, places the floating cart icon and matches the colors to his brand.",
             "Arjun adds a pair of shoes and the cart slides in without taking him off the page. It suggests something to go with them, shows the full total with shipping, and takes him to checkout in one tap.",
           ],
         },
@@ -1126,9 +1126,9 @@ const modernCart: CaseStudy = {
       video: {
         kind: "video",
         caption: "",
-        alt: "ModernCart walkthrough: Meera sets up her store's cart, then Arjun shops with it.",
-        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-11-20c",
-        poster: "/assets/videos/modern-cart-walkthrough.webp?v=2026-11-20d",
+        alt: "ModernCart walkthrough: Vikram sets up his store's cart, then Arjun shops with it.",
+        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-12-12d",
+        poster: "/assets/videos/modern-cart-walkthrough.webp?v=2026-12-12d",
       },
       lanes: [],
     },
@@ -1764,8 +1764,8 @@ const superfansSocialFeed: CaseStudy = {
       story: [
         {
           text: [
-            "**Riya** manages the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops with them. The video follows both of them.",
-            "Riya links the brand's Instagram and brings in two recent videos, then publishes one of her own with a sweatshirt tagged. The grid shows every post at a glance, and when a comment is reported, anything vulgar or clearly offensive disappears straight away, while milder reports stay up until she decides.",
+            "**Aditya** manages the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops with them. The video follows both of them.",
+            "Aditya links the brand's Instagram and brings in two recent videos, then publishes one of his own with a sweatshirt tagged. The grid shows every post at a glance, and when a comment is reported, anything vulgar or clearly offensive disappears straight away, while milder reports stay up until he decides.",
             "Karan finds a new Feed tab in the app. A video shows the sweatshirt he's been eyeing with the product tagged right on it, so he adds it to his cart in one tap. He asks about sizing in the comments, and a week later posts a video of his own from the product page, already tagged.",
           ],
         },
@@ -1773,9 +1773,9 @@ const superfansSocialFeed: CaseStudy = {
       video: {
         kind: "video",
         caption: "",
-        alt: "Social Feed walkthrough. Riya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Riya reviews what was reported.",
-        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-12",
-        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-12c",
+        alt: "Social Feed walkthrough. Aditya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Aditya reviews what was reported.",
+        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-12d",
+        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-12d",
       },
       lanes: [],
     },
@@ -2269,7 +2269,7 @@ const expenzo: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Expenzo walkthrough. Ravi scans his receipts, fixes a category, sets a bill to repeat and exports a file for his accountant.",
-        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-11-28",
+        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-12d",
         poster: "/assets/videos/expenzo-walkthrough.webp?v=2026-11-29b",
       },
       lanes: [],

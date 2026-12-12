@@ -1,0 +1,206 @@
+{
+ "avatars": "scripts/dialogue/avatars",
+ "names": {
+  "vikram": "Vikram",
+  "arjun": "Arjun"
+ },
+ "tag": {
+  "text": "VIKRAM'S SIDE",
+  "ranges": [
+   [
+    10.8,
+    49.0
+   ]
+  ]
+ },
+ "title": {
+  "old": "Meera's store. Arjun's cart.",
+  "oldbox": [
+   407,
+   527,
+   1514,
+   611
+  ],
+  "text": "Vikram's store. Arjun's cart.",
+  "clean": 0.0,
+  "static": 10.75,
+  "end": 11.35
+ },
+ "lines": [
+  [
+   1.75,
+   3.75,
+   null,
+   "This is a story about one store and one shopper.",
+   "This is a story about one store and one shopper."
+  ],
+  [
+   3.9,
+   6.3,
+   "vikram",
+   "I'm Vikram. I run DNK, a small clothing store.",
+   "Meera runs DNK, a small clothing store."
+  ],
+  [
+   6.5,
+   8.3,
+   "arjun",
+   "I'm Arjun, and I'm about to shop there.",
+   "Arjun is about to shop there."
+  ],
+  [
+   8.45,
+   11.0,
+   null,
+   "And between them sits ModernCart.",
+   "And between them, sits ModernCart."
+  ],
+  [
+   11.9,
+   14.6,
+   "vikram",
+   "I open ModernCart's settings.",
+   "Meera opens ModernCart's settings."
+  ],
+  [
+   14.8,
+   18.5,
+   "vikram",
+   "Everything is grouped by task, so I start with General.",
+   "Everything is grouped by task, so she starts with General."
+  ],
+  [
+   18.6,
+   22.4,
+   "vikram",
+   "The choices that matter most come first, each with one line explaining it.",
+   "The choices that matter most come first, each with one line explaining it."
+  ],
+  [
+   23.1,
+   25.4,
+   "vikram",
+   "Next, the words.",
+   "Next, the words."
+  ],
+  [
+   25.5,
+   32.2,
+   "vikram",
+   "Every line a shopper reads is already written for me. I only change what doesn't sound like DNK.",
+   "Every line a shopper reads is already written for her, so she only changes what doesn't sound like DNK."
+  ],
+  [
+   32.4,
+   37.3,
+   "vikram",
+   "The cart icon follows shoppers around the store, so it gets a page of its own.",
+   "The cart icon follows shoppers around the store, so it gets a page of its own."
+  ],
+  [
+   37.4,
+   41.2,
+   "vikram",
+   "I keep it in the bottom right and pick an icon that fits.",
+   "She keeps it in the bottom right, and picks an icon that fits."
+  ],
+  [
+   42.1,
+   44.3,
+   "vikram",
+   "Last, the colors.",
+   "Last, the colors."
+  ],
+  [
+   44.4,
+   49.2,
+   "vikram",
+   "Each one has a reset button, so trying something bold never feels risky.",
+   "Every one has a reset button, so trying something bold never feels risky."
+  ],
+  [
+   49.4,
+   50.1,
+   null,
+   "Now, Arjun.",
+   "Now, Arjun."
+  ],
+  [
+   50.2,
+   54.8,
+   "arjun",
+   "I open the cart before adding anything, half expecting it to be empty.",
+   "He opens the cart before adding anything, half expecting it to be empty."
+  ],
+  [
+   54.9,
+   58.3,
+   "arjun",
+   "Instead, it shows me something I might like.",
+   "Instead, it shows him something he might like."
+  ],
+  [
+   59.4,
+   61.0,
+   "arjun",
+   "I add it, and the cart fills in.",
+   "He adds it, and the cart fills in."
+  ],
+  [
+   61.1,
+   67.4,
+   "arjun",
+   "A bar shows how close I am to free shipping, and a few suggestions keep me browsing.",
+   "A bar shows how close he is to free shipping, and a few suggestions keep him browsing."
+  ],
+  [
+   67.6,
+   69.9,
+   "arjun",
+   "At checkout, I remember a coupon.",
+   "At checkout, he remembers a coupon."
+  ],
+  [
+   70.0,
+   76.4,
+   "arjun",
+   "A quiet link opens into a field, and my code becomes a tag I can remove anytime.",
+   "A quiet link opens into a field, and his code becomes a tag he can remove anytime."
+  ],
+  [
+   76.6,
+   81.1,
+   "arjun",
+   "Every cost is laid out before I pay, so nothing comes as a surprise.",
+   "Every cost is laid out before he pays, so nothing comes as a surprise."
+  ],
+  [
+   81.2,
+   84.2,
+   "arjun",
+   "One clear button, and I'm done.",
+   "One clear button, and he's done."
+  ],
+  [
+   84.6,
+   86.3,
+   "vikram",
+   "I never wrote a line of code.",
+   "Meera never wrote a line of code."
+  ],
+  [
+   86.4,
+   87.95,
+   "arjun",
+   "And I never hit a dead end.",
+   "Arjun never hit a dead end."
+  ],
+  [
+   88.0,
+   91.2,
+   null,
+   "That's the cart ModernCart was designed to be.",
+   "That's the cart ModernCart was designed to be."
+  ]
+ ]
+}
