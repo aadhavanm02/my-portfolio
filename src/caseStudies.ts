@@ -720,8 +720,6 @@ const cartAbandonment: CaseStudy = {
       nav: "The Problem",
       eyebrow: "The Problem",
       title: "A recovery plugin that couldn't show what it recovered",
-      intro:
-        "Cart Abandonment Recovery worked. It tracked abandoned carts and sent follow-up emails, but it couldn't show store owners what any of that was worth.",
       story: [
         {
           label: "The user problem",
@@ -736,17 +734,12 @@ const cartAbandonment: CaseStudy = {
           text: "Every cart that isn't recovered is a sale lost after the shopper had already picked what to buy. When owners can't see which emails work, they leave the defaults on and stop checking, so more of those sales slip away. Once recovered revenue is in view, the plugin proves its own value, and that number sells Pro better than any upgrade banner.",
         },
       ],
-      goals: [
-        { title: "Show what recovery earns", body: "Revenue at risk, revenue recovered and email results in view the moment owners open the plugin." },
-        { title: "Keep the free plugin competitive", body: "An admin that matches what other recovery plugins offer, so owners stay." },
-        { title: "Give owners a reason to upgrade", body: "Pro features shown where they add value, so the upgrade explains itself." },
-      ],
       media: caShot("The old Report page, with six number cards and a plain table.", "old-report"),
       mapping: [
-        ["One page mixed the dashboard and the report", "Recovery at a glance, details one click away", "Existing users knew the old plugin"],
-        ["Reports and email results were hard to track or export", "Every report and email searchable, with sends, opens and clicks", "No access to store owners for testing"],
-        ["One long settings page, and no room for new features", "Settings split by topic, in a structure that can grow", "Feature list agreed up front"],
-        ["The UI didn't follow the design system", "Every screen in line with ForceUI", "Stay inside ForceUI"],
+        ["One page mixed the dashboard and the report", "Show what recovery earns the moment owners open the plugin", "Existing users knew the old plugin"],
+        ["Reports and email results were hard to track or export", "Prove which emails bring sales back, in reports owners can search and export", "No access to store owners for testing"],
+        ["One long settings page, and no room for new features", "Give owners a reason to upgrade, with Pro features where they add value", "Feature list agreed up front"],
+        ["The UI didn't follow the design system", "Keep the free plugin competitive with an admin as polished as its rivals", "Stay inside ForceUI"],
       ],
     },
     {
@@ -755,13 +748,12 @@ const cartAbandonment: CaseStudy = {
       nav: "Final Solution",
       eyebrow: "Final Solution",
       title: "How a forgotten checkout turns into a recovered sale",
-      intro: "Recovery has two sides, the owner watching the results and the shopper who leaves and comes back. Both people are made up for this story.",
       story: [
         {
           text: [
-            "**Karthik** runs Leaf & Loom, a small home decor store on WooCommerce, with Cart Abandonment Recovery Pro. **Rohan** is browsing his store for a new lamp. The video follows both of them.",
-            "Karthik turns recovery on and sets up the follow-up emails that go out after a cart is left. Back on the dashboard he sees how much revenue could still be recovered, how much has come back, and which emails shoppers open and click.",
-            "Rohan adds a lamp, reaches checkout and leaves. Later Karthik's email reminds him what's waiting, and one click takes him back to his cart to finish the order.",
+            "**Karthik** runs Leaf & Loom, a home decor store on WooCommerce. **Rohan** is shopping there for a lamp.",
+            "Karthik sets up his follow-up emails, then checks the dashboard to see what's at risk, what came back and which emails work.",
+            "Rohan leaves at checkout. Thirty minutes later Karthik's email brings him back, and he finishes the order.",
           ],
         },
       ],
@@ -1095,16 +1087,11 @@ const modernCart: CaseStudy = {
           text: "A cart owners can't set up stays on its defaults or never gets switched on, and every empty cart that shows nothing is a missed chance at one more item. Against side carts already on the market, a setup owners could finish in minutes was also what would win installs and good reviews.",
         },
       ],
-      goals: [
-        { title: "More shoppers finishing checkout", body: "The cart opens on the page, so buying never breaks the flow." },
-        { title: "Bigger orders", body: "Product suggestions in the cart, whether it's empty or full." },
-        { title: "Installs and good reviews", body: "Settings simple enough for owners to set up without help." },
-      ],
       mapping: [
-        ["Scattered settings, with options like the floating cart buried in General", "Settings grouped around owners' tasks", "Build on the existing developer build"],
-        ["An empty cart with one line of text and no next step", "An empty cart that suggests something", "No access to owners or shoppers"],
-        ["A full cart that was only a list", "Suggestions below the items", "ForceUI components unchanged"],
-        ["Spacing, type and colors off the design system", "Every screen on ForceUI", "One week to launch"],
+        ["Scattered settings, with options like the floating cart buried in General", "Installs and good reviews, from a setup owners finish without help", "Build on the existing developer build"],
+        ["An empty cart with one line of text and no next step", "Turn an empty cart into a first sale", "No access to owners or shoppers"],
+        ["A full cart that was only a list", "More checkouts and bigger orders, with suggestions below the items", "ForceUI components unchanged"],
+        ["Spacing, type and colors off the design system", "Launch on time with a cart that looks finished", "One week to launch"],
       ],
     },
     {
@@ -1113,13 +1100,12 @@ const modernCart: CaseStudy = {
       nav: "Final Solution",
       eyebrow: "Final Solution",
       title: "How shoppers end up adding more without searching again",
-      intro: "ModernCart has two parts, a dashboard where store owners shape the cart and the cart shoppers actually use. Every choice in the first shows up in the second.",
       story: [
         {
           text: [
-            "**Vikram** runs DNK, a small clothing and footwear store on WooCommerce. **Arjun** is shopping there for a new pair of shoes. The video follows both of them.",
-            "Vikram works through the dashboard one tab at a time. He switches the cart on, rewrites the empty cart message in his store's voice, places the floating cart icon and matches the colors to his brand.",
-            "Arjun adds a pair of shoes and the cart slides in without taking him off the page. It suggests something to go with them, shows the full total with shipping, and takes him to checkout in one tap.",
+            "**Vikram** runs DNK, a clothing and footwear store on WooCommerce. **Arjun** is shopping there for new shoes.",
+            "Vikram sets up the cart one tab at a time, from the empty cart message to the colors.",
+            "Arjun adds a pair of shoes and the cart slides in on the same page. It suggests a match and takes him to checkout in one tap.",
           ],
         },
       ],
@@ -1705,7 +1691,6 @@ const superfansSocialFeed: CaseStudy = {
     "Superfans is a mobile app builder for Shopify brands. Social Feed adds a short video feed to each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
     "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. Superfans built a Social Feed demo in each prospect's own brand style, and more than 15 brands have signed up for a monthly plan after seeing it.",
-    "Along the way, I argued for a faster moderation flow, lost that debate, and then designed the option the team picked.",
   ],
   stats: [
     { value: "2 to 3 months", label: "Core design" },
@@ -1725,8 +1710,7 @@ const superfansSocialFeed: CaseStudy = {
       nav: "The Problem",
       eyebrow: "The Problem",
       title: "Brands were selling on social platforms, not in their own apps",
-      intro:
-        "Brands on Superfans have their own shopping apps, but much of their selling and engagement happens elsewhere.",
+      intro: "Social Feed was one part of a wider Community push at Superfans.",
       story: [
         {
           label: "The user problem",
@@ -1741,17 +1725,11 @@ const superfansSocialFeed: CaseStudy = {
           text: "A shopper who watches on Instagram buys on Instagram's terms, or not at all. For Superfans, an app that shoppers open only to check out is hard for a brand to justify paying for each month. Something worth opening without a purchase in mind makes the app worth keeping.",
         },
       ],
-      goalsIntro: "Social Feed was part of a wider Community push at Superfans. The product spec set three goals for it.",
-      goals: [
-        { title: "Bring shoppers back every day", body: "Fresh content from the brand gives shoppers a reason to open the app when they aren't shopping." },
-        { title: "Collect first hand data", body: "Interactive blocks like polls and this or that questions tell the brand what its shoppers like." },
-        { title: "Connect content to sales", body: "Every video can lead to a product or a collection, so watching turns into buying." },
-      ],
       mapping: [
-        ["Brand apps had no place for video content", "Bring a shoppable video feed into the app", "Work on both iOS and Android"],
-        ["Merchants lacked time to create new content", "Let them reuse their Instagram videos", "Ship parts while others were still in design"],
-        ["Shopper posts and comments needed control", "Give merchants moderation and access tools", "Merchants control anything shoppers post"],
-        ["Shoppers needed to find the new feed", "Give the feed its own tab in the app", "Fit existing brand apps and the Superfans dashboard"],
+        ["Brand apps had no place for video content", "Bring shoppers back every day with a shoppable video feed", "Work on both iOS and Android"],
+        ["Merchants lacked time to create new content", "Keep feeds fresh by reusing merchants' Instagram videos", "Ship parts while others were still in design"],
+        ["Shopper posts and comments needed control", "Let shoppers post and comment without risk to the brand", "Merchants control anything shoppers post"],
+        ["Shoppers needed to find the new feed", "Turn watching into buying, from a Feed tab with tagged products", "Fit existing brand apps and the Superfans dashboard"],
       ],
     },
     {
@@ -1760,13 +1738,12 @@ const superfansSocialFeed: CaseStudy = {
       nav: "Final Solution",
       eyebrow: "Final Solution",
       title: "How a brand's short video becomes a sale in the app",
-      intro: "One brand fills its feed from the dashboard. One shopper watches, buys and posts in the app. Both people are made up for this story.",
       story: [
         {
           text: [
-            "**Aditya** manages the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops with them. The video follows both of them.",
-            "Aditya links the brand's Instagram and brings in two recent videos, then publishes one of his own with a sweatshirt tagged. The grid shows every post at a glance, and when a comment is reported, anything vulgar or clearly offensive disappears straight away, while milder reports stay up until he decides.",
-            "Karan finds a new Feed tab in the app. A video shows the sweatshirt he's been eyeing with the product tagged right on it, so he adds it to his cart in one tap. He asks about sizing in the comments, and a week later posts a video of his own from the product page, already tagged.",
+            "**Aditya** runs the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops there.",
+            "Aditya brings in Instagram videos, tags a sweatshirt in his own post and decides which reported comments stay up.",
+            "Karan finds the new Feed tab, buys the sweatshirt from a video in one tap, and later posts a video of his own.",
           ],
         },
       ],
@@ -2217,8 +2194,6 @@ const expenzo: CaseStudy = {
       nav: "The Problem",
       eyebrow: "The Problem",
       title: "Bookkeeping that happens in notebooks, spreadsheets and a monthly rush",
-      intro:
-        "Small business owners keep their own records, usually in a mix of paper ledgers, receipts and Excel. Every month, someone has to turn that pile into numbers an accountant can file.",
       story: [
         {
           label: "The user problem",
@@ -2236,17 +2211,11 @@ const expenzo: CaseStudy = {
           text: "Missed entries and wrong categories lead to inaccurate reports, and inaccurate GST records can mean penalties. Owners also lose time they'd rather spend running the business.",
         },
       ],
-      goals: [
-        { title: "Save time", body: "Less repetitive typing for the owner." },
-        { title: "Fewer errors", body: "Read receipts instead of retyping them." },
-        { title: "Clear spending", body: "Show where the money goes each month." },
-        { title: "Ready for GST", body: "Records in the format an accountant files." },
-      ],
       mapping: [
-        ["Typing receipts in by hand", "Scan a receipt and review what it read", "OCR is never 100% accurate"],
-        ["Records scattered across paper and Excel, and receipts get lost", "Income and expenses in one place", "Owners who aren't tech-savvy"],
-        ["A rush to prepare GST files", "An export shaped for the accountant", "Indian GST rules"],
-        ["Small and regular costs forgotten or retyped each month", "Transactions that repeat on their own", "Solo concept project"],
+        ["Typing receipts in by hand", "Fewer errors and less typing, by scanning receipts", "OCR is never 100% accurate"],
+        ["Records scattered across paper and Excel, and receipts get lost", "Clear spending, with income and expenses in one place", "Owners who aren't tech-savvy"],
+        ["A rush to prepare GST files", "Ready for GST, with an export shaped for the accountant", "Indian GST rules"],
+        ["Small and regular costs forgotten or retyped each month", "Save time, with transactions that repeat on their own", "Solo concept project"],
       ],
     },
     {
@@ -2255,13 +2224,12 @@ const expenzo: CaseStudy = {
       nav: "Final Solution",
       eyebrow: "Final Solution",
       title: "How one GST reminder becomes a file ready for the accountant",
-      intro: "The prototype follows Ravi, a 47-year-old printing business owner and a persona built from the interviews, through one month's filing day.",
       story: [
         {
           text: [
-            "**Ravi** has a month of receipts on his desk and a GST deadline coming up. A reminder from Expenzo starts his day.",
-            "He taps the scan button in the middle of the bottom bar, photographs a receipt and keeps browsing while it reads. A notification tells him when it's done, and one tap opens the filled in expense.",
-            "“Material” doesn't fit, so he makes a “Printing Supply” category. In Analytics he spots the internet bill that comes every month and sets it to repeat. Then he picks the dates and transaction types, exports an Excel file and sends it to his accountant.",
+            "**Ravi**, a persona built from the interviews, runs a printing business. He has a month of receipts and a GST deadline.",
+            "He scans each receipt, fixes a category and sets the monthly internet bill to repeat.",
+            "Then he exports one file and sends it to his accountant.",
           ],
         },
       ],
