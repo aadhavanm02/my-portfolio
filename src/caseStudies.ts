@@ -669,7 +669,7 @@ const cartAbandonment: CaseStudy = {
     { value: "300K+", label: "Active installs" },
     { value: "2 months", label: "May to June 2025" },
     { value: "Designer", label: "With a PM and developers" },
-    { value: "WooCommerce", label: "WordPress plugin" },
+    { value: "4.8 / 5", label: "[Rated on WordPress.org](https://wordpress.org/plugins/woo-cart-abandonment-recovery/)" },
   ],
   meta: [],
   hero: {
@@ -733,7 +733,7 @@ const cartAbandonment: CaseStudy = {
         caption: "",
         alt: "Cart Abandonment Recovery walkthrough: Kavya sets up her store's recovery, then Rohan leaves and comes back.",
         src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-11-17",
-        poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-11-28",
+        poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-12-12",
       },
       lanes: [],
     },
@@ -1026,7 +1026,7 @@ const modernCart: CaseStudy = {
   stats: [
     { value: "60K+", label: "Active installs" },
     { value: "3 months", label: "April to June 2025" },
-    { value: "4.9 / 5", label: "[Rated on WordPress.org](https://wordpress.org/plugins/modern-cart/#reviews)" },
+    { value: "4.9 / 5", label: "[Rated on WordPress.org](https://wordpress.org/plugins/modern-cart/)" },
     { value: "Designer", label: "With a PM and developers" },
   ],
   meta: [],
@@ -1686,7 +1686,7 @@ const superfansSocialFeed: CaseStudy = {
   stats: [
     { value: "2 to 3 months", label: "Core design" },
     { value: "15+", label: "New brands after launch" },
-    { value: "4.9", label: "898 reviews" },
+    { value: "4.9 / 5", label: "[Rated on Shopify](https://apps.shopify.com/vajro)" },
     { value: "Only designer", label: "Spec to QA" },
   ],
   meta: [],
