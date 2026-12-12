@@ -858,7 +858,7 @@ const cartAbandonment: CaseStudy = {
           label: "My part in creating it",
           text: [
             "While I designed the atoms and molecules, other designers built the larger patterns and templates. Together they make the four levels below.",
-            "One rule kept Figma and code in sync. Nobody changed a component on their own. If something needed to change, it went through a ticket, so the two never drifted apart. The developers also kept a React Storybook of every component, which we used as a reference for how and where each one should be used.",
+            "One rule kept Figma and code in sync. Nobody changed a component on their own. If something needed to change, it went through a ticket, so the two never drifted apart. The developers also kept a React Storybook of every component, which I used as a reference for how and where each one should be used.",
           ],
         },
       ],
@@ -929,12 +929,12 @@ const cartAbandonment: CaseStudy = {
           label: "Research",
           title: "Learning from other recovery plugins before designing",
           body: "Before any design, the team researched what the plugin was missing, and I was part of it. We studied competing recovery plugins, including YITH Recover Abandoned Cart and VillaTheme, and collected their screens on a References board in Figma.",
-          media: caShot("Where we started, the old plugin's email editor in a long WordPress form.", "old-editor"),
+          media: caShot("Where the plugin started, the old's email editor in a long WordPress form.", "old-editor"),
         },
         {
           label: "Feature list",
           title: "Agreeing on a feature list with the PM and developers",
-          body: "Everything we wanted to add went into a shared sheet, and the team decided what made the cut. That list became my brief, agreed up front with the PM and developers.",
+          body: "Every idea from the research went into a shared sheet, and the team decided what made the cut. That list became my brief, agreed up front with the PM and developers.",
           media: { ...caRow("Two features that made the list, new recovery channels and the email capture popup.", ca("integrations-webhook", "New channels"), ca("popups-list", "Email capture popup")), caption: "" },
         },
         {
@@ -976,7 +976,7 @@ const cartAbandonment: CaseStudy = {
       nav: "Future Scope",
       eyebrow: "Future Scope",
       title: "What the new dashboard makes possible next",
-      intro: "The features we planned all shipped, so these are directions I'd explore next, based on what the design now makes visible.",
+      intro: "Every planned feature shipped, so these are directions I'd explore next, based on what the design now makes visible.",
       tag: "Next",
       items: [
         {
@@ -1506,11 +1506,11 @@ const sfRowBare = (alt: string, ...row: MediaFrame[]): MediaItem => ({ ...sfRow(
 const superfansDecisions: DecisionItem[] = [
   {
     title: "Why the dashboard went visual, not a builder or a table",
-    hook: "A feed of short videos is about what you see. Our first two dashboard layouts made merchants read instead.",
+    hook: "A feed of short videos is about what you see. My first two dashboard layouts made merchants read instead.",
     before: [
       "The Superfans dashboard already had a familiar pattern from the app builder, a side panel of blocks with a properties panel for editing. The obvious start was to reuse it for Social Feed.",
     ],
-    turningIntro: "We tried two directions before landing on a third.",
+    turningIntro: "I tried two directions before landing on a third.",
     options: [
       {
         title: "Reuse the builder layout",
@@ -1529,7 +1529,7 @@ const superfansDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "We dropped the first two and went with the visual layout. Consistency is a good default, but here the content type had to decide the layout.",
+      "I dropped the first two and went with the visual layout. Consistency is a good default, but here the content type had to decide the layout.",
     ],
     next: [
       "I designed the grid view and the single post view, and recorded the change in the version log as “Removed tabular layout to make it more visual. Added grid view and single view.”",
@@ -1542,13 +1542,13 @@ const superfansDecisions: DecisionItem[] = [
     ],
   },
   {
-    title: "Why we made Edit easier to find instead of redesigning the post view",
+    title: "Why I made Edit easier to find instead of redesigning the post view",
     hook: "Editing a post was tucked inside a three dot menu above the comments. Merchants needed to see that it was there.",
     before: [
       "Opening a post in the dashboard showed the video with its comments beside it. The only way to edit the post was a three dot menu at the top of the comments panel.",
-      "With a long thread of comments next to it, that menu was easy to miss, and nothing told merchants it was where they could change the post. We needed a way to make editing visible without losing the comments.",
+      "With a long thread of comments next to it, that menu was easy to miss, and nothing told merchants it was where they could change the post. I needed a way to make editing visible without losing the comments.",
     ],
-    turningIntro: "We tried a few different styles.",
+    turningIntro: "I tried a few different styles.",
     options: [
       {
         title: "Tabs for Edit Post and Comments",
@@ -1567,7 +1567,7 @@ const superfansDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "We chose to improve the existing view. The feature was close to release, and a bigger redesign would have delayed it for a gain we could add later.",
+      "In the end, I improved the existing view. The feature was close to release, and a bigger redesign would have delayed it for a gain that could come later.",
     ],
     next: [
       "I added a header to the post with its title, when it was posted, likes and comments, and its own menu for Edit, Copy Post ID, Hide and Delete. I also explored showing post metrics (CTR, unique views, likes, comments) in the same header.",
@@ -1608,7 +1608,7 @@ const superfansDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "We discussed it over several rounds. The PM's point was that the buttons didn't clearly say what each action does, and our design didn't show the current status of a reported item. A status dropdown on hover solved both. The action is written out, and the status is always visible. The team went with the dropdown.",
+      "The PM and I discussed it over several rounds. The PM's point was that the buttons didn't clearly say what each action does, and my design didn't show the current status of a reported item. A status dropdown on hover solved both. The action is written out, and the status is always visible. The team went with the dropdown.",
     ],
     next: ["I updated the moderation designs to match the PM's prototype:"],
     nextList: [
@@ -1874,7 +1874,7 @@ const superfansSocialFeed: CaseStudy = {
           title: "What competitors offered, and the gap they left",
           body: "Shoppable video was everywhere, but always run by the brand. Tapcart, the closest app platform, adds a “For You” video feed through Tolstoy as an integration block. Videowise and Firework put shoppable videos on the web store and the Shop app, and import Instagram and TikTok clips. Yotpo shows a gallery of customer photos that the brand picks, mostly sent in with reviews.",
           details: ["None of them let shoppers post or comment inside the brand's own app. Instagram and TikTok do, but there the platform runs the community, not the brand. That gap set the direction: a native feed where shoppers take part, with the brand in control of moderation."],
-          media: { ...sfShot("What each competitor offered, next to what we set out to build.", "competitors"), caption: "" },
+          media: { ...sfShot("What each competitor offered, next to what Social Feed set out to build.", "competitors"), caption: "" },
         },
         {
           label: "Shopper feed",
@@ -1886,7 +1886,7 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "Dashboard",
           title: "The dashboard, designed while the app was being built",
-          body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one we kept.",
+          body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one that shipped.",
           details: ["From there it grew to comments, the grid view, Instagram import with multi-select, post properties, and loading and error states for uploads."],
           media: { ...sfRow("The single post view, and importing posts from Instagram.", sf("d-header", "Post view"), sf("d-import", "Instagram import")), caption: "" },
         },
@@ -1934,7 +1934,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           title: "A cleaner post view",
-          body: "The YouTube Shorts style post view we liked but didn't ship is worth revisiting now that the feature is live.",
+          body: "The YouTube Shorts style post view I explored but didn't ship is worth revisiting now that the feature is live.",
         },
       ],
       media: [
@@ -1949,7 +1949,7 @@ const superfansSocialFeed: CaseStudy = {
       title: "What a social feature taught me",
       items: [
         { title: "Let the content decide the layout.", body: "Short videos needed a visual grid, not the builder layout or a table." },
-        { title: "Shipping on time is part of the design.", body: "We improved the post view and saved the better idea for later." },
+        { title: "Shipping on time is part of the design.", body: "I improved the post view and saved the better idea for later." },
         { title: "Every social feature needs a safety feature.", body: "Shopper posting worked because merchants could review and control it." },
         { title: "Disagree, then commit.", body: "A labelled dropdown cost a click but removed the guesswork, so I designed it." },
         { title: "Design isn't done at handoff.", body: "Reviewing the built product caught the details that make it feel finished." },
