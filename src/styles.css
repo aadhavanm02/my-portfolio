@@ -11049,8 +11049,17 @@ canvas {
 }
 
 .case-study--iphone .shot-stage__item--phone .shot-image img,
+.case-study--iphone .shot-stage__item--phone .shot-image video,
 .iphone__screen {
   border-radius: 11.8cqw;
+}
+
+/* Videos fill the screen like screenshots do, with no gap or edge inside the bezel. */
+.case-study--iphone .shot-stage__item--phone .shot-image video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
 }
 
 /* The Dynamic Island, over the middle of the status bar. */
