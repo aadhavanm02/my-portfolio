@@ -7,14 +7,16 @@ import { playgroundItems } from "./src/playground";
 
 // The live site only loads its own files. Anything injected from elsewhere is refused.
 // Added at build time only, because the dev server needs inline scripts.
+// Microsoft Clarity (visitor analytics) is the one outside service allowed in.
+const clarity = "https://*.clarity.ms https://c.bing.com";
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self'",
+  `script-src 'self' ${clarity}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${clarity}`,
   "media-src 'self' blob:",
-  "connect-src 'self'",
+  `connect-src 'self' ${clarity}`,
   "frame-src 'self'",
   "worker-src 'self' blob:",
   "object-src 'none'",
