@@ -1884,7 +1884,7 @@ const superfansSocialFeed: CaseStudy = {
       eyebrow: "Process",
       title: "Two releases in three months, then demos for 30+ brands",
       intro:
-        "Social Feed didn't arrive in one release. The designs for release one and release two were ready within three months of starting in January. Then came custom demos for more than 30 brands, and more than 20 of them signed up. The feature keeps improving in phases.",
+        "Social Feed didn't arrive in one release. I finished the designs for release one and release two within three months of starting in January. After that, more than 30 brands asked for a demo, and I designed custom mockups and prototypes for each one in its own brand style. More than 20 of them signed up. The feature keeps improving in phases.",
       steps: [
         {
           label: "The spec",
@@ -1933,12 +1933,6 @@ const superfansSocialFeed: CaseStudy = {
           title: "Reviews with the team, then QA on the built app",
           body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Access controls took the most rounds, four versions in three weeks. Once each area was built, I checked it against the designs and logged every issue with a screenshot and the matching design for developers to fix. Most were visual, like spacing, alignment and states that didn't match.",
           media: { ...sfShot("The design QA sheet, each issue next to its design.", "qa"), caption: "", browser: false },
-        },
-        {
-          label: "Brand demos",
-          title: "Custom demos that won 20+ brands",
-          body: "Once the designs were done, brands started asking for a demo. For each of the more than 30 brands that asked, I designed custom mockups and a prototype in that brand's own style, so they could see the feed as it would look in their app.",
-          details: ["More than 20 of those brands signed up for a monthly plan."],
         },
       ],
     },
