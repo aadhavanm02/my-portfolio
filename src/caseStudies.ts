@@ -1680,21 +1680,21 @@ const superfansSocialFeed: CaseStudy = {
   cardTitle: "Social Feed for Superfans",
   cardSummary:
     "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
-  proof: "15+ brands signed up after a Social Feed demo",
+  proof: "20+ brands signed up after a Social Feed demo",
   tone: "violet",
   image: "/assets/superfans/overview.webp?v=2026-11-26",
   imageClass: "project-image--superfans",
   browserUrl: "superfans.io/dashboard · Social Feed",
-  headline: "A shoppable video feed for Superfans that brought in 15+ new brands",
+  headline: "A shoppable video feed for Superfans that brought in 20+ new brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
     "Superfans is a mobile app builder for Shopify brands. Social Feed adds a short video feed to each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
-    "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. Superfans built a Social Feed demo in each prospect's own brand style, and more than 15 brands have signed up for a monthly plan after seeing it.",
+    "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. More than 30 brands asked to see it, I designed custom mockups and prototypes for each one in its own brand style, and more than 20 of them have signed up for a monthly plan.",
   ],
   stats: [
     { value: "2 to 3 months", label: "Core design" },
-    { value: "15+", label: "New brands after launch" },
+    { value: "20+", label: "New brands after launch" },
     { value: "4.9 / 5", label: "[Rated on Shopify](https://apps.shopify.com/vajro)" },
     { value: "Only designer", label: "Spec to QA" },
   ],
@@ -1882,9 +1882,9 @@ const superfansSocialFeed: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "Two releases in under three months, then steady improvements",
+      title: "Two releases in three months, then demos for 30+ brands",
       intro:
-        "Social Feed didn't arrive in one release. The designs for release one and release two were ready within two to three months of starting in January. After a short gap before development began, the feature kept improving in phases, and it still does.",
+        "Social Feed didn't arrive in one release. The designs for release one and release two were ready within three months of starting in January. Then came custom demos for more than 30 brands, and more than 20 of them signed up. The feature keeps improving in phases.",
       steps: [
         {
           label: "The spec",
@@ -1933,6 +1933,12 @@ const superfansSocialFeed: CaseStudy = {
           title: "Reviews with the team, then QA on the built app",
           body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Access controls took the most rounds, four versions in three weeks. Once each area was built, I checked it against the designs and logged every issue with a screenshot and the matching design for developers to fix. Most were visual, like spacing, alignment and states that didn't match.",
           media: { ...sfShot("The design QA sheet, each issue next to its design.", "qa"), caption: "", browser: false },
+        },
+        {
+          label: "Brand demos",
+          title: "Custom demos that won 20+ brands",
+          body: "Once the designs were done, brands started asking for a demo. For each of the more than 30 brands that asked, I designed custom mockups and a prototype in that brand's own style, so they could see the feed as it would look in their app.",
+          details: ["More than 20 of those brands signed up for a monthly plan."],
         },
       ],
     },
@@ -1988,7 +1994,7 @@ const superfansSocialFeed: CaseStudy = {
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
       after: "Videos to shop, comments, shopper posts and tools to keep it safe, and a demo that wins new brands",
-      stat: { value: "15+", label: "New brands after launch" },
+      stat: { value: "20+", label: "New brands after launch" },
     },
   ],
 };
