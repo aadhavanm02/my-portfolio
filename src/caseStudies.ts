@@ -1909,8 +1909,8 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           label: "Dashboard",
-          title: "The dashboard, designed while the app was being built",
-          body: "While developers built the app, I designed the dashboard. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one that shipped.",
+          title: "The dashboard, where brands run their feed",
+          body: "With the shopper feed in place, I designed the dashboard brands use to run it. The first layout reused the app builder's panels, the second was a table of posts, and the third, a phone preview with the post's details beside it, is the one that shipped.",
           details: ["From there it grew to comments, the grid view, Instagram import with multi-select, post properties, and loading and error states for uploads."],
           media: { ...sfRow("The single post view, and importing posts from Instagram.", sf("d-header", "Post view"), sf("d-import", "Instagram import")), caption: "" },
         },
