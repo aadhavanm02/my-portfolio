@@ -16,7 +16,7 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   `img-src 'self' data: blob: ${clarity}`,
   "media-src 'self' blob:",
-  `connect-src 'self' ${clarity}`,
+  `connect-src 'self' ${clarity} https://portfolio-clarity-stats.aadhavanm8.workers.dev`,
   "frame-src 'self'",
   "worker-src 'self' blob:",
   "object-src 'none'",
