@@ -4134,7 +4134,7 @@ function DesktopTip() {
       </span>
       <div className="desktop-tip__text">
         <strong>Best on a bigger screen</strong>
-        <p>The case studies are full of detailed screenshots and videos, so they read best on a laptop or desktop. You can still continue on your phone.</p>
+        <p>This portfolio is designed for larger screens, and its detailed screenshots and videos are hard to see on a phone. For the best view, open it on a laptop or desktop. You can still continue here.</p>
       </div>
       <div className="desktop-tip__actions">
         <button
