@@ -1956,13 +1956,9 @@ const superfansSocialFeed: CaseStudy = {
           title: "More ways to take part",
           body: "Polls, order ratings and open questions as custom blocks, for more engagement and more first hand data.",
         },
-        {
-          title: "A cleaner post view",
-          body: "The YouTube Shorts style post view I explored but didn't ship is worth revisiting now that the feature is live.",
-        },
       ],
       media: [
-        sfRow("The onboarding designs waiting to ship, the swipe up hint, the intro sheet and the feed section on the product page.", sf("o-swipe"), sf("o-sheet"), sf("o-pdp")),
+        sfRowBare("The onboarding designs waiting to ship, the swipe up hint, the intro sheet and the feed section on the product page.", sf("o-swipe"), sf("o-sheet"), sf("o-pdp")),
       ],
     },
     {
