@@ -1884,7 +1884,7 @@ const superfansSocialFeed: CaseStudy = {
       eyebrow: "Process",
       title: "Two releases in three months, then demos for 30+ brands",
       intro:
-        "Social Feed didn't arrive in one release. I finished the designs for release one and release two within three months of starting in January. After that, more than 30 brands asked for a demo, and I designed custom mockups and prototypes for each one in its own brand style. More than 20 of them signed up. The feature keeps improving in phases.",
+        "Social Feed didn't arrive in one release. I finished the designs for release one and release two within three months of starting in January. Before development began, more than 30 brands asked for a demo, and I designed custom mockups and prototypes for each one in its own brand style. More than 20 of them signed up. The feature keeps improving in phases.",
       steps: [
         {
           label: "The spec",
@@ -1927,6 +1927,22 @@ const superfansSocialFeed: CaseStudy = {
           body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed so that only vulgar or clearly offensive content is hidden automatically, and the rest waits for the brand, it became two tabs with a status dropdown on each row.",
           details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer tags. Access controls went through four versions, covered in the decisions above."],
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
+        },
+        {
+          label: "Brand prototypes",
+          title: "Testing the idea with brands before development",
+          body: "Instead of moving straight to development, I tested the idea with brands first. More than 30 brands asked for a demo, and for each one I designed custom mockups and a prototype in its own brand style, so they could see the feed as it would look in their app.",
+          details: ["Development started only once brands had seen it and wanted it, and more than 20 of them signed up."],
+          media: {
+            caption: "",
+            alt: "Social Feed prototypes for four brands, Big Boom, Throwback, One Bone and Zero Foxtrot, each scrolling slowly through its own feed.",
+            phone: true,
+            row: (["bigboom", "throwback", "onebone", "zerofoxtrot"] as const).map((b, i) => ({
+              src: `/assets/superfans/brands/${b}-feed.mp4?v=2026-12-13`,
+              size: [374, 812] as [number, number],
+              label: ["Big Boom", "Throwback", "One Bone", "Zero Foxtrot"][i],
+            })),
+          },
         },
         {
           label: "Reviews and QA",
