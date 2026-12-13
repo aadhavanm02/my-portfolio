@@ -1,0 +1,15 @@
+name = "portfolio-clarity-stats"
+main = "clarity-stats.js"
+compatibility_date = "2026-11-01"
+
+# Saves one snapshot of Microsoft Clarity numbers a day, at 23:59 in India (18:29 UTC).
+[triggers]
+crons = ["29 18 * * *"]
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "41e68bf9ea67457da76373f457f325fc"
+
+# Secrets are stored in Cloudflare, never in this file:
+#   npx wrangler secret put CLARITY_API_TOKEN   (Clarity > Settings > Data Export)
+#   npx wrangler secret put ADMIN_PASSWORD      (the password for /admin)

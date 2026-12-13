@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   createContext,
   Fragment,
   useCallback,
@@ -4155,8 +4157,18 @@ function DesktopTip() {
   );
 }
 
+const AdminPage = lazy(() => import("./AdminPage"));
+
 function App() {
   const path = currentPath();
+  // The private stats page stands alone, without the site's header, popup or back-to-top button.
+  if (path === "/admin") {
+    return (
+      <Suspense fallback={null}>
+        <AdminPage />
+      </Suspense>
+    );
+  }
   const slug = path.replace(/^\/work\//, "");
   const project = path.startsWith("/work/") ? projects.find((item) => item.slug === slug) : undefined;
 
