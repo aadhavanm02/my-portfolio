@@ -11315,3 +11315,29 @@ canvas {
   .admin-stats, .admin-stats--small { grid-template-columns: repeat(2, 1fr); }
   .admin-grid { grid-template-columns: 1fr; }
 }
+
+/* Challenge table: all three columns use the same font, size and weight. Only the colour differs. */
+.case-mapping .case-mapping__row p,
+.case-mapping .case-mapping__row p:last-child,
+.case-mapping .case-mapping__row p.case-mapping__constraint {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+@media (max-width: 1023px) {
+  .case-mapping .case-mapping__row p,
+  .case-mapping .case-mapping__row p:last-child,
+  .case-mapping .case-mapping__row p.case-mapping__constraint {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-mapping .case-mapping__row p,
+  .case-mapping .case-mapping__row p:last-child,
+  .case-mapping .case-mapping__row p.case-mapping__constraint {
+    font-size: 14px;
+  }
+}
