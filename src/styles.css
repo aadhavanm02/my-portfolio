@@ -11362,3 +11362,17 @@ canvas {
   vertical-align: baseline;
   line-height: 16px;
 }
+
+/* More room between a screenshot and its label. */
+.shot-stage__item {
+  gap: 16px;
+}
+
+/* A thin border keeps both chips visible on tinted backgrounds, like Expenzo's green stage. */
+.shot-status--dropped {
+  box-shadow: inset 0 0 0 1px rgb(180 35 24 / 32%);
+}
+
+.shot-status--shipped {
+  box-shadow: inset 0 0 0 1px rgb(26 127 55 / 38%);
+}
