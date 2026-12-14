@@ -23,6 +23,8 @@ export type MediaFrame = {
   status?: "dropped" | "shipped";
   // Draws a browser window bar on top. Full desktop screenshots get one automatically.
   browser?: boolean;
+  // Photos of paper sketches: keep them phone-sized, but never inside an iPhone frame.
+  noDevice?: boolean;
 };
 
 export type MediaItem = {
@@ -2027,7 +2029,7 @@ const exSizes = {
 
 type ExShot = keyof typeof exSizes;
 
-const ex = (name: ExShot, label?: string, status?: MediaFrame["status"]): MediaFrame => ({ src: `/assets/expenzo/${name}.webp?v=${EX_VERSION}`, size: exSizes[name], label, status });
+const ex = (name: ExShot, label?: string, status?: MediaFrame["status"]): MediaFrame => ({ src: `/assets/expenzo/${name}.webp?v=${EX_VERSION}`, size: exSizes[name], label, status, noDevice: name.startsWith("sketch-") });
 const isPhone = (size: [number, number]) => size[1] > size[0] * 1.6;
 const exShot = (alt: string, name: ExShot): MediaItem => ({ caption: "", alt, src: ex(name).src, size: exSizes[name], phone: isPhone(exSizes[name]) });
 const exRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row, phone: row.some((f) => isPhone(f.size)) });
@@ -2197,6 +2199,7 @@ const expenzoDecisions: DecisionItem[] = [
 const expenzo: CaseStudy = {
   slug: "expenzo",
   brand: "#3F6E4E",
+  iphoneFrames: true,
   cardTitle: "Expenzo, an expense tracker",
   cardSummary:
     "Scan a receipt, get the GST details filled in, and export a month of expenses for the accountant.",

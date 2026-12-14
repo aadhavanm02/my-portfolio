@@ -907,7 +907,7 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
         <div className="shot-stage__frames" style={{ ["--n" as string]: frames.length }}>
           {frames.map((frame, index) => (
             <div
-              className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? " shot-stage__item--phone" : ""}`}
+              className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? ` shot-stage__item--phone${frame.noDevice ? "" : " shot-stage__item--device"}` : ""}`}
               key={`${frame.src}-${index}`}
               style={{ ["--a" as string]: frame.size[0] / frame.size[1] }}
             >
