@@ -11341,3 +11341,8 @@ canvas {
     font-size: 14px;
   }
 }
+
+/* Business goal stands out by weight only, at the same font and size as the other columns. */
+.case-mapping .case-mapping__row p:nth-of-type(2) {
+  font-weight: 600;
+}
