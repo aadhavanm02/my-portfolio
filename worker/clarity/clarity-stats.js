@@ -6,18 +6,21 @@
 //
 // GET  /stats    Authorization: Bearer <password>  -> { days: [{ date, savedAt, data }] }
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
+// GET  /jobs     Authorization: Bearer <password>  -> { jobs, status } (jobs are loaded with wrangler kv put)
+// POST /jobs/status { id, status, note }            -> saves where an application stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
 const CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights";
 // One call without a breakdown, then one per breakdown. Four calls a day, well under the limit.
 const BREAKDOWNS = [null, "Channel", "Source", "URL"];
 const MAX_FAILED_LOGINS = 10; // per visitor address, per hour
+const JOB_STATUSES = ["new", "saved", "applied", "interviewing", "offer", "rejected", "not-a-fit"];
 
 function cors(origin) {
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -114,6 +117,26 @@ export default {
       await env.STATS.put(lockKey, "1", { expirationTtl: 2 * 86400 });
       const result = await saveSnapshot(env);
       return json(result, result.error ? 502 : 200, origin);
+    }
+    if (path === "/jobs" && request.method === "GET") {
+      const [jobs, status] = await Promise.all([env.STATS.get("jobs", "json"), env.STATS.get("job-status", "json")]);
+      return json({ jobs: jobs || { updated: null, items: [] }, status: status || {} }, 200, origin);
+    }
+    if (path === "/jobs/status" && request.method === "POST") {
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "Send JSON" }, 400, origin);
+      }
+      const { id, status: next, note } = body || {};
+      if (typeof id !== "string" || id.length > 120 || !JOB_STATUSES.includes(next)) {
+        return json({ error: "Unknown job or status" }, 400, origin);
+      }
+      const all = (await env.STATS.get("job-status", "json")) || {};
+      all[id] = { status: next, note: typeof note === "string" ? note.slice(0, 1000) : all[id]?.note || "", updated: new Date().toISOString() };
+      await env.STATS.put("job-status", JSON.stringify(all));
+      return json({ ok: true, saved: all[id] }, 200, origin);
     }
     return json({ error: "Not found" }, 404, origin);
   },
