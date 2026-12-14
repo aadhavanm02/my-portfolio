@@ -2352,6 +2352,14 @@ const expenzo: CaseStudy = {
       eyebrow: "Design System",
       title: "A small system built for money on a phone",
       intro: "Expenzo didn't have a design system to start from, so I set up text styles, colours and components in Figma as the screens took shape.",
+      levelsMedia: {
+        caption: "",
+        alt: "Expenzo's Figma library. The components, from the status bar, transaction row, buttons, category chip and balance card to the icon set and notification cards, and the text and colour styles beside them.",
+        row: [
+          { src: "/assets/expenzo/ds-components.webp?v=2026-12-14", size: [1400, 788], label: "Components" },
+          { src: "/assets/expenzo/ds-styles.webp?v=2026-12-14", size: [1325, 788], label: "Text and colour styles" },
+        ],
+      },
       patterns: [
         { title: "Balance card", body: "Total balance with this month's income and expense, in the theme green." },
         { title: "Transaction row", body: "Category icon, name, party, amount and time, with green for money in and red for money out." },
@@ -2480,6 +2488,17 @@ const expenzo: CaseStudy = {
         { title: "Several people, one account", body: "Let an owner give staff access to add expenses while keeping control of sensitive numbers, as Zoho Books does." },
         { title: "Matching receipts to the ledger", body: "Check uploaded receipts against entries already in the ledger, and flag duplicates or amounts that don't match." },
         { title: "Working offline", body: "Record expenses without a connection and sync later, for owners on the road or with patchy internet." },
+      ],
+      media: [
+        {
+          caption: "",
+          alt: "Reference screens for three of these ideas. The bank SMS permission in Axio and FinArt, the Copy and Paste Excel option in the government's GST offline tool, and inviting a staff member in Zoho Books.",
+          row: [
+            { src: "/assets/expenzo/future-sms.webp?v=2026-12-14", size: [540, 450], label: "Bank SMS in Axio and FinArt" },
+            { src: "/assets/expenzo/future-gst.webp?v=2026-12-14", size: [900, 507], label: "Pasting from Excel in the GST tool" },
+            { src: "/assets/expenzo/future-users.webp?v=2026-12-14", size: [540, 450], label: "Inviting staff in Zoho Books" },
+          ],
+        },
       ],
     },
     {
