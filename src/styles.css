@@ -11029,12 +11029,12 @@ canvas {
 /* ---------- iPhone frames ---------- */
 /* An iPhone drawn in CSS: a black titanium edge, a bezel and the Dynamic Island. Sizes use the
    phone's own width (cqw), so the frame looks the same at every size. */
-.case-study--iphone .shot-stage__item--phone,
+.case-study--iphone .shot-stage__item--device,
 .sf-proto__device {
   container-type: inline-size;
 }
 
-.case-study--iphone .shot-stage__item--phone .shot-image,
+.case-study--iphone .shot-stage__item--device .shot-image,
 .iphone {
   position: relative;
   padding: 3.4cqw;
@@ -11048,14 +11048,14 @@ canvas {
     0 28px 48px -22px rgb(16 16 16 / 45%);
 }
 
-.case-study--iphone .shot-stage__item--phone .shot-image img,
-.case-study--iphone .shot-stage__item--phone .shot-image video,
+.case-study--iphone .shot-stage__item--device .shot-image img,
+.case-study--iphone .shot-stage__item--device .shot-image video,
 .iphone__screen {
   border-radius: 11.8cqw;
 }
 
 /* Videos fill the screen like screenshots do, with no gap or edge inside the bezel. */
-.case-study--iphone .shot-stage__item--phone .shot-image video {
+.case-study--iphone .shot-stage__item--device .shot-image video {
   display: block;
   width: 100%;
   height: auto;
@@ -11063,7 +11063,7 @@ canvas {
 }
 
 /* The Dynamic Island, over the middle of the status bar. */
-.case-study--iphone .shot-stage__item--phone .shot-image::after,
+.case-study--iphone .shot-stage__item--device .shot-image::after,
 .iphone__island {
   position: absolute;
   z-index: 3;
@@ -11079,7 +11079,7 @@ canvas {
 }
 
 /* The corners now come from the frame, not the screenshot. */
-.case-study--iphone .shot-stage__item--phone .shot-image {
+.case-study--iphone .shot-stage__item--device .shot-image {
   overflow: hidden;
 }
 
