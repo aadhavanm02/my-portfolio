@@ -11346,3 +11346,19 @@ canvas {
 .case-mapping .case-mapping__row p:nth-of-type(2) {
   font-weight: 600;
 }
+
+/* Image labels: the Dropped or Shipped chip and the label text share one centre line. */
+.shot-stage__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  line-height: 1.4;
+}
+
+.shot-stage__label .shot-status {
+  margin: 0;
+  vertical-align: baseline;
+  line-height: 16px;
+}
