@@ -113,22 +113,6 @@ export type DecisionItem = {
 };
 
 // A process step. With a `title`, it shows as its own block with fuller text, chips and a screenshot.
-// A clickable walkthrough: one screen and one line at a time, and a tap moves the story on.
-export type WalkPerson = { key: string; name: string; side: string; avatar: string; color: string };
-export type WalkStep = {
-  who: string;
-  screen: string;
-  device: "phone" | "desktop";
-  // Where the tap lands, as a share of the screen's width and height.
-  x: number;
-  y: number;
-  action: string;
-  line: string;
-  banner?: { title: string; body: string };
-  toast?: string;
-};
-export type Walkthrough = { people: WalkPerson[]; steps: WalkStep[]; end: { title: string; body: string } };
-
 export type ProcessStep = {
   label: string;
   body: string;
@@ -169,7 +153,7 @@ export type CaseSection = SectionBase &
         // Each row reads Challenge, Goal and, optionally, Constraint.
         mapping: Array<[string, string, string?]>;
       }
-    | { kind: "journey"; video?: MediaItem; walkthrough?: Walkthrough; lanes: JourneyLane[] }
+    | { kind: "journey"; video?: MediaItem; lanes: JourneyLane[] }
     | {
         kind: "solution";
         items: ChangeItem[];
@@ -1752,41 +1736,22 @@ const superfansSocialFeed: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How one video becomes a sale, then a shopper's own post",
+      title: "How a brand's short video becomes a sale in the app",
       story: [
         {
           text: [
             "**Aditya** runs the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops there.",
-            "Aditya brings in Instagram videos and answers Karan's question from the dashboard.",
-            "Karan buys a sweatshirt from another nurse's video, then posts one of his own.",
+            "Aditya brings in Instagram videos, tags a sweatshirt in his own post and decides which reported comments stay up.",
+            "Karan finds the new Feed tab, buys the sweatshirt from a video in one tap, and later posts a video of his own.",
           ],
         },
       ],
-      walkthrough: {
-        people: [
-          { key: "aditya", name: "Aditya", side: "Dashboard", avatar: "/assets/superfans/people/aditya.webp", color: "var(--brand)" },
-          { key: "karan", name: "Karan", side: "App", avatar: "/assets/superfans/people/karan.webp", color: "#E8774B" },
-        ],
-        steps: [
-          { who: "aditya", screen: sf("d-import").src, device: "desktop", x: 0.68, y: 0.86, action: "Import 2 posts", line: "Our best videos are already on Instagram. I pick two recent ones and bring them into the app." },
-          { who: "aditya", screen: sf("d-newpost").src, device: "desktop", x: 0.9, y: 0.185, action: "Update post", line: "On the new Pulmonary Pink post, I point the button to our Valentine's collection and check the phone preview." },
-          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.5, y: 0.955, action: "Feed", line: "I'm Karan, a nurse. Between shifts I open the brand's app and find a new Feed tab." },
-          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.92, y: 0.78, action: "Comments", line: "The first video is the new pink scrubs. I like it and open the comments." },
-          { who: "karan", screen: sf("p-comments").src, device: "phone", x: 0.55, y: 0.915, action: "Add a comment", line: "Will they last a 12-hour shift? I ask before I buy." },
-          { who: "aditya", screen: sf("d-header").src, device: "desktop", x: 0.915, y: 0.88, action: "Send reply", line: "His question shows up beside the video in my dashboard, so I answer it right there." },
-          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.86, y: 0.1, action: "Open", line: "A notification tells me the brand replied.", banner: { title: "Thread & Care replied", body: "“Yes, they're built for 12-hour shifts…”" } },
-          { who: "karan", screen: sf("p-highlight").src, device: "phone", x: 0.09, y: 0.1, action: "Back to the feed", line: "It opens with the reply highlighted, so I don't have to hunt for it. That settles it." },
-          { who: "karan", screen: sf("u-posted").src, device: "phone", x: 0.38, y: 0.8, action: "Product tag", line: "Further down, another nurse is wearing the sweatshirt I've wanted. I tap its tag." },
-          { who: "karan", screen: sf("pdp-feed").src, device: "phone", x: 0.5, y: 0.2, action: "Add to cart", toast: "Added to cart", line: "It opens the product page. I pick my size and add it to my cart." },
-          { who: "karan", screen: sf("pdp-feed").src, device: "phone", x: 0.5, y: 0.66, action: "Share Yours", line: "A week later it arrives. I come back to the same page to share my own video." },
-          { who: "karan", screen: sf("pdp-post").src, device: "phone", x: 0.5, y: 0.867, action: "Post", line: "The sweatshirt is already tagged. I add a caption and post." },
-          { who: "karan", screen: sf("u-review").src, device: "phone", x: 0.5, y: 0.864, action: "Done", line: "My post goes to the brand for review before anyone sees it." },
-          { who: "aditya", screen: sf("m-review").src, device: "desktop", x: 0.58, y: 0.754, action: "Keep it visible", line: "Reported posts and comments wait in one list. The severe ones already hid on their own. This one, I decide to keep." },
-        ],
-        end: {
-          title: "Karan's video goes live with the sweatshirt tagged",
-          body: "Once Aditya approves it, the next nurse who scrolls past can buy in one tap. The brand gets a sale, a review and new content, without filming any of it.",
-        },
+      video: {
+        kind: "video",
+        caption: "",
+        alt: "Social Feed walkthrough. Aditya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Aditya reviews what was reported.",
+        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-15",
+        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-12e",
       },
       lanes: [],
     },
