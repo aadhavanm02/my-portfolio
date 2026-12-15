@@ -113,6 +113,22 @@ export type DecisionItem = {
 };
 
 // A process step. With a `title`, it shows as its own block with fuller text, chips and a screenshot.
+// A clickable walkthrough: one screen and one line at a time, and a tap moves the story on.
+export type WalkPerson = { key: string; name: string; side: string; avatar: string; color: string };
+export type WalkStep = {
+  who: string;
+  screen: string;
+  device: "phone" | "desktop";
+  // Where the tap lands, as a share of the screen's width and height.
+  x: number;
+  y: number;
+  action: string;
+  line: string;
+  banner?: { title: string; body: string };
+  toast?: string;
+};
+export type Walkthrough = { people: WalkPerson[]; steps: WalkStep[]; end: { title: string; body: string } };
+
 export type ProcessStep = {
   label: string;
   body: string;
@@ -153,7 +169,7 @@ export type CaseSection = SectionBase &
         // Each row reads Challenge, Goal and, optionally, Constraint.
         mapping: Array<[string, string, string?]>;
       }
-    | { kind: "journey"; video?: MediaItem; lanes: JourneyLane[] }
+    | { kind: "journey"; video?: MediaItem; walkthrough?: Walkthrough; lanes: JourneyLane[] }
     | {
         kind: "solution";
         items: ChangeItem[];
@@ -192,8 +208,8 @@ export type CaseStudy = {
   tone: ProjectTone;
   image: string;
   imageClass?: string;
+  // The heading carries the hook: the problem and what changed, in one line.
   headline: string;
-  hook: string;
   summary: string;
   // More paragraphs under the summary.
   lead?: string[];
@@ -436,7 +452,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "I designed it as a choice for the store owner, with an “Email Address Is Mandatory?” toggle. Skipping is safe because shoppers still give their email at checkout.",
+      "I designed it as a choice for the store owner, with an “Email Address Is Mandatory?” toggle. Skipping is a small risk, because most carts are abandoned at checkout, and checkout asks for the email anyway.",
       "By then they've chosen what to buy, so being asked feels necessary rather than annoying.",
     ],
     next: [
@@ -696,8 +712,7 @@ const cartAbandonment: CaseStudy = {
   image: "/assets/cart-abandonment.webp?v=2026-11-17",
   imageClass: "project-image--cart",
   browserUrl: "leafandloom.com/wp-admin · Cart Abandonment Recovery",
-  headline: "Redesigning Cart Abandonment Recovery to show 300K+ stores the revenue they win back",
-  hook: "The plugin's whole job is to bring back lost sales. Yet its own admin showed six numbers, no chart, and no way to export them.",
+  headline: "Redesigning a cart recovery plugin that won back sales its 300K+ stores couldn't see",
   summary:
     "Cart Abandonment Recovery tracks shoppers who leave their cart, sends timed follow-up emails and shows store owners what came back. I redesigned the whole admin on ForceUI and designed its new features, a visual dashboard, detailed reports, new recovery channels and an email capture popup.",
   lead: [
@@ -823,7 +838,7 @@ const cartAbandonment: CaseStudy = {
           area: "Pro",
           title: "Pro features shown across five areas of the plugin",
           noticed: "Free users needed to see what Pro adds without losing anything they use.",
-          did: "Designed how Pro appears across five areas. All of it shipped, including a Pro card where the Product Report sits on the Dashboard and PRO badges with blurred numbers beside email templates.",
+          did: "Designed how Pro appears across five areas. Where hiding a Pro feature would leave a hole in the layout, like a Dashboard card or a table column, it stays in place with a PRO badge. Where nothing would break, it stays hidden. All of it shipped, including a Pro card where the Product Report sits on the Dashboard and PRO badges with blurred numbers beside email templates.",
           why: "Showing the upgrade beside the feature sells it without blocking anyone.",
           after: "Pro in view, never in the way.",
           media: { ...caRow("The free Dashboard's Pro card and the Follow Up Emails list with blurred Pro columns.", ca("pro-dashboard", "Dashboard"), ca("pro-emails", "Follow Up Emails")), caption: "" },
@@ -849,7 +864,7 @@ const cartAbandonment: CaseStudy = {
         "Cart Abandonment Recovery sits in the CartFlows family, next to ModernCart. Rebuilding it on ForceUI, Brainstorm Force's shared design system, means a store owner moving between these plugins finds the same layout, the same controls and the same behavior.",
       highlight: {
         title: "My first design system",
-        body: "ForceUI is the first design system I helped build. I designed its atoms and molecules, and every screen in Cart Abandonment Recovery is made from them.",
+        body: "ForceUI is the first design system I helped build. I worked on its atoms and molecules with the other designers and designed several of those components myself. Every screen in Cart Abandonment Recovery is made from them.",
       },
       story: [
         {
@@ -859,7 +874,7 @@ const cartAbandonment: CaseStudy = {
         {
           label: "My part in creating it",
           text: [
-            "While I designed the atoms and molecules, other designers built the larger patterns and templates. Together they make the four levels below.",
+            "I worked with the other designers on the atoms and molecules, while they built the larger patterns and templates. Together they make the four levels below.",
             "One rule kept Figma and code in sync. Nobody changed a component on their own. If something needed to change, it went through a ticket, so the two never drifted apart. The developers also kept a React Storybook of every component, which I used as a reference for how and where each one should be used.",
           ],
         },
@@ -1046,8 +1061,7 @@ const modernCart: CaseStudy = {
   image: "/assets/modern-cart.webp?v=2026-11-17c",
   imageClass: "project-image--modern",
   browserUrl: "dnk-store.com/wp-admin · ModernCart",
-  headline: "Making an unreleased side cart launch-ready in one week, then designing the features that took it to Pro",
-  hook: "ModernCart had been built by developers and left unreleased. Then the PM decided it would go live in one week.",
+  headline: "Taking a side cart built without a designer from unreleased to launch in one week, then to Pro",
   summary:
     "ModernCart adds a side cart to WooCommerce stores, so shoppers can see and change their order from any page without leaving it. The features worked, but nobody had designed them around the owners who set it up or the people buying with it.",
   lead: [
@@ -1225,7 +1239,7 @@ const modernCart: CaseStudy = {
       eyebrow: "Design System",
       title: "Built on ForceUI, from atoms to templates",
       intro:
-        "Every screen in ModernCart, the dashboard and the shopper's cart, is made from ForceUI components, so nothing was drawn from scratch. In launch week that meant swapping the old screens for ForceUI parts rather than redesigning them.",
+        "Every screen in ModernCart, the dashboard and the shopper's cart, starts from ForceUI components, restyled in the cart to suit the storefront, so nothing was drawn from scratch. In launch week that meant swapping the old screens for ForceUI parts rather than redesigning them.",
       story: [
         {
           label: "Four levels, all used in ModernCart",
@@ -1360,9 +1374,9 @@ const modernCart: CaseStudy = {
       id: "future-scope",
       nav: "Future Scope",
       eyebrow: "Future Scope",
-      title: "Ideas from my review that shipped later",
-      intro: "These three ideas came out of my competitor review. I suggested them and talked through with the team where each would sit, and they shipped in later versions.",
-      tag: "Shipped later",
+      title: "Ideas from my competitor review",
+      intro: "These three ideas came out of my competitor review. I suggested them and talked through with the team where each would sit.",
+      tag: "Next",
       items: [
         {
           title: "Live preview",
@@ -1589,7 +1603,7 @@ const superfansDecisions: DecisionItem[] = [
     title: "Why moderation uses a dropdown, not tick and cross buttons",
     hook: "I argued for the faster design. After several rounds of debate, the team chose a different one, and I designed that one.",
     before: [
-      "The spec first said reported content should stay visible while it waited for review, like on Instagram and TikTok. Then the flow changed. Vulgar or clearly offensive content is now hidden automatically, and milder reports stay visible until the brand reviews them. So merchants needed a quick way to decide, item by item, whether something stays visible or gets hidden.",
+      "The spec first said reported content should stay visible while it waited for review, like on Instagram and TikTok. Then the flow changed. A severe report hides a comment straight away, a comment that collects enough reports is hidden too, and milder reports stay visible until the brand reviews them. So merchants needed a quick way to decide, item by item, whether something stays visible or gets hidden.",
     ],
     turningIntro: "There were two options.",
     options: [
@@ -1687,16 +1701,15 @@ const superfansSocialFeed: CaseStudy = {
   image: "/assets/superfans/overview.webp?v=2026-11-26",
   imageClass: "project-image--superfans",
   browserUrl: "superfans.io/dashboard · Social Feed",
-  headline: "A shoppable video feed for Superfans that brought in 20+ new brands",
-  hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
+  headline: "An Instagram-style shopping feed inside brands' own apps that won Superfans 20+ new brands",
   summary:
     "Social Feed adds a short video feed to each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on it. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
-    "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. More than 30 brands asked to see it, I designed custom mockups and prototypes for each one in its own brand style, and more than 20 of them have signed up for a monthly plan.",
+    "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. We pitched it to more than 30 brands, each with a prototype in its own brand style, and more than 20 of them signed up for a monthly plan.",
   ],
   stats: [
     { value: "2 to 3 months", label: "Core design" },
-    { value: "20+", label: "New brands after launch" },
+    { value: "20+", label: "Brands signed up after the demo" },
     { value: "4.9 / 5", label: "[Rated on Shopify](https://apps.shopify.com/vajro)" },
     { value: "Only designer", label: "Spec to QA" },
   ],
@@ -1729,7 +1742,7 @@ const superfansSocialFeed: CaseStudy = {
       ],
       mapping: [
         ["Brand apps had no place for video content", "Bring shoppers back every day with a shoppable video feed", "Work on both iOS and Android"],
-        ["Merchants lacked time to create new content", "Keep feeds fresh by reusing merchants' Instagram videos", "Ship parts while others were still in design"],
+        ["Merchants lacked time to create new content", "Keep feeds fresh by reusing merchants' Instagram videos", "Build while demos to brands were still running"],
         ["Shopper posts and comments needed control", "Let shoppers post and comment without risk to the brand", "Merchants control anything shoppers post"],
         ["Shoppers needed to find the new feed", "Turn watching into buying, from a Feed tab with tagged products", "Fit existing brand apps and the Superfans dashboard"],
       ],
@@ -1739,22 +1752,41 @@ const superfansSocialFeed: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How a brand's short video becomes a sale in the app",
+      title: "How one video becomes a sale, then a shopper's own post",
       story: [
         {
           text: [
             "**Aditya** runs the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops there.",
-            "Aditya brings in Instagram videos, tags a sweatshirt in his own post and decides which reported comments stay up.",
-            "Karan finds the new Feed tab, buys the sweatshirt from a video in one tap, and later posts a video of his own.",
+            "Aditya brings in Instagram videos and answers Karan's question from the dashboard.",
+            "Karan buys a sweatshirt from another nurse's video, then posts one of his own.",
           ],
         },
       ],
-      video: {
-        kind: "video",
-        caption: "",
-        alt: "Social Feed walkthrough. Aditya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Aditya reviews what was reported.",
-        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-15",
-        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-12e",
+      walkthrough: {
+        people: [
+          { key: "aditya", name: "Aditya", side: "Dashboard", avatar: "/assets/superfans/people/aditya.webp", color: "var(--brand)" },
+          { key: "karan", name: "Karan", side: "App", avatar: "/assets/superfans/people/karan.webp", color: "#E8774B" },
+        ],
+        steps: [
+          { who: "aditya", screen: sf("d-import").src, device: "desktop", x: 0.68, y: 0.86, action: "Import 2 posts", line: "Our best videos are already on Instagram. I pick two recent ones and bring them into the app." },
+          { who: "aditya", screen: sf("d-newpost").src, device: "desktop", x: 0.9, y: 0.185, action: "Update post", line: "On the new Pulmonary Pink post, I point the button to our Valentine's collection and check the phone preview." },
+          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.5, y: 0.955, action: "Feed", line: "I'm Karan, a nurse. Between shifts I open the brand's app and find a new Feed tab." },
+          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.92, y: 0.78, action: "Comments", line: "The first video is the new pink scrubs. I like it and open the comments." },
+          { who: "karan", screen: sf("p-comments").src, device: "phone", x: 0.55, y: 0.915, action: "Add a comment", line: "Will they last a 12-hour shift? I ask before I buy." },
+          { who: "aditya", screen: sf("d-header").src, device: "desktop", x: 0.915, y: 0.88, action: "Send reply", line: "His question shows up beside the video in my dashboard, so I answer it right there." },
+          { who: "karan", screen: sf("p-feed").src, device: "phone", x: 0.86, y: 0.1, action: "Open", line: "A notification tells me the brand replied.", banner: { title: "Thread & Care replied", body: "“Yes, they're built for 12-hour shifts…”" } },
+          { who: "karan", screen: sf("p-highlight").src, device: "phone", x: 0.09, y: 0.1, action: "Back to the feed", line: "It opens with the reply highlighted, so I don't have to hunt for it. That settles it." },
+          { who: "karan", screen: sf("u-posted").src, device: "phone", x: 0.38, y: 0.8, action: "Product tag", line: "Further down, another nurse is wearing the sweatshirt I've wanted. I tap its tag." },
+          { who: "karan", screen: sf("pdp-feed").src, device: "phone", x: 0.5, y: 0.2, action: "Add to cart", toast: "Added to cart", line: "It opens the product page. I pick my size and add it to my cart." },
+          { who: "karan", screen: sf("pdp-feed").src, device: "phone", x: 0.5, y: 0.66, action: "Share Yours", line: "A week later it arrives. I come back to the same page to share my own video." },
+          { who: "karan", screen: sf("pdp-post").src, device: "phone", x: 0.5, y: 0.867, action: "Post", line: "The sweatshirt is already tagged. I add a caption and post." },
+          { who: "karan", screen: sf("u-review").src, device: "phone", x: 0.5, y: 0.864, action: "Done", line: "My post goes to the brand for review before anyone sees it." },
+          { who: "aditya", screen: sf("m-review").src, device: "desktop", x: 0.58, y: 0.754, action: "Keep it visible", line: "Reported posts and comments wait in one list. The severe ones already hid on their own. This one, I decide to keep." },
+        ],
+        end: {
+          title: "Karan's video goes live with the sweatshirt tagged",
+          body: "Once Aditya approves it, the next nurse who scrolls past can buy in one tap. The brand gets a sale, a review and new content, without filming any of it.",
+        },
       },
       lanes: [],
     },
@@ -1780,7 +1812,7 @@ const superfansSocialFeed: CaseStudy = {
           area: "App",
           title: "Comments with replies, reporting and every state",
           noticed: "Comments are where a community forms, so half a system wouldn't do.",
-          did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. The person who posted a video can report a comment on it, with a reason. Vulgar or clearly offensive comments are hidden from the thread straight away. Milder reports stay visible and go to the brand's dashboard, where the brand decides whether to keep the comment up or hide it. Anything opened from a notification is highlighted, with a back button.",
+          did: "Designed replies, editing, deleting with confirmation, an empty state and avatar variations. Shoppers and the brand can report a comment, with a reason. A severe report hides the comment straight away, and so does reaching a set number of reports. Milder reports stay visible and go to the brand's dashboard, where the brand decides whether to keep the comment up or hide it. Anything opened from a notification is highlighted, with a back button.",
           why: "Covering every state makes the conversation feel trustworthy. The worst comments disappear before they can do harm, and a simple disagreement isn't silenced on one report.",
           after: "A complete comments system, down to notifications.",
           highlights: ["Replies", "Edit and delete", "Report with reason", "Brand decides"],
@@ -1810,17 +1842,17 @@ const superfansSocialFeed: CaseStudy = {
           area: "Moderation",
           title: "One list to review everything shoppers report",
           noticed: "Once shoppers could post and comment, brands needed to deal with what got reported without watching the feed all day.",
-          did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Vulgar or clearly offensive items are hidden automatically, and everything else stays visible until the brand decides. A status dropdown on each row lets the brand keep an item visible or hide it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
+          did: "Designed Feed Moderation, a list of every reported post and comment with the number of reports, the reason and the date. Severe or repeatedly reported comments are hidden automatically, shopper posts wait for the brand's approval before going live, and everything else stays visible until the brand decides. A status dropdown on each row lets the brand keep an item visible or hide it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post in the feed to see the comments around it.",
           why: "The worst content is gone at once, and for everything else the brand makes the call.",
           after: "One place to review everything reported, with a clear decision for each item.",
-          highlights: ["Offensive content auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
+          highlights: ["Severe reports auto-hidden", "Status dropdown", "Reviewed tab", "Multi-select"],
           media: sfRowBare("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
         },
         {
           area: "Access",
           title: "Access controls for who can view, post and comment",
           noticed: "Some brands want the feed open to everyone, others only to certain customers.",
-          did: "Designed Feed Access Controls with Everyone, Everyone except specific customers, or Only specific customers, using segments. Restricted shoppers see clear app states for posting, commenting or both.",
+          did: "Designed Feed Access Controls with Everyone, Everyone except specific customers, or Only specific customers, using customer tags. Restricted shoppers see clear app states for posting, commenting or both.",
           why: "When access is limited, shoppers should know why instead of hitting a wall.",
           after: "Brands decide who can view, post and comment, and the app explains it.",
           media: { ...sfRowBare("Access control options, and the restricted views in the app.", sf("ac-only"), sf("a-comment"), sf("a-feed")), phone: false },
@@ -1886,7 +1918,7 @@ const superfansSocialFeed: CaseStudy = {
       eyebrow: "Process",
       title: "Two releases in three months, then demos for 30+ brands",
       intro:
-        "Social Feed didn't arrive in one release. I finished the designs for release one and release two within three months of starting in January. Before development began, more than 30 brands asked for a demo, and I designed custom mockups and prototypes for each one in its own brand style. More than 20 of them signed up. The feature keeps improving in phases.",
+        "Social Feed didn't arrive in one release. I finished the designs for release one and release two within three months of starting in January. We pitched it to more than 30 brands with a Figma prototype in each brand's own style, and more than 20 of them signed up for a monthly plan. Development ran alongside the demos. The feature keeps improving in phases.",
       steps: [
         {
           label: "The spec",
@@ -1926,15 +1958,15 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "Moderation",
           title: "Moderation and access, as shoppers began to post",
-          body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed so that only vulgar or clearly offensive content is hidden automatically, and the rest waits for the brand, it became two tabs with a status dropdown on each row.",
+          body: "Once shoppers could post, merchants needed control. The first moderation design had three tabs, Reported, Auto-hidden and Resolved, with colored tags for each reason. When the spec changed so that only severe or repeatedly reported comments are hidden automatically, and the rest waits for the brand, it became two tabs with a status dropdown on each row.",
           details: ["Feed settings and access controls came last, so brands can choose who can view the feed, post and comment, using customer tags. Access controls went through four versions, covered in the decisions above."],
           media: { ...sfRow("Reviewing posts and the feed settings.", sf("m-review", "Review"), sf("m-settings", "Feed settings")), caption: "" },
         },
         {
           label: "Brand prototypes",
           title: "Testing the idea with brands before development",
-          body: "Instead of moving straight to development, I tested the idea with brands first. More than 30 brands asked for a demo, and for each one I designed custom mockups and a prototype in its own brand style, so they could see the feed as it would look in their app.",
-          details: ["Development started only once brands had seen it and wanted it, and more than 20 of them signed up."],
+          body: "Before committing to the full build, I checked the idea with the people who would pay for it. For more than 30 brands, I made a Figma prototype in the brand's own style, so the owner could see the feed as it would look in their app and tell us whether it would help them sell.",
+          details: ["The prototypes reused the same components, with each brand's colours, logo and videos from its own Instagram. The first 5 to 10 demos showed brands wanted it, so development started while the demos continued, and the core build took about ten days. In the end more than 20 brands signed up."],
           media: {
             caption: "",
             alt: "Social Feed prototypes for four brands, Big Boom, Throwback, One Bone and Zero Foxtrot, each scrolling slowly through its own feed.",
@@ -1972,7 +2004,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           title: "More ways to take part",
-          body: "Polls, order ratings and open questions as custom blocks, for more engagement and more first hand data.",
+          body: "Order ratings and open questions as custom blocks, for more engagement and more first hand data.",
         },
       ],
       media: [
@@ -2002,7 +2034,7 @@ const superfansSocialFeed: CaseStudy = {
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
       after: "Videos to shop, comments, shopper posts and tools to keep it safe, and a demo that wins new brands",
-      stat: { value: "20+", label: "New brands after launch" },
+      stat: { value: "20+", label: "Brands signed up after the demo" },
     },
   ],
 };
@@ -2118,7 +2150,7 @@ const expenzoDecisions: DecisionItem[] = [
     title: "Why the scanning pop-up lost its “Add Manually” button",
     hook: "Three buttons on a pop-up that only needs to say “please wait”. Which ones earn their place?",
     before: [
-      "Following Zoho Expense, the first scanning pop-up offered Wait for Autoscan, Add Manually and Delete Receipt. OCR reads receipts with 85% to 95% accuracy, dropping to about 75% on poor photos or handwriting, so a manual route felt necessary.",
+      "Following Zoho Expense, the first scanning pop-up offered Wait for Autoscan, Add Manually and Delete Receipt. Scanning can misread receipts, especially poor photos and handwriting, so a manual route felt necessary.",
     ],
     turningIntro: "I weighed three versions of that pop-up.",
     options: [
@@ -2208,8 +2240,7 @@ const expenzo: CaseStudy = {
   image: "/assets/expenzo/card.webp?v=2026-11-22b",
   previewScreens: ["home", "scan-done", "record", "analytics"].map((name) => `/assets/expenzo/${name}.webp?v=2026-11-22b`),
   imageClass: "project-image--expenzo",
-  headline: "Designing an expense tracker that turns a month of paper receipts into a GST-ready file",
-  hook: "Before every GST deadline, small business owners sit down with a pile of bills, a notebook and an Excel sheet, and type it all in by hand.",
+  headline: "Designing an expense tracker that ends a month of typing bills into Excel before every GST deadline",
   summary:
     "Expenzo is a concept mobile app for small business owners in India. It scans receipts, fills in the invoice and GST details, sorts expenses into categories, repeats regular bills and exports a file that's ready for the accountant.",
   lead: [
@@ -2373,7 +2404,7 @@ const expenzo: CaseStudy = {
       ],
       note: {
         title: "Colour carries meaning",
-        body: "Green and red appear only on amounts, so they always mean money in or out. Abrar, a tester with no finance background, said that alone helped him understand what was coming in and going out.",
+        body: "Price green and red appear only on amounts, so they always mean money in or out. Abrar, a tester with no finance background, said that alone helped him understand what was coming in and going out.",
       },
     },
     {
@@ -2442,7 +2473,7 @@ const expenzo: CaseStudy = {
         {
           label: "Testing",
           title: "A self-review and three usability tests",
-          body: "I reviewed the first cut against consistency, clarity and affordance, had teammates critique it, and gave three people a 14-step task to complete.",
+          body: "I reviewed the first cut against consistency, clarity and affordance, had a few peers review it, and gave three people a 14-step task to complete.",
           details: [
             "Abrar, with no finance background, didn't know where to start after logging in, which led to onboarding with tutorial videos. Ajay liked the B2B and B2C export and recurring transactions, and asked for bulk import from Excel. Kalim wanted Tally integration and automatic GST calculation.",
           ],
@@ -2459,7 +2490,7 @@ const expenzo: CaseStudy = {
           title: "Covering the moments around the main journey",
           body: "Beyond the main journey, the final prototype covers the moments around it.",
           details: [
-            "A failed scan sends a notification and a pop-up to add the expense by hand or retake the photo, with the receipt already attached to the form. Income or an expense can be added by hand from the plus button, with a receipt from the camera or the phone's files. New users sign in with Google or Apple, allow SMS and location, and get short tutorial videos on home.",
+            "A failed scan sends a notification and a pop-up to add the expense by hand or retake the photo, with the receipt already attached to the form. Income or an expense can be added by hand from the plus button, with a receipt from the camera or the phone's files. New users sign in with Google or Apple and get short tutorial videos on home.",
           ],
           media: exRow("Manual entry and the failed-scan path.", ex("manual-record", "Blank expense form"), ex("manual-attach", "Attaching a receipt"), ex("failed-popup", "When a scan fails")),
         },

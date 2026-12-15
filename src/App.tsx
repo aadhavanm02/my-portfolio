@@ -74,6 +74,8 @@ import {
   type MediaFrame,
   type MediaItem,
   type Stat,
+  type Walkthrough,
+  type WalkStep,
 } from "./caseStudies";
 import { skillGroups, skills, type Skill, type SkillGroup, type SkillVisual } from "./skills";
 import { about } from "./about";
@@ -1269,7 +1271,9 @@ function JourneyView({ section }: { section: Extract<CaseSection, { kind: "journ
 
   return (
     <div className="case-journey">
-      {video?.src ? (
+      {section.walkthrough ? (
+        <StoryPlayer walk={section.walkthrough} />
+      ) : video?.src ? (
         <div className="case-journey__video">
           <CaseHeroVideo
             coverImage={resolveSrc(video.poster ?? video.src)}
@@ -1318,6 +1322,254 @@ function JourneyView({ section }: { section: Extract<CaseSection, { kind: "journ
       </div>
         </>
       ) : null}
+    </div>
+  );
+}
+
+// How long a step stays on screen while playing: time to read the line, then the tap.
+const storyStepMs = (step: WalkStep) => 2400 + step.line.length * 42;
+
+// Where the action label sits, so it never runs off the edge of the screen.
+function storyChipClass(step: WalkStep) {
+  const across = step.x < 0.2 ? " is-left" : step.x > 0.8 ? " is-right" : "";
+  return `story-player__chip${across}${step.y < 0.22 ? " is-below" : ""}`;
+}
+
+// The Final Solution as a clickable story. One screen and one line at a time; tapping the
+// glowing spot (or letting it play) takes the step and moves to the next screen.
+function StoryPlayer({ walk }: { walk: Walkthrough }) {
+  const { steps, people, end } = walk;
+  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState<"enter" | "ready" | "tap">("enter");
+  const [playing, setPlaying] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const elapsedRef = useRef(0);
+  const userPausedRef = useRef(false);
+  const step = steps[index];
+  const person = people.find((item) => item.key === step.who) ?? people[0];
+  const dur = storyStepMs(step);
+
+  // Load every screen up front so no step waits on an image.
+  useEffect(() => {
+    steps.forEach((item) => {
+      const image = new Image();
+      image.src = resolveSrc(item.screen);
+    });
+  }, [steps]);
+
+  // Each new step settles in, then shows where to tap.
+  useEffect(() => {
+    elapsedRef.current = 0;
+    setPhase("enter");
+    const sameScreen = index > 0 && steps[index - 1].screen === step.screen;
+    const timer = window.setTimeout(() => setPhase("ready"), sameScreen ? 250 : 650);
+    return () => window.clearTimeout(timer);
+  }, [index]);
+
+  const goTo = useCallback(
+    (next: number) => {
+      setEnded(false);
+      setIndex(Math.max(0, Math.min(steps.length - 1, next)));
+    },
+    [steps.length],
+  );
+
+  const takeStep = useCallback(() => {
+    if (phase === "tap") return;
+    setPhase("tap");
+    window.setTimeout(
+      () => {
+        if (index < steps.length - 1) setIndex(index + 1);
+        else {
+          setEnded(true);
+          setPlaying(false);
+        }
+      },
+      step.toast ? 1300 : 480,
+    );
+  }, [index, phase, step.toast, steps.length]);
+
+  // While playing, the step is taken once its time is up. Pausing keeps the time already spent.
+  useEffect(() => {
+    if (!playing || phase !== "ready" || ended) return;
+    const started = performance.now();
+    const timer = window.setTimeout(takeStep, Math.max(400, dur - elapsedRef.current));
+    return () => {
+      window.clearTimeout(timer);
+      elapsedRef.current += performance.now() - started;
+    };
+  }, [playing, phase, ended, dur, takeStep]);
+
+  // It starts playing the first time it comes into view, and pauses whenever it leaves.
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) setPlaying(false);
+        else if (!userPausedRef.current && !reduceMotion()) setPlaying((wasPlaying) => wasPlaying || !ended);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ended]);
+
+  const togglePlay = () => {
+    if (ended) {
+      userPausedRef.current = false;
+      goTo(0);
+      setPlaying(true);
+      return;
+    }
+    userPausedRef.current = playing;
+    setPlaying(!playing);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight") goTo(index + 1);
+    if (event.key === "ArrowLeft") goTo(index - 1);
+  };
+
+  const showSpot = phase !== "enter" && !ended;
+  const place = { ["--x" as string]: `${step.x * 100}%`, ["--y" as string]: `${step.y * 100}%` };
+  const overlay = (
+    <>
+      <button
+        aria-label={`${person.name}: ${step.action}`}
+        className={`story-player__hot${showSpot ? " is-on" : ""}${phase === "tap" ? " is-tapped" : ""}`}
+        onClick={() => {
+          userPausedRef.current = !playing;
+          takeStep();
+        }}
+        style={place}
+        type="button"
+      />
+      <span aria-hidden="true" className={`${storyChipClass(step)}${showSpot ? " is-on" : ""}`} style={place}>
+        {step.action}
+      </span>
+    </>
+  );
+  const screenLayers = (
+    <>
+      <img alt="" className="story-player__shot" decoding="async" src={resolveSrc(step.screen)} />
+      <span aria-hidden="true" className={`story-player__dim${showSpot ? " is-on" : ""}`} style={place} />
+      {step.banner ? (
+        <span aria-hidden="true" className={`story-player__banner${showSpot ? " is-on" : ""}`}>
+          <img alt="" src={resolveSrc(person.key === "karan" ? people[0].avatar : person.avatar)} />
+          <span>
+            <strong>{step.banner.title}</strong>
+            {step.banner.body}
+          </span>
+        </span>
+      ) : null}
+      {step.toast ? (
+        <span aria-hidden="true" className={`story-player__toast${phase === "tap" ? " is-on" : ""}`}>
+          {step.toast}
+        </span>
+      ) : null}
+    </>
+  );
+
+  return (
+    <div
+      aria-label="Final Solution walkthrough"
+      aria-roledescription="walkthrough"
+      className="story-player"
+      onKeyDown={onKeyDown}
+      ref={rootRef}
+      style={{ ["--who" as string]: person.color }}
+    >
+      <div className="story-player__stage">
+        <div className="story-player__bars">
+          {steps.map((item, k) => (
+            <button
+              aria-current={k === index ? "step" : undefined}
+              aria-label={`Step ${k + 1}`}
+              className={k < index || (k === index && (phase === "tap" || ended)) ? "is-done" : k === index ? "is-now" : ""}
+              key={k}
+              onClick={() => {
+                userPausedRef.current = !playing;
+                goTo(k);
+              }}
+              type="button"
+            >
+              {k === index && phase !== "tap" && !ended ? (
+                <span
+                  key={index}
+                  style={{ animationDuration: `${dur}ms`, animationPlayState: playing && phase === "ready" ? "running" : "paused" }}
+                />
+              ) : null}
+            </button>
+          ))}
+        </div>
+        <span className="story-player__side">
+          <i />
+          {person.name}'s side · {person.side}
+        </span>
+
+        <div className={`story-player__device story-player__device--${step.device}`} key={step.screen}>
+          {step.device === "phone" ? (
+            <div className="sf-proto__device story-player__phone">
+              <div className="iphone">
+                <div className="iphone__screen">{screenLayers}</div>
+                <span aria-hidden="true" className="iphone__island" />
+                <div className="story-player__layer">{overlay}</div>
+              </div>
+            </div>
+          ) : (
+            <div className="story-player__desk">
+              <BrowserBar />
+              <div className="story-player__screen">
+                {screenLayers}
+                {overlay}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div aria-hidden={!ended} className={`story-player__end${ended ? " is-on" : ""}`}>
+          <div>
+            <h3>{end.title}</h3>
+            <p>{end.body}</p>
+            <button className="story-player__again" onClick={togglePlay} tabIndex={ended ? 0 : -1} type="button">
+              <ClockCounterClockwise aria-hidden="true" size={18} weight="bold" /> Watch again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="story-player__foot">
+        <div aria-live="polite" className="story-player__say" key={index}>
+          <img alt="" src={resolveSrc(person.avatar)} />
+          <div>
+            <p className="story-player__who">
+              {person.name} <span>· {person.side}</span>
+            </p>
+            <p className="story-player__line">{step.line}</p>
+          </div>
+        </div>
+        <div className="story-player__controls">
+          <button aria-label="Previous step" className="story-player__btn" disabled={index === 0} onClick={() => goTo(index - 1)} type="button">
+            <CaretLeft aria-hidden="true" size={18} weight="bold" />
+          </button>
+          <button aria-label={playing ? "Pause" : "Play"} className="story-player__btn story-player__btn--play" onClick={togglePlay} type="button">
+            {playing ? <Pause aria-hidden="true" size={18} weight="fill" /> : <Play aria-hidden="true" size={18} weight="fill" />}
+          </button>
+          <button
+            aria-label="Next step"
+            className="story-player__btn"
+            onClick={() => (index < steps.length - 1 ? goTo(index + 1) : (setEnded(true), setPlaying(false)))}
+            type="button"
+          >
+            <CaretRight aria-hidden="true" size={18} weight="bold" />
+          </button>
+          <span className="story-player__count">
+            {index + 1} / {steps.length}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -2745,7 +2997,6 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
           </a>
           <h1>{project.headline}</h1>
           <div className="case-lead">
-            <p className="case-lead__hook">{project.hook}</p>
             <p>{project.summary}</p>
             {project.lead?.map((text) => (
               <p key={text}>
