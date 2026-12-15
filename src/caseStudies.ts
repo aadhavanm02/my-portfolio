@@ -1690,7 +1690,7 @@ const superfansSocialFeed: CaseStudy = {
   headline: "A shoppable video feed for Superfans that brought in 20+ new brands",
   hook: "Shoppers spend hours scrolling videos on Instagram and TikTok. Superfans wanted that same feed inside every brand's own app, where every video could be shopped.",
   summary:
-    "Superfans is a mobile app builder for Shopify brands. Social Feed adds a short video feed to each brand's app. Shoppers watch, like, comment, buy tagged products and post their own content, while merchants publish posts, bring in their Instagram videos, and moderate what their community shares. I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
+    "I was the only designer on Social Feed. I designed the shopper app and the merchant dashboard, from the first wireframes to design QA on the built product.",
   lead: [
     "The core design for both releases was ready in under three months, from January 2026, and the feature has kept improving in phases since. It also became the sales demo. More than 30 brands asked to see it, I designed custom mockups and prototypes for each one in its own brand style, and more than 20 of them have signed up for a monthly plan.",
   ],
