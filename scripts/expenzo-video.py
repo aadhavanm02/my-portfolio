@@ -94,7 +94,7 @@ def shadow(size, r, blur=34, alpha=150, grow=0):
 PHONE_SHADOW = shadow((DW, DH), R_OUT)
 
 # The phone and the narration sit side by side, centred together as one group.
-NARR_W, NARR_GAP = 720, 110
+NARR_W, NARR_GAP = 600, 100
 GROUP_X = (W - (DW + NARR_GAP + NARR_W)) // 2
 PHONE_CX = GROUP_X + DW // 2
 NARR_X = GROUP_X + DW + NARR_GAP
@@ -536,16 +536,12 @@ def me_row(T):
     return row
 
 def wrap_even(text, f, width):
-    # Same number of lines as a plain wrap, but as narrow as possible, so no word is left alone on the last line.
+    # Wraps to the full column width, but never leaves one word alone on the last line.
     lines = wrap(text, f, width)
-    lo, hi = width * 0.4, width
-    while hi - lo > 4:
-        mid = (lo + hi) / 2
-        if len(wrap(text, f, mid)) == len(lines):
-            hi = mid
-        else:
-            lo = mid
-    return wrap(text, f, hi)
+    if len(lines) > 1 and len(lines[-1].split()) == 1:
+        prev = lines[-2].split()
+        lines[-2], lines[-1] = " ".join(prev[:-1]), prev[-1] + " " + lines[-1]
+    return lines
 
 def narration(canvas, sc, lt):
     """Beside the phone: the picture and name, then the line. On title cards: under the title, centred."""
@@ -555,11 +551,11 @@ def narration(canvas, sc, lt):
     row = me_row(NOW[0])
     lines = wrap_even(sc.cap, F_NARR, NARR_W)
     lh = 58
-    text_h = lh * (len(lines) - 1) + 34
+    text_h = lh * (len(lines) - 1) + 32
     block_h = ME_SIZE + 30 + text_h
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     if sc.tag:
-        x, y = NARR_X, (H - block_h) // 2
+        x, y = NARR_X, (H - block_h) // 2 - 13  # the line box sits a little low; this puts the words on the phone's middle
         layer.alpha_composite(row, (x, y))
         ty = y + ME_SIZE + 30
         for l in lines:
@@ -571,6 +567,14 @@ def narration(canvas, sc, lt):
         for l in wrap_even(sc.cap, F_NARR, 1300):
             d.text((W / 2, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ms"); ty += lh
     canvas.alpha_composite(layer)
+
+# ---------- centring ----------
+# The phone and the text are centred as one group, on the width the text really takes.
+_ws = [max(F_NARR.getlength(l) for l in wrap_even(sc.cap, F_NARR, NARR_W)) for sc in S if sc.tag and sc.cap]
+_tw = (sum(_ws) / len(_ws) + max(_ws)) / 2  # between the average and the widest line, so every scene sits near the middle
+GROUP_X = round((W - (DW + NARR_GAP + _tw)) / 2)
+PHONE_CX = GROUP_X + DW // 2
+NARR_X = GROUP_X + DW + NARR_GAP
 
 # ---------- timeline ----------
 starts, t = [], 0.0
