@@ -11397,3 +11397,36 @@ canvas {
   .jobs-card__track { flex-direction: column; }
 }
 
+
+/* Section titles: balanced lines on small screens, so none ends on a lone word. */
+.case-section-heading h2 {
+  text-wrap: balance;
+}
+
+/* Two images in one process step share one backdrop, like a single figure. */
+.case-process__media--joined {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 28px);
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--brand) 9%, #fff);
+}
+
+.case-process__media--joined .shot-stage {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Photos and app screenshots with their own edges sit on a white card with padding. */
+.shot-stage__item--paper .shot-image {
+  box-sizing: border-box;
+  padding: clamp(8px, 1.4vw, 18px);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.shot-stage__item--paper .shot-image img {
+  border-radius: 6px;
+}
