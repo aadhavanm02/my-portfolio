@@ -23,7 +23,7 @@ def background(base, glow):
         for x in range(small.width):
             u, v = x / small.width, y / small.height
             k = 0.0
-            for cx, cy, r, a in ((0.06, 1.0, 0.6, 1.0), (0.96, 0.92, 0.62, 1.0), (0.5, 1.2, 0.55, 0.6)):
+            for cx, cy, r, a in ((0.04, 1.08, 0.55, 0.9), (0.97, 1.02, 0.58, 0.9), (0.5, 1.3, 0.5, 0.4)):
                 d = math.hypot((u - cx) * 1.6, v - cy) / r
                 k = max(k, a * max(0.0, 1 - d) ** 1.6)
             px[x, y] = tuple(round(base[i] + (glow[i] - base[i]) * k) for i in range(3))
@@ -81,14 +81,23 @@ def phone(screen_path, width, bar=False):
     return out.resize((pw // S, ph // S), Image.LANCZOS)
 
 
-def place(canvas, ph, cx, top, angle=0.0):
+def place(canvas, ph, cx, top, angle=0.0, soft=True):
+    # Phones get a soft shadow; windows and cards only a thin, tight edge, so no dark haze spreads on the background.
     if angle:
         ph = ph.rotate(angle, expand=True, resample=Image.BICUBIC)
-    shadow = Image.new("RGBA", ph.size, (0, 0, 0, 0))
-    shadow.putalpha(ph.getchannel("A").point(lambda v: v * 0.55))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(round(24 * K)))
     x = round(cx - ph.width / 2)
-    canvas.alpha_composite(shadow, (x, round(top + 18 * K)))
+    shadow = Image.new("RGBA", ph.size, (0, 0, 0, 0))
+    if soft:
+        shadow.putalpha(ph.getchannel("A").point(lambda v: v * 0.55))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(round(24 * K)))
+        canvas.alpha_composite(shadow, (x, round(top + 18 * K)))
+    else:
+        pad = round(6 * K)
+        big = Image.new("RGBA", (ph.width + 2 * pad, ph.height + 2 * pad), (0, 0, 0, 0))
+        a = Image.new("L", big.size, 0)
+        a.paste(ph.getchannel("A").point(lambda v: v * 0.35), (pad, pad))
+        big.putalpha(a.filter(ImageFilter.GaussianBlur(round(4 * K))))
+        canvas.alpha_composite(big, (x - pad, round(top) - pad + round(3 * K)))
     canvas.alpha_composite(ph, (x, round(top)))
 
 
@@ -165,32 +174,34 @@ COVERS = {
     "expenzo": dict(
         base=(8, 13, 10), glow=(34, 78, 50), accent=(132, 206, 156),
         lines=[[("Turn Every Receipt Into a", None)], [("GST-Ready File With ", None), ("Expenzo", "accent")]],
+        size=104, line_y=250, line_gap=114,
         brand="expenzo", mark=expenzo_mark,
-        items=[("phone", A + "expenzo/analytics.webp", 560, 492, 410, 7), ("phone", A + "expenzo/record.webp", 1360, 492, 410, -7),
-               ("phone", A + "expenzo/home.webp", 960, 432, 470, 0)],
+        items=[("phone", A + "expenzo/analytics.webp", 560, 452, 410, 7), ("phone", A + "expenzo/record.webp", 1360, 452, 410, -7),
+               ("phone", A + "expenzo/home.webp", 960, 396, 470, 0)],
     ),
     "superfans": dict(
         base=(12, 8, 24), glow=(78, 38, 150), accent=(184, 150, 255),
-        lines=[[("Turn Brand Videos Into a", None)], [("Shoppable Feed With ", None), ("Superfans", "accent")]],
+        lines=[[("Let Fans Watch and Shop", None)], [("In One Feed With ", None), ("Superfans", "accent")]],
         logo=A + "../../scripts/cover-logos/superfans.png", logo_h=78,
-        items=[("phone", A + "superfans/p-comments.webp", 560, 492, 410, 7), ("phone", A + "superfans/pdp-feed.webp", 1360, 492, 410, -7),
-               ("phone", A + "superfans/p-feed.webp", 960, 432, 470, 0)],
+        items=[("browser", A + "superfans/d-single.webp", 960, 446, 1240, 0, "superfans.io/dashboard"),
+               ("phone", A + "superfans/p-feed.webp", 300, 560, 340, 6),
+               ("phone", A + "superfans/pdp-full.webp", 1620, 560, 340, -6)],
     ),
     "cart-abandonment": dict(
-        base=(15, 11, 10), glow=(120, 46, 22), accent=(255, 140, 96),
-        lines=[[("Win Back Every Lost Sale With", None)], [("Cart Abandonment Recovery", "accent")]],
+        base=(14, 11, 10), glow=(92, 34, 14), accent=(255, 140, 96),
+        lines=[[("Win Back Lost Sales With", None)], [("Cart Abandonment Recovery", "accent")]],
         logo=A + "../../scripts/cover-logos/cart-abandonment.png", logo_h=70,
         items=[("browser", A + "cart-abandonment/dashboard-overview.webp", 960, 446, 1240, 0, "leafandloom.com/wp-admin"),
                ("card", A + "cart-abandonment/popup-preview.webp", 470, 760, 520, 5),
                ("card", A + "cart-abandonment/email-report-top.webp", 1450, 800, 600, -4, (0, 0, 1240, 720))],
     ),
     "modern-cart": dict(
-        base=(15, 11, 10), glow=(120, 46, 22), accent=(255, 140, 96),
-        lines=[[("Turn Every Cart Into a", None)], [("Bigger Order With ", None), ("ModernCart", "accent")]],
+        base=(14, 11, 10), glow=(92, 34, 14), accent=(255, 140, 96),
+        lines=[[("Help Shoppers Add More", None)], [("Before Checkout With ", None), ("ModernCart", "accent")]],
         logo=A + "../../scripts/cover-logos/modern-cart.png", logo_h=72,
-        items=[("browser", A + "modern-cart/slideout-full.webp", 960, 446, 1240, 0, "dnk-store.com/shop"),
-               ("phone", A + "modern-cart/popup-items-mobile-box.webp", 300, 580, 330, 6, "bar"),
-               ("phone", A + "modern-cart/cart-two-panel.webp", 1620, 580, 330, -6, "bar")],
+        items=[("browser", A + "modern-cart/live-preview.webp", 960, 446, 1240, 0, "dnk-store.com/wp-admin"),
+               ("card", A + "modern-cart/popup-items.webp", 440, 740, 500, 5),
+               ("card", A + "modern-cart/styling-colors.webp", 1480, 820, 520, -4)],
     ),
 }
 
@@ -213,13 +224,13 @@ def build(name, out=None):
         lg = logo_image(c["logo"], round(c["logo_h"] * K))
         im.alpha_composite(lg, (round((W - lg.width) / 2), top + round((64 - c["logo_h"]) / 2 * K)))
     # Heading, shrunk if a line would run too wide.
-    size = 118
+    size = c.get("size", 118)
     while max(font(size).getlength("".join(t for t, _ in line)) for line in c["lines"]) > 1680 * K:
         size -= 2
     fh = font(size)
     for i, line in enumerate(c["lines"]):
         parts = [(t, c["accent"] if col == "accent" else (255, 255, 255)) for t, col in line]
-        centered(d, parts, round((262 + i * 128) * K), fh)
+        centered(d, parts, round((c.get("line_y", 262) + i * c.get("line_gap", 128)) * K), fh)
     # Mockups, back to front.
     for it in c["items"]:
         kind, src, cx, top_, width, angle = it[:6]
@@ -229,7 +240,7 @@ def build(name, out=None):
             el = browser(src, round(width * K), it[6])
         else:
             el = card(src, round(width * K), it[6] if len(it) > 6 else None)
-        place(im, el, round(cx * K), round(top_ * K), angle)
+        place(im, el, round(cx * K), round(top_ * K), angle, soft=kind == "phone")
     path = out or "public/assets/videos/" + name + "-walkthrough.webp"
     im.convert("RGB").save(path, quality=88)
     print("saved", path)
