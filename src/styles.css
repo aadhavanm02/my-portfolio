@@ -2652,7 +2652,8 @@ button {
   color: #b42318;
 }
 
-.shot-status--shipped {
+.shot-status--shipped,
+.shot-status--final {
   background: #e7f6ec;
   color: #1a7f37;
 }
@@ -11348,7 +11349,8 @@ canvas {
   box-shadow: inset 0 0 0 1px rgb(180 35 24 / 32%);
 }
 
-.shot-status--shipped {
+.shot-status--shipped,
+.shot-status--final {
   box-shadow: inset 0 0 0 1px rgb(26 127 55 / 38%);
 }
 
