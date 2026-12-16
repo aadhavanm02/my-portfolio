@@ -3,6 +3,7 @@
 # Usage:
 #   python3 scripts/add-voice.py superfans  IN.mp4 OUT.mp4
 #   python3 scripts/add-voice.py scripts/dialogue/modern-cart.json IN.mp4 OUT.mp4
+#   python3 scripts/add-voice.py scripts/expenzo-video.py IN.mp4 OUT.mp4
 # Voices: the first character is Rishi, the second is Aman, the narrator is Daniel.
 # When the real voiceover is recorded, replace this audio instead.
 import json, os, subprocess, sys, tempfile, importlib.util
@@ -26,6 +27,12 @@ def cues():
         out.insert(0, (0.5, 3.6, None, "Aditya's feed. Karan's cart. A Social Feed walkthrough."))
         out.append((sf.starts[-1] + 0.6, sf.TOTAL - 0.2, None, "Shopping that feels like scrolling. Social Feed for Superfans."))
         return out
+    if SRC.endswith(".py"):
+        # A renderer script: every scene with a caption is one spoken line, title scenes read by the narrator.
+        spec = importlib.util.spec_from_file_location("vid", SRC)
+        sys.argv = ["x", "public/assets/expenzo", "/dev/null"]
+        vid = importlib.util.module_from_spec(spec); spec.loader.exec_module(vid)
+        return [(st + 0.2, st + sc.dur - 0.3, sc.who.lower() or None, sc.cap) for st, sc in zip(vid.starts, vid.S) if sc.cap]
     d = json.load(open(SRC))
     return [(a, b, who, text) for a, b, who, text, *_ in d["lines"]]
 
