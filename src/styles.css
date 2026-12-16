@@ -5912,15 +5912,6 @@ button.pg-preview {
   padding-top: 20px;
 }
 
-.case-decision__media-label {
-  color: var(--color-muted);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .case-decision__media .case-media-group {
   margin: 0;
 }
@@ -5969,10 +5960,6 @@ button.pg-preview {
   .case-decision__media {
     gap: 10px;
     padding-top: 14px;
-  }
-
-  .case-decision__media-label {
-    font-size: 11px;
   }
 
   .case-learnings {
@@ -11429,4 +11416,39 @@ canvas {
 
 .shot-stage__item--paper .shot-image img {
   border-radius: 6px;
+}
+
+/* Expenzo work card: every moving screen in an iPhone frame. The frame's width follows the card's
+   height (784 x 1700 screens plus a 3.4% bezel on each side), and the bezel sizes come from that width. */
+.phone-carousel__phone {
+  flex: none;
+  display: block;
+  height: 100%;
+  aspect-ratio: 0.4787;
+  margin-right: clamp(12px, 2.4vw, 28px);
+  container-type: inline-size;
+}
+
+.phone-carousel__phone .iphone {
+  display: block;
+  box-shadow:
+    inset 0 0 0 0.6cqw #3b3b40,
+    inset 0 0 0 1.1cqw #1c1c1f,
+    0 16px 30px -14px rgb(30 50 35 / 40%);
+}
+
+.phone-carousel__phone .phone-carousel__screen {
+  display: block;
+  aspect-ratio: 784 / 1700;
+}
+
+.project-media .phone-carousel .phone-carousel__screen img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
 }

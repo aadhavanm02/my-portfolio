@@ -1978,8 +1978,6 @@ const ex = (name: ExShot, label?: string, status?: MediaFrame["status"]): MediaF
 const isPhone = (size: [number, number]) => size[1] > size[0] * 1.6;
 const exShot = (alt: string, name: ExShot): MediaItem => ({ caption: "", alt, src: ex(name).src, size: exSizes[name], phone: isPhone(exSizes[name]) });
 const exRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row, phone: row.some((f) => isPhone(f.size)) });
-// Shows the alt text as a visible caption, so a Dropped or Shipped tag has a line to sit on.
-const exCap = (item: MediaItem): MediaItem => ({ ...item, caption: item.alt ?? "" });
 
 const expenzoDecisions: DecisionItem[] = [
   {
