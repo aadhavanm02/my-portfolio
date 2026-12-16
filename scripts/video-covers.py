@@ -102,7 +102,7 @@ def place(canvas, ph, cx, top, angle=0.0, soft=True):
 
 
 def browser(screen_path, width, url):
-    # A light browser window: a top bar with three dots and the address, then the page.
+    # A dark browser window: a top bar with three dots and the address, then the page.
     S = 2
     w = round(width * S)
     scr = Image.open(screen_path).convert("RGB")
@@ -112,7 +112,7 @@ def browser(screen_path, width, url):
     out = Image.new("RGBA", (w, bar + sh), (0, 0, 0, 0))
     mask = Image.new("L", out.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, w - 1, out.height - 1), round(w * 0.012), fill=255)
-    body = Image.new("RGBA", out.size, (236, 236, 239, 255))
+    body = Image.new("RGBA", out.size, (32, 32, 36, 255))
     body.paste(scr, (0, bar))
     d = ImageDraw.Draw(body)
     r = round(bar * 0.16)
@@ -120,9 +120,9 @@ def browser(screen_path, width, url):
         cx = round(bar * 0.6 + i * bar * 0.5)
         d.ellipse((cx - r, bar / 2 - r, cx + r, bar / 2 + r), fill=col)
     pw = round(w * 0.36)
-    d.rounded_rectangle(((w - pw) / 2, bar * 0.2, (w + pw) / 2, bar * 0.8), round(bar * 0.3), fill=(255, 255, 255))
+    d.rounded_rectangle(((w - pw) / 2, bar * 0.2, (w + pw) / 2, bar * 0.8), round(bar * 0.3), fill=(52, 52, 58))
     f = ImageFont.truetype(FONT, round(bar * 0.36)); f.set_variation_by_name("Medium")
-    d.text((w / 2, bar / 2), url, font=f, fill=(110, 110, 118), anchor="mm")
+    d.text((w / 2, bar / 2), url, font=f, fill=(176, 176, 184), anchor="mm")
     out.paste(body, (0, 0), mask)
     return out.resize((out.width // S, out.height // S), Image.LANCZOS)
 
