@@ -907,7 +907,9 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
         <div className="shot-stage__frames" style={{ ["--n" as string]: frames.length }}>
           {frames.map((frame, index) => (
             <div
-              className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? ` shot-stage__item--phone${frame.noDevice ? "" : " shot-stage__item--device"}` : ""}`}
+              className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? ` shot-stage__item--phone${frame.noDevice ? "" : " shot-stage__item--device"}` : ""}${
+                frame.paper || item.paper ? " shot-stage__item--paper" : ""
+              }`}
               key={`${frame.src}-${index}`}
               style={{ ["--a" as string]: frame.size[0] / frame.size[1] }}
             >
@@ -1676,13 +1678,10 @@ function ProcessView({ section }: { section: Extract<CaseSection, { kind: "proce
                 </ul>
               ) : null}
               {step.media ? (
-                <div className="case-process__media">
+                // A second image joins the first on one shared backdrop, so they read as one figure.
+                <div className={`case-process__media${step.moreMedia ? " case-process__media--joined" : ""}`}>
                   <MediaGroup items={[step.media]} />
-                </div>
-              ) : null}
-              {step.moreMedia ? (
-                <div className="case-process__media">
-                  <MediaGroup items={[step.moreMedia]} />
+                  {step.moreMedia ? <MediaGroup items={[step.moreMedia]} /> : null}
                 </div>
               ) : null}
               </div>
@@ -1809,12 +1808,19 @@ function SectionBody({ section }: { section: CaseSection }) {
   }
 }
 
+// Section titles: the last two words stay together, so a title never ends with one word alone.
+function TitleText({ text }: { text: string }) {
+  return <>{text.replace(/ (\S+)$/, "\u00a0$1")}</>;
+}
+
 function CaseSectionContent({ section }: { section: CaseSection }) {
   return (
     <>
       <div className="case-section-heading">
         <p>{section.eyebrow}</p>
-        <h2>{section.title}</h2>
+        <h2>
+          <TitleText text={section.title} />
+        </h2>
         {section.intro ? (
           <span className={section.kind === "problem" ? "case-problem-statement" : undefined}>
             <RichText text={section.intro} />

@@ -25,6 +25,8 @@ export type MediaFrame = {
   browser?: boolean;
   // Photos of paper sketches: keep them phone-sized, but never inside an iPhone frame.
   noDevice?: boolean;
+  // Sets the image on a white card with padding, for photos and screenshots with their own edges.
+  paper?: boolean;
 };
 
 export type MediaItem = {
@@ -51,6 +53,8 @@ export type MediaItem = {
   phone?: boolean;
   // Draws a browser window bar on top. Full desktop screenshots get one automatically.
   browser?: boolean;
+  // Sets the image on a white card with padding.
+  paper?: boolean;
 };
 
 export type CardItem = {
@@ -714,7 +718,7 @@ const cartAbandonment: CaseStudy = {
       id: "the-problem",
       nav: "The Problem",
       eyebrow: "The Problem",
-      title: "A recovery plugin that couldn't show what it recovered",
+      title: "A recovery plugin that hid its own results",
       story: [
         {
           text: [
@@ -740,14 +744,10 @@ const cartAbandonment: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How a forgotten checkout turns into a recovered sale",
+      title: "How a forgotten checkout becomes a sale",
       story: [
         {
-          text: [
-            "**Karthik** runs Leaf & Loom, a home decor store on WooCommerce. **Rohan** is shopping there for a lamp.",
-            "Karthik sets up his follow-up emails, then checks the dashboard to see what's at risk, what came back and which emails work.",
-            "Rohan leaves at checkout. Thirty minutes later Karthik's email brings him back, and he finishes the order.",
-          ],
+          text: "**Karthik** runs Leaf & Loom, a home decor store on WooCommerce, and **Rohan** is about to shop there. The video follows one abandoned cart from both sides. Karthik starts on the Dashboard, where six numbers and one chart show what's at risk and what came back. He sees which follow-up email brings shoppers back, opens it in a drawer to check its timing and coupon rule, and keeps the email popup optional. Rohan adds a lamp, skips the popup and closes the tab at checkout. Thirty minutes later the reminder takes him back to his cart, and he buys. Karthik then opens the report and sees every email that cart received and every item in it.",
         },
       ],
       video: {
@@ -764,7 +764,7 @@ const cartAbandonment: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "What store owners got",
+      title: "Five changes that show what came back",
       items: [
         {
           area: "Emails",
@@ -783,6 +783,7 @@ const cartAbandonment: CaseStudy = {
           noticed: "The old cart table had bulk actions and little else.",
           did: "The Email Report got search, a status filter, a date picker, Export, a country column, coloured status chips and row actions. A new Product Report shows which items are left behind and won back most.",
           before: "A cart table with bulk actions and little else.",
+          why: "Owners find any cart in seconds, and see which products get left behind most.",
           after: "Find, filter and export anything.",
           media: caShot("The Follow Up Reports table with search, the status filter open, a date picker and Export.", "email-report"),
           highlights: ["Search", "Status filter", "Export", "Status chips", "Row actions", "New Product Report"],
@@ -793,6 +794,7 @@ const cartAbandonment: CaseStudy = {
           noticed: "Settings sat on one endless page, full of checkbox columns for roles and order statuses.",
           did: "A left sub-menu with six groups. Tracking became a toggle, checkbox columns became multi-select chips, and every setting got a card with a one-line explanation. Admin alerts, Recovery Report emails and GDPR are new.",
           before: "One long page of checkbox columns.",
+          why: "Owners understand a setting before they change it.",
           after: "Six groups, one card per setting.",
           media: caShot("General settings, with a sub-menu by topic, one card per setting and a save confirmation.", "settings-general"),
           highlights: ["Six setting groups", "Chip multi-selects", "One card per setting", "Save confirmation", "New GDPR settings"],
@@ -825,7 +827,7 @@ const cartAbandonment: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that shaped the admin",
+      title: "Four calls that put clarity over habit",
       items: cartAbandonmentDecisions,
     },
     {
@@ -910,7 +912,7 @@ const cartAbandonment: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "Two months, planned up front and shipped in two phases",
+      title: "Planned up front, shipped in two phases",
       steps: [
         {
           label: "Research",
@@ -979,7 +981,7 @@ const cartAbandonment: CaseStudy = {
       id: "learnings",
       nav: "Learnings",
       eyebrow: "Learnings",
-      title: "What redesigning a plugin people already rely on taught me",
+      title: "What a plugin people rely on taught me",
       items: [
         {
           title: "I picked consistency, and the content disagreed",
@@ -1075,14 +1077,10 @@ const modernCart: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How shoppers end up adding more without searching again",
+      title: "How shoppers add more without searching",
       story: [
         {
-          text: [
-            "**Vikram** runs DNK, a clothing and footwear store on WooCommerce. **Arjun** is shopping there for new shoes.",
-            "Vikram sets up the cart one tab at a time, from the empty cart message to the colors.",
-            "Arjun adds a pair of shoes and the cart slides in on the same page. It suggests a match and takes him to checkout in one tap.",
-          ],
+          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He applies a coupon, sees every cost before he pays and checks out with one button. Vikram never writes a line of code, and Arjun never hits a dead end.",
         },
       ],
       video: {
@@ -1099,7 +1097,7 @@ const modernCart: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "What store owners and shoppers got",
+      title: "What made the cart feel finished",
       items: [
         {
           title: "Five tabs, each with one job for the store owner",
@@ -1189,7 +1187,7 @@ const modernCart: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that shaped the cart",
+      title: "Four calls on what to show and what to hide",
       items: modernCartDecisions,
     },
     {
@@ -1242,7 +1240,7 @@ const modernCart: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "One week to launch, then three months of making it better",
+      title: "One week to launch, three months to improve",
       steps: [
         {
           label: "Week 1",
@@ -1327,7 +1325,7 @@ const modernCart: CaseStudy = {
       id: "future-scope",
       nav: "Future Scope",
       eyebrow: "Future Scope",
-      title: "What I'd test next",
+      title: "What I'd test next, with 60K+ stores live",
       intro: "The ideas from my competitor review have shipped. What's left is checking the assumptions behind them.",
       tag: "Next",
       items: [
@@ -1350,7 +1348,7 @@ const modernCart: CaseStudy = {
       id: "learnings",
       nav: "Learnings",
       eyebrow: "Learnings",
-      title: "What a one-week launch taught me",
+      title: "What shipping in one week taught me",
       items: [
         {
           title: "In launch week, my notes mattered as much as my screens",
@@ -1375,7 +1373,7 @@ const modernCart: CaseStudy = {
       id: "outcome",
       nav: "Outcome",
       eyebrow: "Outcome",
-      title: "From an unreleased build to a cart that keeps shoppers going",
+      title: "From an unreleased build to a launched cart",
       intro: "ModernCart started as a working build that nobody had designed. A week later it was live. In the months after, it gained a dashboard built around tasks, a cart that always has a next step, and a second cart type. Today it runs on 60K+ stores.",
       before: "A working build nobody had designed for, with scattered settings, an empty cart that led nowhere and screens off the design system",
       beforeStat: { value: "0", label: "Stores, still unreleased" },
@@ -1670,7 +1668,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "the-problem",
       nav: "The Problem",
       eyebrow: "The Problem",
-      title: "Brands' best videos lived on Instagram, not in their own app",
+      title: "Brands' best videos lived outside their app",
       story: [
         {
           text: [
@@ -1695,14 +1693,10 @@ const superfansSocialFeed: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How a brand's short video becomes a sale in the app",
+      title: "How a brand's short video becomes a sale",
       story: [
         {
-          text: [
-            "**Aditya** runs the app for Thread & Care, a scrubs brand on Superfans. **Karan** is a nurse who shops there.",
-            "Aditya brings in Instagram videos, tags a sweatshirt in his own post and decides which reported comments stay up.",
-            "Karan finds the new Feed tab, buys the sweatshirt from a video in one tap, and later posts a video of his own.",
-          ],
+          text: "**Aditya** runs the shopping app for Thread & Care, a scrubs brand on Superfans, and **Karan** is a nurse who shops there. The video follows the feed from both sides. Aditya links Instagram and brings in two videos, adds a post of his own with a sweatshirt tagged, and decides who can view, post and comment. Karan finds the new Feed tab, answers a poll as he scrolls, and opens the sweatshirt from a video in one tap. He asks about sizing in the comments, later posts a video of his own from the product page, and reports a comment on it. Back in the dashboard, Aditya reviews what was reported and decides what stays up.",
         },
       ],
       video: {
@@ -1719,7 +1713,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "What shoppers and brands got",
+      title: "A feed shoppers watch, shop and post to",
       items: [
         {
           area: "App",
@@ -1737,6 +1731,7 @@ const superfansSocialFeed: CaseStudy = {
           title: "Comments, with replies and reporting",
           noticed: "Comments are where a feed becomes a community, and also where it goes wrong first.",
           did: "Replies, editing, deleting with a confirmation, and an empty state. Shoppers and the brand can report a comment with a reason, and the brand decides what happens next. Anything opened from a notification is highlighted, with a back button.",
+          why: "Shoppers can talk freely, and the brand always has the last word.",
           after: "A complete comments system, down to notifications.",
           highlights: ["Replies", "Edit and delete", "Report with reason", "Brand decides"],
           media: sfRowBare("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
@@ -1766,6 +1761,7 @@ const superfansSocialFeed: CaseStudy = {
           title: "One list for everything shoppers report",
           noticed: "Once shoppers could post, brands needed to handle reports without watching the feed all day.",
           did: "One list of every reported post and comment, with the number of reports, the reason and the date. A status dropdown keeps an item up or hides it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post with the comments around it.",
+          why: "Brands deal with reports in one place, without watching the feed all day.",
           after: "One place to review everything reported, with a clear decision for each item.",
           highlights: ["Status dropdown", "Reviewed tab", "Multi-select", "Review popup"],
           media: sfRowBare("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
@@ -1775,6 +1771,7 @@ const superfansSocialFeed: CaseStudy = {
           title: "Who can view, post and comment",
           noticed: "Some brands want the feed open to everyone, others only to certain customers.",
           did: "Brands choose who can view, who can post and who can comment. Each can be open to everyone, closed to some customers, or open only to some, picked with customer tags. Shoppers who are left out see a clear message instead of a missing button.",
+          why: "Each brand opens the feed as far as it wants, and no shopper hits a dead end.",
           after: "Brands decide who can view, post and comment, and the app explains it.",
           media: { ...sfRowBare("Access control options, and the restricted views in the app.", sf("ac-only"), sf("a-comment"), sf("a-feed")), phone: false },
           highlights: ["Everyone", "Everyone except", "Only specific customers", "Restricted states"],
@@ -1786,7 +1783,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that shaped the feature",
+      title: "Four calls where my first idea lost",
       items: superfansDecisions,
     },
     {
@@ -1833,7 +1830,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "Three months, two releases, and a design that sold itself",
+      title: "Two releases, and a design that sold itself",
       intro:
         "Social Feed came in two releases. The first gave brands a feed of their own. The second let shoppers post into it. Here's how it went, from the spec to the demos to QA.",
       steps: [
@@ -1908,7 +1905,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "future-scope",
       nav: "Future Scope",
       eyebrow: "Future Scope",
-      title: "Onboarding, analytics and new blocks",
+      title: "What would help the feed grow next",
       tag: "Next",
       items: [
         {
@@ -1933,7 +1930,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "learnings",
       nav: "Learnings",
       eyebrow: "Learnings",
-      title: "What a social feature taught me",
+      title: "What a social feature for brands taught me",
       items: [
         { title: "I reached for the familiar layout first", body: "Two dashboards in, I saw that videos need to be seen, not listed. Now I ask what the content is before I pick a pattern." },
         { title: "A better idea can wait for the next release", body: "My cleaner post view would have cost the release date. The small fix shipped on time, and the bigger idea is still on the list." },
@@ -1947,7 +1944,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "outcome",
       nav: "Outcome",
       eyebrow: "Outcome",
-      title: "From an app opened to pay, to an app opened to watch",
+      title: "An app shoppers open to watch, not just pay",
       intro: "Brand apps used to be a checkout. Now they have a feed shoppers can watch, buy from, talk in and post to, with the brand in control of all of it. And the design did one more job nobody planned for. It sold the feature.",
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
@@ -1960,7 +1957,7 @@ const superfansSocialFeed: CaseStudy = {
 
 // ---------- Expenzo screenshots ----------
 // Exported from the project's Figma file at 2x. Bump when replaced.
-const EX_VERSION = "2026-11-29";
+const EX_VERSION = "2026-12-16";
 
 const exSizes = {
   splash: [784, 1700], reminder: [784, 1700], home: [784, 1700], camera: [784, 1700], scanning: [784, 1700],
@@ -1972,8 +1969,8 @@ const exSizes = {
   "first-scanning": [784, 1700], "first-two-status": [784, 1700], "first-being-scanned": [784, 1700], "first-add": [784, 1700],
   "first-analytics": [784, 1700], "first-home": [784, 1700], "var-home-same": [784, 1700], "var-home-green": [784, 1700],
   filter: [784, 1700], "var-txn-old": [784, 1700], "sketch-00": [453, 854], "sketch-02": [453, 854], "sketch-04": [453, 854],
-  "sketch-06": [453, 854], "sketch-08": [453, 854], "sketch-10": [453, 854], "ledger-excel": [1620, 480], zoho: [930, 605],
-  bookipi: [930, 605], "record-tax": [784, 1700], "manual-attach": [784, 1700],
+  "sketch-06": [453, 854], "sketch-08": [453, 854], "sketch-10": [453, 854], "ledger-excel": [1620, 480], zoho: [833, 579],
+  bookipi: [833, 579], "ledger-stack": [1000, 1190], "record-tax": [784, 1700], "manual-attach": [784, 1700],
   "record-category-sheet": [784, 1700], "repeat-edit-sheet": [784, 1700], "analytics-menu": [784, 1700],
 } satisfies Record<string, [number, number]>;
 
@@ -2016,8 +2013,7 @@ const expenzoDecisions: DecisionItem[] = [
       "An owner can check a scanned receipt against the same columns they already know, and the export lines up with what the accountant expects.",
     ],
     media: [
-      { ...exCap(exShot("A real expense notebook and the sales sheet sent to the auditor, with the columns that shaped the form.", "ledger-excel")), wide: true },
-      exRow("The Record Expense form and the tax type choice.", ex("record", "Record Expense"), ex("record-tax", "Choosing the tax type")),
+      { ...exRow("A real expense notebook and the sales sheet sent to the auditor, next to the Record Expense form and the tax type choice they shaped.", { ...ex("ledger-stack", "Notebook and auditor sheet"), paper: true }, ex("record", "Record Expense"), ex("record-tax", "Choosing the tax type")), phone: false, wide: true },
     ],
   },
   {
@@ -2066,7 +2062,7 @@ const expenzoDecisions: DecisionItem[] = [
   },
   {
     title: "Why the scanning pop-up lost its “Add Manually” button",
-    hook: "Three buttons on a pop-up that only needs to say “please wait”. Testers couldn't tell what one of them did.",
+    hook: "Three buttons on a pop-up that only needs to say “please wait”. The business owners testing it couldn't tell what one of them did.",
     before: [
       "Following Zoho Expense, my first scanning pop-up offered Wait for Autoscan, Add Manually and Delete Receipt. Scans can misread poor photos and handwriting, so a manual route felt necessary.",
     ],
@@ -2075,7 +2071,7 @@ const expenzoDecisions: DecisionItem[] = [
       {
         title: "Wait, Add Manually and Delete",
         body: "Every route is available at once.",
-        dropped: "Testers couldn't tell whether Add Manually stopped the scan or saved the receipt, and typing isn't needed while a scan might still work.",
+        dropped: "The owners testing it couldn't tell whether Add Manually stopped the scan or saved the receipt, and typing isn't needed while a scan might still work.",
       },
       {
         title: "Wait and Retake",
@@ -2126,13 +2122,13 @@ const expenzoDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "GST runs on monthly deadlines, and an accountant needs purchases and sales split the way the return is filed. Zoho Books groups its reports by sales and expenses, which suggested the categories. Testers also asked to filter by specific dates and categories, so the same thinking went into a new Filter page.",
+      "GST runs on monthly deadlines, and an accountant needs purchases and sales split the way the return is filed. Zoho Books groups its reports by sales and expenses, which suggested the categories. The owners who tested the prototype also asked to filter by specific dates and categories, so the same thinking went into a new Filter page.",
     ],
     next: [
       "Export moved to an icon on the Analytic Report that opens the Export screen, with a notification when the file is ready. The Filter page got transaction type, B2B and B2C groupings and categories.",
     ],
     result: [
-      "One tester singled out the B2B and B2C filter and the Excel or PDF export as what made tax reporting easier.",
+      "One of the owners who tested it singled out the B2B and B2C filter and the Excel or PDF export as what made tax reporting easier.",
     ],
     media: [
       exRow(
@@ -2154,14 +2150,14 @@ const expenzo: CaseStudy = {
     "Scan a receipt, get the GST details filled in, and export a month of expenses for the accountant.",
   proof: "5 owner interviews, 3 usability tests",
   tone: "peach",
-  image: "/assets/expenzo/card.webp?v=2026-11-22b",
+  image: "/assets/expenzo/card.webp?v=2026-12-16",
   previewScreens: ["home", "scan-done", "record", "analytics"].map((name) => `/assets/expenzo/${name}.webp?v=2026-11-22b`),
   imageClass: "project-image--expenzo",
   headline: "An expense tracker for owners who spend the end of every month typing bills into Excel",
   summary:
     "Every month, small business owners in India do the same thing before the GST deadline. They sit with a pile of receipts, a notebook and a spreadsheet, and type it all in. Expenzo is a concept app that reads the receipt for them, fills in the GST details, and exports a file ready for the accountant.",
   lead: [
-    "I designed it on my own over three months in 2024, from picking the problem out of 18 options to a tested prototype. I interviewed five owners, studied five competing apps and tested the first version with three people.",
+    "I designed it on my own over three months in 2024, from picking the problem out of 18 options to a tested prototype. I interviewed five owners, studied five competing apps and tested the first version with three of those owners.",
     "The twist was trust. The owners who need automation most trust it least. One had tried scanning apps and found fixing their mistakes took as long as typing. So the hardest question wasn't how to scan. It was how much of the scanning to show.",
   ],
   stats: [
@@ -2173,7 +2169,7 @@ const expenzo: CaseStudy = {
   meta: [],
   hero: {
     caption: "Expenzo's home, a receipt being scanned, the filled-in expense and the Export screen.",
-    src: "/assets/expenzo/hero.webp?v=2026-11-22b",
+    src: "/assets/expenzo/hero.webp?v=2026-12-16",
     browser: false,
   },
   sections: [
@@ -2182,7 +2178,7 @@ const expenzo: CaseStudy = {
       id: "the-problem",
       nav: "The Problem",
       eyebrow: "The Problem",
-      title: "Bookkeeping that happens in notebooks, spreadsheets and a monthly rush",
+      title: "Bookkeeping in notebooks and a monthly rush",
       story: [
         {
           text: [
@@ -2208,14 +2204,10 @@ const expenzo: CaseStudy = {
       id: "walkthrough",
       nav: "Final Solution",
       eyebrow: "Final Solution",
-      title: "How one GST reminder becomes a file ready for the accountant",
+      title: "How a GST reminder becomes a ready file",
       story: [
         {
-          text: [
-            "**Ravi**, a persona built from the interviews, runs a printing business. He has a month of receipts and a GST deadline.",
-            "He scans each receipt, fixes a category and sets the monthly internet bill to repeat.",
-            "Then he exports one file and sends it to his accountant.",
-          ],
+          text: "**Ravi** is a persona built from the interviews. He runs a small printing business, and every month he types his receipts into a notebook and an Excel sheet. The video follows his filing day in Expenzo. He scans each receipt from the middle of the bottom bar and keeps going while it's read in the background. A notification opens the expense already filled in, down to the GST details. He creates a Printing Supply category, sets the monthly internet bill to repeat, and exports one file for his accountant, without typing a single bill by hand.",
         },
       ],
       video: {
@@ -2232,7 +2224,7 @@ const expenzo: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "What owners get",
+      title: "Five screens that replace the notebook",
       items: [
         {
           title: "A home that shows how this month is going at a glance",
@@ -2263,8 +2255,9 @@ const expenzo: CaseStudy = {
         },
         {
           title: "Analytics with a weekly chart and real filters",
-          noticed: "Testers wanted specific dates and categories, not just week, month or year.",
+          noticed: "The business owners who tested the prototype wanted specific dates and categories, not just week, month or year.",
           did: "A weekly income and expense chart, a summary, month navigation on the right for the thumb, and a Filter page.",
+          why: "Owners pull up exactly the period and category their accountant asks about.",
           before: "Fixed weekly, monthly or yearly lists.",
           after: "Dates, types and categories to filter by.",
           media: exRow("The Analytic Report and its Filter page.", ex("analytics", "Analytic Report"), ex("filter", "Filter")),
@@ -2285,7 +2278,7 @@ const expenzo: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that shaped the app",
+      title: "Four calls, from a ledger to an export",
       items: expenzoDecisions,
     },
     {
@@ -2307,7 +2300,6 @@ const expenzo: CaseStudy = {
         { title: "Balance card", body: "Total balance with this month's income and expense, in the theme green." },
         { title: "Transaction row", body: "Category icon, name, party, amount and time, with green for money in and red for money out." },
         { title: "Input card", body: "A label above the value, used for every field in Record Expense and Export." },
-        { title: "Notification cards", body: "Reminder, scan complete, scan failed and file exported, sharing one layout." },
       ],
       tokens: [
         { sample: "type", label: "Type", value: "Ten text styles, from 12px dates to a 24px total balance" },
@@ -2316,7 +2308,7 @@ const expenzo: CaseStudy = {
       ],
       note: {
         title: "Colour carries meaning",
-        body: "Price green and red appear only on amounts, so they always mean money in or out. A tester with no finance background said that alone helped him see what was coming in and going out.",
+        body: "Price green and red appear only on amounts, so they always mean money in or out. A business owner with no finance background said that alone helped him see what was coming in and going out.",
       },
     },
     {
@@ -2324,7 +2316,7 @@ const expenzo: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "From a guess about receipts to a tested prototype",
+      title: "From a guess about receipts to a prototype",
       steps: [
         {
           label: "Hypothesis",
@@ -2355,8 +2347,8 @@ const expenzo: CaseStudy = {
           details: [
             "Zoho Expense showed background scanning, Zenmoney repeat transactions, Bookipi tutorial videos after sign-up, and FinArt and Axio reading bank SMS. Only Zoho could scan receipts, and none of them exported a GST-ready file.",
           ],
-          media: { caption: "", alt: "What each app offered, next to Expenzo.", src: "/assets/expenzo/competitors.webp?v=2026-12-08", size: [1910, 771] },
-          moreMedia: { ...exRow("Two of the apps I studied, Zoho Expense and Bookipi.", ex("zoho", "Zoho Expense"), ex("bookipi", "Bookipi")), browser: false },
+          media: { caption: "", alt: "What each app offered, next to Expenzo.", src: "/assets/expenzo/competitors.webp?v=2026-12-16", size: [1910, 771] },
+          moreMedia: { ...exRow("Two of the apps I studied, Zoho Expense and Bookipi.", { ...ex("zoho", "Zoho Expense"), paper: true }, { ...ex("bookipi", "Bookipi"), paper: true }), browser: false },
         },
         {
           label: "Interviews",
@@ -2371,7 +2363,7 @@ const expenzo: CaseStudy = {
             "**Car travel.** Tally “seems complicated”, and he'd switch “if it's simple to use”.",
             "**Hostel.** Small daily costs slip through his notebook, so he asked for reminders and bills that repeat on their own.",
           ],
-          media: { ...exShot("A real expense notebook and the Excel sheet sent to an auditor.", "ledger-excel"), wide: true },
+          media: { ...exShot("A real expense notebook and the Excel sheet sent to an auditor.", "ledger-excel"), wide: true, paper: true },
         },
         {
           label: "First cut",
@@ -2384,10 +2376,10 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Testing",
-          title: "Then three people tried it, and it broke in places",
-          body: "I reviewed the first version against consistency, clarity and affordance, a few peers reviewed it, and three people worked through a 14-step task.",
+          title: "Then three owners tried it, and it broke in places",
+          body: "I reviewed the first version against consistency, clarity and affordance, a few peers reviewed it, and three of the business owners I'd interviewed worked through a 14-step task in the prototype.",
           details: [
-            "The tester with no finance background didn't know where to start after logging in, which led to onboarding with tutorial videos. Another liked the B2B and B2C export and repeating bills, and asked for bulk import from Excel. A third wanted Tally integration and automatic GST calculation.",
+            "The owner with no finance background didn't know where to start after logging in, which led to onboarding with tutorial videos. Another liked the B2B and B2C export and repeating bills, and asked for bulk import from Excel. A third wanted Tally integration and automatic GST calculation.",
           ],
           bullets: [
             "The scan and home icons both looked active.",
@@ -2403,14 +2395,6 @@ const expenzo: CaseStudy = {
           body: "A failed scan offers to add the expense by hand or retake the photo, with the receipt already attached. Income or an expense can be added from the plus button, with a receipt from the camera or files. New users sign in with Google or Apple and get short tutorial videos on home.",
           media: exRow("Manual entry and the failed-scan path.", ex("manual-record", "Blank expense form"), ex("manual-attach", "Attaching a receipt"), ex("failed-popup", "When a scan fails")),
         },
-        {
-          label: "Next",
-          title: "A concept, honestly labelled",
-          body: "Expenzo was never built, so there are no usage numbers. What it shows is the research behind each choice and how testing changed the design.",
-          details: [
-            "Next I'd test whether owners trust a scan enough to stop checking every field, and whether the B2B and B2C groupings match how different accountants want their files.",
-          ],
-        },
       ],
     },
     {
@@ -2423,7 +2407,7 @@ const expenzo: CaseStudy = {
       tag: "Next",
       items: [
         { title: "Reading bank SMS", body: "FinArt and Axio create transactions from bank messages. For owners whose SMS alerts are their record, that removes more typing." },
-        { title: "Tally and Excel import", body: "Testers asked for bulk import, and the bigger businesses keep their books in Tally. Syncing with it meets them where they work." },
+        { title: "Tally and Excel import", body: "Owners who tested it asked for bulk import, and the bigger businesses keep their books in Tally. Syncing with it meets them where they work." },
         { title: "Copy into the GST tool", body: "The government's offline GST tool accepts data pasted from Excel. A matching export would turn filing into a copy and paste." },
         { title: "Several people, one account", body: "Let an owner give staff access to add expenses while keeping control of sensitive numbers, as Zoho Books does." },
         { title: "Matching receipts to the ledger", body: "Check uploaded receipts against entries already in the ledger, and flag duplicates or amounts that don't match." },
@@ -2446,12 +2430,12 @@ const expenzo: CaseStudy = {
       id: "learnings",
       nav: "Learnings",
       eyebrow: "Learnings",
-      title: "What designing for paper-first businesses taught me",
+      title: "What paper-first businesses taught me",
       items: [
         { title: "I got stuck, and a written guess got me out", body: "The stall ended once I wrote down what I believed and turned it into questions I could answer." },
         { title: "One notebook beat every article I read", body: "A real expense book and one auditor sheet told me more about the form than any research." },
         { title: "The real competitor was a notebook", body: "When people don't use an app, what they use instead is what you're designing against." },
-        { title: "I couldn't fix everything testers raised", body: "So I fixed what blocked the main path and logged the rest as next steps." },
+        { title: "I couldn't fix everything the owners raised", body: "So I fixed what blocked the main path and logged the rest as next steps." },
       ],
     },
     {
@@ -2459,7 +2443,7 @@ const expenzo: CaseStudy = {
       id: "outcome",
       nav: "Outcome",
       eyebrow: "Outcome",
-      title: "From typing every receipt to reviewing what the app read",
+      title: "From typing receipts to reviewing scans",
       intro: "It started as a guess that owners struggle with receipts. Five owners, five apps and three tests turned it into a prototype that scans in the background, records expenses the way accountants read them, repeats regular bills and exports a file ready for GST. The owner stops typing and starts checking.",
       before: "Paper ledgers, Excel sheets and a rush to type every bill in before the GST deadline",
       beforeStat: { value: "By hand", label: "Every receipt, every month" },
