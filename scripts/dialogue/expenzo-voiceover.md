@@ -23,3 +23,7 @@ Read as yourself, the designer, telling Ravi's story. Times are where each line 
 | 1:20 | Closing card | From a pile of receipts to a GST-ready file. That's the filing day I designed Expenzo for. |
 
 Total length: 1:26. The lines come from scripts/expenzo-video.py; change them there and the captions change too.
+
+To use a recording: save it as one audio file that lines up with the times above, then run
+`python3 scripts/expenzo-video.py public/assets/expenzo public/assets/videos/expenzo-walkthrough.mp4 --voice RECORDING.m4a`.
+The voice bars on the picture follow the recording.
