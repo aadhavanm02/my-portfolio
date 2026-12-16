@@ -443,10 +443,10 @@ def ph(dur, screen, cap, taps=()):
     sc.tag = True
     return sc
 
-S.append(title_scene(7.0, "Ravi's filing day.", "An Expenzo walkthrough", "home"))
-S[-1].cap = "Meet Ravi. He runs a small printing business, and every month he has to get his GST filing ready."
-S.append(ph(8.0, s_static("reminder"), "Until now, that meant typing every receipt into a notebook and an Excel sheet. This month, Expenzo reminds him it's filing day.",
-            taps=[((0.15, 0.703), 7.2)]))
+S.append(title_scene(7.6, "Ravi's GST day.", "An Expenzo walkthrough", "home"))
+S[-1].cap = "Meet Ravi. He runs a small printing business, and every month he has to send his expenses to his accountant for GST."
+S.append(ph(8.4, s_static("reminder"), "Until now, that meant typing every receipt into a notebook and an Excel sheet. This month, Expenzo reminds him it's GST day.",
+            taps=[((0.15, 0.703), 7.6)]))
 S.append(ph(4.2, s_static("home"), "He opens Expenzo with the month's receipts beside him.", taps=[((0.5, 0.933), 3.4)]))
 S.append(ph(5.0, s_static("camera-receipt"), "He taps scan in the middle of the bar and photographs the first receipt.", taps=[((0.5, 0.903), 4.0)]))
 S.append(ph(5.6, s_static("scanning"), "He doesn't have to wait. He taps Wait for Autoscan and moves on to the next one.", taps=[((0.5, 0.558), 3.6)]))
@@ -460,14 +460,14 @@ S.append(ph(4.6, s_static("home-updated"), "It shows up right away, at the top o
 S.append(ph(7.0, sheet_then("repeat-edit", "repeat-edit-sheet", 1.4, "repeat-set", 4.4),
             "His internet bill comes every month, so he sets it to repeat. Next month, it's already there.",
             taps=[((0.5, 0.88), 3.6), ((0.5, 0.938), 6.0)]))
-S.append(ph(9.6, s_static("analytics"), "Before filing, he opens Analytics. The summary shows this month's income and expenses, and the chart breaks them down week by week, so anything unusual stands out."))
+S.append(ph(10.6, s_static("analytics"), "Before sending anything, he opens Analytics. The summary shows this month's income and expenses, and the chart breaks them down week by week, so anything unusual stands out."))
 S.append(ph(3.8, s_static("analytics-export"), "When it all looks right, he taps export.", taps=[((0.925, 0.097), 2.8)]))
 S.append(ph(6.6, marks("export", [(1.4, "radio", (0.07, 0.424)), (2.5, "check", (0.93, 0.546)), (3.4, "check", (0.93, 0.636))]),
             "He picks the dates, chooses his expenses, and exports one file for his accountant.",
             taps=[((0.07, 0.424), 1.4), ((0.93, 0.546), 2.5), ((0.93, 0.636), 3.4), ((0.5, 0.938), 5.4)]))
 S.append(ph(4.0, s_static("exported"), "No notebook, and not a single bill typed by hand."))
 S.append(title_scene(6.6, "Expenzo", "A concept app", "home"))
-S[-1].cap = "From a pile of receipts to a GST-ready file. That's the filing day I designed Expenzo for."
+S[-1].cap = "From a pile of receipts to a GST-ready file. That's the GST day I designed Expenzo for."
 
 # ---------- narration: the designer's picture and line ----------
 # While a line is spoken the picture dims and five bars move with the voice; in the pauses the picture shows.
