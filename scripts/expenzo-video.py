@@ -1,7 +1,8 @@
 # Renders the Expenzo walkthrough video from the screenshots in public/assets/expenzo.
 # It follows the prototype flow: scan, background scan, filled-in expense, new category, repeat bill, export.
 # Built from scripts/superfans-video.py, with green colours and phone scenes only.
-# Usage: python3 scripts/expenzo-video.py public/assets/expenzo public/assets/videos/expenzo-walkthrough.mp4 [--preview 2,40]
+# Usage: python3 scripts/expenzo-video.py public/assets/expenzo OUT.mp4 --voice VOICE.m4a [--preview 2,40]
+# --voice: the narration (the stand-in from add-voice, or a recorded voiceover); it drives the voice bars and becomes the soundtrack.
 import os, sys, math, subprocess
 from PIL import ImageChops, Image, ImageDraw, ImageFilter, ImageFont
 
@@ -92,8 +93,16 @@ def shadow(size, r, blur=34, alpha=150, grow=0):
     return s.filter(ImageFilter.GaussianBlur(blur)), pad
 PHONE_SHADOW = shadow((DW, DH), R_OUT)
 
-def phone_frame(canvas, screen, cx=W // 2, top=40):
+# The phone and the narration sit side by side, centred together as one group.
+NARR_W, NARR_GAP = 720, 110
+GROUP_X = (W - (DW + NARR_GAP + NARR_W)) // 2
+PHONE_CX = GROUP_X + DW // 2
+NARR_X = GROUP_X + DW + NARR_GAP
+
+def phone_frame(canvas, screen, cx=None, top=None):
     """screen: RGB SW x SH image of the screen contents."""
+    cx = PHONE_CX if cx is None else cx
+    top = (H - DH) // 2 if top is None else top
     x, y = cx - DW // 2, top
     sh, pad = PHONE_SHADOW
     canvas.alpha_composite(sh, (x - pad, y - pad))
@@ -457,8 +466,111 @@ S.append(ph(6.6, marks("export", [(1.4, "radio", (0.07, 0.424)), (2.5, "check", 
             "He picks the dates, chooses his expenses, and exports one file for his accountant.",
             taps=[((0.07, 0.424), 1.4), ((0.93, 0.546), 2.5), ((0.93, 0.636), 3.4), ((0.5, 0.938), 5.4)]))
 S.append(ph(4.0, s_static("exported"), "No notebook, and not a single bill typed by hand."))
-S.append(title_scene(6.6, "From a pile of receipts to a GST-ready file", "Expenzo, a concept app", "home"))
+S.append(title_scene(6.6, "Expenzo", "A concept app", "home"))
 S[-1].cap = "From a pile of receipts to a GST-ready file. That's the filing day I designed Expenzo for."
+
+# ---------- narration: the designer's picture and line ----------
+# While a line is spoken the picture dims and five bars move with the voice; in the pauses the picture shows.
+VOICE = args[args.index("--voice") + 1] if "--voice" in args else None
+ENV, TALK = [], []
+if VOICE:
+    import array
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
+    pcm = array.array("h"); pcm.frombytes(raw)
+    hop = 16000 // FPS
+    for i in range(0, len(pcm) - hop, hop):
+        seg_ = pcm[i:i + hop:4]
+        ENV.append(math.sqrt(sum(x * x for x in seg_) / len(seg_)) / 32768)
+    peak = sorted(ENV)[int(len(ENV) * 0.97)] or 1
+    ENV = [min(1.0, e / peak) for e in ENV]
+    hold, sm = 0, 0.0
+    for e in ENV:
+        hold = 8 if e > 0.08 else max(0, hold - 1)
+        sm += ((1.0 if hold else 0.0) - sm) * 0.25
+        TALK.append(sm)
+NOW = [0.0]
+
+def _at(arr, T):
+    i = int(T * FPS)
+    return arr[i] if 0 <= i < len(arr) else 0.0
+
+F_NARR = font(44, "Medium")
+F_ME = font(32, "Semibold")
+ME_NAME = "Aadhavan M"
+ME_SIZE = 64
+_me = {}
+def me_photo(size):
+    if size not in _me:
+        k = 3
+        im = Image.open("public/assets/aadhavan.webp").convert("RGB").resize((size * k, size * k), Image.LANCZOS)
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse((0, 0, im.width - 1, im.height - 1), fill=255)
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.paste(im, (0, 0), m)
+        _me[size] = (out.resize((size, size), Image.LANCZOS), m.resize((size, size), Image.LANCZOS))
+    return _me[size]
+
+def speaker(size, T):
+    pic, mask = me_photo(size)
+    out = pic.copy()
+    k = _at(TALK, T)
+    if k > 0.01:
+        dark = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        dark.putalpha(mask.point(lambda a: int(a * 0.62 * k)))
+        out.alpha_composite(dark)
+        q = 4; s_ = size * q
+        bars = Image.new("RGBA", (s_, s_), (0, 0, 0, 0)); d = ImageDraw.Draw(bars)
+        e = _at(ENV, T)
+        bw, gap = s_ * 0.095, s_ * 0.06
+        x = (s_ - (5 * bw + 4 * gap)) / 2
+        for j, sh in enumerate((0.42, 0.7, 1.0, 0.7, 0.42)):
+            wob = 0.55 + 0.45 * abs(math.sin(T * (7.3 + j * 1.9) + j * 1.7))
+            h = s_ * (0.12 + 0.46 * sh * min(1, 0.35 + e * 1.1) * wob)
+            d.rounded_rectangle((x, s_ / 2 - h / 2, x + bw, s_ / 2 + h / 2), bw / 2, fill=(255, 255, 255, int(255 * k)))
+            x += bw + gap
+        out.alpha_composite(bars.resize((size, size), Image.LANCZOS))
+    return out
+
+def me_row(T):
+    row = Image.new("RGBA", (ME_SIZE + 18 + int(F_ME.getlength(ME_NAME)) + 4, ME_SIZE), (0, 0, 0, 0))
+    row.alpha_composite(speaker(ME_SIZE, T), (0, 0))
+    ImageDraw.Draw(row).text((ME_SIZE + 18, ME_SIZE / 2), ME_NAME, font=F_ME, fill=(255, 255, 255), anchor="lm")
+    return row
+
+def wrap_even(text, f, width):
+    # Same number of lines as a plain wrap, but as narrow as possible, so no word is left alone on the last line.
+    lines = wrap(text, f, width)
+    lo, hi = width * 0.4, width
+    while hi - lo > 4:
+        mid = (lo + hi) / 2
+        if len(wrap(text, f, mid)) == len(lines):
+            hi = mid
+        else:
+            lo = mid
+    return wrap(text, f, hi)
+
+def narration(canvas, sc, lt):
+    """Beside the phone: the picture and name, then the line. On title cards: under the title, centred."""
+    if not sc.cap:
+        return
+    a = ease(seg(lt, 0.15, 0.6)) * (1 - ease(seg(lt, sc.dur - 0.35, sc.dur)))
+    row = me_row(NOW[0])
+    lines = wrap_even(sc.cap, F_NARR, NARR_W)
+    lh = 58
+    text_h = lh * (len(lines) - 1) + 34
+    block_h = ME_SIZE + 30 + text_h
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    if sc.tag:
+        x, y = NARR_X, (H - block_h) // 2
+        layer.alpha_composite(row, (x, y))
+        ty = y + ME_SIZE + 30
+        for l in lines:
+            d.text((x, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ls"); ty += lh
+    else:
+        y = 690
+        layer.alpha_composite(row, ((W - row.width) // 2, y))
+        ty = y + ME_SIZE + 26
+        for l in wrap_even(sc.cap, F_NARR, 1300):
+            d.text((W / 2, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ms"); ty += lh
+    canvas.alpha_composite(layer)
 
 # ---------- timeline ----------
 starts, t = [], 0.0
@@ -471,11 +583,11 @@ def scene_frame(i, lt):
     sc = S[i]
     c = BG.convert("RGBA")
     sc.draw(c, lt)
-    side_tag(c, sc.who or sc.tag)
-    caption(c, sc.cap, lt, sc.dur, sc.who)
+    narration(c, sc, lt)
     return c.convert("RGB")
 
 def frame_at(T):
+    NOW[0] = T
     act = [i for i in range(len(S)) if starts[i] <= T < starts[i] + S[i].dur]
     if not act:
         act = [len(S) - 1]
@@ -494,7 +606,7 @@ if __name__ == "__main__":
         sys.exit()
     n = int(round(TOTAL * FPS))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
+                          *(["-i", VOICE, "-map", "0:v", "-map", "1:a"] if VOICE else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]), "-shortest",
                           "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                           "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     for f in range(n):
