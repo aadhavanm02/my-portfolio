@@ -764,7 +764,7 @@ const cartAbandonment: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "Five changes that show what came back",
+      title: "Five changes that show what came back and why",
       items: [
         {
           area: "Emails",
@@ -827,7 +827,7 @@ const cartAbandonment: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that put clarity over habit",
+      title: "Four calls that put clarity over habit, every time",
       items: cartAbandonmentDecisions,
     },
     {
@@ -959,7 +959,6 @@ const cartAbandonment: CaseStudy = {
       nav: "Future Scope",
       eyebrow: "Future Scope",
       title: "What the new dashboard makes possible next",
-      intro: "Every planned feature shipped. These are what I'd explore next, now that the numbers are visible.",
       tag: "Next",
       items: [
         {
@@ -1097,7 +1096,7 @@ const modernCart: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "What made the cart feel finished",
+      title: "What made the cart feel finished for everyone",
       items: [
         {
           title: "Five tabs, each with one job for the store owner",
@@ -1187,7 +1186,7 @@ const modernCart: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls on what to show and what to hide",
+      title: "Four calls on what to show and hide in the cart",
       items: modernCartDecisions,
     },
     {
@@ -1326,7 +1325,6 @@ const modernCart: CaseStudy = {
       nav: "Future Scope",
       eyebrow: "Future Scope",
       title: "What I'd test next, with 60K+ stores live",
-      intro: "The ideas from my competitor review have shipped. What's left is checking the assumptions behind them.",
       tag: "Next",
       items: [
         {
@@ -1713,7 +1711,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "A feed shoppers watch, shop and post to",
+      title: "A feed shoppers can watch, shop and also post to",
       items: [
         {
           area: "App",
@@ -1783,7 +1781,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls where my first idea lost",
+      title: "Four calls where my first idea lost the argument",
       items: superfansDecisions,
     },
     {
@@ -2224,7 +2222,7 @@ const expenzo: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "Five screens that replace the notebook",
+      title: "Five screens that replace the notebook and Excel",
       items: [
         {
           title: "A home that shows how this month is going at a glance",
@@ -2278,7 +2276,7 @@ const expenzo: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls, from a ledger to an export",
+      title: "Four calls, from a paper ledger to an export screen",
       items: expenzoDecisions,
     },
     {
@@ -2403,7 +2401,6 @@ const expenzo: CaseStudy = {
       nav: "Future Scope",
       eyebrow: "Future Scope",
       title: "Where Expenzo could go after the prototype",
-      intro: "These ideas came from interviews, testing and competitors, and were left out to keep the first version focused.",
       tag: "Next",
       items: [
         { title: "Reading bank SMS", body: "FinArt and Axio create transactions from bank messages. For owners whose SMS alerts are their record, that removes more typing." },
