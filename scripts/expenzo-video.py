@@ -361,6 +361,7 @@ def s_pdp(t_tap, t_open=None, scroll=(3.4, 8.0, 0.62)):
 class Scene:
     def __init__(self, dur, draw, cap="", who="", taps=()):
         self.dur, self.draw, self.cap, self.who, self.taps = dur, draw, cap, who, taps
+        self.tag = False
 
 def phone_scene(dur, screen_fn, cap, who, taps=()):
     def draw(canvas, t):
@@ -425,33 +426,39 @@ def sheet_then(base, target, t0, after, t1):
         return Image.blend(a, fit_screen(scr(after)), k) if k > 0 else a
     return f
 
-R = "Ravi"
-S.append(title_scene(4.2, "Ravi's filing day.", "An Expenzo walkthrough", "home"))
-S[-1].cap = "This is a story about one business owner and one deadline."
-S.append(phone_scene(4.4, s_static("reminder"), "I'm Ravi. I run a small printing business.", R))
-S.append(phone_scene(7.0, s_static("reminder"), "Every month, I type my receipts into a notebook and an Excel sheet. This month, I'm trying Expenzo.", R,
-                     taps=[((0.15, 0.703), 6.0)]))
-S.append(phone_scene(4.4, s_static("home"), "On filing day, I open Expenzo with the month's receipts beside me.", R, taps=[((0.5, 0.933), 3.6)]))
-S.append(phone_scene(4.4, s_static("camera-receipt"), "I tap scan in the middle of the bar and photograph the first receipt.", R, taps=[((0.5, 0.903), 3.4)]))
-S.append(phone_scene(4.4, s_static("scanning"), "I don't have to wait. I tap Wait for Autoscan and keep going.", R, taps=[((0.5, 0.558), 3.0)]))
-S.append(phone_scene(4.8, s_sequence([(0, "scan-status"), (1.7, "scan-done")]), "Soon, a notification tells me the receipt has been read.", R, taps=[((0.5, 0.11), 4.0)]))
-S.append(phone_scene(6.6, s_static("record"), "It opens Record Expense, already filled in, from the invoice number to the GST details.", R))
-S.append(phone_scene(5.0, s_sheet("record", "record-category-sheet", 1.2), "Materials doesn't really fit my business, so I open the categories.", R,
-                     taps=[((0.3, 0.776), 0.8), ((0.9, 0.505), 4.0)]))
-S.append(phone_scene(4.6, s_static("add-category"), "I add a new one, Printing Supply, and save it.", R, taps=[((0.5, 0.938), 3.6)]))
-S.append(phone_scene(4.4, s_static("record-category"), "Now the expense sits under Printing Supply, and I save it.", R, taps=[((0.5, 0.938), 3.4)]))
-S.append(phone_scene(4.8, s_static("home-updated"), "Home shows it right away, at the top of my latest transactions.", R, taps=[((0.705, 0.935), 4.0)]))
-S.append(phone_scene(5.4, s_static("analytics"), "In Analytics, I see this month's income and expenses, week by week.", R))
-S.append(phone_scene(6.6, sheet_then("repeat-edit", "repeat-edit-sheet", 1.4, "repeat-set", 4.4),
-                     "The internet bill comes every month, so I set it to repeat by month.", R,
-                     taps=[((0.5, 0.88), 3.6), ((0.5, 0.938), 5.8)]))
-S.append(phone_scene(3.8, s_static("analytics-export"), "Last, the file for my accountant.", R, taps=[((0.925, 0.097), 2.8)]))
-S.append(phone_scene(6.6, marks("export", [(1.4, "radio", (0.07, 0.424)), (2.5, "check", (0.93, 0.546)), (3.4, "check", (0.93, 0.636))]),
-                     "I pick the dates, choose my expenses, and export one file.", R,
-                     taps=[((0.07, 0.424), 1.4), ((0.93, 0.546), 2.5), ((0.93, 0.636), 3.4), ((0.5, 0.938), 5.4)]))
-S.append(phone_scene(4.4, s_static("exported"), "No notebook. No typing every bill by hand.", R))
-S.append(title_scene(4.8, "From a pile of receipts to a GST-ready file", "Expenzo, a concept app", "home"))
-S[-1].cap = "That's the filing day Expenzo was designed for."
+# Told by the designer, about Ravi: one narrator, no character captions. add-voice reads every line in this voice.
+NARRATOR_VOICE = "Rishi"
+
+def ph(dur, screen, cap, taps=()):
+    sc = phone_scene(dur, screen, cap, "", taps=taps)
+    sc.tag = True
+    return sc
+
+S.append(title_scene(7.0, "Ravi's filing day.", "An Expenzo walkthrough", "home"))
+S[-1].cap = "Meet Ravi. He runs a small printing business, and every month he has to get his GST filing ready."
+S.append(ph(8.0, s_static("reminder"), "Until now, that meant typing every receipt into a notebook and an Excel sheet. This month, Expenzo reminds him it's filing day.",
+            taps=[((0.15, 0.703), 7.2)]))
+S.append(ph(4.2, s_static("home"), "He opens Expenzo with the month's receipts beside him.", taps=[((0.5, 0.933), 3.4)]))
+S.append(ph(5.0, s_static("camera-receipt"), "He taps scan in the middle of the bar and photographs the first receipt.", taps=[((0.5, 0.903), 4.0)]))
+S.append(ph(5.6, s_static("scanning"), "He doesn't have to wait. He taps Wait for Autoscan and moves on to the next one.", taps=[((0.5, 0.558), 3.6)]))
+S.append(ph(4.6, s_sequence([(0, "scan-status"), (1.7, "scan-done")]), "A notification tells him the receipt has been read.", taps=[((0.5, 0.11), 3.8)]))
+S.append(ph(5.8, s_static("record"), "It opens the expense already filled in, from the invoice number to the GST details."))
+S.append(ph(5.0, s_sheet("record", "record-category-sheet", 1.2), "Materials doesn't really fit his business, so he opens the categories,",
+            taps=[((0.3, 0.776), 0.8), ((0.9, 0.505), 4.0)]))
+S.append(ph(4.0, s_static("add-category"), "and adds his own, Printing Supply.", taps=[((0.5, 0.938), 3.2)]))
+S.append(ph(3.8, s_static("record-category"), "He checks the details once and saves it.", taps=[((0.5, 0.938), 3.0)]))
+S.append(ph(4.6, s_static("home-updated"), "It shows up right away, at the top of his latest transactions."))
+S.append(ph(7.0, sheet_then("repeat-edit", "repeat-edit-sheet", 1.4, "repeat-set", 4.4),
+            "His internet bill comes every month, so he sets it to repeat. Next month, it's already there.",
+            taps=[((0.5, 0.88), 3.6), ((0.5, 0.938), 6.0)]))
+S.append(ph(9.6, s_static("analytics"), "Before filing, he opens Analytics. The summary shows this month's income and expenses, and the chart breaks them down week by week, so anything unusual stands out."))
+S.append(ph(3.8, s_static("analytics-export"), "When it all looks right, he taps export.", taps=[((0.925, 0.097), 2.8)]))
+S.append(ph(6.6, marks("export", [(1.4, "radio", (0.07, 0.424)), (2.5, "check", (0.93, 0.546)), (3.4, "check", (0.93, 0.636))]),
+            "He picks the dates, chooses his expenses, and exports one file for his accountant.",
+            taps=[((0.07, 0.424), 1.4), ((0.93, 0.546), 2.5), ((0.93, 0.636), 3.4), ((0.5, 0.938), 5.4)]))
+S.append(ph(4.0, s_static("exported"), "No notebook, and not a single bill typed by hand."))
+S.append(title_scene(6.6, "From a pile of receipts to a GST-ready file", "Expenzo, a concept app", "home"))
+S[-1].cap = "From a pile of receipts to a GST-ready file. That's the filing day I designed Expenzo for."
 
 # ---------- timeline ----------
 starts, t = [], 0.0
@@ -464,7 +471,7 @@ def scene_frame(i, lt):
     sc = S[i]
     c = BG.convert("RGBA")
     sc.draw(c, lt)
-    side_tag(c, sc.who)
+    side_tag(c, sc.who or sc.tag)
     caption(c, sc.cap, lt, sc.dur, sc.who)
     return c.convert("RGB")
 
