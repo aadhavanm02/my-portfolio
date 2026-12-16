@@ -2205,14 +2205,14 @@ const expenzo: CaseStudy = {
       title: "How a GST reminder becomes a ready file",
       story: [
         {
-          text: "**Ravi** is a persona built from the interviews. He runs a small printing business, and every month he types his receipts into a notebook and an Excel sheet. The video follows his filing day in Expenzo. He scans each receipt from the middle of the bottom bar and keeps going while it's read in the background. A notification opens the expense already filled in, down to the GST details. He creates a Printing Supply category, sets the monthly internet bill to repeat, checks the month in Analytics, and exports one file for his accountant, without typing a single bill by hand.",
+          text: "**Ravi** is a persona built from the interviews. He runs a small printing business, and every month he types his receipts into a notebook and an Excel sheet. The video follows his GST day in Expenzo. He scans each receipt from the middle of the bottom bar and keeps going while it's read in the background. A notification opens the expense already filled in, down to the GST details. He creates a Printing Supply category, sets the monthly internet bill to repeat, checks the month in Analytics, and exports one file for his accountant, without typing a single bill by hand.",
         },
       ],
       video: {
         kind: "video",
         caption: "",
         alt: "Expenzo walkthrough. Ravi scans his receipts, fixes a category, sets a bill to repeat and exports a file for his accountant.",
-        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-17c",
+        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-17d",
         poster: "/assets/videos/expenzo-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
