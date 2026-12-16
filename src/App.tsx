@@ -892,7 +892,7 @@ function StatusTag({ status }: { status?: MediaItem["status"] }) {
   return (
     <span className={`shot-status shot-status--${status}`}>
       {status === "dropped" ? <X aria-hidden="true" size={11} weight="bold" /> : <Check aria-hidden="true" size={11} weight="bold" />}
-      {status === "dropped" ? "Dropped" : "Shipped"}
+      {status === "dropped" ? "Dropped" : status === "final" ? "Final" : "Shipped"}
     </span>
   );
 }
