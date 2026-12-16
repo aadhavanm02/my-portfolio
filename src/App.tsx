@@ -2235,7 +2235,7 @@ const workCards: WorkCard[] = [
 
 // Expenzo's work card: full phone screens drifting right to left on a loop.
 const expenzoCarousel = ["home", "scanning", "scan-done", "record", "add-category", "repeat-set", "analytics", "export", "exported", "failed-popup"].map(
-  (name) => `/assets/expenzo/${name}.webp?v=2026-11-22b`,
+  (name) => `/assets/expenzo/card-screens/${name}.webp?v=2026-12-17`,
 );
 
 function PhoneCarousel({ screens }: { screens: string[] }) {
@@ -2244,7 +2244,15 @@ function PhoneCarousel({ screens }: { screens: string[] }) {
     <div className="phone-carousel">
       <div className="phone-carousel__track">
         {[...screens, ...screens].map((src, index) => (
-          <img alt="" key={`${src}-${index}`} loading="lazy" src={resolveSrc(src)} />
+          // Each screen sits in the same CSS iPhone frame the case studies use.
+          <span className="phone-carousel__phone" key={`${src}-${index}`}>
+            <span className="iphone">
+              <span className="iphone__screen phone-carousel__screen">
+                <img alt="" loading="lazy" src={resolveSrc(src)} />
+              </span>
+              <span aria-hidden="true" className="iphone__island" />
+            </span>
+          </span>
         ))}
       </div>
     </div>
