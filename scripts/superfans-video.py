@@ -1,7 +1,7 @@
 # Renders the Social Feed walkthrough video from the screenshots in public/assets/superfans.
 # Usage: python3 scripts/superfans-video.py public/assets/superfans public/assets/videos/superfans-walkthrough.mp4 [--preview 2,40]
 import os, sys, math, subprocess
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import ImageChops, Image, ImageDraw, ImageFilter, ImageFont
 
 A = sys.argv[1]
 AVATARS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogue", "avatars")
@@ -54,7 +54,13 @@ def make_bg():
                 if x + i < W:
                     px[x + i, y] = c
     return bg
-BG = make_bg()
+def dither(im, amount=3):
+    # A fine grain over the gradient, so the dark shades don't show as rings.
+    noise = Image.effect_noise(im.size, 64).point(lambda v: max(0, min(255, 128 + (v - 128) * amount // 64)))
+    return Image.merge("RGB", [ImageChops.add(ch, noise, 1, -128) for ch in im.split()])
+
+
+BG = dither(make_bg())
 
 # ---------- iPhone ----------
 SH = 860                      # screen height on stage
@@ -366,13 +372,10 @@ def desk_scene(dur, name, focus, cap, who="Aditya"):
         desk_frame(canvas, img(name), focus, t, dur)
     return Scene(dur, draw, cap, who)
 
-def title_scene(dur, title, sub, behind):
-    blur = img(behind).resize((W, round(img(behind).height * W / img(behind).width))).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(28))
-    blur = Image.blend(blur, Image.new("RGB", (W, H), (18, 12, 36)), 0.72)
+def title_scene(dur, title, sub, behind=None):
+    # Title cards sit on the same brand gradient as the rest of the video, with no screenshot behind them.
     def draw(canvas, t):
-        z = 1 + 0.03 * t / dur
-        b = blur.resize((round(W * z), round(H * z)))
-        canvas.paste(b.crop(((b.width - W) // 2, (b.height - H) // 2, (b.width - W) // 2 + W, (b.height - H) // 2 + H)), (0, 0))
+        canvas.paste(BG, (0, 0))
         a = ease(seg(t, 0.2, 0.9)) * (1 - ease(seg(t, dur - 0.4, dur)))
         layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
         for text, f, y, col in ((title, F_TITLE, 470, 255), (sub, F_SUB, 590, 190)):
