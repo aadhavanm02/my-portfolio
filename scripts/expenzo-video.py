@@ -3,7 +3,7 @@
 # Built from scripts/superfans-video.py, with green colours and phone scenes only.
 # Usage: python3 scripts/expenzo-video.py public/assets/expenzo OUT.mp4 --voice VOICE.m4a [--preview 2,40]
 # --voice: the narration (the stand-in from add-voice, or a recorded voiceover); it drives the voice bars and becomes the soundtrack.
-import os, sys, math, subprocess
+import os, json, sys, math, subprocess
 from PIL import ImageChops, Image, ImageDraw, ImageFilter, ImageFont
 
 A = sys.argv[1]
@@ -446,7 +446,7 @@ def ph(dur, screen, cap, taps=()):
 S.append(title_scene(7.6, "Ravi's GST day.", "An Expenzo walkthrough", "home"))
 S[-1].cap = "Meet Ravi. He runs a small printing business, and every month he has to send his expenses to his accountant for GST."
 S.append(ph(8.4, s_static("reminder"), "Until now, that meant typing every receipt into a notebook and an Excel sheet. This month, Expenzo reminds him it's GST day.",
-            taps=[((0.15, 0.703), 7.6)]))
+            taps=[((0.15, 0.703), 11.6)]))
 S.append(ph(4.2, s_static("home"), "He opens Expenzo with the month's receipts beside him.", taps=[((0.5, 0.933), 3.4)]))
 S.append(ph(5.0, s_static("camera-receipt"), "He taps scan in the middle of the bar and photographs the first receipt.", taps=[((0.5, 0.903), 4.0)]))
 S.append(ph(5.6, s_static("scanning"), "He doesn't have to wait. He taps Wait for Autoscan and moves on to the next one.", taps=[((0.5, 0.558), 3.6)]))
@@ -567,6 +567,13 @@ def narration(canvas, sc, lt):
         for l in wrap_even(sc.cap, F_NARR, 1300):
             d.text((W / 2, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ms"); ty += lh
     canvas.alpha_composite(layer)
+
+# ---------- timing for the recorded voiceover ----------
+# scripts/dialogue/expenzo-timing.json holds each scene's length, fitted to the recording.
+_tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogue", "expenzo-timing.json")
+if os.path.exists(_tp):
+    for sc, d in zip(S, json.load(open(_tp))["durations"]):
+        sc.dur = d
 
 # ---------- centring ----------
 # The phone and the text are centred as one group, on the width the text really takes.

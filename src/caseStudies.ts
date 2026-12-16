@@ -2212,7 +2212,7 @@ const expenzo: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Expenzo walkthrough. Ravi scans his receipts, fixes a category, sets a bill to repeat and exports a file for his accountant.",
-        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-17d",
+        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-17e",
         poster: "/assets/videos/expenzo-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
