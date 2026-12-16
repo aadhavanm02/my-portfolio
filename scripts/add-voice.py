@@ -32,6 +32,8 @@ def cues():
         spec = importlib.util.spec_from_file_location("vid", SRC)
         sys.argv = ["x", "public/assets/expenzo", "/dev/null"]
         vid = importlib.util.module_from_spec(spec); spec.loader.exec_module(vid)
+        global NARRATOR
+        NARRATOR = getattr(vid, "NARRATOR_VOICE", NARRATOR)
         return [(st + 0.2, st + sc.dur - 0.3, sc.who.lower() or None, sc.cap) for st, sc in zip(vid.starts, vid.S) if sc.cap]
     d = json.load(open(SRC))
     return [(a, b, who, text) for a, b, who, text, *_ in d["lines"]]

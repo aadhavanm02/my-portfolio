@@ -165,7 +165,9 @@ def expenzo_mark(size):
     d.rounded_rectangle((0, 0, s - 1, s - 1), round(s * 0.28), fill=(63, 110, 78))
     f = ImageFont.truetype(FONT, round(s * 0.92))
     f.set_variation_by_name("Bold")
-    d.text((s / 2, s / 2 + s * 0.02), "e", font=f, fill=(255, 255, 255), anchor="mm")
+    # Centred by the letter's own outline, not the font's line box.
+    bb = d.textbbox((0, 0), "e", font=f)
+    d.text(((s - (bb[2] - bb[0])) / 2 - bb[0], (s - (bb[3] - bb[1])) / 2 - bb[1]), "e", font=f, fill=(255, 255, 255))
     return im.resize((size, size), Image.LANCZOS)
 
 
@@ -175,7 +177,7 @@ COVERS = {
         base=(8, 13, 10), glow=(34, 78, 50), accent=(132, 206, 156),
         lines=[[("Turn Every Receipt Into a", None)], [("GST-Ready File With ", None), ("Expenzo", "accent")]],
         size=104, line_y=250, line_gap=114,
-        brand="expenzo", mark=expenzo_mark,
+        brand="Expenzo", mark=expenzo_mark,
         items=[("phone", A + "expenzo/analytics.webp", 560, 452, 410, 7), ("phone", A + "expenzo/record.webp", 1360, 452, 410, -7),
                ("phone", A + "expenzo/home.webp", 960, 396, 470, 0)],
     ),
