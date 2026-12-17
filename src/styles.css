@@ -9454,7 +9454,7 @@ body.is-video-expanded .case-topic-nav {
     --type-hero-line: 1.1;
     --type-case-title-size: 44px;
     --type-case-title-line: 1.12;
-    --type-section-title-size: 36px;
+    --type-section-title-size: clamp(28px, 3.65vw, 36px); /* the longest titles stay on one line */
     --type-section-title-line: 1.18;
     --type-card-title-size: 24px;
     --type-card-title-line: 1.25;
@@ -11451,4 +11451,78 @@ canvas {
   border-radius: 0;
   box-shadow: none;
   object-fit: cover;
+}
+
+/* A metric that links to the live listing: the whole card is the link, an arrow marks it. */
+.case-stats .case-stats__live {
+  position: relative;
+  transition: background-color 160ms ease;
+}
+
+.case-stats .case-stats__live a {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-stats .case-stats__live a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.case-stats .case-stats__live strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.case-stats .case-stats__live .case-stats__arrow {
+  flex: none;
+  color: var(--color-peach-500);
+  transition: transform 160ms ease;
+}
+
+.case-stats .case-stats__live span {
+  color: var(--color-peach-500);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-stats .case-stats__live:hover {
+  background: color-mix(in srgb, var(--color-peach-500) 6%, transparent);
+}
+
+.case-stats .case-stats__live:hover .case-stats__arrow {
+  transform: translate(2px, -2px);
+}
+
+.case-stats .case-stats__live a:focus-visible {
+  outline: none;
+}
+
+.case-stats .case-stats__live:has(a:focus-visible) {
+  outline: 2px solid var(--color-peach-500);
+  outline-offset: -2px;
+}
+
+/* Landscape tablets: titles scale with the screen so the longest stay on one line. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  :root {
+    --type-section-title-size: clamp(36px, 3.65vw, 48px);
+  }
+}
+
+/* Process step descriptions read at body size, a step up from the old 17px. */
+.case-process__text {
+  font-size: 19px;
+}
+
+@media (max-width: 767px) {
+  .case-process__text {
+    font-size: 16px;
+  }
 }

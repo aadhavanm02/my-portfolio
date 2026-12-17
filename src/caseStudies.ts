@@ -65,6 +65,8 @@ export type CardItem = {
 export type Stat = {
   value: string;
   label: string;
+  /** A live listing; the whole metric card links to it. */
+  href?: string;
 };
 
 export type JourneyLane = {
@@ -705,7 +707,7 @@ const cartAbandonment: CaseStudy = {
     { value: "300K+", label: "Active installs" },
     { value: "2 months", label: "May to June 2025" },
     { value: "Designer", label: "With a PM and developers" },
-    { value: "4.8 / 5", label: "[Rated on WordPress.org](https://wordpress.org/plugins/woo-cart-abandonment-recovery/)" },
+    { value: "4.8 / 5", label: "Live on WordPress.org", href: "https://wordpress.org/plugins/woo-cart-abandonment-recovery/" },
   ],
   meta: [],
   hero: {
@@ -1036,8 +1038,8 @@ const modernCart: CaseStudy = {
   stats: [
     { value: "60K+", label: "Active installs" },
     { value: "3 months", label: "April to June 2025" },
-    { value: "4.9 / 5", label: "[Rated on WordPress.org](https://wordpress.org/plugins/modern-cart/)" },
     { value: "Designer", label: "With a PM and developers" },
+    { value: "4.9 / 5", label: "Live on WordPress.org", href: "https://wordpress.org/plugins/modern-cart/" },
   ],
   meta: [],
   hero: {
@@ -1382,7 +1384,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-11b";
+const SF_VERSION = "2026-12-17";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1398,7 +1400,6 @@ const sfSizes = {
   "ac-only": [1920, 1428],
   banner: [1920, 1280],
   "d-builder": [1920, 1428],
-  "d-empty": [1920, 1511],
   "d-error": [1920, 1545],
   "d-header": [1920, 1428],
   "d-shorts": [1920, 1428],
@@ -1647,13 +1648,13 @@ const superfansSocialFeed: CaseStudy = {
     "In January 2026, Superfans brands had a problem. Their shoppers watched their videos every day, but on Instagram. Their own app, the one they paid Superfans for each month, was opened only to check out.",
   lead: [
     "Social Feed brought those videos home. It's a short video feed inside each brand's app, where shoppers watch, buy and post their own videos, and the brand decides what stays up. I was the only designer, from the PM's spec to QA on the built app.",
-    "Three months later both releases were designed, and the design had become the sales pitch. We showed it to more than 30 brands, each in its own colours, and more than 20 signed up.",
+    "Three months later both releases were designed, and the design had become the sales pitch. We showed it to more than 30 brands, each in its own branding, and more than 20 signed up.",
   ],
   stats: [
     { value: "3 months", label: "Both releases designed" },
     { value: "20+", label: "Brands signed up after the demo" },
-    { value: "2 sides", label: "Shopper app and brand dashboard" },
     { value: "Only designer", label: "Spec to QA" },
+    { value: "4.9 / 5", label: "Superfans, live on Shopify", href: "https://apps.shopify.com/vajro" },
   ],
   meta: [],
   hero: {
@@ -1752,7 +1753,7 @@ const superfansSocialFeed: CaseStudy = {
           why: "An empty feed fills up in a few clicks.",
           after: "New posts with a live preview, or existing Instagram videos in a few clicks.",
           highlights: ["Live preview", "Redirection", "Instagram import", "Multi-select"],
-          media: sfRowBare("The empty New Post panel before anything is uploaded, and the Instagram import modal.", sf("d-empty"), sf("d-import")),
+          media: sfRowBare("Connecting the brand's Instagram account, then picking posts to import.", sf("d-link"), sf("d-import")),
         },
         {
           area: "Moderation",
@@ -1789,7 +1790,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "design-system",
       nav: "Design System",
       eyebrow: "Design System",
-      title: "Built on Supernova, my own design system",
+      title: "On Supernova, the design system I built",
       intro:
         "The Superfans dashboard runs on Supernova, which I built alone, from colours, type and spacing to around 1,500 components and variants across 18 component pages. Social Feed's dashboard started from its parts.",
       story: [
