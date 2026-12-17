@@ -1156,14 +1156,26 @@ function pad(index: number) {
 function StatStrip({ stats }: { stats: Stat[] }) {
   return (
     <div className="case-stats">
-      {stats.map((stat) => (
-        <div key={stat.value}>
-          <strong>{stat.value}</strong>
-          <span>
-            <RichText text={stat.label} />
-          </span>
-        </div>
-      ))}
+      {stats.map((stat) =>
+        stat.href ? (
+          <div className="case-stats__live" key={stat.value + stat.label}>
+            <a href={stat.href} rel="noreferrer" target="_blank">
+              <strong>
+                {stat.value}
+                <ArrowUpRight aria-hidden="true" className="case-stats__arrow" size={18} weight="bold" />
+              </strong>
+              <span>{stat.label}</span>
+            </a>
+          </div>
+        ) : (
+          <div key={stat.value + stat.label}>
+            <strong>{stat.value}</strong>
+            <span>
+              <RichText text={stat.label} />
+            </span>
+          </div>
+        ),
+      )}
     </div>
   );
 }
