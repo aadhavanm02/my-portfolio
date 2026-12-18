@@ -1,6 +1,8 @@
 # Renders the Social Feed walkthrough video from the screenshots in public/assets/superfans.
-# Usage: python3 scripts/superfans-video.py public/assets/superfans public/assets/videos/superfans-walkthrough.mp4 [--preview 2,40]
-import os, sys, math, subprocess
+# The designer tells Aditya's and Karan's story: his picture and the line sit beside the screens, like the Expenzo video.
+# Usage: python3 scripts/superfans-video.py public/assets/superfans OUT.mp4 --voice VOICE.m4a [--preview 2,40]
+# --voice: the narration (the stand-in from add-voice, or a recorded voiceover); it drives the voice bars and becomes the soundtrack.
+import os, sys, json, math, subprocess
 from PIL import ImageChops, Image, ImageDraw, ImageFilter, ImageFont
 
 A = sys.argv[1]
@@ -63,7 +65,7 @@ def dither(im, amount=3):
 BG = dither(make_bg())
 
 # ---------- iPhone ----------
-SH = 860                      # screen height on stage
+SH = 790                      # screen height on stage
 SW = round(SH * 750 / 1626)   # screen width
 BZ = 15                       # bezel
 DW, DH = SW + 2 * BZ, SH + 2 * BZ
@@ -90,8 +92,16 @@ def shadow(size, r, blur=34, alpha=150, grow=0):
     return s.filter(ImageFilter.GaussianBlur(blur)), pad
 PHONE_SHADOW = shadow((DW, DH), R_OUT)
 
-def phone_frame(canvas, screen, cx=W // 2, top=48):
+# The phone (or the dashboard) and the narration sit side by side, centred together as one group.
+NARR_W, NARR_GAP = 600, 100
+GROUP_X = (W - (DW + NARR_GAP + NARR_W)) // 2
+PHONE_CX = GROUP_X + DW // 2
+NARR_X = GROUP_X + DW + NARR_GAP
+
+def phone_frame(canvas, screen, cx=None, top=None):
     """screen: RGB SW x SH image of the screen contents."""
+    cx = PHONE_CX if cx is None else cx
+    top = (H - DH) // 2 if top is None else top
     x, y = cx - DW // 2, top
     sh, pad = PHONE_SHADOW
     canvas.alpha_composite(sh, (x - pad, y - pad))
@@ -158,6 +168,27 @@ def desk_frame(canvas, im, focus, t, dur):
     view = card.resize((nw, nh), Image.BILINEAR)
     layer.paste(view, (round(nx), round(ny)), view)
     canvas.alpha_composite(layer)
+
+# The dashboard beside the narration: a fixed window, and the camera moves inside it.
+CW, CH, CGAP = 1000, 743, 80
+CARD_MASK = rounded_mask((CW, CH), DESK_R)
+CARD_SHADOW = shadow((CW, CH), DESK_R, 30, 160)
+DESK_X = 0
+NARR_X_DESK = 0
+
+def desk_side(canvas, im, focus, t, dur):
+    cx0, cy0, z0, cx1, cy1, z1 = focus
+    k = ease_io(seg(t, 0.25, dur - 0.2))
+    cx, cy, z = cx0 + (cx1 - cx0) * k, cy0 + (cy1 - cy0) * k, z0 + (z1 - z0) * k
+    # The window keeps the 1920 x 1428 frame of the dashboard; taller screenshots show their top.
+    fw, fh = im.width / z, im.width * CH / CW / z
+    x0 = min(max(cx * im.width - fw / 2, 0), im.width - fw)
+    y0 = min(max(cy * (im.width * CH / CW) - fh / 2, 0), max(0, im.height - fh))
+    view = im.resize((CW, CH), Image.BICUBIC, box=(x0, y0, x0 + fw, y0 + fh), reducing_gap=2.0)
+    x, y = DESK_X, (H - CH) // 2
+    sh, pad = CARD_SHADOW
+    canvas.alpha_composite(sh, (x - pad, y - pad))
+    canvas.paste(view, (x, y), CARD_MASK)
 
 # ---------- overlays ----------
 def tap(canvas, at, t, t0, origin):
@@ -359,18 +390,23 @@ def s_pdp(t_tap, t_open=None, scroll=(3.4, 8.0, 0.62)):
 class Scene:
     def __init__(self, dur, draw, cap="", who="", taps=()):
         self.dur, self.draw, self.cap, self.who, self.taps = dur, draw, cap, who, taps
+        self.tag = None  # "phone" or "desk": the narration sits beside it
 
-def phone_scene(dur, screen_fn, cap, who, taps=()):
+def phone_scene(dur, screen_fn, cap, who="", taps=()):
     def draw(canvas, t):
         o = phone_frame(canvas, screen_fn(t))
         for at, t0 in taps:
             tap(canvas, at, t, t0, o)
-    return Scene(dur, draw, cap, who)
+    sc = Scene(dur, draw, cap)
+    sc.tag = "phone"
+    return sc
 
-def desk_scene(dur, name, focus, cap, who="Aditya"):
+def desk_scene(dur, name, focus, cap, who=""):
     def draw(canvas, t):
-        desk_frame(canvas, img(name), focus, t, dur)
-    return Scene(dur, draw, cap, who)
+        desk_side(canvas, img(name), focus, t, dur)
+    sc = Scene(dur, draw, cap)
+    sc.tag = "desk"
+    return sc
 
 def title_scene(dur, title, sub, behind=None):
     # Title cards sit on the same brand gradient as the rest of the video, with no screenshot behind them.
@@ -378,43 +414,166 @@ def title_scene(dur, title, sub, behind=None):
         canvas.paste(BG, (0, 0))
         a = ease(seg(t, 0.2, 0.9)) * (1 - ease(seg(t, dur - 0.4, dur)))
         layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-        for text, f, y, col in ((title, F_TITLE, 470, 255), (sub, F_SUB, 590, 190)):
+        # No heading on screen: the video cover already carries it, so the card holds only the spoken line.
+        for text, f, y, col in ():
             bb = d.textbbox((0, 0), text, font=f)
             d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - 14 * (1 - a)), text, font=f, fill=(255, 255, 255, int(col * a)))
         canvas.alpha_composite(layer)
     return Scene(dur, draw)
 
 S = []
-S.append(title_scene(4.0, "Aditya's feed. Karan's cart.", "A Social Feed walkthrough", "d-single"))
+# Told by the designer, about Aditya and Karan: one narrator, no character captions. add-voice reads every line in this voice.
+NARRATOR_VOICE = "Rishi"
+
+S.append(title_scene(9.0, "Aditya's feed. Karan's cart.", "A Social Feed walkthrough"))
+S[-1].cap = "Meet Aditya. He runs the shopping app for Thread & Care, a scrubs brand on Superfans. His best videos live on Instagram, not in his app."
 # Aditya, the dashboard
-S.append(desk_scene(4.6, "d-link", (0.5, 0.5, 1.0, 0.56, 0.45, 1.18), "I'm Aditya. I run the shopping app for a scrubs brand on Superfans."))
-S.append(desk_scene(5.0, "d-import", (0.5, 0.5, 1.0, 0.6, 0.4, 1.28), "I link Instagram and bring in two recent videos."))
-S.append(desk_scene(5.6, "d-newpost", (0.5, 0.5, 1.0, 0.66, 0.42, 1.3), "Then I add a post of my own, tag the sweatshirt and check the preview."))
-S.append(desk_scene(4.0, "d-grid", (0.5, 0.5, 1.0, 0.55, 0.4, 1.12), "Every post sits in one grid."))
-S.append(desk_scene(4.6, "d-single", (0.5, 0.5, 1.0, 0.62, 0.42, 1.22), "Opening a post shows the video beside its comments."))
-S.append(desk_scene(5.0, "ac-only", (0.5, 0.5, 1.0, 0.42, 0.33, 1.35), "I decide who can see the feed, post and comment."))
+S.append(desk_scene(5.4, "d-link", (0.5, 0.5, 1.0, 0.5, 0.42, 1.25), "So first, he links the brand's Instagram account from the Social Feed dashboard."))
+S.append(desk_scene(5.8, "d-import", (0.5, 0.5, 1.0, 0.45, 0.45, 1.3), "He picks two recent videos and brings them in, without making anything twice."))
+S.append(desk_scene(6.2, "d-newpost", (0.5, 0.5, 1.0, 0.7, 0.42, 1.3), "Then he adds a post of his own, tags the sweatshirt and checks it in the phone preview."))
+S.append(desk_scene(5.2, "d-grid", (0.5, 0.5, 1.0, 0.55, 0.4, 1.15), "Every post sits in one grid, from Instagram or made right here."))
+S.append(desk_scene(4.6, "d-single", (0.5, 0.5, 1.0, 0.62, 0.42, 1.25), "Opening a post shows the video beside its comments."))
+S.append(desk_scene(4.8, "ac-only", (0.5, 0.5, 1.0, 0.42, 0.33, 1.35), "He decides who can see the feed, post and comment."))
 S.append(desk_scene(4.6, "m-settings", (0.5, 0.5, 1.0, 0.64, 0.26, 1.3), "And when reported content should hide on its own."))
 # Karan, the app
-S.append(phone_scene(4.2, s_static("p-feed"), "I'm Karan. I open the app and find a new Feed tab.", "Karan", taps=[((0.5, 0.965), 1.4)]))
-S.append(phone_scene(3.4, s_static("o-swipe"), "A short hint shows I can swipe up for more.", "Karan"))
-S.append(phone_scene(9.0, s_feed_scroll([(0, 0), (2.6, 1), (4.6, 2), (6.6, 3)], move=1.5), "I scroll through videos and answer a quick poll on the way.", "Karan", taps=[((0.3, 0.722), 7.6)]))
-S.append(phone_scene(4.4, s_sequence([(0, "p-feed"), (2.1, "p-caption")]), "I like a post and open the full caption.", "Karan", taps=[((0.915, 0.69), 0.9), ((0.68, 0.887), 1.8)]))
-S.append(phone_scene(9.2, s_pdp(1.8, scroll=(3.2, 8.4, 0.62)), "A video shows the sweatshirt I've been eyeing. One tap on the tag opens it.", "Karan", taps=[((0.35, 0.80), 1.8)]))
-S.append(phone_scene(4.6, s_sheet("p-feed", "p-comments", 1.0), "I ask about sizing in the comments.", "Karan", taps=[((0.915, 0.765), 0.7)]))
-S.append(phone_scene(4.0, s_static("p-highlight"), "Later, a notification brings me straight back to the reply.", "Karan"))
+S.append(phone_scene(6.6, s_static("p-feed"), "Now meet Karan, a nurse who shops at Thread & Care. He opens the app and finds a new Feed tab.", taps=[((0.5, 0.965), 5.2)]))
+S.append(phone_scene(3.8, s_static("o-swipe"), "A short hint shows he can swipe up for more."))
+S.append(phone_scene(8.0, s_feed_scroll([(0, 0), (2.2, 1), (4.0, 2), (5.8, 3)], move=1.4), "He scrolls through the videos and answers a quick poll on the way.", taps=[((0.3, 0.722), 6.8)]))
+S.append(phone_scene(4.2, s_sequence([(0, "p-feed"), (2.1, "p-caption")]), "He likes a post and opens the full caption.", taps=[((0.915, 0.69), 0.9), ((0.68, 0.887), 1.8)]))
+S.append(phone_scene(8.6, s_pdp(2.6, scroll=(4.0, 8.2, 0.62)), "One video shows the sweatshirt he's been eyeing. A tap on the tag opens the product.", taps=[((0.35, 0.80), 2.6)]))
+S.append(phone_scene(4.2, s_sheet("p-feed", "p-comments", 1.0), "He asks about sizing in the comments.", taps=[((0.915, 0.765), 0.7)]))
+S.append(phone_scene(4.4, s_static("p-highlight"), "Later, a notification takes him straight back to the reply."))
 S.append(phone_scene(8.4, s_sequence([(0, "pdp-feed"), (1.6, "u-picker"), (3.6, "pdp-post"), (6.0, "u-review")]),
-                     "A week later, I post my own video from the product page, already tagged.", "Karan",
+                     "A week later, he posts a video of his own from the product page, with the sweatshirt already tagged.",
                      taps=[((0.5, 0.66), 1.0), ((0.27, 0.62), 2.9), ((0.5, 0.87), 5.4)]))
-S.append(phone_scene(4.0, s_static("u-posted"), "Once the brand approves it, my post goes live in the feed.", "Karan"))
-S.append(phone_scene(4.2, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, I'm told it couldn't be published.", "Karan"))
-S.append(phone_scene(6.0, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "On a video I posted, I can report a comment and give a reason.", "Karan",
+S.append(phone_scene(4.4, s_static("u-posted"), "Once the brand approves it, his post goes live in the feed."))
+S.append(phone_scene(5.4, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, he's told it couldn't be published, so he's never left guessing."))
+S.append(phone_scene(5.6, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "On his own video, he can report a comment and give a reason.",
                      taps=[((0.1, 0.53), 1.0), ((0.5, 0.915), 2.5)]))
-S.append(phone_scene(4.2, s_static("a-feed"), "If the brand ever restricts me, I see why instead of a blank screen.", "Karan"))
+S.append(phone_scene(4.8, s_static("a-feed"), "If the brand ever restricts him, he sees why instead of a blank screen."))
 # Back to Aditya
-S.append(desk_scene(5.4, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Vulgar or offensive comments hide at once. Milder ones wait for me."))
-S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "I open each one and decide whether it stays up or is hidden."))
-S.append(desk_scene(4.0, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
-S.append(title_scene(4.6, "Shopping that feels like scrolling", "Social Feed for Superfans", "d-single"))
+S.append(desk_scene(6.6, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Back in the dashboard, vulgar or offensive comments are already hidden. Milder ones wait for Aditya."))
+S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "He opens each one and decides whether it stays up."))
+S.append(desk_scene(3.8, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
+S.append(title_scene(8.0, "Social Feed", "For Superfans"))
+S[-1].cap = "Videos the brand already had, now inside its own app, and shoppers who open it just to watch. That's the feed I designed."
+
+# ---------- narration: the designer's picture and line ----------
+# While a line is spoken the picture dims and five bars move with the voice; in the pauses the picture shows.
+VOICE = args[args.index("--voice") + 1] if "--voice" in args else None
+ENV, TALK = [], []
+if VOICE:
+    import array
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
+    pcm = array.array("h"); pcm.frombytes(raw)
+    hop = 16000 // FPS
+    for i in range(0, len(pcm) - hop, hop):
+        seg_ = pcm[i:i + hop:4]
+        ENV.append(math.sqrt(sum(x * x for x in seg_) / len(seg_)) / 32768)
+    peak = sorted(ENV)[int(len(ENV) * 0.97)] or 1
+    ENV = [min(1.0, e / peak) for e in ENV]
+    hold, sm = 0, 0.0
+    for e in ENV:
+        hold = 8 if e > 0.08 else max(0, hold - 1)
+        sm += ((1.0 if hold else 0.0) - sm) * 0.25
+        TALK.append(sm)
+NOW = [0.0]
+
+def _at(arr, T):
+    i = int(T * FPS)
+    return arr[i] if 0 <= i < len(arr) else 0.0
+
+F_NARR = font(44, "Medium")
+F_ME = font(32, "Semibold")
+ME_NAME = "Aadhavan M"
+ME_SIZE = 64
+_me = {}
+def me_photo(size):
+    if size not in _me:
+        k = 3
+        im = Image.open("public/assets/aadhavan.webp").convert("RGB").resize((size * k, size * k), Image.LANCZOS)
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).ellipse((0, 0, im.width - 1, im.height - 1), fill=255)
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.paste(im, (0, 0), m)
+        _me[size] = (out.resize((size, size), Image.LANCZOS), m.resize((size, size), Image.LANCZOS))
+    return _me[size]
+
+def speaker(size, T):
+    pic, mask = me_photo(size)
+    out = pic.copy()
+    k = _at(TALK, T)
+    if k > 0.01:
+        dark = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        dark.putalpha(mask.point(lambda a: int(a * 0.62 * k)))
+        out.alpha_composite(dark)
+        q = 4; s_ = size * q
+        bars = Image.new("RGBA", (s_, s_), (0, 0, 0, 0)); d = ImageDraw.Draw(bars)
+        e = _at(ENV, T)
+        bw, gap = s_ * 0.095, s_ * 0.06
+        x = (s_ - (5 * bw + 4 * gap)) / 2
+        for j, sh in enumerate((0.42, 0.7, 1.0, 0.7, 0.42)):
+            wob = 0.55 + 0.45 * abs(math.sin(T * (7.3 + j * 1.9) + j * 1.7))
+            h = s_ * (0.12 + 0.46 * sh * min(1, 0.35 + e * 1.1) * wob)
+            d.rounded_rectangle((x, s_ / 2 - h / 2, x + bw, s_ / 2 + h / 2), bw / 2, fill=(255, 255, 255, int(255 * k)))
+            x += bw + gap
+        out.alpha_composite(bars.resize((size, size), Image.LANCZOS))
+    return out
+
+def me_row(T):
+    row = Image.new("RGBA", (ME_SIZE + 18 + int(F_ME.getlength(ME_NAME)) + 4, ME_SIZE), (0, 0, 0, 0))
+    row.alpha_composite(speaker(ME_SIZE, T), (0, 0))
+    ImageDraw.Draw(row).text((ME_SIZE + 18, ME_SIZE / 2), ME_NAME, font=F_ME, fill=(255, 255, 255), anchor="lm")
+    return row
+
+def wrap_even(text, f, width):
+    # Wraps to the full column width, but never leaves one word alone on the last line.
+    lines = wrap(text, f, width)
+    if len(lines) > 1 and len(lines[-1].split()) == 1:
+        prev = lines[-2].split()
+        lines[-2], lines[-1] = " ".join(prev[:-1]), prev[-1] + " " + lines[-1]
+    return lines
+
+def narration(canvas, sc, lt):
+    """Beside the phone: the picture and name, then the line. On title cards: under the title, centred."""
+    if not sc.cap:
+        return
+    a = ease(seg(lt, 0.15, 0.6)) * (1 - ease(seg(lt, sc.dur - 0.35, sc.dur)))
+    row = me_row(NOW[0])
+    lines = wrap_even(sc.cap, F_NARR, NARR_W)
+    lh = 58
+    text_h = lh * (len(lines) - 1) + 32
+    block_h = ME_SIZE + 30 + text_h
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    if sc.tag:
+        x, y = (NARR_X if sc.tag == "phone" else NARR_X_DESK), (H - block_h) // 2 - 13  # the line box sits a little low; this puts the words on the phone's middle
+        layer.alpha_composite(row, (x, y))
+        ty = y + ME_SIZE + 30
+        for l in lines:
+            d.text((x, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ls"); ty += lh
+    else:
+        wl = wrap_even(sc.cap, F_NARR, 1300)
+        y = (H - (ME_SIZE + 26 + lh * (len(wl) - 1) + 32)) // 2 - 13
+        layer.alpha_composite(row, ((W - row.width) // 2, y))
+        ty = y + ME_SIZE + 26
+        for l in wl:
+            d.text((W / 2, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ms"); ty += lh
+    canvas.alpha_composite(layer)
+
+# ---------- timing for the recorded voiceover ----------
+# scripts/dialogue/superfans-timing.json holds each scene's length, fitted to the recording, once there is one.
+_tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dialogue", "superfans-timing.json")
+if os.path.exists(_tp):
+    for sc, d in zip(S, json.load(open(_tp))["durations"]):
+        sc.dur = d
+
+# ---------- centring ----------
+# Each picture and the text are centred as one group, on the width the text really takes.
+_ws = [max(F_NARR.getlength(l) for l in wrap_even(sc.cap, F_NARR, NARR_W)) for sc in S if sc.tag and sc.cap]
+_tw = (sum(_ws) / len(_ws) + max(_ws)) / 2
+GROUP_X = round((W - (DW + NARR_GAP + _tw)) / 2)
+PHONE_CX = GROUP_X + DW // 2
+NARR_X = GROUP_X + DW + NARR_GAP
+DESK_X = round((W - (CW + CGAP + _tw)) / 2)
+NARR_X_DESK = DESK_X + CW + CGAP
 
 # ---------- timeline ----------
 starts, t = [], 0.0
@@ -427,11 +586,11 @@ def scene_frame(i, lt):
     sc = S[i]
     c = BG.convert("RGBA")
     sc.draw(c, lt)
-    side_tag(c, sc.who)
-    caption(c, sc.cap, lt, sc.dur, sc.who)
+    narration(c, sc, lt)
     return c.convert("RGB")
 
 def frame_at(T):
+    NOW[0] = T
     act = [i for i in range(len(S)) if starts[i] <= T < starts[i] + S[i].dur]
     if not act:
         act = [len(S) - 1]
@@ -450,7 +609,7 @@ if __name__ == "__main__":
         sys.exit()
     n = int(round(TOTAL * FPS))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
+                          *(["-i", VOICE, "-map", "0:v", "-map", "1:a"] if VOICE else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]), "-shortest",
                           "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                           "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     for f in range(n):

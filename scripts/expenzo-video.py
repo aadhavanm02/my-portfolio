@@ -390,7 +390,8 @@ def title_scene(dur, title, sub, behind=None):
         canvas.paste(BG, (0, 0))
         a = ease(seg(t, 0.2, 0.9)) * (1 - ease(seg(t, dur - 0.4, dur)))
         layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-        for text, f, y, col in ((title, F_TITLE, 470, 255), (sub, F_SUB, 590, 190)):
+        # No heading on screen: the video cover already carries it, so the card holds only the spoken line.
+        for text, f, y, col in ():
             bb = d.textbbox((0, 0), text, font=f)
             d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - 14 * (1 - a)), text, font=f, fill=(255, 255, 255, int(col * a)))
         canvas.alpha_composite(layer)
@@ -561,10 +562,11 @@ def narration(canvas, sc, lt):
         for l in lines:
             d.text((x, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ls"); ty += lh
     else:
-        y = 690
+        wl = wrap_even(sc.cap, F_NARR, 1300)
+        y = (H - (ME_SIZE + 26 + lh * (len(wl) - 1) + 32)) // 2 - 13
         layer.alpha_composite(row, ((W - row.width) // 2, y))
         ty = y + ME_SIZE + 26
-        for l in wrap_even(sc.cap, F_NARR, 1300):
+        for l in wl:
             d.text((W / 2, ty + 34 + 6 * (1 - a)), l, font=F_NARR, fill=(255, 255, 255, int(255 * a)), anchor="ms"); ty += lh
     canvas.alpha_composite(layer)
 
