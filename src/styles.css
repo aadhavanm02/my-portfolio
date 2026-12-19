@@ -11586,3 +11586,17 @@ canvas {
 .art--code i:nth-child(3) {
   margin-left: 18px;
 }
+
+/* A long heading kept on one line: it shrinks to the page width instead of wrapping. Phones still wrap. */
+@media (min-width: 768px) {
+  .page-hero h1.page-hero__one-line {
+    font-size: min(60px, calc((100vw - 96px) / 18.6));
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page-hero h1.page-hero__one-line {
+    font-size: min(60px, calc((100vw - 170px) / 18.6));
+  }
+}
