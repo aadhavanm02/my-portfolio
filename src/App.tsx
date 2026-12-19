@@ -3566,6 +3566,7 @@ const playgroundIcons: Record<PlaygroundIcon, ReactNode> = {
   pill: <Pill size={40} weight="duotone" />,
   briefcase: <Briefcase size={40} weight="duotone" />,
   books: <Books size={40} weight="duotone" />,
+  chess: <Horse size={40} weight="duotone" />,
   canvas: <NotePencil size={40} weight="duotone" />,
 };
 
@@ -3938,7 +3939,22 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
   const demoSrc = withBasePath(item.src ?? "");
   const appSrc = playgroundAppSrc(item);
   const demoRef = useRef<HTMLDivElement | null>(null);
+  const demoFrameRef = useRef<HTMLDivElement | null>(null);
   const [isDemoFull, setIsDemoFull] = useState(false);
+  // The demo can be several MB (the chess game is 5), so it loads only once its frame is on screen.
+  const [isDemoSeen, setIsDemoSeen] = useState(false);
+
+  useEffect(() => {
+    const frame = demoFrameRef.current;
+    if (!frame) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setIsDemoSeen(true);
+      observer.disconnect();
+    });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!isDemoFull) return;
@@ -4008,9 +4024,9 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
               </div>
             ) : null}
           </div>
-          <div className="pg-study__demo-frame" style={{ height: study.demoHeight ?? 940 }}>
+          <div className="pg-study__demo-frame" ref={demoFrameRef} style={{ height: study.demoHeight ?? 940 }}>
             {/* Only one copy runs at a time: the walkthrough steps aside while the full view is open. */}
-            {!isDemoFull ? <iframe loading="lazy" src={demoSrc} style={{ height: "100%" }} title={`${item.title} walkthrough`} /> : null}
+            {isDemoSeen && !isDemoFull ? <iframe src={demoSrc} style={{ height: "100%" }} title={`${item.title} walkthrough`} /> : null}
           </div>
           {isDemoFull ? (
             <div className="pg-study__demo-frame is-full" ref={demoRef}>
@@ -4034,7 +4050,7 @@ function PlaygroundStudyPage({ item }: { item: PlaygroundItem }) {
           {study.problem.body.map((text) => (
             <p key={text}>{text}</p>
           ))}
-          <div className="pg-study__cards pg-study__cards--2">
+          <div className={`pg-study__cards pg-study__cards--${study.audience.length}`}>
             {study.audience.map((person) => (
               <article key={person.name}>
                 <h3>{person.name}</h3>
