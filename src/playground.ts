@@ -7,7 +7,7 @@
 // "live" items run from `src`. "template" items are placeholders until a playable build exists.
 // Set `hidden: true` to keep a project in the code but leave it off the page.
 
-export type PlaygroundIcon = "cube" | "shirt" | "notebook" | "chat" | "exam" | "pill" | "briefcase" | "canvas" | "books";
+export type PlaygroundIcon = "cube" | "shirt" | "notebook" | "chat" | "exam" | "pill" | "briefcase" | "canvas" | "books" | "chess";
 
 export type PlaygroundItem = {
   id: string;
@@ -54,6 +54,85 @@ export type PlaygroundStudy = {
 };
 
 const allPlaygroundItems: PlaygroundItem[] = [
+  {
+    id: "touch-move",
+    title: "Touch Move",
+    brand: "#81B64C",
+    tagline: "Over-the-board chess, with a real table, a real clock and someone sitting across from you.",
+    description:
+      "A 3D chess game that runs in the browser on desktop and phone. You sit at a wooden board, move a piece, press your own clock and write the move down, the way an official tournament works. Touch a piece that can move, and you have to move it.",
+    status: "live",
+    icon: "chess",
+    tags: ["3D", "Game", "Web and phone"],
+    src: "/playground/projects/touch-move/index.html",
+    appSrc: "/playground/projects/touch-move/app/index.html",
+    preview: "/assets/playground/touch-move/table.jpg",
+    note: "Real-time 3D takes a few seconds to open, and works best on a recent phone or laptop.",
+    study: {
+      kind: "Concept · 3D chess for desktop and phone",
+      demoNote: "This is the working game. Switch between desktop and iPhone, then press Play to sit down with Arjun, the practice bot. Only one view runs at a time, and both share your games.",
+      demoHeight: 860,
+      intro: [
+        "Online chess is a flat board and a timer. It is fast and useful, but it leaves out what makes a real game feel like one. There is no person opposite you, no clock to press and no price for touching the wrong piece.",
+        "Touch Move puts you back at the table. You sit at a wooden board, your opponent thinks in front of you, and rated games follow the FIDE Laws of Chess, the rules used at official tournaments.",
+      ],
+      facts: [
+        { label: "Type", value: "Self-initiated concept" },
+        { label: "Platforms", value: "Web, on desktop and phone" },
+        { label: "Built with", value: "Real-time 3D in the browser" },
+        { label: "Rules", value: "FIDE Laws of Chess" },
+      ],
+      problem: {
+        title: "Playing online doesn't prepare you for the table.",
+        body: [
+          "On a screen you can pick up a piece, change your mind and put it back. The clock presses itself and the moves write themselves. At a tournament, every one of those is your job, and forgetting one can cost you the game.",
+          "The challenge was to bring those habits back without making the game slow or fussy, and to keep a 3D board easy to read on a phone.",
+        ],
+      },
+      audience: [
+        { name: "Players heading to a first tournament", body: "They know chess, but not the routine of touching, pressing and writing. Here they can practise it before it counts." },
+        { name: "People who miss playing in person", body: "They want a face, a table and a handshake, even when nobody is around to play." },
+        { name: "Players on a phone", body: "They get large tools at the bottom, a camera that leans in when they pick a piece, and a flat board when they need to be precise." },
+      ],
+      features: [
+        { title: "A seat at the table", body: "A wooden board, a clock and an opponent who looks at the position, thinks and reaches for his pieces." },
+        { title: "A clock you press yourself", body: "Your time keeps running until you press it. On a laptop that is the space bar." },
+        { title: "A handwritten scoresheet", body: "Both players write each move by hand after the clock press, and both sign the sheet at the end." },
+        { title: "Five ways to look", body: "From your seat, from above, from the side like a broadcast, at your opponent's face, or on a flat 2D board. Auto moves between them for you." },
+        { title: "Three paces", body: "Classical, rapid and blitz, with the time controls used at official events. Blitz skips the scoresheet, as the rules allow." },
+        { title: "A review after the game", body: "Step through your game with a score for each side, the better move when there was one, and a short note on why." },
+      ],
+      decisions: [
+        { title: "Touching a piece is a promise", body: "In a rated game, a piece you touch has to move. It is harder on anyone who taps by mistake, so casual mode switches the rule off." },
+        { title: "The clock is never automatic", body: "Pressing it for the player would be easier, but then nobody builds the habit. New players can forget, so the button lights up and says what to do." },
+        { title: "A flat board is one tap away", body: "The 3D table sets the mood, but it is harder to read on a small screen. The flat board sits on top of the same table, so precise players don't have to leave the game." },
+        { title: "Rules shown as pictures", body: "Each rule has its article number, a small drawing and one plain sentence, with a link to the full FIDE text for anyone who wants it." },
+      ],
+      edges: {
+        intro: "Chess has a rule for nearly everything that can go wrong. These are handled in the game.",
+        items: [
+          "You run out of time, but your opponent has too few pieces to win, so it is a draw",
+          "The same position comes up three times, so a Claim draw button appears",
+          "The same position comes up five times, so the game ends as a draw on its own",
+          "You offer a draw, and it only counts after your move and before your clock",
+          "A pawn reaches the last row, and you choose what it becomes",
+          "A browser that can't show 3D gets a plain message instead of a blank screen",
+        ],
+      },
+      images: [
+        { src: "/assets/playground/touch-move/table.jpg", size: [1280, 800], caption: "At the table. Players on the left, the scoresheet on the right and the board in the middle." },
+        { src: "/assets/playground/touch-move/side.jpg", size: [1280, 800], caption: "The broadcast view, from the side of the table." },
+        { src: "/assets/playground/touch-move/home.jpg", size: [1280, 800], caption: "Home. Start a game in one tap, or pick a pace." },
+        { src: "/assets/playground/touch-move/flat.jpg", size: [1280, 800], caption: "The flat board for precise moves, with the game still going on behind it." },
+        { src: "/assets/playground/touch-move/mobile.jpg", size: [390, 844], caption: "On a phone, with your clock and every tool within reach of your thumb." },
+      ],
+      next: [
+        "Playing against friends online",
+        "Speaking your moves instead of tapping them",
+        "More opponents at different levels",
+      ],
+    },
+  },
   {
     id: "library",
     title: "The Library",
@@ -364,7 +443,6 @@ const allPlaygroundItems: PlaygroundItem[] = [
     tags: ["3D", "Ecommerce", "Mobile"],
     src: "/playground/projects/product-3d/index.html",
     appSrc: "/playground/projects/product-3d/app/index.html",
-    // Hidden for now: Photos to 3D is shown instead.
     hidden: true,
     preview: "/assets/playground/product-3d.webp",
     note: "The 3D model is about 8 MB, so it takes a moment on first load.",
@@ -379,6 +457,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "cube",
     tags: ["3D", "Computer vision", "Ecommerce"],
     src: "/playground/projects/photos-to-3d/index.html",
+    hidden: true,
     preview: "/assets/playground/photos-to-3d.webp",
     note: "Loads an image model on first use, so it can take a moment.",
   },
@@ -392,6 +471,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "shirt",
     tags: ["AI", "Ecommerce", "Mobile"],
     src: "/playground/projects/try-on/index.html",
+    hidden: true,
     preview: "/assets/playground/virtual-try-on.webp",
     note: "Runs on a free AI server, so a result takes 30 to 90 seconds.",
   },
@@ -433,6 +513,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
     icon: "exam",
     tags: ["AI", "Learning", "Full stack"],
     src: "/playground/projects/ai-interview/index.html",
+    hidden: true,
     preview: "/assets/playground/ai-interview-practice.webp",
     note: "Demo version: uses sample questions and scores answers in your browser.",
   },
@@ -452,6 +533,7 @@ export const playgroundBuildLog: Record<string, string[]> = {
   library: ["2026-11-22"],
   strip: ["2026-11-22", "2026-11-23"],
   quanvas: ["2026-11-22"],
+  "touch-move": ["2026-12-10"],
 };
 
 // Set to false to hide the grid.
