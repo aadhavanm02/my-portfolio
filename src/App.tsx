@@ -3347,8 +3347,8 @@ function SkillsPage() {
 
       <main className="page">
         <section className="page-hero">
-          <h1>
-            The skills behind <span>carts, feeds and dashboards.</span>
+          <h1 className="page-hero__one-line">
+            Skills behind <span>carts, feeds and dashboards.</span>
           </h1>
         </section>
 
