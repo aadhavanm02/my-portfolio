@@ -24,7 +24,7 @@ Read as yourself, the designer, telling Aditya's and Karan's story. Times are wh
 | 1:29 | Post not published | If a post breaks the guidelines, he's told it couldn't be published, so he's never left guessing. |
 | 1:34 | Reporting a comment | On his own video, he can report a comment and give a reason. |
 | 1:39 | Restricted shopper | If the brand ever restricts him, he sees why instead of a blank screen. |
-| 1:43 | Reported content | Back in the dashboard, vulgar or offensive comments are already hidden. Milder ones wait for Aditya. |
+| 1:43 | Reported content | Back in the dashboard, offensive comments and ones with enough reports are already hidden. The rest wait for Aditya. |
 | 1:49 | Reviewing a report | He opens each one and decides whether it stays up. |
 | 1:53 | Reviewed tab | Decided items move to the Reviewed tab. |
 | 1:57 | Closing card | Videos the brand already had, now inside its own app, and shoppers who open it just to watch. That's the feed I designed. |

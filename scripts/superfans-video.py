@@ -452,7 +452,7 @@ S.append(phone_scene(5.6, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "On
                      taps=[((0.1, 0.53), 1.0), ((0.5, 0.915), 2.5)]))
 S.append(phone_scene(4.8, s_static("a-feed"), "If the brand ever restricts him, he sees why instead of a blank screen."))
 # Back to Aditya
-S.append(desk_scene(6.6, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Back in the dashboard, vulgar or offensive comments are already hidden. Milder ones wait for Aditya."))
+S.append(desk_scene(6.6, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Back in the dashboard, offensive comments and ones with enough reports are already hidden. The rest wait for Aditya."))
 S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "He opens each one and decides whether it stays up."))
 S.append(desk_scene(3.8, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
 S.append(title_scene(8.0, "Social Feed", "For Superfans"))
