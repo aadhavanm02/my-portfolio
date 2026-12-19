@@ -2838,7 +2838,11 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
 }
 
 function studyName(slug: string) {
-  return projects.find((item) => item.slug === slug)?.cardTitle.replace(/ for WooCommerce$/, "") ?? slug;
+  return (
+    projects.find((item) => item.slug === slug)?.cardTitle.replace(/ for WooCommerce$/, "") ??
+    playgroundItems.find((item) => item.id === slug)?.title ??
+    slug
+  );
 }
 
 function isTouchPhone() {
@@ -3079,24 +3083,6 @@ function SkillArt({ type }: { type: SkillVisual }) {
           <span className="art-device art-device--phone" />
         </div>
       );
-    case "feed":
-      return (
-        <div className="art art--feed">
-          <div className="art-feed__phone">
-            <div className="art-feed__video">
-              <span className="art-feed__actions">
-                <i>♥</i>
-                <i>💬</i>
-              </span>
-              <span className="art-feed__tag">Shop ›</span>
-            </div>
-          </div>
-          <div className="art-feed__comment">
-            <b>Karan</b>
-            <span>Does it run true to size?</span>
-          </div>
-        </div>
-      );
     case "moderation":
       return (
         <div className="art art--moderation">
@@ -3177,6 +3163,64 @@ function SkillArt({ type }: { type: SkillVisual }) {
           </div>
         </div>
       );
+    case "journey":
+      return (
+        <div className="art art--steps">
+          {["Spec", "Design", "Demo", "QA"].map((step) => (
+            <span key={step}>{step}</span>
+          ))}
+        </div>
+      );
+    case "checkout":
+      return (
+        <div className="art art-sheet">
+          <p><span>Subtotal</span><b>$57.00</b></p>
+          <p className="is-accent"><span>You save</span><b>$5.70</b></p>
+          <p><span>Total</span><b>$51.30</b></p>
+        </div>
+      );
+    case "states":
+      return (
+        <div className="art art-sheet">
+          <p><span>Receipt 1</span><b>Scanned</b></p>
+          <p><span>Receipt 2</span><b>Scanning</b></p>
+          <p className="is-accent"><span>Receipt 3</span><b>Retake photo</b></p>
+        </div>
+      );
+    case "contrast":
+      return (
+        <div className="art art--contrast">
+          <span><b>Aa</b>AA</span>
+          <span><b>Aa</b>AAA</span>
+        </div>
+      );
+    case "ai":
+      return (
+        <div className="art art-sheet">
+          <small>Suggested edit</small>
+          <strong>Led design QA across the app and dashboard</strong>
+          <div>
+            <i>Reject</i>
+            <i className="is-accent">Accept</i>
+          </div>
+        </div>
+      );
+    case "prototype":
+      return (
+        <div className="art art--prototype">
+          <span />
+          <ArrowRight aria-hidden="true" size={22} weight="bold" />
+          <span className="is-accent" />
+        </div>
+      );
+    case "code":
+      return (
+        <div className="art art--code">
+          {[46, 72, 60, 34].map((width) => (
+            <i key={width} style={{ width: `${width}%` }} />
+          ))}
+        </div>
+      );
     case "writing":
       return (
         <div className="art art--writing">
@@ -3203,17 +3247,27 @@ const skillVisualStudy: Record<SkillVisual, string> = {
   timeline: "modern-cart",
   devices: "modern-cart",
   writing: "modern-cart",
-  feed: "superfans-social-feed",
   moderation: "superfans-social-feed",
   onboarding: "superfans-social-feed",
   qa: "superfans-social-feed",
   interview: "expenzo",
   testing: "expenzo",
   mobile: "expenzo",
+  journey: "superfans-social-feed",
+  checkout: "modern-cart",
+  states: "expenzo",
+  contrast: "superfans-social-feed",
+  prototype: "superfans-social-feed",
+  ai: "shortlist",
+  code: "quanvas",
 };
 
 function studyBrand(slug: string) {
-  return projects.find((item) => item.slug === slug)?.brand ?? siteBrand;
+  return (
+    projects.find((item) => item.slug === slug)?.brand ??
+    playgroundItems.find((item) => item.id === slug)?.brand ??
+    siteBrand
+  );
 }
 
 function SkillDetail({ skill }: { skill: Skill }) {
@@ -3236,7 +3290,7 @@ function SkillDetail({ skill }: { skill: Skill }) {
               key={proof.text}
               style={{ ["--brand" as string]: studyBrand(proof.study) }}
             >
-              <a href={pageHref(`/work/${proof.study}#${proof.section}`)}>
+              <a href={pageHref(proof.section ? `/work/${proof.study}#${proof.section}` : `/playground/${proof.study}`)}>
                 <span className="skill-receipt__num">{pad(index)}</span>
                 <span className="skill-receipt__main">
                   <span className="skill-proof__source">
@@ -3294,9 +3348,8 @@ function SkillsPage() {
       <main className="page">
         <section className="page-hero">
           <h1>
-            Skills, with <span>receipts.</span>
+            The skills behind <span>carts, feeds and dashboards.</span>
           </h1>
-          <p>Every skill here links back to the moment in a case study where I used it.</p>
         </section>
 
         <div className="skills-browser">
@@ -3858,9 +3911,8 @@ function PlaygroundPage() {
       <main className="page">
         <section className="page-hero">
           <h1>
-            Things I've built to <span>think with.</span>
+            Ideas I turned into <span>working apps.</span>
           </h1>
-          <p>Small tools and experiments, built with AI-assisted coding. Press play to use them right here.</p>
         </section>
 
         {showBuildLog ? <BuildLog /> : null}

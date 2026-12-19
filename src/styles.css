@@ -4179,6 +4179,7 @@ button {
 
 .page-hero h1 {
   max-width: none;
+  text-wrap: balance;
   margin: 12px 0 20px;
   font-family: var(--font-display);
   font-size: var(--type-case-title-size);
@@ -4928,7 +4929,7 @@ button {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: var(--radius-media);
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   scroll-margin-top: 24px;
 }
@@ -5170,10 +5171,6 @@ button {
   .pg-grid {
     width: calc(100% - 48px);
     gap: 14px;
-  }
-
-  .pg-card {
-    border-radius: 20px;
   }
 
   .pg-card__cover {
@@ -6950,75 +6947,6 @@ a.more-case:hover .more-case__link svg {
 }
 
 /* ---------- Skill illustrations: feed, moderation, onboarding, QA ---------- */
-.art--feed {
-  align-items: center;
-  gap: 14px;
-}
-
-.art-feed__phone {
-  width: 74px;
-  height: 128px;
-  padding: 5px;
-  border-radius: 16px;
-  background: var(--color-ink);
-}
-
-.art-feed__video {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  background: linear-gradient(170deg, var(--color-peach-300), var(--color-peach-500));
-}
-
-.art-feed__actions {
-  position: absolute;
-  top: 34px;
-  right: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 11px;
-  font-style: normal;
-}
-
-.art-feed__actions i {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 85%);
-  font-style: normal;
-}
-
-.art-feed__tag {
-  position: absolute;
-  bottom: 8px;
-  left: 6px;
-  padding: 3px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-peach-500);
-  font-size: 10px;
-  font-weight: var(--font-weight-bold);
-}
-
-.art-feed__comment {
-  display: flex;
-  max-width: 150px;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 14px 14px 14px 4px;
-  background: var(--color-surface);
-  box-shadow: 0 6px 18px rgb(16 16 16 / 8%);
-}
-
-.art-feed__comment span {
-  color: var(--color-muted);
-}
-
 .art--moderation {
   flex-direction: column;
   align-items: stretch;
@@ -11525,4 +11453,136 @@ canvas {
   .case-process__text {
     font-size: 16px;
   }
+}
+
+/* Skill pictures added with the wider skill set. */
+.art--steps {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.art--steps span {
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.art--steps span:last-child {
+  background: var(--color-peach-500);
+  color: #ffffff;
+}
+
+.art-sheet {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 260px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 13px;
+}
+
+.art-sheet p,
+.art-sheet div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+
+.art-sheet small {
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.art-sheet strong {
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.art-sheet div {
+  justify-content: flex-end;
+}
+
+.art-sheet i {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-100);
+  font-style: normal;
+  font-weight: var(--font-weight-semibold);
+}
+
+.art-sheet p.is-accent b {
+  color: var(--color-peach-600);
+}
+
+.art-sheet i.is-accent {
+  background: var(--color-peach-500);
+  color: #ffffff;
+}
+
+.art--contrast span {
+  display: grid;
+  gap: 4px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.art--contrast span:last-child {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.art--contrast b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.art--prototype {
+  gap: 16px;
+  color: var(--color-peach-500);
+}
+
+.art--prototype span {
+  width: 66px;
+  height: 124px;
+  border: 5px solid var(--color-surface);
+  border-radius: 14px;
+  background: var(--color-neutral-100);
+}
+
+.art--prototype span.is-accent {
+  background: var(--color-peach-500);
+}
+
+.art--code {
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 240px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--color-ink);
+}
+
+.art--code i {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-neutral-500);
+}
+
+.art--code i:nth-child(2) {
+  margin-left: 18px;
+  background: var(--color-peach-500);
+}
+
+.art--code i:nth-child(3) {
+  margin-left: 18px;
 }

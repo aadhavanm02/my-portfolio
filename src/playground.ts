@@ -30,6 +30,8 @@ export type PlaygroundItem = {
   pending?: string;
   // A short case study, shown on its own page at /playground/<id>.
   study?: PlaygroundStudy;
+  // The app's own accent colour, used where the Skills page points at it.
+  brand?: string;
   // Kept in the code but not shown on the page.
   hidden?: boolean;
 };
@@ -55,6 +57,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
   {
     id: "library",
     title: "The Library",
+    brand: "#1F4D3F",
     tagline: "A calm neighbourhood library you walk through, borrow from and read in.",
     description:
       "A 3D library that runs in the browser on desktop and phone. Make a library card, walk the racks, pick up real public-domain books, sign the register at the issue desk and read with real page turns, two pages on a big screen and one on a phone.",
@@ -138,6 +141,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
   {
     id: "shortlist",
     title: "Shortlist",
+    brand: "#F06434",
     tagline: "Daily job matches, a tailored resume for each one, and referrals from people inside.",
     description:
       "A job search app for India with a web and an Android version. It ranks up to 20 jobs a day, rewrites your resume for each one without inventing anything, and lets verified employees refer one person at a time.",
@@ -208,6 +212,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
   {
     id: "strip",
     title: "Strip",
+    brand: "#E8573F",
     tagline: "Track your tablets the way they look in your hand.",
     description:
       "In India most medicine comes in foil strips, yet tracker apps show a number and a list. Strip scans the real strip, rebuilds it on screen, and lets you pop a tablet to log a dose.",
@@ -279,6 +284,7 @@ const allPlaygroundItems: PlaygroundItem[] = [
   {
     id: "quanvas",
     title: "Quanvas",
+    brand: "#4A4DE6",
     tagline: "A blank page that explains what you write, the photos you add and the links you paste.",
     description:
       "A note-taking app where any line can become a card. Type “moong dal 1kg” and tap Look up to see what it is, how it looks and how to use it. Recipes turn into steps and shopping lists.",
