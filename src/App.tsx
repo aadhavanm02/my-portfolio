@@ -1388,7 +1388,7 @@ function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solu
                       <div className="case-story3__step case-story3__step--why">
                         <span className="case-story3__label">
                           <Lightbulb aria-hidden="true" size={14} weight="bold" />
-                          Why it works
+                          Why I chose it
                         </span>
                         <p>
                           <RichText text={item.why} />
@@ -1512,7 +1512,7 @@ function DecisionCard({ decision, index }: { decision: DecisionItem; index: numb
         </DecisionStep>
 
         <DecisionStep icon={<GitFork size={18} weight="bold" />} label="Turning point" variant="turning">
-          <p>{decision.turningIntro}</p>
+          <p><RichText text={decision.turningIntro} /></p>
           <div className={`case-options case-options--${Math.min(decision.options.length, 4)}`}>
             {decision.options.map((option, optionIndex) => (
               <div className={`case-option${option.chosen ? " is-chosen" : ""}${option.dropped ? " is-dropped" : ""}`} key={option.title}>
