@@ -1988,6 +1988,7 @@ const exSizes = {
   "record-empty": [784, 1700], "tax-sheet": [784, 500], "fab-menu": [720, 340], "manual-record": [784, 1700],
   "first-scanning": [784, 1700], "first-two-status": [784, 1700], "first-being-scanned": [784, 1700], "first-add": [784, 1700],
   "first-analytics": [784, 1700], "first-home": [784, 1700], "var-home-same": [784, 1700], "var-home-green": [784, 1700],
+  "future-match": [784, 1700], "future-offline": [784, 1700],
   filter: [784, 1700], "var-txn-old": [784, 1700], "sketch-00": [453, 854], "sketch-02": [453, 854], "sketch-04": [453, 854],
   "sketch-06": [453, 854], "sketch-08": [453, 854], "sketch-10": [453, 854], "ledger-excel": [1620, 480], zoho: [833, 579],
   bookipi: [833, 579], "ledger-stack": [1000, 1190], "record-tax": [784, 1700], "manual-attach": [784, 1700],
@@ -2299,9 +2300,9 @@ const expenzo: CaseStudy = {
       intro: "Expenzo didn't have a design system to start from, so I set up text styles, colours and components in Figma as the screens took shape.",
       levelsMedia: {
         caption: "",
-        alt: "Expenzo's Figma library. The components, from the status bar, transaction row, buttons, category chip and balance card to the icon set and notification cards, and the text and colour styles beside them.",
+        alt: "Expenzo's components, from the balance card, transaction rows and input cards to the buttons, category chips and notification, with the text and colour styles beside them.",
         row: [
-          { src: "/assets/expenzo/ds-components.webp?v=2026-12-14", size: [1400, 788], label: "Components" },
+          { src: "/assets/expenzo/ds-components.webp?v=2026-12-21", size: [2000, 1126], label: "Components" },
           { src: "/assets/expenzo/ds-styles.webp?v=2026-12-14", size: [1325, 788], label: "Text and colour styles" },
         ],
       },
@@ -2432,6 +2433,7 @@ const expenzo: CaseStudy = {
             { src: "/assets/expenzo/future-users.webp?v=2026-12-14", size: [540, 450], label: "Inviting staff in Zoho Books" },
           ],
         },
+        exRow("Early ideas for two of these. A scanned receipt that is already in the ledger with a different amount, and entries saved on the phone while offline.", ex("future-match", "Matching receipts to the ledger"), ex("future-offline", "Working offline")),
       ],
     },
     {

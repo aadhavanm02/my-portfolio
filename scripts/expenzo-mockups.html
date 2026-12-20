@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8">
+<!-- Expenzo mockups drawn from the app's own screens. Open with #offline, #match (392x850 at 2x) or #board (1400x788 at 2x). Rendered by scripts/expenzo-mockups.mjs. -->
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Lexend;color:#292929;letter-spacing:-.2px;background:#f8f8f8}
+.v{display:none;position:relative;overflow:hidden}.v:target{display:block}
+.ph{width:392px;height:850px;background:#f8f8f8}
+.a{position:absolute}.sp{position:absolute;background-repeat:no-repeat;background-size:392px 850px}
+.row{position:absolute;left:16px;right:16px;height:48px}.row b{position:absolute;left:60px;top:3px;font-weight:500;font-size:17px;line-height:21px}
+.row i{position:absolute;left:60px;top:27px;font-style:normal;font-weight:300;font-size:14px;line-height:18px;color:#777}
+.row u{position:absolute;right:0;top:3px;text-decoration:none;font-weight:500;font-size:17px;line-height:21px;color:#c94444}.row u.g{color:#188a75}
+.row s{position:absolute;right:0;top:27px;text-decoration:none;font-weight:300;font-size:14px;line-height:18px;color:#777}
+.row s.w{color:#a86a00;font-weight:400}
+.date{position:absolute;left:16px;height:28px;line-height:28px;padding:0 8px;border-radius:6px;background:#eee;font-size:12px;font-weight:400}
+.btn{height:47px;line-height:47px;text-align:center;border-radius:24px;font-weight:500;font-size:17px}
+.dark{background:#292929;color:#fff}.light{background:#eee}
+.card{position:absolute;background:#f8f8f8;border-radius:16px;overflow:hidden}
+#board{width:1400px;height:788px;background:#f8f8f8}
+#board h6{position:absolute;font-size:13px;font-weight:400;color:#6b746a;letter-spacing:0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:11px 0;border-bottom:1px solid #e6e6e6;font-weight:400}th{font-size:13px;color:#777;font-weight:300}td:first-child{color:#777;font-weight:300;font-size:14px}td{font-weight:500}tr:last-child td{border:0}
+.bad{color:#c94444}
+</style>
+<div id="offline" class="v ph" style="background:url(../public/assets/expenzo/scan-status.webp) 0 0/392px 850px">
+  <div class="a" style="left:310px;top:18px;width:22px;height:22px;background:#f8f8f8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#292929" stroke-width="2.4" stroke-linecap="round" style="margin:1px"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2-1.5M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg></div>
+  <div class="a" style="left:0;right:0;top:162px;height:591px;background:#f8f8f8"></div>
+  <div class="a" style="left:16px;right:16px;top:176px;height:76px;border-radius:8px;background:#faedc8;padding:14px 16px 0 54px">
+    <svg class="a" style="left:17px;top:26px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a86a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M6 8a5 5 0 0 0 1 11h10M20.5 16.5A4.5 4.5 0 0 0 17 9h-1.3A7 7 0 0 0 9 5"/></svg>
+    <div style="font-weight:500;font-size:16px;line-height:22px">You're offline</div><div style="font-size:13.5px;font-weight:300;line-height:20px;color:#555">New entries are saved on this phone</div></div>
+  <div class="date" style="top:270px">Waiting to sync (2)</div>
+  <div class="row" style="top:313px"><div class="sp" style="left:0;top:0;width:48px;height:48px;background-image:url(../public/assets/expenzo/scan-status.webp);background-position:-16px -366px"></div><b>Printing Supply</b><i>Sakthi Company</i><u>- ₹11,600.00</u><s class="w">Saved on phone</s></div>
+  <div class="row" style="top:379px"><div class="sp" style="left:0;top:0;width:48px;height:48px;background-image:url(../public/assets/expenzo/scan-status.webp);background-position:-16px -300px"></div><b>Printing Order</b><i>City Library</i><u class="g">+ ₹8,000.00</u><s class="w">Saved on phone</s></div>
+  <div class="sp" style="left:0;top:450px;width:392px;height:303px;background-image:url(../public/assets/expenzo/scan-status.webp);background-position:0 -240px"></div>
+  <div class="a" style="left:0;top:749px;width:392px;height:6px;background:#fff"></div>
+  <div class="sp" style="left:322px;top:676px;width:54px;height:54px;border-radius:12px;background-image:url(../public/assets/expenzo/scan-status.webp);background-position:-322px -676px"></div>
+</div>
+<div id="match" class="v ph" style="background:url(../public/assets/expenzo/record.webp) 0 0/392px 850px">
+  <div class="a" style="inset:0;background:rgba(0,0,0,.5)"></div>
+  <div class="a" style="left:0;right:0;bottom:0;height:500px;background:#f8f8f8;border-radius:16px 16px 0 0;padding:34px 16px 0">
+    <div class="a" style="left:177px;top:15px;width:38px;height:4px;border-radius:2px;background:#d4d4d4"></div>
+    <div style="font-weight:500;font-size:20px;line-height:28px">Already in your ledger</div>
+    <div style="font-weight:300;font-size:13.5px;line-height:20px;color:#777;margin:2px 0 16px">This invoice was added before, with a different amount</div>
+    <div style="background:#fff;border-radius:8px;padding:4px 16px;border:1px solid #e6e6e6"><table><tr><th></th><th>Receipt</th><th>Ledger</th></tr><tr><td>Invoice</td><td>1453</td><td>1453</td></tr><tr><td>Date</td><td>05th Oct</td><td>05th Oct</td></tr><tr><td>Merchant</td><td>Sakthi Co.</td><td>Sakthi Co.</td></tr><tr><td>Amount</td><td class="bad">₹11,600</td><td class="bad">₹11,060</td></tr></table></div>
+    <div class="btn dark" style="margin-top:20px">Update Ledger Entry</div><div class="btn light" style="margin-top:12px">Keep Both</div>
+    <div class="a" style="left:137px;bottom:7px;width:118px;height:4px;border-radius:2px;background:#8f8f8f"></div>
+  </div>
+</div>
+<div id="board" class="v"></div>
+<script>
+// Pieces cut from the final screens, at full sharpness: name, screen, x, y, w, h on the 392px screen, then x, y on the board and the corner radius.
+const P=[["Balance card","home",14,132,364,203, 56,66,12],["Transaction rows","scan-status",16,299,364,246, 56,322,0],["Navigation bar","home",16,756,360,68, 56,656,12],
+["Receipt scan status","scan-status",16,176,358,50, 520,190,8],["Input cards","record",16,295,361,235, 520,294,0],["Month switcher","analytics",144,112,236,38, 520,584,0],["Main button","record",16,774,360,47, 520,677,24],
+["Summary card","analytics",16,168,360,145, 984,66,10],["Radio buttons","filter",14,192,240,30, 984,266,0],["Category chips","filter",16,666,360,53, 984,350,0],["Add and scan buttons","scan-status",322,676,54,54, 984,458,10],["","home",169,768,54,53, 1052,459,10],["Second button","failed-popup",37,516,318,45, 984,566,23],["Date label","scan-status",16,250,110,29, 984,682,0]];
+const b=document.getElementById("board");
+for(const [n,s,x,y,w,h,X,Y,r] of P){const t=document.createElement("h6");t.textContent=n;t.style.cssText=`left:${X}px;top:${Y-28}px`;const d=document.createElement("div");d.className="sp";d.style.cssText=`left:${X}px;top:${Y}px;width:${w}px;height:${h}px;border-radius:${r}px;background-image:url(../public/assets/expenzo/${s}.webp);background-position:${-x}px ${-y}px`;b.append(t,d)}
+// The notification is redrawn, because the screen shows faintly through it there.
+b.insertAdjacentHTML("beforeend",`<h6 style="left:520px;top:38px">Notification</h6><div class="a" style="left:520px;top:66px;width:360px;height:70px;border-radius:14px;background:#0b0b0b;color:#fff"><div class="sp" style="left:16px;top:14px;width:42px;height:42px;border-radius:10px;background-image:url(../public/assets/expenzo/scan-done.webp);background-position:-31px -73px"></div><div class="a" style="left:67px;top:15px;font-size:16px;font-weight:300">Expenzo</div><div class="a" style="left:67px;top:39px;font-size:12.5px;font-weight:300">Receipt Autoscanning completed</div><div class="a" style="right:16px;top:14px;font-size:12.5px;font-weight:300">Now</div></div>`);
+</script>
