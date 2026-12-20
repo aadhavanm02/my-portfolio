@@ -2060,9 +2060,16 @@ function curveY(x: number) {
 const chartValue = (y: number) => Math.round(((719 - y) / 79) * 1000 + 2000);
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+// How far p has moved through the stretch from a to b, from 0 to 1.
+const through = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+
 function CartChartMotion({ playing }: { playing: boolean }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const tipRef = useRef<HTMLSpanElement | null>(null);
   const [x, setX] = useState(560);
+  // The label sits right of the line, and slides back over it near the edge of the card.
+  const [tipGap, setTipGap] = useState(12);
   // Where the loop was when it paused, so it carries on from there.
   const startOffset = useRef(0);
 
@@ -2073,15 +2080,32 @@ function CartChartMotion({ playing }: { playing: boolean }) {
     if (!playing) return;
     let frame = 0;
     const start = performance.now() - startOffset.current;
-    const [minX, maxX] = [cartCurve[0][0], cartCurve[cartCurve.length - 1][0]];
-    const loop = 9000;
+    const minX = cartCurve[0][0];
+    const phone = window.matchMedia("(max-width: 767px)");
 
     function tick(now: number) {
-      // Ease out to the right, pause, ease back, pause.
-      const p = ((now - start) % loop) / loop;
-      const phase = p < 0.42 ? p / 0.42 : p < 0.5 ? 1 : p < 0.92 ? 1 - (p - 0.5) / 0.42 : 0;
-      const eased = phase < 0.5 ? 2 * phase * phase : 1 - Math.pow(-2 * phase + 2, 2) / 2;
-      setX(minX + (maxX - minX) * eased);
+      const elapsed = now - start;
+      // The card crops the screenshot, so the point turns back before the visible edge.
+      const visible = root!.closest<HTMLElement>(".project-media")?.clientWidth ?? Infinity;
+      const scale = root!.clientWidth / cartImage.width;
+      const maxX = Math.min(cartCurve[cartCurve.length - 1][0], (visible - 16) / scale);
+      let next: number;
+      if (phone.matches) {
+        // Phones only fit part of the dashboard, so it opens on the numbers, scrolls down to
+        // the chart, the point moves along the lines and back, then it scrolls up again.
+        const p = (elapsed % 13000) / 13000;
+        const down = easeInOut(through(p, 0.15, 0.26)) - easeInOut(through(p, 0.87, 0.98));
+        const along = easeInOut(through(p, 0.32, 0.55)) - easeInOut(through(p, 0.6, 0.83));
+        root!.parentElement?.style.setProperty("--scrolled", down.toFixed(4));
+        next = minX + (maxX - minX) * along;
+      } else {
+        // Ease out to the right, pause, ease back, pause.
+        const p = (elapsed % 9000) / 9000;
+        const along = easeInOut(through(p, 0, 0.42)) - easeInOut(through(p, 0.5, 0.92));
+        next = minX + (maxX - minX) * along;
+      }
+      setX(next);
+      setTipGap(Math.min(12, visible - next * scale - (tipRef.current?.offsetWidth ?? 70) - 8));
       startOffset.current = now - start;
       frame = requestAnimationFrame(tick);
     }
@@ -2098,13 +2122,10 @@ function CartChartMotion({ playing }: { playing: boolean }) {
 
   return (
     <div className="shot-motion shot-motion--chart" ref={rootRef}>
-      {/* Phones crop the card above the chart, so they hover the stat cards instead. */}
-      <span className="shot-stat" />
-      <span className="shot-cursor shot-cursor--stat">{cursorIcon}</span>
       <span className="shot-chart__line" style={{ left: `${pctX}%`, top: pct(470), height: pct(410) }} />
       <span className="shot-chart__dot shot-chart__dot--orange" style={{ left: `${pctX}%`, top: pct(orangeY) }} />
       <span className="shot-chart__dot shot-chart__dot--yellow" style={{ left: `${pctX}%`, top: pct(yellowY) }} />
-      <span className="shot-chart__tip" style={{ left: `${pctX}%`, top: pct(orangeY - 106) }}>
+      <span className="shot-chart__tip" ref={tipRef} style={{ left: `${pctX}%`, marginLeft: tipGap, top: pct(orangeY - 106) }}>
         <b>Day {day}</b>
         <span>
           <i className="is-orange" /> {money(chartValue(orangeY))}
