@@ -79,18 +79,10 @@ export type JourneyLane = {
 export type ChangeItem = {
   area?: string;
   title: string;
-  // The fuller story of the change, shown as the main paragraph.
-  detail?: string;
-  // The change told in three beats: what I noticed, what I did, and why I chose it.
-  noticed?: string;
-  did?: string;
-  why?: string;
-  // More paragraphs under the main one.
-  details?: string[];
-  before?: string;
-  after: string;
-  // Short key points shown as chips.
-  highlights?: string[];
+  // The change told in three beats.
+  noticed: string;
+  did: string;
+  why: string;
   media?: MediaItem;
   // An interactive prototype shown in place of the media.
   prototype?: "sf-feed";
@@ -163,7 +155,6 @@ export type CaseSection = SectionBase &
     | {
         kind: "solution";
         items: ChangeItem[];
-        variants?: { title: string; intro: string; items: Array<{ count: string; name: string; body: string }> };
       }
     | { kind: "decisions"; items: DecisionItem[] }
     | {
@@ -315,7 +306,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
     title: "Why Reports became a dropdown instead of more tabs",
     hook: "Every new feature wanted a spot in the top bar. The top bar had room for five.",
     before: [
-      "The old plugin had three tabs. The new plan added Product Report, Email Logs, Integrations and Popup Templates. Give every report its own tab, and the top bar would be full before the next feature arrived.",
+      "The old plugin had three tabs. The new plan added Product Report, Email Logs, Integrations and Popup Templates. If every report got its own tab, the top bar would be full before the next feature arrived.",
     ],
     turningIntro: "Finding a place for two reports was easy. The real test was where a third would go, and that ruled out most of my options.",
     options: [
@@ -341,13 +332,13 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "With the PM and developers, we picked the dropdown. Owners who check reports often pay for it with an extra click. In return, the bar stays short for everyone, and a new report can join the list without touching it.",
+      "With the PM and developers, we picked the dropdown. The cost is one extra click for owners who check reports regularly. In return, the top bar stays short for everyone, and a new report can join the list without adding another tab.",
     ],
     next: [
       "I designed the Reports dropdown with Email Report and Product Report, with the same table layout in both so they feel like one place.",
     ],
     result: [
-      "It shipped. The live top bar has five items, Dashboard, Follow Up Emails, Reports, Integrations and Settings.",
+      "It shipped. The live top bar has Dashboard, Follow Up Emails, Reports, Integrations and Settings.",
     ],
     media: [
       { caption: "A tab for each report.", status: "dropped", alt: "Top bar with Email Logs and Product Report as separate tabs.", ...ca("nav-per-report"), wide: true },
@@ -363,7 +354,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
     before: [
       "Editing a follow-up email already opened in a drawer beside the list. Email Logs, the full story of one abandoned cart, needed a home too, and a drawer felt like the consistent answer.",
     ],
-    turningIntro: "The PM and developers pushed back. This is a detailed report, not a quick edit. So I laid out everything one cart holds, and it didn't fit a drawer.",
+    turningIntro: "The PM and developers pushed back, because Email Logs is a detailed report and not a quick edit. So I laid out everything one cart holds, and it didn't fit in a drawer.",
     options: [
       {
         title: "A side drawer",
@@ -378,7 +369,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "Seeing it all laid out, I agreed with them. It's worse for an owner checking several carts in a row, who leaves the list each time. But the drawer was too narrow to show even one cart clearly. Quick edits, like the follow-up emails, kept the drawer. The old plugin also used a full page here, so existing users would recognise it.",
+      "Seeing it all laid out, I agreed with them. A full page is worse for an owner checking several carts in a row, who leaves the list each time. But the drawer was too narrow to show even one cart clearly. Quick edits, like the follow-up emails, kept the drawer. The old plugin also used a full page here, so existing users would recognise it.",
     ],
     next: [
       "I redesigned Email Logs as a full page, with email details first, then billing and shipping side by side, then the order items with totals.",
@@ -394,7 +385,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
     before: [
       "The old page had six number cards and no chart at all. Owners could see totals, but not whether recovery was getting better.",
     ],
-    turningIntro: "The old page already had totals. What it couldn't answer was whether recovery was getting better, and that takes two lines side by side.",
+    turningIntro: "To answer that, the chart needed two lines side by side, one for what was at risk and one for what came back.",
     options: [
       {
         title: "One chart that switches with the cards",
@@ -408,7 +399,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "The gap between those two lines is the answer the old page was missing. It shouldn't depend on finding a hidden click. An owner who wants the trend of another metric loses out here. They still get its total on the cards, and changing the dates lets them compare periods.",
+      "The gap between those two lines is the answer the old page was missing, and nobody should need to find a hidden click to see it. An owner who wants the trend of another metric loses out here. They still get its total on the cards, and changing the dates lets them compare periods.",
     ],
     next: [
       "I designed the chart with both lines, a legend, and a date picker that updates the cards and the chart together. I tried two dashboard versions, and the first, refined over a few rounds, became the final one.",
@@ -441,7 +432,7 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "So skipping costs less than it seems. Still, two things pulled against each other, the emails a store collects and the shoppers who stay. Some owners want every email they can get, and others would rather not push. One fixed rule would fail one of them, so I made it the owner's choice, with an “Email Address Is Mandatory?” toggle. It starts off, because asking for an email shouldn't be forced on any store's shoppers by default.",
+      "So a skipped popup costs a store less than it seems. Still, there was a real trade-off. Forcing the email can push shoppers away, and letting them skip means fewer emails. Some owners want every email they can get, and others would rather not push. One fixed rule would fail one of them, so I made it the owner's choice, with an “Email Address Is Mandatory?” toggle. The toggle is off by default, so shoppers only have to give an email if the owner decides they should.",
     ],
     next: [
       "When the toggle is off, the popup shows a “No thanks” link with editable text. The template list counts “No thanks” clicks, so store owners can see how many shoppers skip and decide for themselves.",
@@ -536,11 +527,11 @@ const mcRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", 
 const modernCartDecisions: DecisionItem[] = [
   {
     title: "Why I wanted free users to see Pro features, not lose them",
-    hook: "Features people used were moving to Pro. I argued they should stay visible. The team chose to hide them.",
+    hook: "Some features that free users relied on were moving to Pro. I argued they should stay visible. The team chose to hide them.",
     before: [
       "The PM shared which features stayed Free and which moved to Pro. Some free users relied on features that were about to move. Nothing was decided yet about what they'd see the next time they opened settings.",
     ],
-    turningIntro: "To an owner already using one of these features, a cleaner settings page would look like something had been taken away.",
+    turningIntro: "For an owner who already used one of these features, a cleaner settings page would look like something had been taken away.",
     options: [
       {
         title: "Hide Pro features completely",
@@ -562,9 +553,9 @@ const modernCartDecisions: DecisionItem[] = [
       "I designed PRO badges, disabled fields with an inline “Upgrade now” note, an upgrade modal, and a Free vs Pro tab comparing every feature side by side.",
     ],
     result: [
-      "The team kept the free version focused on free features, and the live plugin still works that way. New owners get simpler settings. Owners who lost a feature pay for that, so they were told through an in-app notification, the changelog, a top bar message and email.",
+      "The team kept the free version focused on free features, and the live plugin still works that way. New owners get simpler settings, but owners who lost a feature are worse off. So they were told through an in-app notification, the changelog, a top bar message and email.",
       "Hiding was possible because no part of these settings depended on the Pro features. In Cart Abandonment Recovery, some Pro sections had to stay on the dashboard, so there they're blurred with a PRO badge.",
-      "I didn't win this one, but the decision was made with both options in full view, which is the part I own. Where to draw the line between Free and Pro is a business call.",
+      "I didn't win this one, but the decision was made with both options in full view, and that was my part of the job. Where to draw the line between Free and Pro is a business call.",
     ],
     media: [
       { ...mcShot("My proposal for General: a PRO badge and an inline “Upgrade now” note on each locked setting.", "general-pro"), status: "dropped" },
@@ -576,7 +567,7 @@ const modernCartDecisions: DecisionItem[] = [
     title: "Why I added product suggestions to the cart to keep shoppers browsing",
     hook: "A shopper opens an empty cart. It says “empty” and nothing else. That's a dead end at the best possible moment.",
     before: [
-      "There was no next step from that message. And once items were added, the cart was just a list of what the shopper had picked.",
+      "That message gave shoppers no next step. And once items were added, the cart was just a list of what the shopper had picked.",
     ],
     turningIntro: "The answer came from the competitor review. [FunnelKit Cart](https://funnelkit.com/woocommerce-cart/) already used this space to suggest products.",
     options: [
@@ -587,20 +578,20 @@ const modernCartDecisions: DecisionItem[] = [
       },
       {
         title: "Let the cart suggest products",
-        body: "A shopper who opens the cart is still shopping, so a suggestion lets them keep going. The risk is clutter that pulls attention from checkout.",
+        body: "A shopper who opens the cart is still shopping, so a suggestion lets them keep going. The risk is clutter that pulls attention away from checkout.",
         chosen: true,
       },
     ],
     reasoning: [
-      "The store wanted bigger orders, and what we could hurt was checkout. A shopper still browsing gets something to explore. A shopper ready to pay gets one more thing to look past. For them, the suggestions sit below the items and show only one or two products.",
+      "The goal was bigger orders, and the risk was slowing down checkout. A shopper who is still browsing gets something to explore. A shopper who is ready to pay gets one more thing to look past, so the suggestions sit below the items and show only one or two products.",
     ],
     next: [],
     nextList: [
       "**Empty cart:** “Your Cart Is Empty, Let's Fix That,” a featured product to add in one tap, and a Shop Now button.",
-      "**Cart with items:** a small “You might also like” carousel below the items, showing one or two products as a style owners can pick.",
+      "**Cart with items:** a small “You might also like” carousel below the items. Owners choose whether it shows one product or two.",
     ],
     result: [
-      "The team agreed straight away, and both shipped. The popup cart uses the same suggestions, and owners can rewrite their titles in Text Label. Empty or full, the cart always has a next step now.",
+      "The team agreed straight away, and both shipped. The popup cart uses the same suggestions, and owners can rewrite the suggestion titles in the Text Label tab. Empty or full, the cart now always has a next step.",
     ],
     media: [
       mcRow(
@@ -612,10 +603,10 @@ const modernCartDecisions: DecisionItem[] = [
     ],
   },
   {
-    title: "Why I proposed a popup cart for stores that want the cart front and center",
+    title: "Why I proposed a popup cart for stores that want the cart front and centre",
     hook: "Every store got the same cart sliding in from the edge. Not every store wants its cart at the edge.",
     before: [
-      "One slide-out panel for every store, whatever it sold and however its pages were laid out.",
+      "There was one slide-out panel for every store, whatever it sold and however its pages were laid out.",
     ],
     turningIntro: "The slide-out wasn't the only cart WooCommerce owners knew. [WooCommerce Fast Cart](https://barn2.com/woocommerce-cart/) already opened its cart in a lightbox, in the centre of the page.",
     options: [
@@ -624,17 +615,17 @@ const modernCartDecisions: DecisionItem[] = [
         body: "The shopper still sees the page behind it, so it feels light. But it's easy to glance past.",
       },
       {
-        title: "Add a popup that opens in the center of the page",
+        title: "Add a popup that opens in the centre of the page",
         body: "It gets the shopper's full attention. The trade-off is that it covers the page while it's open.",
         chosen: true,
         badge: "Added alongside",
       },
     ],
     reasoning: [
-      "Neither is right for every store, so I proposed both, with the slide-out as the default. It works like the floating chat buttons people already know, where tapping an icon opens a panel. The popup suits stores that want the cart to have full attention. Its cost falls on shoppers, who lose sight of the page, so a store has to choose it.",
+      "Neither is right for every store, so I proposed both, with the slide-out as the default. Both open from the floating icon, like the chat buttons people already know. The popup suits stores that want the cart to have full attention. But shoppers lose sight of the page while it's open, so a store has to choose it.",
     ],
     next: [
-      "I designed the full popup set, empty, empty with suggestions, and full in two item styles, each for desktop, tablet and mobile. On small screens the carousel drops from two products to one so the cards stay readable.",
+      "I designed every state of the popup. It can be empty, empty with suggestions, or full in two item styles, and each state has a desktop, tablet and mobile design. On small screens the carousel drops from two products to one so the cards stay readable.",
     ],
     result: [
       "It shipped as a Cart Type setting (Slide-out or Popup), and the plugin's WordPress.org listing now names both cart types in its title.",
@@ -649,10 +640,10 @@ const modernCartDecisions: DecisionItem[] = [
     ],
   },
   {
-    title: "Why every style setting got a way back to its default",
+    title: "Why every style setting can go back to its default",
     hook: "An owner picks a new colour, hates it, and can't remember the old one. So next time, they don't try.",
     before: [
-      "Owners hold back on restyling when they're not sure they can undo it. A colour picked by mistake, or a width typed without knowing if it meant pixels or percent, could leave the cart looking wrong.",
+      "Owners hold back on restyling when they're not sure they can undo it. A colour picked by mistake, or a width typed without knowing whether it was in pixels or percent, could leave the cart looking wrong.",
     ],
     turningIntro: "The weak spot was the moment after a change. Once a new value went in, the old one was gone.",
     options: [
@@ -663,12 +654,12 @@ const modernCartDecisions: DecisionItem[] = [
       },
       {
         title: "A way back on every setting",
-        body: "A reset beside each color, the default written under each number and the unit inside the field. A little more on screen, but every change can be undone.",
+        body: "A reset beside each colour, the default written under each number and the unit inside the field. A little more on screen, but every change can be undone.",
         chosen: true,
       },
     ],
     reasoning: [
-      "It's a small detail, but a way back makes bold changes feel safe. The cost falls on owners who never change their minds, because every row now carries more. To keep it easy to scan, I grouped the tab into Colors, Icon Style, Width and Miscellaneous.",
+      "It's a small detail, but a way back makes bold changes feel safe. The cost is a busier row for owners who never need to undo anything. To keep it easy to scan, I grouped the tab into Colors, Icon Style, Width and Miscellaneous.",
     ],
     next: [
       "Every colour got a reset icon. Every number field shows its default below it, like “Default width: 450px”, with its unit inside the field. Fitting the unit in meant bending a ForceUI rule (see Design System).",
@@ -678,8 +669,8 @@ const modernCartDecisions: DecisionItem[] = [
     ],
     media: [
       mcRow(
-        "Reset buttons on colors, and defaults and units on number fields.",
-        mc("styling-colors", "Reset on every color"),
+        "Reset buttons on colours, and defaults and units on number fields.",
+        mc("styling-colors", "Reset on every colour"),
         mc("styling-width", "Defaults and units"),
       ),
     ],
@@ -697,12 +688,12 @@ const cartAbandonment: CaseStudy = {
   image: "/assets/cart-abandonment.webp?v=2026-11-17",
   imageClass: "project-image--cart",
   browserUrl: "leafandloom.com/wp-admin · Cart Abandonment Recovery",
-  headline: "A cart recovery plugin that won back sales its 300K+ stores couldn't see",
+  headline: "A cart recovery plugin whose 300K+ stores couldn't see the sales it won back",
   summary:
     "Cart Abandonment Recovery does quiet, useful work. When a shopper leaves at checkout, it sends a few timed emails and brings some of them back. But store owners couldn't see any of it. They opened the plugin to six totals on a plain page, with no chart and no way to tell which emails worked.",
   lead: [
-    "In May 2025 I took it from three plain tabs to a full admin, as the only designer, with a PM and developers. A dashboard that shows what came back, reports owners can search and export, new channels beyond email, and a popup that asks shoppers for an email without turning Add to Cart into a login wall.",
-    "Two months later it shipped to a plugin that today has 300K+ active installs ([CartFlows](https://cartflows.com/cart-abandonment), [WP Hive](https://wphive.com/plugins/woo-cart-abandonment-recovery)).",
+    "In May 2025 I took it from three plain tabs to a full admin, as the only designer, with a PM and developers. I designed a dashboard that shows what came back, reports that owners can search and export, new channels beyond email, and a popup that asks shoppers for an email without making Add to Cart feel like a login.",
+    "It shipped two months later, and the plugin has 300K+ active installs today ([CartFlows](https://cartflows.com/cart-abandonment), [WP Hive](https://wphive.com/plugins/woo-cart-abandonment-recovery)).",
   ],
   stats: [
     { value: "300K+", label: "Active installs" },
@@ -726,21 +717,21 @@ const cartAbandonment: CaseStudy = {
       story: [
         {
           text: [
-            "A store owner opens the plugin to see how recovery is going. Six numbers look back. Is it getting better? Which email brought people back? There's no chart to say. Finding one shopper's cart means scrolling a table with no search, and nothing can be exported.",
+            "A store owner opens the plugin to see how recovery is going. Six numbers look back. Is it getting better? Which email brought people back? Nothing on the page says. Finding one shopper's cart means scrolling a table with no search, and nothing can be exported.",
             "Meanwhile, competing recovery plugins had dashboards and reports, and this one still looked like a WordPress settings page.",
           ],
         },
         {
           label: "What was at stake",
-          text: "An owner who can't see which emails work leaves the defaults on and stops checking, so more sales slip away. And a plugin that hides its own results gives nobody a reason to keep it, let alone pay for Pro. Once recovered revenue is in view, the plugin proves its own value.",
+          text: "If owners can't see which emails work, they can't improve them, and more sales are lost. They also can't see how much the plugin earns for them, so they have little reason to keep it or pay for Pro.",
         },
       ],
       media: caShot("The old Report page, with six number cards and a plain table.", "old-report"),
       mapping: [
-        ["One page mixed the dashboard and the report", "Show what recovery earns the moment owners open the plugin", "Existing users knew the old plugin"],
-        ["Reports and email results were hard to track or export", "Prove which emails bring sales back, in reports owners can search and export", "No access to store owners for testing"],
+        ["One page mixed the dashboard and the report", "Show recovered sales as soon as owners open the plugin", "Existing users knew the old plugin"],
+        ["Reports and email results were hard to track or export", "Prove which emails bring sales back, with reports that owners can search and export", "No access to store owners for testing"],
         ["One long settings page, and no room for new features", "Give owners a reason to upgrade, with Pro features where they add value", "Feature list agreed up front"],
-        ["The UI didn't follow the design system", "Keep the free plugin competitive with an admin as polished as its rivals", "Stay inside ForceUI"],
+        ["The UI didn't follow the design system", "Keep the free plugin competitive with an admin as polished as its rivals", "Stay within ForceUI"],
       ],
     },
     {
@@ -772,57 +763,43 @@ const cartAbandonment: CaseStudy = {
       items: [
         {
           area: "Emails",
-          title: "Emails that show which ones bring shoppers back",
+          title: "An email list that shows which emails bring shoppers back",
           noticed: "Owners couldn't tell which email brought shoppers back, and editing one meant a long form on its own page.",
-          did: "Sent count, open, click, conversion and unsubscribe rates sit beside each template. Editing opens in a drawer beside the list, with subject, body, timing, coupon, a test email and a simple rule builder.",
-          why: "An owner should see which email does the most work without opening a report.",
-          before: "Name, subject and timing, edited on a separate page.",
-          after: "Results beside every template, edited in a drawer.",
+          did: "I put the sent count and the open, click, conversion and unsubscribe rates beside each email. Editing now opens in a drawer beside the list, with the subject, body, timing, coupon, a test email and a simple rule builder.",
+          why: "An owner should see which email works best without opening a report.",
           media: { ...caRow("The old Follow-Up Emails list vs the new list with sent, open, click, conversion and unsubscribe rates.", ca("old-email-list", "Before"), ca("email-list", "After")), caption: "" },
-          highlights: ["Sent count", "Open and click rates", "Edit drawer", "Rule engine"],
         },
         {
           area: "Reports",
           title: "Reports to search, filter and export abandoned carts",
-          noticed: "The old cart table had bulk actions and little else.",
-          did: "The Email Report got search, a status filter, a date picker, Export, a country column, coloured status chips and row actions. A new Product Report shows which items are left behind and won back most.",
-          before: "A cart table with bulk actions and little else.",
-          why: "Owners come looking for one cart or one period, so the report starts with search and filters.",
-          after: "Find, filter and export anything.",
+          noticed: "The old cart table had bulk actions, but no search and no way to export.",
+          did: "I added search, a status filter, a date picker, export, a country column, coloured status chips and row actions to the Email Report. A new Product Report shows which items shoppers leave behind most and which ones they come back for.",
+          why: "Owners come looking for one cart or one period, so search and filters come first.",
           media: caShot("The Follow Up Reports table with search, the status filter open, a date picker and Export.", "email-report"),
-          highlights: ["Search", "Status filter", "Export", "Status chips", "Row actions", "New Product Report"],
         },
         {
           area: "Settings",
           title: "Settings in six groups, each explained in one line",
-          noticed: "Settings sat on one endless page, full of checkbox columns for roles and order statuses.",
-          did: "A left sub-menu with six groups. Tracking became a toggle, checkbox columns became multi-select chips, and every setting got a card with a one-line explanation. Admin alerts, Recovery Report emails and GDPR are new.",
-          before: "One long page of checkbox columns.",
+          noticed: "Settings sat on one long page, full of checkbox columns for user roles and order statuses.",
+          did: "I grouped the settings into six sections in a left menu. Tracking became a toggle, checkbox columns became multi-select chips, and every setting got its own card with a one-line explanation. I also added admin alerts, Recovery Report emails and GDPR settings.",
           why: "A setting is easier to change when it says what it does.",
-          after: "Six groups, one card per setting.",
           media: caShot("General settings, with a sub-menu by topic, one card per setting and a save confirmation.", "settings-general"),
-          highlights: ["Six setting groups", "Chip multi-selects", "One card per setting", "Save confirmation", "New GDPR settings"],
         },
         {
           area: "Integrations",
           title: "SMS, WhatsApp and webhooks to reach beyond email",
-          noticed: "Email was the only channel, and not every shopper reads their inbox.",
-          did: "Integrations for Webhook, SMS, WhatsApp and OttoKit, each on its own page with an on and off toggle.",
-          why: "A page per channel lets an owner turn one on without touching the rest.",
-          before: "Email was the only channel.",
-          after: "Four new channels, each with its own page.",
+          noticed: "Email was the only way to reach a shopper, and not everyone reads their inbox.",
+          did: "I designed integrations for Webhook, SMS, WhatsApp and OttoKit. Each one has its own page with an on and off toggle.",
+          why: "With a page for each channel, an owner can turn one on without touching the rest.",
           media: { ...caRow("The Webhook page with its sub-menu, and the OttoKit page.", ca("integrations-webhook", "Webhook"), ca("integrations-ottokit", "OttoKit")), caption: "" },
-          highlights: ["Webhook", "SMS", "WhatsApp", "OttoKit"],
         },
         {
           area: "Pro",
           title: "Pro features shown across five areas of the plugin",
-          noticed: "Free users needed to see what Pro adds without losing anything they use.",
-          did: "Where hiding a Pro feature would leave a hole in the layout, like a Dashboard card or a table column, it stays in place with a PRO badge and blurred numbers. Where nothing would break, it stays hidden.",
-          why: "An upgrade makes the most sense beside the feature it unlocks, without blocking anything free.",
-          after: "Pro in view, never in the way.",
+          noticed: "Free users needed to see what Pro adds without losing anything they already use.",
+          did: "If hiding a Pro feature would leave a gap in the layout, like a missing dashboard card or table column, I kept it in place with a PRO badge and blurred numbers. If nothing would break, I hid it.",
+          why: "An upgrade makes more sense when people can see what it unlocks, as long as nothing free is blocked.",
           media: { ...caRow("The free Dashboard's Pro card and the Follow Up Emails list with blurred Pro columns.", ca("pro-dashboard", "Dashboard"), ca("pro-emails", "Follow Up Emails")), caption: "" },
-          highlights: ["Dashboard", "Follow Up Emails", "Product Report", "Integrations", "Settings"],
         },
       ],
     },
@@ -897,7 +874,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           title: "Status chips",
-          body: "One table style across reports, logs and templates, with colored chips for Abandoned, Successful, Failed and Normal.",
+          body: "One table style across reports, logs and templates, with coloured chips for Abandoned, Successful, Failed and Normal.",
         },
         {
           title: "Setting cards",
@@ -926,7 +903,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           label: "Feature list",
-          title: "Then a feature list everyone signed",
+          title: "Then a feature list everyone agreed on",
           body: "Every idea from the research went into a shared sheet, and the PM, developers and I decided what made the cut. That list became my brief.",
           media: { ...caRow("Two features that made the list, new recovery channels and the email capture popup.", ca("integrations-webhook", "New channels"), ca("popups-list", "Email capture popup")), caption: "" },
         },
@@ -987,7 +964,7 @@ const cartAbandonment: CaseStudy = {
       title: "What a plugin people rely on taught me",
       items: [
         {
-          title: "I picked consistency, and the content disagreed",
+          title: "I picked consistency, but the content needed more room",
           body: "I wanted Email Logs in a drawer to match the email editor. One cart's data didn't fit. Now I ask whether a screen is a quick edit or a detailed read first.",
         },
         {
@@ -1010,7 +987,7 @@ const cartAbandonment: CaseStudy = {
       nav: "Outcome",
       eyebrow: "Outcome",
       title: "From a settings page to a recovery dashboard",
-      intro: "Store owners used to open the plugin to six numbers and a question. Now they open it to the answer, what was at risk, what came back and which emails did it. Everything shipped, to a plugin that today runs on 300K+ stores.",
+      intro: "Store owners used to open the plugin to six numbers and a question. Now they open it and see what was at risk, what came back and which emails did it. The new admin shipped to a plugin that runs on 300K+ stores today.",
       before: "Three plain tabs, six numbers with no chart, and no way to search or export a report",
       beforeStat: { value: "3 tabs", label: "Report, Follow-Up Emails, Settings" },
       after: "A dashboard, reports, logs, new channels and a Pro popup",
@@ -1032,10 +1009,10 @@ const modernCart: CaseStudy = {
   browserUrl: "dnk-store.com/wp-admin · ModernCart",
   headline: "A side cart I got ready to launch in one week, now running on 60K+ stores",
   summary:
-    "In April 2025, ModernCart was a side cart for WooCommerce that worked. Shoppers could see and change their order from any page. But the design still had to be done, and launch was a week away.",
+    "In April 2025, ModernCart was a working side cart for WooCommerce. Shoppers could see and change their order from any page. But it hadn't been designed yet, and launch was a week away.",
   lead: [
-    "As the only designer, with a PM and developers, I had it ready on time. Then came the real work, a dashboard built around what store owners actually do, and a cart that suggests something instead of sitting empty.",
-    "The hardest call came last. When ModernCart split into Free and Pro, features people used were about to disappear from their settings.",
+    "As the only designer, with a PM and developers, I had it ready on time. Then came the bigger work. I designed a dashboard around the tasks store owners do, and a cart that suggests products instead of sitting empty.",
+    "The hardest call came last. When ModernCart split into Free and Pro, some features that people already used were about to disappear from their settings.",
   ],
   stats: [
     { value: "60K+", label: "Active installs" },
@@ -1059,20 +1036,20 @@ const modernCart: CaseStudy = {
       story: [
         {
           text: [
-            "A store owner installs the plugin and goes looking for the floating cart icon. It's buried inside General, among settings that have nothing to do with it. A shopper opens the cart before adding anything and finds one line of text and nowhere to go. Add a few items, and it's just a list.",
-            "WooCommerce's default cart sends shoppers to a separate page right when they're about to buy. Side carts fix that by opening where the shopper already is, and competitors were already selling them. [Brainstorm Force](https://brainstormforce.com/) wanted ModernCart in that market, and it had a week.",
+            "A store owner installs the plugin and goes looking for the floating cart icon. It's buried inside General, among settings that have nothing to do with it. A shopper opens the cart before adding anything and finds one line of text and nowhere to go. Once they add a few items, the cart is only a list.",
+            "WooCommerce's default cart sends shoppers to a separate page right when they're about to buy. Side carts fix that by opening on the page the shopper is already on, and competitors were already selling them. [Brainstorm Force](https://brainstormforce.com/) wanted ModernCart in that market, and we had one week to launch it.",
           ],
         },
         {
           label: "What was at stake",
-          text: "A cart owners can't set up stays on its defaults, or never gets switched on. Against side carts already on the market, a setup finished in minutes is what wins installs and good reviews.",
+          text: "If setting up the cart is confusing, a store owner may give up before turning it on. They already had other side carts to choose from. So ModernCart had to be quick and easy to set up, or owners would pick another plugin.",
         },
       ],
       mapping: [
-        ["Scattered settings, with options like the floating cart buried in General", "Installs and good reviews, from a setup owners finish without help", "Build on the existing developer build"],
+        ["Scattered settings, with options like the floating cart buried in General", "Installs and good reviews, from a setup that owners can finish without help", "Work from the build developers already had"],
         ["An empty cart with one line of text and no next step", "Turn an empty cart into a first sale", "No access to owners or shoppers"],
-        ["A full cart that was only a list", "More checkouts and bigger orders, with suggestions below the items", "ForceUI components unchanged"],
-        ["Spacing, type and colors off the design system", "Launch on time with a cart that looks finished", "One week to launch"],
+        ["A full cart that was only a list", "More checkouts and bigger orders, with suggestions below the items", "Use ForceUI components as they are"],
+        ["Spacing, type and colours that didn't follow the design system", "Launch on time with a cart that looks finished", "One week to launch"],
       ],
     },
     {
@@ -1104,20 +1081,16 @@ const modernCart: CaseStudy = {
       items: [
         {
           title: "Five tabs, each with one job for the store owner",
-          noticed: "Owners had to hunt across tabs for basic settings.",
-          did: "Five tabs with one job each, My Account, General, Text Label, Floating Cart Icon and Styling.",
-          why: "With one job per tab, the name alone can tell an owner where to go.",
-          before: "Settings scattered across tabs.",
-          after: "Five tabs, one job each.",
+          noticed: "Owners had to look through several tabs to find basic settings.",
+          did: "I split the settings into five tabs with one job each. They are My Account, General, Text Label, Floating Cart Icon and Styling.",
+          why: "When a tab does only one job, its name tells an owner where to go.",
           media: { caption: "", alt: "The dashboard tabs one after another, My Account, General, Text Label, Floating Cart Icon and Styling, each scrolled through.", src: "/assets/videos/modern-cart-tabs.mp4?v=2026-11-20c", size: [1546, 964] },
         },
         {
-          title: "Every word in the cart editable to match the store",
-          noticed: "The wording was fixed, so every cart sounded the same.",
-          did: "Every word shoppers see is editable in Text Label, from the heading to the free shipping line, and every field starts filled in.",
-          why: "With defaults filled in, an owner can edit one line and leave the rest.",
-          before: "Fixed wording in every store.",
-          after: "Every word editable, defaults filled in.",
+          title: "Every word in the cart can be edited to match the store",
+          noticed: "The wording was fixed, so the cart sounded the same in every store.",
+          did: "I made every word shoppers see editable in the Text Label tab, from the heading to the free shipping line. Every field starts with default text already filled in.",
+          why: "Because the defaults are there, an owner can change one line and leave the rest.",
           media: mcRow(
             "The Empty Cart fields in Text Label, and the empty cart they write.",
             mc("text-label-empty-fields", "Text Label"),
@@ -1126,20 +1099,16 @@ const modernCart: CaseStudy = {
         },
         {
           title: "A tab for the floating cart icon, with presets",
-          noticed: "The icon shoppers see on every page was buried inside General.",
-          did: "Its own tab, with position, hide when empty, preset icons and an upload for a brand's own icon.",
-          why: "Something shoppers see this often deserves settings of its own.",
-          before: "Buried inside General.",
-          after: "Its own tab, with presets and custom upload.",
+          noticed: "Shoppers see the floating cart icon on every page, but its settings were buried inside the General tab.",
+          did: "I gave the icon its own tab. Owners can set its position, hide it when the cart is empty, pick a preset icon or upload their own.",
+          why: "The icon is on every page, so owners should be able to find its settings quickly.",
           media: mcShot("Position, hide when empty, and preset icons in their own tab.", "floating-icon-card"),
         },
         {
-          title: "A tidier coupon field and an order summary with savings",
-          noticed: "In a review, the CEO pointed out that my first “Got a Discount Code?” row didn't feel like applying anything. Shoppers also couldn't see what made up their total.",
-          did: "The coupon became a link that opens into a field, and the active code shows as a removable tag. The summary lists shipping, tax, subtotal and savings.",
-          why: "A total should explain itself before checkout, not after.",
-          before: "A vague coupon row and no breakdown.",
-          after: "Removable code tags and the full total.",
+          title: "A tidier coupon field and an order summary that shows savings",
+          noticed: "In a review, the CEO pointed out that my first coupon row, “Got a Discount Code?”, didn't look like a place to apply a code. Shoppers also couldn't see what made up their total.",
+          did: "I turned the coupon row into a link that opens a field, and an applied code shows as a tag shoppers can remove. The order summary now lists shipping, tax, subtotal and savings.",
+          why: "Shoppers should understand their total before checkout, not after.",
           media: mcRow(
             "A quiet link opens into a field, the code becomes a tag, and the summary shows the full total.",
             mc("coupon-link-crop", "A quiet link"),
@@ -1148,42 +1117,6 @@ const modernCart: CaseStudy = {
           ),
         },
       ],
-      variants: {
-        title: "Styles store owners can choose from",
-        intro: "The parts that vary most from store to store got options.",
-        items: [
-          {
-            count: "2",
-            name: "Cart types",
-            body: "Slide-out keeps the page in view. Popup takes full attention.",
-          },
-          {
-            count: "6",
-            name: "Item layouts",
-            body: "Where the remove and quantity controls sit.",
-          },
-          {
-            count: "2",
-            name: "Order summaries",
-            body: "A simple list, or a card with the total in the button.",
-          },
-          {
-            count: "2",
-            name: "Coupon styles",
-            body: "One code, or several stacked as tags.",
-          },
-          {
-            count: "1 or 2",
-            name: "Carousel sizes",
-            body: "One or two products, for narrow or wide carts.",
-          },
-          {
-            count: "2",
-            name: "Cart footers",
-            body: "View Cart and Checkout, or Checkout only.",
-          },
-        ],
-      },
     },
     {
       kind: "decisions",
@@ -1200,7 +1133,7 @@ const modernCart: CaseStudy = {
       eyebrow: "Design System",
       title: "Built on ForceUI, from atoms to templates",
       intro:
-        "Every screen in ModernCart starts from ForceUI components, restyled in the shopper's cart to suit the storefront. In launch week that's what made one week enough. I swapped the old screens for ForceUI parts instead of designing from scratch. ModernCart uses all four of its levels.",
+        "Every screen in ModernCart starts from ForceUI components. In the shopper's cart, I restyled them to suit the storefront. ForceUI is also why one week was enough to launch, because I could rebuild the old screens from ready-made parts instead of designing from scratch. ModernCart uses all four levels of the system.",
       levels: [
         {
           title: "Atoms",
@@ -1235,7 +1168,7 @@ const modernCart: CaseStudy = {
       ],
       note: {
         title: "The one rule I bent",
-        body: "In Styling, number fields needed their unit (px, % or ms) inside the field. ForceUI's input didn't support that, so I broke the component to fit a small unit badge in. It shipped as plain text instead of a badge, but the unit still sits inside the field.",
+        body: "In Styling, number fields needed their unit (px, % or ms) inside the field. ForceUI's input didn't support that, so I changed the component to fit a small unit badge. It shipped as plain text instead of a badge, but the unit still sits inside the field.",
       },
     },
     {
@@ -1260,7 +1193,7 @@ const modernCart: CaseStudy = {
           title: "Then I became a customer of five competitors",
           body: "With ModernCart live, the question changed from “is it ready?” to “what should it do next?” The company bought licences for five competing cart plugins. I installed each on a demo site and set it up as a store owner would.",
           details: [
-            "That review shaped most of what came next, from preset and custom cart icons to cart position, style options for the cart, header and summary, and product suggestions in the cart.",
+            "That review shaped most of what came next. It led to preset and custom cart icons, cart position, style options for the cart, header and summary, and product suggestions in the cart.",
           ],
           points: [
             "[Side Cart WooCommerce](https://wordpress.org/plugins/side-cart-woocommerce/)",
@@ -1313,7 +1246,7 @@ const modernCart: CaseStudy = {
         {
           label: "Assumptions",
           title: "What I assumed, because nobody tested it",
-          body: "There were no interviews or usability tests, so three choices rest on assumptions. Shoppers who open the cart are still shopping. Owners want to change the cart's look and words without code. And a default shown beside a setting makes owners braver.",
+          body: "There were no interviews or usability tests, so three choices rest on assumptions. The first is that shoppers who open the cart are still shopping. The second is that owners want to change the cart's look and words without code. The third is that owners are more willing to change a setting when they can see its default.",
           media: mcRow(
             "The three choices those assumptions shaped.",
             mc("cart-one-panel", "Suggestions in the cart"),
@@ -1337,7 +1270,7 @@ const modernCart: CaseStudy = {
         },
         {
           title: "Talk to store owners",
-          body: "A few conversations about how owners set up the cart would test what the competitor review could only guess.",
+          body: "A few conversations about how owners set up the cart would test what I could only guess from the competitor review.",
         },
         {
           title: "Revisit the Free and Pro line",
@@ -1354,7 +1287,7 @@ const modernCart: CaseStudy = {
       items: [
         {
           title: "In launch week, my notes mattered as much as my screens",
-          body: "Twenty to thirty clear issues, each with a screenshot, got more fixed in a week than any new design would have.",
+          body: "Twenty to thirty clear issues, each with a screenshot, fixed more in a week than a new design would have.",
         },
         {
           title: "I lost the Pro argument and still did my job",
@@ -1362,7 +1295,7 @@ const modernCart: CaseStudy = {
         },
         {
           title: "Knowing the system's rules told me when to bend one",
-          body: "The unit inside the field was worth breaking a component for. Most things weren't.",
+          body: "The unit inside the field was worth changing a component for. Most other things weren't.",
         },
         {
           title: "Competitors showed me what exists, not what owners need",
@@ -1377,7 +1310,7 @@ const modernCart: CaseStudy = {
       eyebrow: "Outcome",
       title: "From an unreleased build to a launched cart",
       intro: "ModernCart started as a working build that nobody had designed. A week later it was live. In the months after, it gained a dashboard built around tasks, a cart that always has a next step, and a second cart type. Today it runs on 60K+ stores.",
-      before: "A working build nobody had designed for, with scattered settings, an empty cart that led nowhere and screens off the design system",
+      before: "A working build with no design behind it, scattered settings and an empty cart that led nowhere",
       beforeStat: { value: "0", label: "Stores, still unreleased" },
       after: "A task-based dashboard, a cart that suggests, and a second cart type",
       stat: { value: "60K+", label: "Active installs today" },
@@ -1489,7 +1422,7 @@ const superfansDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "Consistency is a good default. Here the content had to win, so I went with the visual layout. Brands who know the builder have a new screen to learn, and a brand with many posts sees only one at a time. The grid is for them, with thumbnails to scan.",
+      "Consistency is a good default, but here the content mattered more, so I went with the visual layout. The cost is a new screen for brands to learn. A brand with many posts would also see only one at a time, so there's a grid of thumbnails to scan.",
     ],
     next: [
       "I designed the grid view and the single post view, and logged the change on the canvas as “Removed tabular layout to make it more visual.”",
@@ -1503,7 +1436,7 @@ const superfansDecisions: DecisionItem[] = [
   },
   {
     title: "Why I made Edit easier to find instead of redesigning the post view",
-    hook: "I had a cleaner idea for the post view. The release date had a better one.",
+    hook: "I had a cleaner idea for the post view, but the release was only days away.",
     before: [
       "Opening a post showed the video with its comments beside it. The only way to edit the post was a three-dot menu at the top of the comments.",
       "With a long thread beside it, that menu was easy to miss, and nothing said it was where the post could be changed. Editing had to be visible without losing the comments.",
@@ -1528,7 +1461,7 @@ const superfansDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "I liked my proposal, but its gain could wait for a later release. So I fixed the view we had. Brands got the smaller improvement. Edit still sits in a menu, one click deeper than a tab, but that menu now belongs to the post and the comments stay in view.",
+      "I liked my proposal, but it could wait for a later release. So I fixed the view we had, and brands got the smaller improvement. Edit still sits in a menu, one click deeper than a tab, but that menu now belongs to the post and the comments stay in view.",
     ],
     next: [
       "I gave the post its own header, with its title, when it was posted, likes and comments, and a menu for Edit, Copy Post ID, Hide and Delete. I also sketched post metrics into the same header for later.",
@@ -1572,24 +1505,24 @@ const superfansDecisions: DecisionItem[] = [
     nextList: [
       "A status dropdown on hover instead of buttons",
       "Two sections instead of three",
-      "Report reasons as plain labels instead of colored tags, which pulled attention and needed a legend",
+      "Report reasons as plain labels instead of coloured tags, because the tags pulled attention and needed a legend",
       "A button in the review popup that opens the post in the feed, so merchants can see the comments around it",
     ],
     result: [
       "The PM signed off the next day, and the dropdown shipped. Losing that argument made the design better, and I'd make the same trade again.",
     ],
     media: [
-      sfRowBare("The first version with three tabs and colored tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
+      sfRowBare("The first version with three tabs and coloured tags, my tick and cross proposal, and the status dropdown that shipped.", sf("m-v1", "First version", "dropped"), sf("m-v2", "Tick and cross", "dropped"), sf("m-reported", "Status dropdown", "shipped")),
     ],
   },
   {
     title: "Why access controls became one dropdown per question",
     hook: "Three questions and three answers each. It took four versions in three weeks to make that look simple.",
     before: [
-      "Brands needed to decide who can see the feed, who can post, and who can comment. Each question had the same three answers. Everyone, everyone except some customers, or only some customers, picked with customer tags.",
+      "Brands needed to decide who can see the feed, who can post, and who can comment. Each question had the same three answers, which were everyone, everyone except some customers, or only some customers. Brands picked those customers with customer tags.",
       "My first version gave every answer its own card. That made nine cards on one page, with tag pickers, notes and warnings opening inside them. Clear, but long, and the same words three times over.",
     ],
-    turningIntro: "Three versions in, I could see the pattern. The dropdown kept the page short, the radio buttons kept the notes quiet, and no version did both.",
+    turningIntro: "After three versions, I could see the pattern. The dropdown kept the page short and the radio buttons kept the notes quiet, but no version did both.",
     options: [
       {
         title: "Radio cards",
@@ -1650,7 +1583,7 @@ const superfansSocialFeed: CaseStudy = {
     "Brands pay Superfans every month for a shopping app of their own. But in January 2026, their shoppers were watching the brands' videos on Instagram, and opening the app only to check out.",
   lead: [
     "Social Feed brought those videos home. It's a short video feed inside each brand's app, where shoppers watch, buy and post their own videos, and the brand decides what stays up. I was the only designer, from the PM's spec to QA on the built app.",
-    "Three months later both releases were designed, and the design had become the sales pitch. We showed it to more than 30 brands, each in its own branding, and more than 20 signed up.",
+    "Three months later, both releases were designed, and the design had become the sales pitch. We showed it to more than 30 brands, each in its own branding, and more than 20 signed up.",
   ],
   stats: [
     { value: "3 months", label: "Both releases designed" },
@@ -1675,12 +1608,12 @@ const superfansSocialFeed: CaseStudy = {
         {
           text: [
             "A shopper sees a new product in a brand's Instagram Reel and taps through. They either buy on Instagram or forget about it. Meanwhile the brand's own app sits on their phone, unopened until they're ready to pay.",
-            "The brand had already made the video. Its app just had nowhere to show it, and brands had no time to make content twice. For Superfans that was a real risk, because a brand won't keep paying for an app shoppers only open to check out.",
+            "The brand had already made the video. Its app just had nowhere to show it, and brands had no time to make content twice.",
           ],
         },
         {
           label: "What was at stake",
-          text: "A shopper who watches on Instagram buys on Instagram's terms, or not at all. An app worth opening without a purchase in mind is an app worth paying for.",
+          text: "If shoppers only watch on Instagram, brands lose sales they could have made in their own app. And if shoppers open the app only to check out, brands have little reason to keep paying Superfans for it.",
         },
       ],
       mapping: [
@@ -1715,68 +1648,56 @@ const superfansSocialFeed: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "A feed shoppers can watch, shop and also post to",
+      title: "A feed where shoppers can watch, shop and post",
       items: [
         {
           area: "App",
           title: "A vertical feed where shoppers watch, buy and answer",
-          noticed: "Shoppers already knew how to scroll a vertical video feed. What they couldn't do was buy the thing in the video without leaving it.",
-          did: "A Feed tab in the bottom bar opens a full-screen feed. Every post carries a product tag that opens the product page in one tap. Polls and This or That questions sit in the scroll like a video, so brands hear from shoppers without sending a survey.",
-          why: "Keeping the familiar scroll leaves the product tag as the only new thing to learn.",
-          after: "Watching, buying and answering in one feed.",
-          highlights: ["Feed tab", "Product tag", "Polls", "This or That"],
+          noticed: "Shoppers already knew how to scroll a vertical video feed. What they couldn't do was watch and buy in the same app.",
+          did: "I added a Feed tab to the bottom bar that opens a full-screen feed. A product tag on each post opens the product page in one tap. Polls and This or That questions appear between the videos, so brands hear from shoppers without sending a survey.",
+          why: "Shoppers already know how to scroll, so the product tag is the only new thing to learn.",
           prototype: "sf-feed",
           media: sfRow("The feed with the Feed tab, and a product tag on a post.", sf("p-feed"), sf("u-posted")),
         },
         {
           area: "App",
           title: "Comments, with replies and reporting",
-          noticed: "Comments are where a feed becomes a community, and also where it goes wrong first.",
-          did: "Replies, editing, deleting with a confirmation, and an empty state. Shoppers and the brand can report a comment with a reason. A severe report, or enough reports, hides it at once. The brand decides on the rest. Anything opened from a notification is highlighted, with a back button.",
-          why: "A brand will only open comments if it can step in when one goes wrong.",
-          after: "A complete comments system, down to notifications.",
-          highlights: ["Replies", "Edit and delete", "Report with reason", "Brand decides"],
+          noticed: "Comments help build a community, but they are also the first place things go wrong.",
+          did: "I designed replies, editing, deleting with a confirmation, and an empty state. Shoppers and the brand can report a comment with a reason. A severe report, or enough reports, hides it at once, and the brand decides on the rest. When a notification opens a comment, that comment is highlighted and a back button takes the shopper back.",
+          why: "A brand will only allow comments if it can step in when one goes wrong.",
           media: sfRowBare("The comments sheet, reporting with a reason, the confirmation and deleting a comment.", sf("p-comments"), sf("p-report"), sf("p-report2"), sf("p-delete")),
         },
         {
           area: "Posting",
           title: "Shoppers post from the feed or a product page",
           noticed: "The best moment to post about a product is while you're looking at it.",
-          did: "Pick a photo or video, write a caption, tag up to five products and share. The post waits for the brand's approval, and the shopper sees every step after that, from under review to rejected, published or failed. A feed icon on the product page starts a post with that product already tagged.",
-          why: "Waiting for approval with no status feels like the post got lost.",
-          after: "A full posting flow, also one tap away on the product page.",
-          highlights: ["Pick media", "Caption", "Tag products", "Under review"],
+          did: "I designed a short posting flow. Shoppers pick a photo or video, write a caption, tag up to five products and share. The post waits for the brand's approval, and the shopper can see whether it's under review, published, rejected or failed. A feed icon on the product page starts a post with that product already tagged.",
+          why: "If a post waits for approval and shows no status, it feels like it got lost.",
           media: sfRowBare("Picking media, writing a caption, tagging products, and the post under review.", sf("u-picker"), sf("u-caption"), sf("u-multi"), sf("u-review")),
         },
         {
           area: "Dashboard",
           title: "Brand posts, from scratch or from Instagram",
-          noticed: "Brands already had the videos. They shouldn't have to make them twice.",
-          did: "Link Instagram and import several posts at once, from the brand's own posts or posts it's tagged in. Brands can also make a new post, with a phone preview that fills in as they go.",
+          noticed: "Brands already had videos on Instagram. They shouldn't have to make them twice.",
+          did: "I let brands link Instagram and import several posts at once, either their own or ones they're tagged in. They can also make a new post, with a phone preview that fills in as they go.",
           why: "Importing what a brand already has is quicker than filling an empty feed by hand.",
-          after: "New posts with a live preview, or existing Instagram videos in a few clicks.",
-          highlights: ["Live preview", "Redirection", "Instagram import", "Multi-select"],
           media: sfRowBare("Connecting the brand's Instagram account, then picking posts to import.", sf("d-link"), sf("d-import")),
         },
         {
           area: "Moderation",
           title: "One list for everything shoppers report",
           noticed: "Once shoppers could post, brands needed to handle reports without watching the feed all day.",
-          did: "One list of every reported post and comment, with the number of reports, the reason and the date. A status dropdown keeps an item up or hides it, and reviewed items move to their own tab. Multi-select handles several at once, and a review popup opens the post with the comments around it.",
+          did: "I put every reported post and comment in one list, with the number of reports, the reason and the date. A status dropdown keeps an item up or hides it, and reviewed items move to their own tab. Brands can select several items at once, and a review popup shows the post with the comments around it.",
           why: "Every report needs a decision, so the reason and the action sit in the same row.",
-          after: "One place to review everything reported, with a clear decision for each item.",
-          highlights: ["Status dropdown", "Reviewed tab", "Multi-select", "Review popup"],
           media: sfRowBare("The Reported tab with its status dropdown, and reviewing a reported post.", sf("m-reported"), sf("m-review")),
         },
         {
           area: "Access",
           title: "Who can view, post and comment",
-          noticed: "Some brands want the feed open to everyone, others only to certain customers.",
-          did: "Brands choose who can view, who can post and who can comment. Each can be open to everyone, closed to some customers, or open only to some, picked with customer tags. Shoppers who are left out see a clear message instead of a missing button.",
-          why: "Three separate questions let a brand open viewing without opening posting.",
-          after: "Brands decide who can view, post and comment, and the app explains it.",
+          noticed: "Some brands want the feed open to everyone. Others want it open only to certain customers.",
+          did: "I let brands choose who can view, who can post and who can comment. Each one can be open to everyone, to everyone except some customers, or only to some customers, picked with customer tags. Shoppers who are left out see a clear message instead of a missing button.",
+          why: "With three separate questions, a brand can let everyone watch and only some people post.",
           media: { ...sfRowBare("Access control options, and the restricted views in the app.", sf("ac-only"), sf("a-comment"), sf("a-feed")), phone: false },
-          highlights: ["Everyone", "Everyone except", "Only specific customers", "Restricted states"],
         },
       ],
     },
@@ -1845,7 +1766,7 @@ const superfansSocialFeed: CaseStudy = {
         },
         {
           label: "Competitors",
-          title: "Everyone let brands post. Nobody let shoppers",
+          title: "Every rival let brands post. None of them let shoppers",
           body: "Shoppable video was everywhere, but always one-way. Tapcart, the closest app platform, adds a “For You” video feed through Tolstoy. Videowise and Firework put shoppable videos on the web store and import Instagram and TikTok clips. Yotpo shows customer photos the brand picks, mostly sent in with reviews.",
           details: ["None of them let shoppers post or comment inside the brand's own app. Instagram and TikTok do, but there the platform owns the community, not the brand. That gap became the direction, a feed where shoppers take part and the brand stays in control."],
           media: { ...sfShot("What each competitor offered, next to what Social Feed set out to build.", "competitors"), caption: "" },
@@ -1854,7 +1775,7 @@ const superfansSocialFeed: CaseStudy = {
           label: "Shopper feed",
           title: "The shopper feed came first",
           body: "The app is what shoppers see and what brands buy, so I started there. First the full-screen feed, then everything that sits on top of a video, the product tag, likes, comments, the caption and the Feed tab.",
-          details: ["The feed went through three versions before it was ready for development. Along the way the comments sheet got bigger like buttons, the shopper's own avatar beside the input and an (Edited) label, and lost its separate send button."],
+          details: ["The feed went through three versions before it was ready for development. Along the way, the Like buttons in the comments sheet got bigger. The shopper's own avatar now sits beside the input, edited comments carry an (Edited) label, and the separate send button is gone."],
           media: { ...sfRow("The feed, and the first comments sheet next to the shipped one.", sf("p-feed", "Feed"), sf("c-v1", "Comments, first version"), sf("p-comments", "Comments, shipped")), caption: "" },
         },
         {
@@ -1897,7 +1818,7 @@ const superfansSocialFeed: CaseStudy = {
         {
           label: "Reviews and QA",
           title: "Then I checked every screen they built",
-          body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Once each area was built, I compared it with the designs and logged every issue with a screenshot and the matching design. Most were small, spacing, alignment and states that didn't match, but they're what makes it feel finished.",
+          body: "Every round was reviewed with the design team, the PM and the CEO, and logged as a version on the canvas. Once each area was built, I compared it with the designs and logged every issue with a screenshot and the matching design. Most were small things, like spacing, alignment and states that didn't match, but fixing them is what makes a product feel finished.",
           media: { ...sfShot("The design QA sheet, each issue next to its design.", "qa"), caption: "", browser: false },
         },
       ],
@@ -1912,15 +1833,15 @@ const superfansSocialFeed: CaseStudy = {
       items: [
         {
           title: "Introducing the feed to shoppers",
-          body: "A swipe-up hint, an “Introducing Social Feed” sheet and a feed section on the product page are designed and not live yet. Light hints where shoppers already are, instead of a tutorial.",
+          body: "A swipe-up hint, an “Introducing Social Feed” sheet and a feed section on the product page are designed but not live yet. They are small hints in places shoppers already visit, instead of a tutorial.",
         },
         {
           title: "Post metrics for brands",
-          body: "Click-through rate, unique views, likes and comments in the post header, so brands see which videos actually lead to sales.",
+          body: "Show click-through rate, unique views, likes and comments in the post header, so brands can see which videos lead to sales.",
         },
         {
           title: "More ways to take part",
-          body: "Order ratings and open questions as new blocks in the feed, so brands hear more from shoppers.",
+          body: "Add order ratings and open questions as new blocks in the feed, so brands hear more from shoppers.",
         },
       ],
       media: [
@@ -1934,7 +1855,7 @@ const superfansSocialFeed: CaseStudy = {
       eyebrow: "Learnings",
       title: "What a social feature for brands taught me",
       items: [
-        { title: "I reached for the familiar layout first", body: "Two dashboards in, I saw that videos need to be seen, not listed. Now I ask what the content is before I pick a pattern." },
+        { title: "I reached for the familiar layout first", body: "After two dashboards, I saw that videos need to be seen, not listed. Now I ask what the content is before I pick a pattern." },
         { title: "A better idea can wait for the next release", body: "My cleaner post view would have cost the release date. The small fix shipped on time, and the bigger idea is still on the list." },
         { title: "Letting shoppers speak means giving brands control", body: "Shopper posting only worked because brands could review it. Every open door needed a lock beside it." },
         { title: "I lost the moderation argument, and the design got better", body: "I was arguing for speed. The PM was arguing for clarity, and was right. I'd rather lose an argument than ship a guess." },
@@ -1946,8 +1867,8 @@ const superfansSocialFeed: CaseStudy = {
       id: "outcome",
       nav: "Outcome",
       eyebrow: "Outcome",
-      title: "A feed 20+ brands signed up for after the demo",
-      intro: "Brand apps used to be a checkout. Now they have a feed shoppers can watch, buy from, talk in and post to, with the brand in control of all of it. And the design did one more job nobody planned for. It sold the feature.",
+      title: "A feed that 20+ brands signed up for after the demo",
+      intro: "Brand apps used to be only a checkout. Now they have a feed where shoppers can watch, buy, talk and post, with the brand in control of all of it. And the design did one more job nobody planned for. It sold the feature.",
       before: "Brand apps built only for buying, with no place for video, shopper posts or a community",
       beforeStat: { value: "0", label: "Videos inside the app" },
       after: "Videos to shop, comments, shopper posts and the controls to keep it safe, and 20+ brands signed",
@@ -2004,7 +1925,7 @@ const expenzoDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "Four more owners kept their books the same way, so I trusted their columns over a generic form. The form is longer because of it, which is a burden for a small cash spend with no invoice. Those fields can stay empty, and a scan fills in the ones it can read.",
+      "Four more owners kept their books the same way, so I trusted their columns over a generic form. That makes the form longer, which is a burden for a small cash expense with no invoice. Those fields can stay empty, and a scan fills in the ones it can read.",
     ],
     next: [
       "Record Expense follows that format, with date, time, name, invoice or reference number, GST number, merchant, category, amount and tax type. The tax field asks one question owners already know. Within a state, 18% GST splits into 9% central and 9% state tax, while sales across states are a single 18%.",
@@ -2158,7 +2079,7 @@ const expenzo: CaseStudy = {
     "Every month, small business owners in India do the same thing before the GST deadline. They sit with a pile of receipts, a notebook and a spreadsheet, and type it all in. Expenzo is a concept app that reads the receipt for them, fills in the GST details, and exports a file ready for the accountant.",
   lead: [
     "I designed it on my own over three months in 2024, from picking the problem out of 18 options to a tested prototype. I interviewed five owners, studied five competing apps and tested the first version with three of those owners.",
-    "The twist was trust. The owners who need automation most trust it least. One had tried scanning apps and found fixing their mistakes took as long as typing. So the hardest question wasn't how to scan. It was how much of the scanning to show.",
+    "The hard part was trust. One owner had tried scanning apps and found that fixing their mistakes took as long as typing. So the main question wasn't how to scan. It was how much of the scanning to show.",
   ],
   stats: [
     { value: "Concept", label: "Self-initiated, not shipped" },
@@ -2185,12 +2106,12 @@ const expenzo: CaseStudy = {
           text: [
             "An IT services owner enters every expense twice, once in Excel and once in Tally. For GST, he said, “it's often a rush at the end of the month to organize everything properly and submit it on time.”",
             "A travel operator with eight cars writes fuel and repairs in a paper ledger and income in Excel. When the two don't match, finding the mistake “can take hours.”",
-            "The tools exist. Tally looked too complicated to start with, and most expense apps I studied couldn't read a receipt or produce what an accountant files for GST.",
+            "The tools exist, but they didn't fit. The travel operator found Tally too complicated to start with, and most expense apps I studied couldn't read a receipt or produce what an accountant files for GST.",
           ],
         },
         {
           label: "What was at stake",
-          text: "Missed entries and wrong categories make wrong reports, and wrong GST records can mean penalties. And every hour of typing is an hour not spent running the business.",
+          text: "Missed entries and wrong categories lead to wrong reports, and wrong GST records can mean penalties. Every hour spent typing is also an hour not spent running the business.",
         },
       ],
       mapping: [
@@ -2229,47 +2150,37 @@ const expenzo: CaseStudy = {
       items: [
         {
           title: "A home that shows how this month is going at a glance",
-          noticed: "Owners wanted money in and out at a glance.",
-          did: "Total balance, this month's income and expense, and the latest transactions on home. Scanning sits in the middle of the bottom bar, and a plus button adds income or an expense by hand.",
-          why: "Scanning is the job owners repeat most, so it sits under the thumb.",
-          before: "Records spread across paper and Excel.",
-          after: "Income, expense and recent activity on one screen.",
+          noticed: "Owners wanted to see money in and money out in one place.",
+          did: "I put the total balance, this month's income and expenses, and the latest transactions on the home screen. The scan button sits in the middle of the bottom bar, and a plus button adds income or an expense by hand.",
+          why: "Scanning is the job owners repeat most, so the button sits within easy reach of the thumb.",
           media: exShot("Home, with this month's numbers and scanning in the middle of the bottom bar.", "home"),
         },
         {
           title: "Categories each business can create and colour",
-          noticed: "Every owner I met sorted costs like rent, materials and fuel their own way. A fixed list never quite fits.",
-          did: "Common categories in a sheet, plus a “+” to make a new one, with its own colour, as expense or income.",
-          why: "Reports only help when the buckets match how the owner thinks.",
-          before: "Every printing cost filed under “Material”.",
-          after: "“Printing Supply”, made in a few taps.",
+          noticed: "Every owner I met sorted costs like rent, materials and fuel in their own way. A fixed list never quite fits.",
+          did: "I put common categories in a sheet, with a “+” to add a new one for expenses or income and give it its own colour. A printing business can add “Printing Supply” instead of filing everything under “Material”.",
+          why: "Reports only help when the categories match how the owner thinks.",
           media: exRow("Choosing a category, creating one, and the expense saved with it.", ex("record-category-sheet", "Select category"), ex("add-category", "Add category"), ex("record-category", "Saved")),
         },
         {
-          title: "Repeating bills, added once by week, month or year",
-          noticed: "Utilities, wages, rent and internet come every month, and owners type them again every time. The hostel owner asked for this directly.",
-          did: "Any transaction can repeat by week, month or year, an idea borrowed from Zenmoney.",
-          why: "Anything predictable shouldn't need typing twice.",
-          before: "The same bill entered every month.",
-          after: "Set once, logged automatically.",
+          title: "Repeating bills, entered once and added automatically",
+          noticed: "Utilities, wages, rent and internet are due every month, and owners type them in every time. The hostel owner asked for bills that repeat on their own.",
+          did: "I let any transaction repeat every week, month or year, an idea I borrowed from Zenmoney.",
+          why: "Nobody should have to type a predictable bill twice.",
           media: exRow("Picking a repeat interval for the internet bill.", ex("repeat-edit", "Edit expense"), ex("repeat-edit-sheet", "Repeat by week, month or year")),
         },
         {
           title: "Analytics with a weekly chart and real filters",
           noticed: "The business owners who tested the prototype wanted specific dates and categories, not just week, month or year.",
-          did: "A weekly income and expense chart, a summary, month navigation on the right for the thumb, and a Filter page.",
+          did: "I designed a weekly income and expense chart, a summary and a Filter page. The month arrows sit on the right, close to the thumb.",
           why: "Accountants ask about a period or a category, so the filters match those questions.",
-          before: "Fixed weekly, monthly or yearly lists.",
-          after: "Dates, types and categories to filter by.",
           media: exRow("The Analytic Report and its Filter page.", ex("analytics", "Analytic Report"), ex("filter", "Filter")),
         },
         {
           title: "A way forward when a receipt won't scan",
-          noticed: "Scans struggle with poor photos and handwriting, and one owner had already given up on a scanner that got things wrong.",
-          did: "A failure notification and a pop-up with Add Manually or Retake Receipt. Adding manually opens the form with the receipt photo already attached.",
-          why: "Trust comes from handling the misses well, not from promising there won't be any.",
-          before: "A failed scan meant starting over.",
-          after: "Add it by hand, receipt attached.",
+          noticed: "Scans struggle with poor photos and handwriting. One owner had already tried scanning apps that got things wrong.",
+          did: "I designed a failure notification and a pop-up with two choices, Add Manually or Retake Receipt. Add Manually opens the form with the receipt photo already attached.",
+          why: "Trust comes from handling mistakes well, not from promising there won't be any.",
           media: exRow("The failure notification, the choice, and the form with the receipt attached.", ex("failed-notified", "Failure notification"), ex("failed-popup", "Add manually or retake"), ex("record-empty", "Receipt attached")),
         },
       ],
@@ -2324,7 +2235,7 @@ const expenzo: CaseStudy = {
           title: "It started with a guess, and then I got stuck",
           body: "Out of 18 problem statements, I picked expense management for small businesses. My first guess was a scan button that reads a receipt, saves it and exports a monthly Excel file for the auditor. I sketched it on paper, screen by screen.",
           details: [
-            "Then reading about small business finance left me with more questions than answers, and the project stalled. What got it moving was writing the guess down and turning the fog into questions I could go and answer.",
+            "Then reading about small business finance left me with more questions than answers, and the project stalled. What got it moving was writing the guess down and turning what I didn't know into questions I could go and answer.",
           ],
           media: exRow("Paper sketches of the first scan flow.", ex("sketch-00"), ex("sketch-02"), ex("sketch-04"), ex("sketch-06")),
         },
@@ -2343,10 +2254,10 @@ const expenzo: CaseStudy = {
         },
         {
           label: "Competitors",
-          title: "Five apps, and nobody exported for GST",
+          title: "Five apps, and none of them exported for GST",
           body: "I used [Bookipi](https://play.google.com/store/apps/details?id=expense.tracker.income.receipt.budget), [FinArt](https://play.google.com/store/apps/details?id=com.finart), [Zoho Expense](https://play.google.com/store/apps/details?id=com.zoho.expense), [Zenmoney](https://play.google.com/store/apps/details?id=ru.zenmoney.androidsub) and [Axio](https://play.google.com/store/apps/details?id=com.daamitt.walnut.app) as a business owner would, noting what each did well and what was missing.",
           details: [
-            "Zoho Expense showed background scanning, Zenmoney repeat transactions, Bookipi tutorial videos after sign-up, and FinArt and Axio reading bank SMS. Only Zoho could scan receipts, and none of them exported a GST-ready file.",
+            "Each app taught me something. Zoho Expense scans in the background, Zenmoney repeats transactions, Bookipi shows tutorial videos after sign-up, and FinArt and Axio read bank SMS. But only Zoho could scan receipts, and none of them exported a GST-ready file.",
           ],
           media: { caption: "", alt: "What each app offered, next to Expenzo.", src: "/assets/expenzo/competitors.webp?v=2026-12-16", size: [1910, 771] },
           moreMedia: { ...exRow("Two of the apps I studied, Zoho Expense and Bookipi.", { ...ex("zoho", "Zoho Expense"), paper: true }, { ...ex("bookipi", "Bookipi"), paper: true }), browser: false },
@@ -2354,7 +2265,7 @@ const expenzo: CaseStudy = {
         {
           label: "Interviews",
           title: "Five owners, five notebooks",
-          body: "I started with a printing-company owner, then talked to four more, an IT services owner, a valve manufacturer that exports 99% of its output, a 40-room hostel owner and a car travel operator.",
+          body: "I started with a printing-company owner, then talked to four more. They were an IT services owner, a valve manufacturer that exports 99% of its output, a 40-room hostel owner and a car travel operator.",
           details: [
             "Everyone mixed paper and Excel, and the bigger businesses added Tally. Typing by hand, lost receipts and the monthly GST rush came up again and again.",
             "And not everyone wanted automation. The manufacturer prefers typing because “it gives us more control over the data.” That pushed me to make every scan easy to check and correct.",
@@ -2371,21 +2282,21 @@ const expenzo: CaseStudy = {
           title: "The first full version, built around GST day",
           body: "I designed the first high-fidelity screens around an owner's GST day, with research notes pinned beside each decision.",
           details: [
-            "Home borrowed the balance card Axio and Zoho Expense open with. Scanning moved from a floating button to the middle of the bottom bar. The expense form copied the owners' ledgers, and the Analytic Report charted income against expense by week.",
+            "The home screen opens with a balance card, like Axio and Zoho Expense. Scanning moved from a floating button to the middle of the bottom bar. The expense form copied the owners' ledgers, and the Analytic Report charted income against expense by week.",
           ],
           media: exRow("Screens from the first cut.", ex("first-home", "Home"), ex("first-scanning", "Scanning"), ex("first-add", "Add transaction"), ex("first-analytics", "Analytics")),
         },
         {
           label: "Testing",
-          title: "Then three owners tried it, and it broke in places",
+          title: "Then three owners tried it and found the weak spots",
           body: "I reviewed the first version against consistency, clarity and affordance, a few peers reviewed it, and three of the business owners I'd interviewed worked through a 14-step task in the prototype. All three finished it, but not without trouble.",
           details: [
             "The owner with no finance background didn't know where to start after logging in, which led to onboarding with tutorial videos. Another liked the B2B and B2C export and repeating bills, and asked for bulk import from Excel. A third wanted Tally integration and automatic GST calculation.",
           ],
           bullets: [
             "The scan and home icons both looked active.",
-            "Expense and Income as tabs was the wrong pattern.",
-            "The icon picker for a new category had no signifier.",
+            "Tabs were the wrong way to switch between Expense and Income.",
+            "Nothing showed that the icon picker for a new category could be tapped.",
             "Filters needed specific dates and categories, not just week, month or year.",
           ],
           media: exRow("Home before and after. The scan and home icons first shared one active colour.", ex("var-home-same", "Before"), ex("home", "After")),
@@ -2408,7 +2319,7 @@ const expenzo: CaseStudy = {
       items: [
         { title: "Pointing out what to double-check", body: "A finished scan fills in every field, but nothing shows which ones it wasn't sure about. Marking those would tell owners where to look first." },
         { title: "Reading bank SMS", body: "FinArt and Axio create transactions from bank messages. For owners whose SMS alerts are their record, that removes more typing." },
-        { title: "Tally and Excel import", body: "Owners who tested it asked for bulk import, and the bigger businesses keep their books in Tally. Syncing with it meets them where they work." },
+        { title: "Tally and Excel import", body: "Owners who tested it asked for bulk import, and the bigger businesses keep their books in Tally. Syncing with Tally would let them keep working where they already do." },
         { title: "Copy into the GST tool", body: "The government's offline GST tool accepts data pasted from Excel. A matching export would turn filing into a copy and paste." },
         { title: "Several people, one account", body: "Let an owner give staff access to add expenses while keeping control of sensitive numbers, as Zoho Books does." },
         { title: "Matching receipts to the ledger", body: "Check uploaded receipts against entries already in the ledger, and flag duplicates or amounts that don't match." },
@@ -2434,7 +2345,7 @@ const expenzo: CaseStudy = {
       title: "What paper-first businesses taught me",
       items: [
         { title: "I got stuck, and a written guess got me out", body: "The stall ended once I wrote down what I believed and turned it into questions I could answer." },
-        { title: "One notebook beat every article I read", body: "A real expense book and one auditor sheet told me more about the form than any research." },
+        { title: "One notebook beat every article I read", body: "A real expense book and one auditor sheet showed me exactly which fields the form needed." },
         { title: "The real competitor was a notebook", body: "When people don't use an app, what they use instead is what you're designing against." },
         { title: "I couldn't fix everything the owners raised", body: "So I fixed what blocked the main path and logged the rest as next steps." },
       ],

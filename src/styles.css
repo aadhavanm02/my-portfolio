@@ -2431,59 +2431,12 @@ button {
 
 /* Solution */
 
-.case-variants {
-  margin-top: 64px;
-}
-
-.case-variants h3,
 .case-note h4 {
   margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: var(--type-card-title-size);
   font-weight: var(--font-weight-semibold);
   line-height: var(--type-card-title-line);
-}
-
-.case-variants > p {
-  margin: 0 0 28px;
-  color: var(--color-body-muted);
-  font-size: 18px;
-}
-
-.case-variants__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--color-neutral-200);
-  border-left: 1px solid var(--color-neutral-200);
-}
-
-.case-variants__grid article {
-  padding: 24px;
-  border-right: 1px solid var(--color-neutral-200);
-  border-bottom: 1px solid var(--color-neutral-200);
-}
-
-.case-variants__grid strong {
-  display: block;
-  color: var(--color-peach-500);
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1;
-}
-
-.case-variants__grid h4 {
-  margin: 14px 0 6px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: var(--font-weight-semibold);
-}
-
-.case-variants__grid p {
-  margin: 0;
-  color: var(--color-body-muted);
-  font-size: 15px;
-  line-height: 1.5;
 }
 
 /* Decisions */
@@ -3073,7 +3026,6 @@ button {
   }
 
   .case-patterns,
-  .case-variants__grid,
   .case-future{
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3121,7 +3073,6 @@ button {
   .case-options--3,
   .case-options--4,
   .case-patterns,
-  .case-variants__grid,
   .case-future,
   .case-learnings,
   .case-timeline {
@@ -3478,57 +3429,9 @@ button {
   }
 
   /* Solution */
-  
 
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  .case-variants {
-    margin-top: 40px;
-  }
-
-  .case-variants h3,
   .case-note h4 {
     font-size: 18px;
-  }
-
-  .case-variants > p {
-    margin-bottom: 16px;
-    font-size: 14px;
-  }
-
-  .case-variants__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .case-variants__grid article {
-    padding: 14px;
-  }
-
-  .case-variants__grid strong {
-    font-size: 30px;
-  }
-
-  .case-variants__grid h4 {
-    margin: 8px 0 4px;
-    font-size: 15px;
-  }
-
-  .case-variants__grid p {
-    font-size: 12px;
   }
 
   /* Decisions */
@@ -5738,83 +5641,6 @@ button.pg-preview {
   line-height: 1.65;
 }
 
-.case-feature__compare {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.case-feature__compare--single {
-  grid-template-columns: 1fr;
-}
-
-.case-feature__before,
-.case-feature__after {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px 16px;
-  border-radius: 16px;
-}
-
-.case-feature__before {
-  border: 1px dashed var(--color-neutral-300);
-}
-
-.case-feature__after {
-  background: var(--color-surface);
-  box-shadow: 0 1px 0 var(--color-border), 0 6px 18px rgb(16 16 16 / 4%);
-}
-
-.case-feature__before span,
-.case-feature__after span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.case-feature__before span {
-  color: var(--color-muted);
-}
-
-.case-feature__after span {
-  color: var(--color-peach-600);
-}
-
-.case-feature__before p,
-.case-feature__after p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.case-feature__before p {
-  color: var(--color-muted);
-}
-
-.case-feature__highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.case-feature__highlights li {
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: var(--color-peach-bg);
-  color: var(--color-peach-700);
-  font-size: 13px;
-  font-weight: var(--font-weight-semibold);
-}
-
 @media (max-width: 1199px) {
   .case-feature {
     gap: 36px;
@@ -5857,49 +5683,10 @@ button.pg-preview {
     font-size: 14px;
     line-height: 1.6;
   }
-
-  .case-feature__compare {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .case-feature__before,
-  .case-feature__after {
-    padding: 12px 14px;
-    border-radius: 14px;
-  }
-
-  .case-feature__before p,
-  .case-feature__after p {
-    font-size: 14px;
-  }
-
-  .case-feature__highlights li {
-    padding: 4px 10px;
-    font-size: 12px;
-  }
 }
 
 /* ---------- Variants grid as a white rounded card ---------- */
 /* Dividers come from 1px gaps over the border color, so they stay clean at any column count. */
-.case-variants__grid {
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-border);
-}
-
-.case-variants__grid article {
-  border: 0;
-  background: var(--color-surface);
-}
-
-@media (max-width: 767px) {
-  .case-variants__grid {
-    border-radius: 18px;
-  }
-}
 
 /* ---------- Decision designs always visible ---------- */
 .case-decision__media {
@@ -7618,8 +7405,7 @@ a.more-case:hover .more-case__link svg {
 }
 
 /* Chips get a soft outline so they stand apart from tinted backgrounds. */
-.case-tag,
-.case-feature__highlights li {
+.case-tag {
   border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
 }
 
@@ -7733,26 +7519,8 @@ a.more-case:hover .more-case__link svg {
 }
 
 .case-feature__body > h3,
-.case-feature__body > .case-feature__detail,
-.case-feature__body > .case-feature__highlights {
+.case-feature__body > .case-feature__detail {
   grid-column: 1;
-}
-
-.case-feature__body > .case-feature__compare {
-  grid-column: 2;
-  grid-row: 2 / span 3;
-  grid-template-columns: 1fr;
-  margin-top: 0;
-}
-
-.case-features .case-feature__after {
-  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
-  background: color-mix(in srgb, var(--brand) 6%, #fff);
-  box-shadow: none;
-}
-
-.case-features .case-feature__before {
-  background: #fafaf9;
 }
 
 /* ---------- Process: each step as a card, number and label on the left ---------- */
@@ -7797,11 +7565,6 @@ a.more-case:hover .more-case__link svg {
 @media (max-width: 1023px) {
   .case-features .case-feature .case-feature__body {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .case-feature__body > .case-feature__compare {
-    grid-column: 1;
-    grid-row: auto;
   }
 
   .case-process__step,
@@ -7929,19 +7692,6 @@ body.is-video-expanded .case-topic-nav {
 
 /* Hero hook: the same panel as the "one rule I bent" note. */
 /* Competitor chips link out to each plugin. */
-.case-feature__highlights li a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.case-feature__highlights li a::after {
-  content: " ↗";
-}
-
-.case-feature__highlights li a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 /* ---------- Key facts: stats and details share one rounded table ---------- */
 .case-facts {
@@ -8147,9 +7897,6 @@ body.is-video-expanded .case-topic-nav {
 }
 
 /* Variants: keep the dividers, drop the outer outline. */
-.case-variants__grid {
-  border: 0;
-}
 
 /* Solution item: the number sits on the same line as its heading. */
 .case-feature__title {
@@ -8192,19 +7939,6 @@ body.is-video-expanded .case-topic-nav {
   margin: 0;
 }
 
-.case-features .case-feature .case-feature__body > .case-feature__compare {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-}
-
-@media (max-width: 767px) {
-  .case-features .case-feature .case-feature__body > .case-feature__compare {
-    grid-column: 1;
-    grid-row: auto;
-  }
-}
-
 /* Speed menu: our own chevron, set in from the right edge as far as "1x" is from the left. */
 .case-video__speed select {
   appearance: none;
@@ -8222,8 +7956,7 @@ body.is-video-expanded .case-topic-nav {
   height: auto;
 }
 
-/* Solution items told in three beats: Noticed, Did and Why it works, in one panel.
-   Before sits under Noticed and After under Did, so the comparison lives inside the story. */
+/* Solution items told in three equal columns: What I noticed, What I did and Why I chose it. */
 .case-features .case-feature .case-feature__body--story {
   display: flex;
   flex-direction: column;
@@ -8238,7 +7971,7 @@ body.is-video-expanded .case-topic-nav {
 
 .case-story3 {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   overflow: hidden;
   border: 1px solid var(--color-neutral-200);
   border-radius: 18px;
@@ -8272,31 +8005,6 @@ body.is-video-expanded .case-topic-nav {
   color: var(--color-ink);
   font-size: 15px;
   line-height: 1.6;
-}
-
-.case-story3 .case-story3__tag {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px dashed var(--color-neutral-200);
-  font-size: 13px;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.45;
-}
-
-.case-story3__tag svg {
-  flex: none;
-  margin-top: 3px;
-}
-
-.case-story3__tag--before {
-  color: var(--color-neutral-700);
-}
-
-.case-story3 .case-story3__tag--after {
-  color: var(--brand);
 }
 
 .case-story3__step--why {

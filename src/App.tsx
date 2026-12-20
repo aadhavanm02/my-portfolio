@@ -1338,126 +1338,53 @@ function JourneyView({ section }: { section: Extract<CaseSection, { kind: "journ
 
 function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solution" }> }) {
   return (
-    <>
-      <div className="case-features">
-        {section.items.map((item, index) => (
-          <article className={`case-feature${index % 2 ? " case-feature--flip" : ""}`} key={item.title}>
-            <div className="case-feature__media">
-              {item.prototype === "sf-feed" ? <FeedPrototype /> : item.media ? <MediaGroup items={[item.media]} /> : null}
-            </div>
+    <div className="case-features">
+      {section.items.map((item, index) => (
+        <article className={`case-feature${index % 2 ? " case-feature--flip" : ""}`} key={item.title}>
+          <div className="case-feature__media">
+            {item.prototype === "sf-feed" ? <FeedPrototype /> : item.media ? <MediaGroup items={[item.media]} /> : null}
+          </div>
 
-            <div className={`case-feature__body${item.did ? " case-feature__body--story" : ""}`}>
-              <div className="case-feature__text">
-                <h3 className="case-feature__title">
-                  <span className="case-index">{pad(index)}</span>
-                  {item.title}
-                </h3>
-                {item.did ? (
-                  <div className="case-story3">
-                    <div className="case-story3__step">
-                      <span className="case-story3__label">
-                        <MagnifyingGlass aria-hidden="true" size={14} weight="bold" />
-                        Noticed
-                      </span>
-                      <p>
-                        <RichText text={item.noticed ?? ""} />
-                      </p>
-                      {item.before ? (
-                        <p className="case-story3__tag case-story3__tag--before">
-                          <X aria-hidden="true" size={12} weight="bold" />
-                          {item.before}
-                        </p>
-                      ) : null}
-                    </div>
-                    <div className="case-story3__step">
-                      <span className="case-story3__label">
-                        <PencilSimpleLine aria-hidden="true" size={14} weight="bold" />
-                        Did
-                      </span>
-                      <p>
-                        <RichText text={item.did} />
-                      </p>
-                      {item.before ? (
-                        <p className="case-story3__tag case-story3__tag--after">
-                          <Check aria-hidden="true" size={12} weight="bold" />
-                          {item.after}
-                        </p>
-                      ) : null}
-                    </div>
-                    {item.why ? (
-                      <div className="case-story3__step case-story3__step--why">
-                        <span className="case-story3__label">
-                          <Lightbulb aria-hidden="true" size={14} weight="bold" />
-                          Why I chose it
-                        </span>
-                        <p>
-                          <RichText text={item.why} />
-                        </p>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-                {item.detail ? (
-                  <p className="case-feature__detail">
-                    <RichText text={item.detail} />
-                  </p>
-                ) : null}
-                {item.details?.map((text) => (
-                  <p className="case-feature__detail" key={text}>
-                    <RichText text={text} />
-                  </p>
-                ))}
-                {item.highlights && !item.did ? (
-                  <ul className="case-feature__highlights" aria-label="Key details">
-                    {item.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-
-              {item.did ? null : (
-              <div className={`case-feature__compare${item.before ? "" : " case-feature__compare--single"}`}>
-                {item.before ? (
-                  <div className="case-feature__before">
-                    <span>
-                      <X aria-hidden="true" size={12} weight="bold" />
-                      Before
-                    </span>
-                    <p>{item.before}</p>
-                  </div>
-                ) : null}
-                <div className="case-feature__after">
-                  <span>
-                    <Check aria-hidden="true" size={12} weight="bold" />
-                    {item.before ? "After" : "What it does"}
+          <div className="case-feature__body case-feature__body--story">
+            <div className="case-feature__text">
+              <h3 className="case-feature__title">
+                <span className="case-index">{pad(index)}</span>
+                {item.title}
+              </h3>
+              <div className="case-story3">
+                <div className="case-story3__step">
+                  <span className="case-story3__label">
+                    <MagnifyingGlass aria-hidden="true" size={14} weight="bold" />
+                    What I noticed
                   </span>
-                  <p>{item.after}</p>
+                  <p>
+                    <RichText text={item.noticed} />
+                  </p>
+                </div>
+                <div className="case-story3__step">
+                  <span className="case-story3__label">
+                    <PencilSimpleLine aria-hidden="true" size={14} weight="bold" />
+                    What I did
+                  </span>
+                  <p>
+                    <RichText text={item.did} />
+                  </p>
+                </div>
+                <div className="case-story3__step case-story3__step--why">
+                  <span className="case-story3__label">
+                    <Lightbulb aria-hidden="true" size={14} weight="bold" />
+                    Why I chose it
+                  </span>
+                  <p>
+                    <RichText text={item.why} />
+                  </p>
                 </div>
               </div>
-              )}
-
             </div>
-          </article>
-        ))}
-      </div>
-
-      {section.variants ? (
-        <div className="case-variants">
-          <h3>{section.variants.title}</h3>
-          <p>{section.variants.intro}</p>
-          <div className="case-variants__grid">
-            {section.variants.items.map((variant) => (
-              <article key={variant.name}>
-                <strong>{variant.count}</strong>
-                <h4>{variant.name}</h4>
-                <p>{variant.body}</p>
-              </article>
-            ))}
           </div>
-        </div>
-      ) : null}
-    </>
+        </article>
+      ))}
+    </div>
   );
 }
 
