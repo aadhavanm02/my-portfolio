@@ -2,7 +2,7 @@
 # timed to when its caption is on screen. The picture is copied as is, only the sound changes.
 # Usage:
 #   python3 scripts/add-voice.py scripts/superfans-video.py IN.mp4 OUT.mp4
-#   python3 scripts/add-voice.py scripts/dialogue/modern-cart.json IN.mp4 OUT.mp4
+#   python3 scripts/add-voice.py scripts/cart-videos.py:modern-cart IN.mp4 OUT.mp4
 #   python3 scripts/add-voice.py scripts/expenzo-video.py IN.mp4 OUT.mp4
 # Voices: the first character is Rishi, the second is Aman, the narrator is Daniel.
 # When the real voiceover is recorded, replace this audio instead.
@@ -14,10 +14,11 @@ BASE_RATE, MAX_RATE = 175, 215  # words per minute
 
 def cues():
     """(start, end, speaker or None, text) for every spoken line."""
-    if SRC.endswith(".py"):
+    path, _, name = SRC.partition(":")  # cart-videos.py draws two videos, so the name follows a colon
+    if path.endswith(".py"):
         # A renderer script: every scene with a caption is one spoken line, title scenes read by the narrator.
-        spec = importlib.util.spec_from_file_location("vid", SRC)
-        sys.argv = ["x", "public/assets/superfans" if "superfans" in os.path.basename(SRC) else "public/assets/expenzo", "/dev/null"]
+        spec = importlib.util.spec_from_file_location("vid", path)
+        sys.argv = ["x", name or "public/assets/superfans" if name or "superfans" in os.path.basename(path) else "public/assets/expenzo", "/dev/null"]
         vid = importlib.util.module_from_spec(spec); spec.loader.exec_module(vid)
         global NARRATOR
         NARRATOR = getattr(vid, "NARRATOR_VOICE", NARRATOR)

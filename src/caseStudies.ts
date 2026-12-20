@@ -750,14 +750,14 @@ const cartAbandonment: CaseStudy = {
       title: "How a forgotten checkout becomes a sale",
       story: [
         {
-          text: "**Karthik** runs Leaf & Loom, a home decor store on WooCommerce, and **Rohan** is about to shop there. The video follows one abandoned cart from both sides. Karthik starts on the Dashboard, where six numbers and one chart show what's at risk and what came back. He sees which follow-up email brings shoppers back, opens it in a drawer to check its timing and coupon rule, and keeps the email popup optional. Rohan adds a lamp, skips the popup and closes the tab at checkout. Thirty minutes later the reminder takes him back to his cart, and he buys. Karthik then opens the report and sees every email that cart received and every item in it.",
+          text: "**Karthik** runs Leaf & Loom, a home decor store on WooCommerce, and **Rohan** is about to shop there. The video follows one abandoned cart from both sides. Karthik starts on the Dashboard, where six numbers and one chart show what's at risk and what came back. He sees which follow-up email brings shoppers back, opens it in a drawer to set its timing and a rule for who gets it, and keeps the email popup optional. Rohan adds a lamp, skips the popup and closes the tab at checkout. Thirty minutes later the reminder takes him back to his cart, and he buys. In the report, Karthik can open any cart to see the emails it got and every item in it.",
         },
       ],
       video: {
         kind: "video",
         caption: "",
         alt: "Cart Abandonment Recovery walkthrough: Karthik sets up his store's recovery, then Rohan leaves and comes back.",
-        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-12-16",
+        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-12-20",
         poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
@@ -1082,14 +1082,14 @@ const modernCart: CaseStudy = {
       title: "How shoppers add more without searching",
       story: [
         {
-          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He applies a coupon, sees every cost before he pays and checks out with one button. Vikram never writes a line of code, and Arjun never hits a dead end.",
+          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He sees every cost before he pays, applies a coupon and checks out with one button. Vikram never writes a line of code, and Arjun never hits a dead end.",
         },
       ],
       video: {
         kind: "video",
         caption: "",
         alt: "ModernCart walkthrough: Vikram sets up his store's cart, then Arjun shops with it.",
-        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-12-16",
+        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-12-20",
         poster: "/assets/videos/modern-cart-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
