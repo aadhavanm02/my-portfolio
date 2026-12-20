@@ -245,11 +245,7 @@ def expenzo():
             im = Image.open(A + n + ".webp").convert("RGB")
             raw[n] = im.resize((SW, SH), Image.LANCZOS)
         return raw[n]
-    # The receipt in the camera, the same way the walkthrough video shows it.
-    cam = Image.open(A + "camera.webp").convert("RGB")
-    rec = Image.open(A + "record.webp").convert("RGB").crop((476, 298, 688, 506))
-    rec = rec.resize((640, round(rec.height * 640 / rec.width)), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.6)).rotate(-3, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
-    cam.paste(rec, ((cam.width - rec.width) // 2, 430)); cam.paste((0, 0, 0), (0, 1664, cam.width, cam.height)); raw["shot"] = cam.resize((SW, SH), Image.LANCZOS)
+    import expenzo_receipt  # the bill, and the camera that scans it
     white = Image.new("RGB", (SW, SH), "white")
 
     def marked(ticks):
@@ -270,26 +266,32 @@ def expenzo():
 
     # Each phone: (time, screen, how it arrives). Only one phone is busy at a time, so the eye can follow.
     # fade: crossfades. flash: the camera shutter. push: slides in from the right. fill: wipes down, the fields filling in.
-    LOOP = 23.0
+    LOOP = 24.4
+    CAM = 2.0  # when the camera opens
     P = [
-        [(0, "home", "fade"), (2.0, "shot", "fade"), (4.1, "home", "flash"), (15.2, "home-updated", "fade"), (LOOP - 0.7, "home", "fade")],
-        [(0, "scan-status", "fade"), (4.6, "scanning", "fade"), (6.9, "scan-status", "fade"), (8.0, "scan-done", "fade"), (LOOP - 0.7, "scan-status", "fade")],
-        [(0, "record-empty", "fade"), (9.3, "record", "fill"), (11.2, "record-category-sheet", "fade"), (12.4, "add-category", "push"), (13.7, "record-category", "fade"), (LOOP - 0.7, "record-empty", "fade")],
-        [(0, "analytics", "fade"), (17.0, "export", "push"), (18.0, "export1", "fade"), (18.7, "export2", "fade"), (19.4, "export3", "fade"), (20.6, "exported", "fade"), (LOOP - 0.7, "analytics", "fade")],
+        [(0, "home", "fade"), (CAM, "camera", "fade"), (5.4, "home", "flash"), (16.5, "home-updated", "fade"), (LOOP - 0.7, "home", "fade")],
+        [(0, "scan-status", "fade"), (5.9, "scanning", "fade"), (8.2, "scan-status", "fade"), (9.3, "scan-done", "fade"), (LOOP - 0.7, "scan-status", "fade")],
+        [(0, "record-empty", "fade"), (10.6, "record", "fill"), (12.5, "record-category-sheet", "fade"), (13.7, "add-category", "push"), (15.0, "record-category", "fade"), (LOOP - 0.7, "record-empty", "fade")],
+        [(0, "analytics", "fade"), (18.3, "export", "push"), (19.3, "export1", "fade"), (20.0, "export2", "fade"), (20.7, "export3", "fade"), (21.9, "exported", "fade"), (LOOP - 0.7, "analytics", "fade")],
     ]
     DUR = {"fade": 0.28, "flash": 0.45, "push": 0.35, "fill": 1.1}
     TAPS = [
-        [(1.6, 0.5, 0.934), (3.7, 0.5, 0.903)],
-        [(6.5, 0.5, 0.558), (8.9, 0.5, 0.115)],
-        [(10.8, 0.3, 0.777), (12.1, 0.905, 0.505), (13.4, 0.5, 0.938), (14.7, 0.5, 0.938)],
-        [(16.6, 0.925, 0.097), (18.0, 0.0655, 0.4245), (18.7, 0.9395, 0.548), (19.4, 0.9395, 0.6355), (20.3, 0.5, 0.938)],
+        [(1.6, 0.5, 0.934), (5.0, 0.5, 0.903)],
+        [(7.8, 0.5, 0.558), (10.2, 0.5, 0.115)],
+        [(12.1, 0.3, 0.777), (13.4, 0.905, 0.505), (14.7, 0.5, 0.938), (16.0, 0.5, 0.938)],
+        [(17.9, 0.925, 0.097), (19.3, 0.0655, 0.4245), (20.0, 0.9395, 0.548), (20.7, 0.9395, 0.6355), (21.6, 0.5, 0.938)],
     ]
+    def at(n, t):
+        return expenzo_receipt.camera(t - CAM).resize((SW, SH), Image.LANCZOS) if n == "camera" else scr(n)
     def screen(i, t):
         cur = scr(P[i][0][1])
         for t0, n, how in P[i][1:]:
             if t < t0:
                 break
-            new, k = scr(n), min(1.0, (t - t0) / DUR[how])
+            k = min(1.0, (t - t0) / DUR[how])
+            if n == "camera" and t > 6:
+                continue
+            new = at(n, t)
             if k >= 1:
                 cur = new; continue
             e = ease(k)

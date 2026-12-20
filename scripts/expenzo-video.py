@@ -399,16 +399,10 @@ def title_scene(dur, title, sub, behind=None):
 
 S = []
 
-# The camera screen in the file is an empty viewfinder; put the receipt from Record Expense in it.
-def camera_with_receipt():
-    cam = img("camera").copy()
-    rec = img("record").crop((476, 298, 688, 506))
-    rw = 640; rh = round(rec.height * rw / rec.width)
-    rec = rec.resize((rw, rh), Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.6))
-    rec = rec.rotate(-3, expand=True, resample=Image.BICUBIC, fillcolor=(0, 0, 0))
-    cam.paste(rec, ((cam.width - rec.width) // 2, 430))
-    return cam
-_cache["camera-receipt"] = camera_with_receipt()
+# The camera screen in the file is an empty viewfinder, so this one finds the bill and scans it.
+import expenzo_receipt
+def camera_scan(t):
+    return expenzo_receipt.camera(t - 0.4, scan=1.9).resize((SW, SH), Image.LANCZOS)
 
 def marks(base, items):
     """Draws the export choices being selected: items are (time, kind, (x, y)) in screen fractions."""
@@ -449,7 +443,7 @@ S[-1].cap = "Meet Ravi. He runs a small printing business, and every month he ha
 S.append(ph(8.4, s_static("reminder"), "Until now, that meant typing every receipt into a notebook and an Excel sheet. This month, Expenzo reminds him it's GST day.",
             taps=[((0.15, 0.703), 11.6)]))
 S.append(ph(4.2, s_static("home"), "He opens Expenzo with the month's receipts beside him.", taps=[((0.5, 0.933), 3.4)]))
-S.append(ph(5.0, s_static("camera-receipt"), "He taps scan in the middle of the bar and photographs the first receipt.", taps=[((0.5, 0.903), 4.0)]))
+S.append(ph(5.0, camera_scan, "He taps scan in the middle of the bar and photographs the first receipt.", taps=[((0.5, 0.903), 4.0)]))
 S.append(ph(5.6, s_static("scanning"), "He doesn't have to wait. He taps Wait for Autoscan and moves on to the next one.", taps=[((0.5, 0.558), 3.6)]))
 S.append(ph(4.6, s_sequence([(0, "scan-status"), (1.7, "scan-done")]), "A notification tells him the receipt has been read.", taps=[((0.5, 0.11), 3.8)]))
 S.append(ph(5.8, s_static("record"), "It opens the expense already filled in, from the invoice number to the GST details."))

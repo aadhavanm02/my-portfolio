@@ -1959,7 +1959,7 @@ const superfansSocialFeed: CaseStudy = {
 
 // ---------- Expenzo screenshots ----------
 // Exported from the project's Figma file at 2x. Bump when replaced.
-const EX_VERSION = "2026-12-16";
+const EX_VERSION = "2026-12-20";
 
 const exSizes = {
   splash: [784, 1700], reminder: [784, 1700], home: [784, 1700], camera: [784, 1700], scanning: [784, 1700],
@@ -2150,8 +2150,8 @@ const expenzo: CaseStudy = {
     "Scan a receipt, get the GST details filled in, and export a month of expenses for the accountant.",
   proof: "5 owner interviews, 3 usability tests",
   tone: "peach",
-  image: "/assets/expenzo/card.webp?v=2026-12-16",
-  previewScreens: ["home", "scan-done", "record", "analytics"].map((name) => `/assets/expenzo/${name}.webp?v=2026-11-22b`),
+  image: "/assets/expenzo/card.webp?v=2026-12-20",
+  previewScreens: ["home", "scan-done", "record", "analytics"].map((name) => `/assets/expenzo/${name}.webp?v=2026-12-20`),
   imageClass: "project-image--expenzo",
   headline: "An expense tracker for owners who spend the end of every month typing bills into Excel",
   summary:
@@ -2169,8 +2169,8 @@ const expenzo: CaseStudy = {
   meta: [],
   hero: {
     caption: "Four Expenzo screens, left to right. A receipt is photographed, scanned, saved as an expense and exported.",
-    src: "/assets/videos/expenzo-tour.mp4?v=2026-12-20",
-    poster: "/assets/videos/expenzo-tour.jpg?v=2026-12-20",
+    src: "/assets/videos/expenzo-tour.mp4?v=2026-12-20b",
+    poster: "/assets/videos/expenzo-tour.jpg?v=2026-12-20b",
     browser: false,
   },
   sections: [
@@ -2215,8 +2215,8 @@ const expenzo: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Expenzo walkthrough. Ravi scans his receipts, fixes a category, sets a bill to repeat and exports a file for his accountant.",
-        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-18",
-        poster: "/assets/videos/expenzo-walkthrough.webp?v=2026-12-17c",
+        src: "/assets/videos/expenzo-walkthrough.mp4?v=2026-12-20",
+        poster: "/assets/videos/expenzo-walkthrough.webp?v=2026-12-20",
       },
       lanes: [],
     },

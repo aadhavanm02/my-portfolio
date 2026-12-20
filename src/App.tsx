@@ -2247,7 +2247,7 @@ const workCards: WorkCard[] = [
 
 // Expenzo's work card: full phone screens drifting right to left on a loop.
 const expenzoCarousel = ["home", "scanning", "scan-done", "record", "add-category", "repeat-set", "analytics", "export", "exported", "failed-popup"].map(
-  (name) => `/assets/expenzo/card-screens/${name}.webp?v=2026-12-17`,
+  (name) => `/assets/expenzo/card-screens/${name}.webp?v=2026-12-20`,
 );
 
 function PhoneCarousel({ screens }: { screens: string[] }) {
