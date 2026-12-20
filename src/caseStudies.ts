@@ -712,8 +712,9 @@ const cartAbandonment: CaseStudy = {
   ],
   meta: [],
   hero: {
-    caption: "The new Dashboard, with the six stat cards and the revenue comparison chart.",
-    src: "/assets/cart-abandonment.webp?v=2026-11-17",
+    caption: "The plugin's new admin, clicking through the dashboard, an email being edited, the follow up report, integrations and settings.",
+    src: "/assets/videos/cart-abandonment-tour.mp4?v=2026-12-20",
+    poster: "/assets/videos/cart-abandonment-tour.jpg?v=2026-12-20",
   },
   sections: [
     {
@@ -1029,17 +1030,17 @@ const modernCart: CaseStudy = {
   image: "/assets/modern-cart.webp?v=2026-11-17c",
   imageClass: "project-image--modern",
   browserUrl: "dnk-store.com/wp-admin · ModernCart",
-  headline: "A side cart built without a designer, made launch-ready in one week, then grown to 60K+ stores",
+  headline: "A side cart I got ready to launch in one week, now running on 60K+ stores",
   summary:
-    "In April 2025, ModernCart was a side cart for WooCommerce that worked. Shoppers could see and change their order from any page. But nobody had designed it, and it was going live in a week.",
+    "In April 2025, ModernCart was a side cart for WooCommerce that worked. Shoppers could see and change their order from any page. But the design still had to be done, and launch was a week away.",
   lead: [
-    "As the only designer, with a PM and developers, I got it launch-ready in that week. Then came the real work, a dashboard built around what store owners actually do, and a cart that suggests something instead of sitting empty.",
+    "As the only designer, with a PM and developers, I had it ready on time. Then came the real work, a dashboard built around what store owners actually do, and a cart that suggests something instead of sitting empty.",
     "The hardest call came last. When ModernCart split into Free and Pro, features people used were about to disappear from their settings.",
   ],
   stats: [
     { value: "60K+", label: "Active installs" },
     { value: "3 months", label: "April to June 2025" },
-    { value: "Designer", label: "With a PM and developers" },
+    { value: "Only designer", label: "With a PM and developers" },
     { value: "4.9 / 5", label: "Live on WordPress.org", href: "https://wordpress.org/plugins/modern-cart/" },
   ],
   meta: [],
@@ -1059,7 +1060,7 @@ const modernCart: CaseStudy = {
         {
           text: [
             "A store owner installs the plugin and goes looking for the floating cart icon. It's buried inside General, among settings that have nothing to do with it. A shopper opens the cart before adding anything and finds one line of text and nowhere to go. Add a few items, and it's just a list.",
-            "WooCommerce's default cart sends shoppers to a separate page right when they're about to buy. Side carts fix that by opening where the shopper already is, and competitors were already selling them. Brainstorm Force wanted ModernCart in that market, and it had a week.",
+            "WooCommerce's default cart sends shoppers to a separate page right when they're about to buy. Side carts fix that by opening where the shopper already is, and competitors were already selling them. [Brainstorm Force](https://brainstormforce.com/) wanted ModernCart in that market, and it had a week.",
           ],
         },
         {
@@ -1659,8 +1660,9 @@ const superfansSocialFeed: CaseStudy = {
   ],
   meta: [],
   hero: {
-    caption: "The merchant's Social Feed dashboard, with a post in the phone preview beside its comments.",
-    src: "/assets/superfans/overview.webp?v=2026-11-26",
+    caption: "The merchant's Social Feed dashboard, opening a post, importing from Instagram, reviewing a reported post and the feed settings.",
+    src: "/assets/videos/superfans-tour.mp4?v=2026-12-20",
+    poster: "/assets/videos/superfans-tour.jpg?v=2026-12-20",
   },
   sections: [
     {
@@ -2166,8 +2168,9 @@ const expenzo: CaseStudy = {
   ],
   meta: [],
   hero: {
-    caption: "Expenzo's home, a receipt being scanned, the filled-in expense and the Export screen.",
-    src: "/assets/expenzo/hero.webp?v=2026-12-16",
+    caption: "Four Expenzo screens, left to right. A receipt is photographed, scanned, saved as an expense and exported.",
+    src: "/assets/videos/expenzo-tour.mp4?v=2026-12-20",
+    poster: "/assets/videos/expenzo-tour.jpg?v=2026-12-20",
     browser: false,
   },
   sections: [

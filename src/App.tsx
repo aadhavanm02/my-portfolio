@@ -2783,8 +2783,8 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
           ) : (
             <figure className="case-hero-media case-hero-image">
               {/\.mp4(\?|$)/.test(heroCover) ? (
-                <div className="shot-image shot-image--video shot-image--browser case-hero-browser">
-                <BrowserBar />
+                <div className={`shot-image shot-image--video case-hero-browser${project.hero.browser === false ? "" : " shot-image--browser"}`}>
+                {project.hero.browser === false ? null : <BrowserBar />}
                 <InViewVideo
                   aria-label={project.hero.caption}
                   poster={project.hero.poster ? resolveSrc(project.hero.poster) : undefined}
