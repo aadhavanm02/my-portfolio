@@ -210,7 +210,7 @@ export type CaseStudy = {
 
 // ---------- Cart Abandonment screenshots ----------
 // Bumped whenever these screenshots are replaced, so browsers fetch the new files.
-const CA_VERSION = "2026-11-18";
+const CA_VERSION = "2026-12-20";
 
 const caSizes = {
   "dashboard-overview": [1945, 1010],
@@ -221,29 +221,25 @@ const caSizes = {
   "settings-general": [2000, 1140],
   "integrations-webhook": [2000, 780],
   "integrations-ottokit": [2000, 720],
-  "nav-per-report": [2000, 330],
-  "nav-page-tabs": [2000, 330],
-  "nav-pill-tabs": [2000, 330],
-  "nav-dropdown": [2000, 330],
-  "topbar-live": [1100, 360],
+  "nav-per-report": [1100, 420],
+  "nav-page-tabs": [1100, 420],
+  "nav-pill-tabs": [1100, 420],
+  "topbar-live": [1100, 420],
   "email-report": [2000, 1180],
   "email-report-top": [2000, 720],
   "email-logs": [2000, 1110],
   "logs-full-page": [2000, 1511],
   "logs-drawer": [2000, 1220],
   "dashboard-switch": [2000, 990],
-  "dashboard-v1": [1911, 950],
-  "dashboard-v2-order": [2000, 660],
-  "dashboard-v2-revenue": [2000, 660],
+  "dashboard-v2-revenue": [2000, 990],
   "popup-no-thanks": [865, 1380],
   "popup-required": [865, 1260],
   "popups-list": [2000, 470],
   "popup-preview": [825, 464],
-  "spectra-editor": [2000, 1251],
   "pro-dashboard": [905, 465],
   "pro-emails": [2000, 590],
   "old-report": [2000, 1548],
-  "old-tabs": [1100, 360],
+  "old-tabs": [1100, 420],
   "old-report-cards": [1766, 630],
   "old-email-list": [1760, 700],
   "old-cart": [1766, 840],
@@ -262,24 +258,21 @@ const caFull: Partial<Record<CaShot, [string, [number, number], [number, number,
   "settings-general": ["full/settings-general", [2000, 1347], [0, 0, 2000, 1140]],
   "integrations-webhook": ["full/integrations-webhook", [2000, 1347], [0, 0, 2000, 780]],
   "integrations-ottokit": ["full/integrations-ottokit", [2000, 1347], [0, 0, 2000, 720]],
-  "nav-per-report": ["full/nav-per-report", [2000, 1511], [0, 0, 2000, 330]],
-  "nav-page-tabs": ["full/nav-page-tabs", [2000, 1347], [0, 0, 2000, 330]],
-  "nav-pill-tabs": ["full/nav-pill-tabs", [2000, 1347], [0, 0, 2000, 330]],
-  "nav-dropdown": ["full/nav-dropdown", [2000, 1347], [0, 0, 2000, 330]],
+  "nav-per-report": ["full/nav-per-report", [2000, 1511], [0, 0, 1100, 420]],
+  "nav-page-tabs": ["full/nav-page-tabs", [2000, 1347], [0, 0, 1100, 420]],
+  "nav-pill-tabs": ["full/nav-pill-tabs", [2000, 1347], [0, 0, 1100, 420]],
   "logs-drawer": ["full/logs-drawer", [2000, 1698], [0, 0, 2000, 1220]],
-  "topbar-live": ["full/topbar-live", [2000, 1347], [0, 0, 1100, 360]],
+  "topbar-live": ["full/topbar-live", [2000, 1347], [0, 0, 1100, 420]],
   "email-report": ["full/email-report", [2000, 1347], [0, 0, 2000, 1180]],
   "email-report-top": ["full/email-report-top", [2000, 1347], [0, 0, 2000, 720]],
   "email-logs": ["full/email-logs", [2000, 1906], [0, 0, 2000, 1110]],
   "dashboard-switch": ["full/dashboard-switch", [2000, 1572], [0, 0, 2000, 990]],
-  "dashboard-v1": ["full/dashboard-v1", [1911, 2000], [0, 0, 1911, 950]],
-  "dashboard-v2-order": ["full/dashboard-v2-order", [2000, 1347], [0, 0, 2000, 660]],
-  "dashboard-v2-revenue": ["full/dashboard-v2-revenue", [2000, 1347], [0, 0, 2000, 660]],
+  "dashboard-v2-revenue": ["full/dashboard-v2-revenue", [2000, 1347], [0, 0, 2000, 990]],
   "popup-no-thanks": ["full/popup-no-thanks", [1689, 2000], [795, 60, 865, 1380]],
   "popup-required": ["full/popup-required", [1689, 2000], [795, 160, 865, 1260]],
   "popup-in-plugin": ["full/popup-in-plugin", [1689, 2000], [795, 0, 865, 1460]],
   "popup-rules": ["full/popup-rules", [2000, 1347], [907, 0, 1093, 1347]],
-  "old-tabs": ["full/old-tabs", [2000, 699], [0, 0, 1100, 360]],
+  "old-tabs": ["full/old-tabs", [2000, 699], [0, 0, 1100, 420]],
   "old-report-cards": ["full/old-report-cards", [2000, 1547], [234, 200, 1766, 630]],
   "old-email-list": ["full/old-email-list", [2000, 824], [240, 0, 1760, 700]],
   "old-editor": ["full/old-editor", [2000, 1336], [240, 0, 1760, 1060]],
@@ -308,11 +301,12 @@ const caRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", 
 const cartAbandonmentDecisions: DecisionItem[] = [
   {
     title: "Why Reports became a dropdown instead of more tabs",
-    hook: "Every new feature wanted a spot in the top bar. The top bar had room for five.",
+    hook: "Every new feature wanted a spot in the top bar. There wasn't room for all of them.",
     before: [
       "The old plugin had three tabs. The new plan added Product Report, Email Logs, Integrations and Popup Templates. If every report got its own tab, the top bar would be full before the next feature arrived.",
+      "A dropdown in the top bar could solve that, but we were hesitant. You don't see one in most dashboards, and most plugins in the Brainstorm Force family don't have one either.",
     ],
-    turningIntro: "Finding a place for two reports was easy. The real test was where a third would go, and that ruled out most of my options.",
+    turningIntro: "So we tried the familiar route first, with tabs above the table and then inside it. Both worked for two reports, but a third would have been hard to fit. That's when I added one more version, with the dropdown.",
     options: [
       {
         title: "A tab for each report",
@@ -331,65 +325,77 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       },
       {
         title: "A dropdown under Reports in the top bar",
-        body: "Keeps the top bar short and groups the reports in one place. The trade-off is one extra click.",
+        body: "Keeps the top bar short and groups the reports in one place. The trade-off is one extra click, and a pattern our other plugins rarely use.",
         chosen: true,
       },
     ],
     reasoning: [
-      "With the PM and developers, we picked the dropdown. The cost is one extra click for owners who check reports regularly. In return, the top bar stays short for everyone, and a new report can join the list without adding another tab.",
+      "We took it to the CEO, who was comfortable with a dropdown in the top bar, so we went ahead. Owners who check reports regularly need one extra click. In return, the top bar stays short for everyone, and a new report can join the list without adding another tab.",
     ],
     next: [
       "I designed the Reports dropdown with Email Report and Product Report, with the same table layout in both so they feel like one place.",
     ],
     result: [
-      "It shipped. The live top bar has Dashboard, Follow Up Emails, Reports, Integrations and Settings.",
+      "It shipped. The top bar has Dashboard, Follow Up Emails, Reports, Integrations and Settings. Popups came in the second release, so you won't see that tab in this screenshot.",
     ],
     media: [
-      { caption: "A tab for each report.", status: "dropped", alt: "Top bar with Email Logs and Product Report as separate tabs.", ...ca("nav-per-report"), wide: true },
-      { caption: "Underline tabs inside a Reports page.", status: "dropped", alt: "Email Reports and Product Reports tabs above the table card.", ...ca("nav-page-tabs"), wide: true },
-      { caption: "Pill tabs beside the table title.", status: "dropped", alt: "Emails Report and Product Report pill tabs inside the table card.", ...ca("nav-pill-tabs"), wide: true },
-      { caption: "A dropdown under Reports.", alt: "Reports dropdown open with Email Report and Product Report.", ...ca("nav-dropdown"), wide: true },
-      { caption: "The live top bar, with Reports open.", status: "shipped", alt: "The live top bar with the Reports dropdown showing Follow Up and Product.", ...ca("topbar-live"), wide: true },
+      {
+        ...caRow(
+          "Three dropped versions of the Reports navigation, and the live top bar with the Reports dropdown open.",
+          { ...ca("nav-per-report", "A tab for each report"), status: "dropped" },
+          { ...ca("nav-page-tabs", "Underline tabs above the table"), status: "dropped" },
+          { ...ca("nav-pill-tabs", "Pill tabs inside the table card"), status: "dropped" },
+          { ...ca("topbar-live", "A dropdown under Reports"), status: "shipped" },
+        ),
+        lines: [2, 2],
+      },
     ],
   },
   {
     title: "Why Email Logs became a full page, not a side drawer",
     hook: "I wanted a drawer, for consistency. The PM and developers wanted a full page. One cart's worth of data settled it.",
     before: [
-      "Editing a follow-up email already opened in a drawer beside the list. Email Logs, the full story of one abandoned cart, needed a home too, and a drawer felt like the consistent answer.",
+      "Editing a follow-up email already opened in a drawer beside the list. Email Logs, the full story of one abandoned cart, needed a home too. During the research I saw that ELEX, one of the competitors, opens each cart in a side panel over the list. I took that as my reference, and it matched our email editor too.",
     ],
     turningIntro: "The PM and developers pushed back, because Email Logs is a detailed report and not a quick edit. So I laid out everything one cart holds, and it didn't fit in a drawer.",
     options: [
       {
         title: "A side drawer",
         body: "Consistent with the email editor, and the list stays in view.",
-        dropped: "Email Logs holds a lot, from scheduled emails to billing and shipping addresses and the full order. A drawer has a narrow, fixed width, so the addresses can't sit side by side and the order table gets cramped.",
+        dropped: "Email Logs holds a lot, from scheduled emails to billing and shipping addresses and the full order. A drawer has a narrow, fixed width, so the order table gets cramped and the rest stacks into one long scroll.",
         badge: "My first proposal",
       },
       {
         title: "A full page",
-        body: "Room for every detail, with addresses side by side and a full order table. The trade-off is leaving the list, and a different pattern from the email editor.",
+        body: "Room for every detail, with a full-width order table. The trade-off is leaving the list, and a different pattern from the email editor.",
         chosen: true,
       },
     ],
     reasoning: [
-      "Seeing it all laid out, I agreed with them. A full page is worse for an owner checking several carts in a row, who leaves the list each time. But the drawer was too narrow to show even one cart clearly. Quick edits, like the follow-up emails, kept the drawer. The old plugin also used a full page here, so existing users would recognise it.",
+      "Seeing it all laid out, I agreed with them. With a full page, an owner checking several carts in a row has to go back to the list each time. But the drawer was too narrow to show even one cart clearly. Quick edits, like the follow-up emails, kept the drawer. The old plugin also used a full page here, so existing users would recognise it.",
     ],
     next: [
-      "I redesigned Email Logs as a full page, with email details first, then billing and shipping side by side, then the order items with totals.",
+      "I designed Email Logs as a full page, with email details first, then billing and shipping side by side, then the order items with totals.",
     ],
     result: [
       "The full page shipped. Now I ask early whether a screen is a quick edit or a detailed read, because that decides the pattern more than consistency does.",
     ],
-    media: [{ caption: "The drawer version, my first proposal.", status: "dropped", alt: "Email Log in a side drawer beside the list, with addresses, order items and scheduled emails.", ...ca("logs-drawer") }, { caption: "The full page version.", status: "shipped", alt: "Email Logs on a full page, with scheduled emails, billing and shipping, and order items.", ...ca("logs-full-page") }],
+    media: [
+      caRow(
+        "The side panel in the ELEX plugin, Email Logs in a side drawer beside the list, then Email Logs on a full page.",
+        { src: `/assets/cart-abandonment/competitors/elex-panel.webp?v=${CA_VERSION}`, size: [1140, 695], label: "My reference, ELEX" },
+        { ...ca("logs-drawer", "A side drawer, my first proposal"), status: "dropped" },
+        { ...ca("logs-full-page", "A full page"), status: "shipped" },
+      ),
+    ],
   },
   {
     title: "Why the dashboard chart always compares two numbers",
     hook: "A chart that changes when you click a card sounds clever. Would anyone know to click?",
     before: [
-      "The old page had six number cards and no chart at all. Owners could see totals, but not whether recovery was getting better.",
+      "The old page had six number cards and no chart at all. Owners could see the totals for any date range, but had to compare ranges themselves to know whether recovery was getting better.",
     ],
-    turningIntro: "To answer that, the chart needed two lines side by side, one for what was at risk and one for what came back.",
+    turningIntro: "To answer that, the chart had to show two things together, the revenue that can still be recovered and the revenue that already has.",
     options: [
       {
         title: "One chart that switches with the cards",
@@ -397,28 +403,39 @@ const cartAbandonmentDecisions: DecisionItem[] = [
         dropped: "The interaction is hidden. Owners might never find it, or wonder why the chart changed.",
       },
       {
+        title: "A smaller chart with Order and Revenue tabs",
+        body: "Takes up less space, and leaves room beside it for other links.",
+        dropped: "The chart is too small to show all the important numbers, and orders and revenue sit on separate tabs.",
+      },
+      {
         title: "A fixed chart comparing two metrics",
-        body: "Recoverable revenue and recovered revenue, always together. Less flexible, but it always shows what was at risk and what came back.",
+        body: "Recoverable revenue and recovered revenue, always on the same chart. Less flexible, but there is nothing to click or discover.",
         chosen: true,
       },
     ],
     reasoning: [
-      "The gap between those two lines is the answer the old page was missing, and nobody should need to find a hidden click to see it. An owner who wants the trend of another metric loses out here. They still get its total on the cards, and changing the dates lets them compare periods.",
+      "With both on one chart, an owner can see how much is still there to win back and how much has already come in, without clicking anything. The chart doesn't show the trend of the other metrics. Owners still get those totals on the cards, and changing the dates lets them compare periods.",
     ],
     next: [
-      "I designed the chart with both lines, a legend, and a date picker that updates the cards and the chart together. I tried two dashboard versions, and the first, refined over a few rounds, became the final one.",
+      "I designed the chart with both lines, a legend, and a date picker that updates the cards and the chart together. After trying the tabbed version, I went back to the first dashboard and refined it over a few rounds.",
     ],
     result: [
       "It shipped. The live dashboard shows the six cards above the comparison chart.",
     ],
     media: [
-      { caption: "The chart follows the selected card.", status: "dropped", alt: "Recoverable Orders card selected, with a single-line chart below.", ...ca("dashboard-switch"), wide: true },
-      caRow("Dashboard V1, a fixed two-line comparison, and V2 with Order and Revenue tabs beside a compact chart.", ca("dashboard-v1", "V1: a fixed two-line comparison"), ca("dashboard-v2-order", "V2: Order tab"), ca("dashboard-v2-revenue", "V2: Revenue tab")),
-      { caption: "The live dashboard.", status: "shipped", alt: "The live Dashboard.", ...ca("dashboard"), wide: true }],
+      {
+        ...caRow(
+          "Two dropped dashboard charts, and the live dashboard with both revenue lines.",
+          { ...ca("dashboard-switch", "The chart follows the selected card"), status: "dropped" },
+          { ...ca("dashboard-v2-revenue", "Order and Revenue tabs"), status: "dropped" },
+          { ...ca("dashboard-overview", "Both revenue lines"), status: "shipped" },
+        ),
+      },
+    ],
   },
   {
     title: "Why shoppers can skip the email popup",
-    hook: "No email, no recovery. But ask for it at every Add to Cart, and it starts to feel like a login wall.",
+    hook: "No email, no recovery. But ask for it at every Add to Cart, and it feels like a login wall.",
     before: [
       "The new popup asks for an email when a shopper adds to cart, so the store can follow up if they leave. A shopper who isn't logged in could see it again and again.",
     ],
@@ -445,8 +462,11 @@ const cartAbandonmentDecisions: DecisionItem[] = [
       "It shipped with Popup Templates in Pro. Owners can turn the requirement on or off, and the “No thanks” count helps them judge.",
     ],
     media: [
-      { caption: "The popup with the email required.", alt: "Popup settings with Email Address Is Mandatory turned on.", ...ca("popup-required") },
-      { caption: "The popup with “No thanks.”", status: "shipped", alt: "Popup settings with the email optional and a No Thanks text field.", ...ca("popup-no-thanks") },
+      caRow(
+        "Popup settings with the email required, and with the email optional and a No Thanks text field.",
+        ca("popup-required", "Email required"),
+        ca("popup-no-thanks", "Email optional, with “No thanks”"),
+      ),
     ],
   },
 ];
@@ -695,18 +715,18 @@ const cartAbandonment: CaseStudy = {
   brand: "#F06434",
   cardTitle: "Cart Abandonment Recovery",
   cardSummary:
-    "An admin that finally shows store owners the sales the plugin wins back, with a visual dashboard and detailed reports.",
-  proof: "Redesigned end to end for a plugin with 300K+ active installs",
+    "A cart recovery plugin improved through competitor research, with a dashboard, searchable reports and more ways to reach shoppers.",
+  proof: "Researched and designed end to end, 300K+ active installs",
   tone: "peach",
-  image: "/assets/cart-abandonment.webp?v=2026-11-17",
+  image: "/assets/cart-abandonment.webp?v=2026-12-20",
   imageClass: "project-image--cart",
   browserUrl: "leafandloom.com/wp-admin · Cart Abandonment Recovery",
-  headline: "A cart recovery plugin whose 300K+ stores couldn't see the sales it won back",
+  headline: "How a three-tab plugin grew into a complete cart recovery product",
   summary:
-    "Cart Abandonment Recovery does quiet, useful work. When a shopper leaves at checkout, it sends a few timed emails and brings some of them back. But store owners couldn't see any of it. They opened the plugin to six totals on a plain page, with no chart and no way to tell which emails worked.",
+    "When a shopper leaves at checkout, Cart Abandonment Recovery sends a few scheduled emails and brings some of them back. The plugin was usable, but it looked like any WordPress settings page, did less than its rivals, and didn't earn revenue for the company.",
   lead: [
-    "In May 2025 I took it from three plain tabs to a full admin, as the only designer, with a PM and developers. I designed a dashboard that shows what came back, reports that owners can search and export, new channels beyond email, and a popup that asks shoppers for an email without making Add to Cart feel like a login.",
-    "It shipped two months later, and the plugin has 300K+ active installs today ([CartFlows](https://cartflows.com/cart-abandonment), [WP Hive](https://wphive.com/plugins/woo-cart-abandonment-recovery)).",
+    "In May 2025 we set out to change that, with a better product and Pro features worth paying for. The team studied competing plugins and agreed on one list of improvements. I was the only designer.",
+    "The plugin gained a dashboard, searchable reports, new channels like SMS and WhatsApp, and a popup that asks for an email without making Add to Cart feel like a login.",
   ],
   stats: [
     { value: "300K+", label: "Active installs" },
@@ -717,8 +737,8 @@ const cartAbandonment: CaseStudy = {
   meta: [],
   hero: {
     caption: "The plugin's new admin, clicking through the dashboard, an email being edited, the follow up report, integrations and settings.",
-    src: "/assets/videos/cart-abandonment-tour.mp4?v=2026-12-20",
-    poster: "/assets/videos/cart-abandonment-tour.jpg?v=2026-12-20",
+    src: "/assets/videos/cart-abandonment-tour.mp4?v=2026-12-20b",
+    poster: "/assets/videos/cart-abandonment-tour.jpg?v=2026-12-20b",
   },
   sections: [
     {
@@ -726,25 +746,25 @@ const cartAbandonment: CaseStudy = {
       id: "the-problem",
       nav: "The Problem",
       eyebrow: "The Problem",
-      title: "A recovery plugin that hid its own results",
+      title: "A useful plugin that looked like any settings page",
       story: [
         {
           text: [
-            "A store owner opens the plugin to see how recovery is going. Six numbers look back. Is it getting better? Which email brought people back? Nothing on the page says. Finding one shopper's cart means scrolling a table with no search, and nothing can be exported.",
-            "Meanwhile, competing recovery plugins had dashboards and reports, and this one still looked like a WordPress settings page.",
+            "A store owner could open the old plugin, see how many orders and how much revenue came back, and check every abandoned cart. All of that worked. But the page used WordPress's default tabs, tables and buttons, so it felt like one more settings screen and not a product with its own name and look.",
+            "It was also missing features. There was no chart to show a trend, no search or export in the report, and no channel besides email. Competing recovery plugins already had more, like charts, product reports and open and click rates for each email.",
           ],
         },
         {
           label: "What was at stake",
-          text: "If owners can't see which emails work, they can't improve them, and more sales are lost. They also can't see how much the plugin earns for them, so they have little reason to keep it or pay for Pro.",
+          text: "The plugin would keep recovering sales for stores either way. But it also had to start earning revenue for the company, and that depended on owners paying for Pro. If it looked dated and did less than its rivals, new owners could pass it over, and existing owners had little reason to upgrade.",
         },
       ],
       media: caShot("The old Report page, with six number cards and a plain table.", "old-report"),
       mapping: [
-        ["One page mixed the dashboard and the report", "Show recovered sales as soon as owners open the plugin", "Existing users knew the old plugin"],
-        ["Reports and email results were hard to track or export", "Prove which emails bring sales back, with reports that owners can search and export", "No access to store owners for testing"],
-        ["One long settings page, and no room for new features", "Give owners a reason to upgrade, with Pro features where they add value", "Feature list agreed up front"],
-        ["The UI didn't follow the design system", "Keep the free plugin competitive with an admin as polished as its rivals", "Stay within ForceUI"],
+        ["The totals and the full cart table shared one long page", "Let owners understand their results at a glance, and open a report only for details", "Existing users knew the old plugin"],
+        ["Reports had no search or export, and the email list didn't show how each email performed", "Save owners time, with reports they can search and export and results beside each email", "No access to store owners for testing"],
+        ["One long settings page, and no room for new features", "Turn the plugin into a source of revenue, with Pro features worth upgrading for", "Feature list agreed up front"],
+        ["The default WordPress look gave the plugin no identity", "Make it stand out from its rivals, with a look that belongs to the CartFlows family", "Stay within ForceUI"],
       ],
     },
     {
@@ -762,7 +782,7 @@ const cartAbandonment: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Cart Abandonment Recovery walkthrough: Karthik sets up his store's recovery, then Rohan leaves and comes back.",
-        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-12-20",
+        src: "/assets/videos/cart-abandonment-walkthrough.mp4?v=2026-12-21",
         poster: "/assets/videos/cart-abandonment-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
@@ -772,12 +792,12 @@ const cartAbandonment: CaseStudy = {
       id: "solution",
       nav: "Solution Explanation",
       eyebrow: "Solution Explanation",
-      title: "Five changes that show what came back and why",
+      title: "Five changes, from clearer emails to new channels",
       items: [
         {
           area: "Emails",
-          title: "An email list that shows which emails bring shoppers back",
-          noticed: "Owners couldn't tell which email brought shoppers back, and editing one meant a long form on its own page.",
+          title: "An email list that shows how each email performs",
+          noticed: "The old list showed each email's subject and timing, but not how it performed. Editing one meant a long form on its own page.",
           did: "I put the sent count and the open, click, conversion and unsubscribe rates beside each email. Editing now opens in a drawer beside the list, with the subject, body, timing, coupon, a test email and a simple rule builder.",
           why: "An owner should see which email works best without opening a report.",
           media: { ...caRow("The old Follow-Up Emails list vs the new list with sent, open, click, conversion and unsubscribe rates.", ca("old-email-list", "Before"), ca("email-list", "After")), caption: "" },
@@ -785,18 +805,10 @@ const cartAbandonment: CaseStudy = {
         {
           area: "Reports",
           title: "Reports to search, filter and export abandoned carts",
-          noticed: "The old cart table had bulk actions, but no search and no way to export.",
+          noticed: "The old report listed every cart and could be filtered by date and status. But it had no search and no way to export.",
           did: "I added search, a status filter, a date picker, export, a country column, coloured status chips and row actions to the Email Report. A new Product Report shows which items shoppers leave behind most and which ones they come back for.",
           why: "Owners come looking for one cart or one period, so search and filters come first.",
           media: caShot("The Follow Up Reports table with search, the status filter open, a date picker and Export.", "email-report"),
-        },
-        {
-          area: "Settings",
-          title: "Settings in six groups, each explained in one line",
-          noticed: "Settings sat on one long page, full of checkbox columns for user roles and order statuses.",
-          did: "I grouped the settings into six sections in a left menu. Tracking became a toggle, checkbox columns became multi-select chips, and every setting got its own card with a one-line explanation. I also added admin alerts, Recovery Report emails and GDPR settings.",
-          why: "A setting is easier to change when it says what it does.",
-          media: caShot("General settings, with a sub-menu by topic, one card per setting and a save confirmation.", "settings-general"),
         },
         {
           area: "Integrations",
@@ -807,11 +819,19 @@ const cartAbandonment: CaseStudy = {
           media: { ...caRow("The Webhook page with its sub-menu, and the OttoKit page.", ca("integrations-webhook", "Webhook"), ca("integrations-ottokit", "OttoKit")), caption: "" },
         },
         {
+          area: "Settings",
+          title: "Settings in six groups, each explained in one line",
+          noticed: "Settings sat on one long page, full of checkbox columns for user roles and order statuses.",
+          did: "I grouped the settings into six sections in a left menu. Tracking became a toggle, checkbox columns became multi-select chips, and every setting got its own card with a one-line explanation. I also added admin alerts, Recovery Report emails and GDPR settings.",
+          why: "A setting is easier to change when it says what it does.",
+          media: caShot("General settings, with a sub-menu by topic, one card per setting and a save confirmation.", "settings-general"),
+        },
+        {
           area: "Pro",
           title: "Pro features shown across five areas of the plugin",
           noticed: "Free users needed to see what Pro adds without losing anything they already use.",
           did: "If hiding a Pro feature would leave a gap in the layout, like a missing dashboard card or table column, I kept it in place with a PRO badge and blurred numbers. If nothing would break, I hid it.",
-          why: "An upgrade makes more sense when people can see what it unlocks, as long as nothing free is blocked.",
+          why: "The plugin had to earn revenue, and owners are more likely to upgrade when they can see what Pro adds. Nothing they already used for free is blocked.",
           media: { ...caRow("The free Dashboard's Pro card and the Follow Up Emails list with blurred Pro columns.", ca("pro-dashboard", "Dashboard"), ca("pro-emails", "Follow Up Emails")), caption: "" },
         },
       ],
@@ -821,7 +841,7 @@ const cartAbandonment: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls that put clarity over habit, every time",
+      title: "Adding more without getting in anyone's way",
       items: cartAbandonmentDecisions,
     },
     {
@@ -831,7 +851,7 @@ const cartAbandonment: CaseStudy = {
       eyebrow: "Design System",
       title: "Built on ForceUI, a system I helped create",
       intro:
-        "Cart Abandonment Recovery sits in the CartFlows family, next to ModernCart. Rebuilding it on ForceUI, Brainstorm Force's shared design system, means an owner moving between these plugins finds the same layout, controls and behaviour. ForceUI was the first design system I helped build.",
+        "Cart Abandonment Recovery sits in the CartFlows family, next to ModernCart. Moving it to ForceUI, Brainstorm Force's shared design system, means an owner moving between these plugins finds the same layout, controls and behaviour. ForceUI was the first design system I helped build.",
       story: [
         {
           label: "Why ForceUI existed",
@@ -906,42 +926,79 @@ const cartAbandonment: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "Planned up front, shipped in two phases",
+      title: "From a board of competitor screens to a full admin",
       steps: [
         {
           label: "Research",
           title: "First, what were rivals doing that we weren't?",
-          body: "Before any design, the team studied competing recovery plugins, including YITH Recover Abandoned Cart and VillaTheme, and I was part of it. We collected their screens on a references board in Figma.",
-          media: caShot("Where the plugin started, the old email editor in a long WordPress form.", "old-editor"),
+          body: "Before any design, the team studied six competing recovery plugins, and I was part of it. We collected their screens on a references board in Figma and looked at what each one gave a store owner.",
+          details: [
+            "Every one of them had a dashboard or a reports page, and most had a chart. Tyche showed sent, open and click rates beside each email, with rules for who gets it. CartBounty listed the most abandoned products. VillaTheme had a drag and drop email builder. Our plugin had the totals, but no chart and no product report.",
+            "**Competitors** - [CartBounty](https://wordpress.org/plugins/woo-save-abandoned-carts/), [Tyche Softwares](https://wordpress.org/plugins/woocommerce-abandoned-cart/), [YITH](https://yithemes.com/themes/plugins/yith-woocommerce-recover-abandoned-cart/), [VillaTheme](https://wordpress.org/plugins/woo-abandoned-cart-recovery/), [ELEX](https://wordpress.org/plugins/elex-abandoned-cart-recovery-with-dynamic-coupons/) and [Addify](https://woocommerce.com/products/abandoned-cart-recovery/)",
+          ],
+          media: {
+            caption: "",
+            alt: "Screens from six competing cart recovery plugins, collected on our references board in May 2025.",
+            row: [
+              { src: `/assets/cart-abandonment/competitors/cartbounty.webp?v=${CA_VERSION}`, size: [1140, 600], label: "CartBounty: chart and top products" },
+              { src: `/assets/cart-abandonment/competitors/tyche.webp?v=${CA_VERSION}`, size: [1140, 600], label: "Tyche: results for each email" },
+              { src: `/assets/cart-abandonment/competitors/yith.webp?v=${CA_VERSION}`, size: [1140, 600], label: "YITH: recovery totals" },
+              { src: `/assets/cart-abandonment/competitors/villatheme.webp?v=${CA_VERSION}`, size: [1140, 600], label: "VillaTheme: email builder" },
+              { src: `/assets/cart-abandonment/competitors/elex.webp?v=${CA_VERSION}`, size: [1140, 600], label: "ELEX: totals by date" },
+              { src: `/assets/cart-abandonment/competitors/addify.webp?v=${CA_VERSION}`, size: [1140, 600], label: "Addify: recovery over time" },
+            ],
+            lines: [3, 3],
+          },
         },
         {
           label: "Feature list",
           title: "Then a feature list everyone agreed on",
-          body: "Every idea from the research went into a shared sheet, and the PM, developers and I decided what made the cut. That list became my brief.",
+          body: "Every idea from the research went into a shared sheet, and the PM, developers and I decided what made the cut. We also had to think about revenue, so the list included features for Pro, not only for the free plugin. That list became my brief.",
+          bullets: [
+            "A dashboard with a chart and a date picker",
+            "Reports with search, filters and export, plus a new Product Report",
+            "Results beside every follow-up email, with a rule builder and coupons",
+            "SMS, WhatsApp, webhooks and OttoKit",
+            "A popup that asks for an email at Add to Cart",
+          ],
+          details: ["These are the main ones."],
           media: { ...caRow("Two features that made the list, new recovery channels and the email capture popup.", ca("integrations-webhook", "New channels"), ca("popups-list", "Email capture popup")), caption: "" },
         },
         {
-          label: "Full design",
-          title: "I designed the whole admin before a line was built",
-          body: "Every page was designed before the build started, so all of them share one navigation, one layout and one set of ForceUI patterns. Then the team split the build into two phases.",
-          media: caShot("The Dashboard, designed with the rest of the admin before the build began.", "dashboard-overview"),
-        },
-        {
-          label: "Phase 1",
-          title: "Phase one shipped the core admin",
-          body: "Dashboard, Follow Up Emails with the rule builder and coupons, Reports, Integrations and Settings.",
-          points: ["Dashboard", "Follow Up Emails", "Reports", "Integrations", "Settings"],
-          media: { ...caRow("Phase 1 screens, the Follow Up Reports table and General settings.", ca("email-report-top", "Reports"), ca("settings-general", "Settings")), caption: "" },
-        },
-        {
-          label: "Phase 2",
-          title: "Phase two, and an editor I designed that didn't ship",
-          body: "I designed popup editing inside the plugin, as a drawer with a live preview, text, colours and the “No thanks” option. Then the team decided to open popups in Spectra, Brainstorm Force's page builder, where owners can style every detail visually. The plugin kept the settings, rules and coupons.",
+          label: "Old to new",
+          title: "Nothing existing owners relied on could go missing",
+          body: "Owners already knew the old three tabs, so I gave each part of them a clear place in the new plugin. The Report tab became two things, a Dashboard for the totals and Reports for the list of carts. Follow-Up Emails and Settings kept their names.",
           details: [
-            "I didn't expect it, but I didn't argue. Spectra already does visual editing well, and reusing it made the two plugins work together.",
+            "With the old features settled, the new ones went around them. An owner who updates the plugin still finds what they used before, and can try the rest when they're ready.",
+          ],
+          media: { ...caRow("The old plugin with Report, Follow-Up Emails and Settings tabs, and the new top bar.", ca("old-tabs", "Before"), ca("topbar-live", "After")), caption: "" },
+        },
+        {
+          label: "Full design",
+          title: "I designed every page before the build started",
+          body: "Seeing all the pages together let me solve a problem once and use the same answer everywhere. They share one navigation, one layout and one set of ForceUI parts, so a table, a status chip or a side drawer works the same way wherever an owner finds it.",
+          details: [
+            "It also helped the developers. They could see the whole plugin before building the first page, and reuse the same ForceUI components in code.",
           ],
           media: {
-            ...caRow("My in-plugin popup editor beside the Spectra editor that shipped.", ca("popup-in-plugin", "My first version, in the plugin"), ca("spectra-editor", "Shipped, in Spectra")),
+            ...caRow(
+              "The Dashboard, the Follow Up Reports table and General settings, all sharing one layout.",
+              ca("dashboard-overview", "Dashboard"),
+              ca("email-report-top", "Reports"),
+              ca("settings-general", "Settings"),
+            ),
+            lines: [1, 2],
+          },
+        },
+        {
+          label: "Second release",
+          title: "The core plugin went out first, then the popup",
+          body: "The dashboard, emails, reports, integrations and settings came in the first release. The popup followed in the second, which is why most screenshots here don't have a Popups tab.",
+          details: [
+            "I split its design into two parts. One is how it looks, with a live preview above the image, text and button. The other is when it shows, at Add to Cart or when a shopper is about to leave, with conditions and an optional coupon.",
+          ],
+          media: {
+            ...caRow("The popup editor with its live preview, and the popup's rules and coupon settings.", ca("popup-in-plugin", "How it looks"), ca("popup-rules", "When it shows")),
             caption: "",
           },
         },
@@ -981,8 +1038,8 @@ const cartAbandonment: CaseStudy = {
           body: "I wanted Email Logs in a drawer to match the email editor. One cart's data didn't fit. Now I ask whether a screen is a quick edit or a detailed read first.",
         },
         {
-          title: "My popup editor didn't ship, and that was right",
-          body: "Spectra already did visual editing well. Reusing it was faster to build and better for owners than my version.",
+          title: "Unfamiliar isn't the same as wrong",
+          body: "We were unsure about the Reports dropdown because our other plugins rarely used one. Trying the familiar options first showed us why it was the better fit.",
         },
         {
           title: "The store's goal and the shopper's patience both count",
@@ -990,7 +1047,7 @@ const cartAbandonment: CaseStudy = {
         },
         {
           title: "Clever interactions hide things",
-          body: "The chart works because it always shows what was at risk and what came back, no click needed.",
+          body: "The chart works because both revenue lines are always there, with no click needed.",
         },
       ],
     },
@@ -999,11 +1056,11 @@ const cartAbandonment: CaseStudy = {
       id: "outcome",
       nav: "Outcome",
       eyebrow: "Outcome",
-      title: "From a settings page to a recovery dashboard",
-      intro: "Store owners used to open the plugin to six numbers and a question. Now they open it and see what was at risk, what came back and which emails did it. The new admin shipped to a plugin that runs on 300K+ stores today.",
-      before: "Three plain tabs, six numbers with no chart, and no way to search or export a report",
+      title: "The same job, with many more ways to do it well",
+      intro: "The old plugin was usable and did its job. After the research and the improvements that followed, it does the same job with features it never had. Owners see the trend in one chart, check results beside each email, search and export their reports, and reach shoppers on SMS and WhatsApp too. And with Pro features shown where owners would use them, the plugin now has a clear way to earn revenue.",
+      before: "Three usable tabs in the default WordPress look, with totals, a cart table and follow-up emails",
       beforeStat: { value: "3 tabs", label: "Report, Follow-Up Emails, Settings" },
-      after: "A dashboard, reports, logs, new channels and a Pro popup",
+      after: "A product with its own look, a dashboard, searchable reports, new channels and a Pro popup",
       stat: { value: "5", label: "New areas, from the dashboard to the popup" },
     },
   ],
@@ -1073,14 +1130,14 @@ const modernCart: CaseStudy = {
       title: "How shoppers add more without searching",
       story: [
         {
-          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He sees every cost before he pays, applies a coupon and checks out with one button. Vikram never writes a line of code, and Arjun finds something new to look at without leaving the cart.",
+          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the floating cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He sees every cost before he pays, applies a coupon and checks out with one button. Vikram never writes a line of code, and Arjun finds something new to look at without leaving the cart.",
         },
       ],
       video: {
         kind: "video",
         caption: "",
         alt: "ModernCart walkthrough: Vikram sets up his store's cart, then Arjun shops with it.",
-        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-12-20",
+        src: "/assets/videos/modern-cart-walkthrough.mp4?v=2026-12-21",
         poster: "/assets/videos/modern-cart-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
@@ -1136,7 +1193,7 @@ const modernCart: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls on what to show and hide in the cart",
+      title: "How much should a cart show, and who decides?",
       items: modernCartDecisions,
     },
     {
@@ -1678,7 +1735,7 @@ const superfansSocialFeed: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Social Feed walkthrough. Aditya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Aditya reviews what was reported.",
-        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-18",
+        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-21",
         poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-17c",
       },
       lanes: [],
@@ -1746,7 +1803,7 @@ const superfansSocialFeed: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls where my first idea lost the argument",
+      title: "My first idea was rarely the one we shipped",
       items: superfansDecisions,
     },
     {
@@ -1920,7 +1977,7 @@ const superfansSocialFeed: CaseStudy = {
 
 // ---------- Expenzo screenshots ----------
 // Exported from the project's Figma file at 2x. Bump when replaced.
-const EX_VERSION = "2026-12-20";
+const EX_VERSION = "2026-12-20b";
 
 const exSizes = {
   splash: [784, 1700], reminder: [784, 1700], home: [784, 1700], camera: [784, 1700], scanning: [784, 1700],
@@ -2230,7 +2287,7 @@ const expenzo: CaseStudy = {
       id: "critical-decisions",
       nav: "Decisions",
       eyebrow: "Critical Decisions",
-      title: "Four calls, from a paper ledger to an export screen",
+      title: "What real owners and receipts made me change",
       items: expenzoDecisions,
     },
     {

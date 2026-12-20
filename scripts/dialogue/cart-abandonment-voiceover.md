@@ -19,9 +19,9 @@ Read as yourself, the designer. Times are where each line starts in the video. R
 | 1:23 | Back in the admin, Karthik can search, filter and export every cart from one report. |
 | 1:29 | Opening a cart shows the emails it got, the addresses and every item in it. |
 | 1:35 | And on the Dashboard, every sale that came back adds to his recovered revenue. |
-| 1:41 | Karthik no longer guesses what's working, and Rohan got his lamp. That's the recovery plugin I designed. |
+| 1:41 | Karthik can see which emails bring sales back, and Rohan got his lamp. That's the recovery plugin I designed. |
 
-Total length: 1:49. The lines live in scripts/cart-videos.py; change them there, then run it with --fit and --script again.
+Total length: 1:50. The lines live in scripts/cart-videos.py; change them there, then run it with --fit and --script again.
 
 To use a recording: put its scene lengths in scripts/dialogue/cart-abandonment-timing.json, then run
 `python3 scripts/cart-videos.py cart-abandonment public/assets/videos/cart-abandonment-walkthrough.mp4 --voice RECORDING.m4a`.

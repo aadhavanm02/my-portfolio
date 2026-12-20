@@ -64,7 +64,7 @@ export const skills: Skill[] = [
     proofs: [
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Took Social Feed from the PM's spec through two releases, brand demos and design QA." },
       { study: "expenzo", section: "process", sectionLabel: "Process", text: "Picked one problem out of 18, then took it from interviews to a tested prototype on my own." },
-      { study: "cart-abandonment-recovery", section: "process", sectionLabel: "Process", text: "Designed the whole admin before development began, then saw it ship in two phases." },
+      { study: "cart-abandonment-recovery", section: "process", sectionLabel: "Process", text: "Designed every page of the admin before development began, so they all share one navigation and one layout." },
     ],
   },
   {

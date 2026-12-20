@@ -193,7 +193,7 @@ def cart_abandonment():
                "Opening a cart shows the emails it got, the addresses and every item in it."),
         screen("full/dashboard", [(0, FULL), (1.0, (0.735, 0.12, 1.9))],
                "And on the Dashboard, every sale that came back adds to his recovered revenue."),
-        card("Karthik no longer guesses what's working, and Rohan got his lamp. That's the recovery plugin I designed."),
+        card("Karthik can see which emails bring sales back, and Rohan got his lamp. That's the recovery plugin I designed."),
     ]
 
 def modern_cart():
@@ -207,15 +207,15 @@ def modern_cart():
         screen("full/text-label", [(0, (0.6, 0.25, 1.5)), (2.0, (0.6, 0.85, 1.5))],
                "In Text Label, every line shoppers read is already written. He only changes what doesn't sound like DNK."),
         screen("full/floating", [(0, FULL), (1.8, (0.6, 0.25, 1.5))],
-               "The cart icon follows shoppers around the store, so it gets a tab of its own. He keeps it at the bottom right.", [(0.83, 0.174, 5.6)]),
+               "The floating cart icon stays on screen around the store, so it gets a tab of its own. He keeps it at the bottom right.", [(0.83, 0.174, 5.6)]),
         screen("full/styling", [(0, FULL), (1.6, (0.6, 0.24, 1.5))],
-               "In Styling, every color has a reset button, so trying something bold never feels risky.", [(0.888, 0.204, 3.2)]),
+               "In Styling, every colour has a reset button, so trying something bold never feels risky.", [(0.888, 0.204, 3.2)]),
         screen("full/cart-empty", [(0, FULL)],
                "Now meet Arjun, who's shopping at DNK. He opens the cart before adding anything."),
         screen("full/cart-empty", [(0, FULL), (0.3, panel_mid)],
-               "Instead of a dead end, it shows him a belt he might like. One click adds it.", [(0.868, 0.467, 4.0)]),
+               "It's empty, so it suggests a belt he might like. One click adds it.", [(0.868, 0.467, 4.0)]),
         screen("slideout-full", [(0, FULL), (0.8, panel_top)],
-               "He adds another, and a bar shows how close he is to free shipping."),
+               "He adds one more item, and a bar shows how close he is to free shipping."),
         screen("slideout-full", [(0, panel_top), (0.3, panel_low)],
                "Below his items, a few suggestions keep him browsing."),
         screen("full/coupon-link", [(0, panel_low)],
@@ -225,8 +225,8 @@ def modern_cart():
         screen("full/coupon-tag", [(0, panel_low)],
                "One clear button, and he's on his way to checkout.", [(0.868, 0.594, 1.6)]),
         screen("popup-full", [(0, FULL), (0.8, (0.503, 0.31, 1.2))],
-               "And if Vikram ever wants the cart front and center, he can switch it to a popup."),
-        card("Vikram never wrote a line of code, and Arjun never hit a dead end. That's the ModernCart I designed."),
+               "And if Vikram ever wants the cart in the centre of the page, he can switch it to a popup."),
+        card("Vikram set it all up without code, and Arjun filled his cart without leaving the page. That's the ModernCart I designed."),
     ]
 
 S = {"cart-abandonment": cart_abandonment, "modern-cart": modern_cart}[NAME]()

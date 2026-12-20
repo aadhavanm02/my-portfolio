@@ -425,36 +425,36 @@ S = []
 # Told by the designer, about Aditya and Karan: one narrator, no character captions. add-voice reads every line in this voice.
 NARRATOR_VOICE = "Rishi"
 
-S.append(title_scene(9.0, "Aditya's feed. Karan's cart.", "A Social Feed walkthrough"))
+S.append(title_scene(11.6, "Aditya's feed. Karan's cart.", "A Social Feed walkthrough"))
 S[-1].cap = "Meet Aditya. He runs the shopping app for Thread & Care, a scrubs brand on Superfans. His best videos live on Instagram, not in his app."
 # Aditya, the dashboard
-S.append(desk_scene(5.4, "d-link", (0.5, 0.5, 1.0, 0.5, 0.42, 1.25), "So first, he links the brand's Instagram account from the Social Feed dashboard."))
-S.append(desk_scene(5.8, "d-import", (0.5, 0.5, 1.0, 0.45, 0.45, 1.3), "He picks two recent videos and brings them in, without making anything twice."))
-S.append(desk_scene(6.2, "d-newpost", (0.5, 0.5, 1.0, 0.7, 0.42, 1.3), "Then he adds a post of his own, tags the sweatshirt and checks it in the phone preview."))
-S.append(desk_scene(5.2, "d-grid", (0.5, 0.5, 1.0, 0.55, 0.4, 1.15), "Every post sits in one grid, from Instagram or made right here."))
-S.append(desk_scene(4.6, "d-single", (0.5, 0.5, 1.0, 0.62, 0.42, 1.25), "Opening a post shows the video beside its comments."))
+S.append(desk_scene(6.5, "d-link", (0.5, 0.5, 1.0, 0.5, 0.42, 1.25), "So first, he links the brand's Instagram account from the Social Feed dashboard."))
+S.append(desk_scene(6.4, "d-import", (0.5, 0.5, 1.0, 0.45, 0.45, 1.3), "He picks two recent videos and brings them in, without making anything twice."))
+S.append(desk_scene(6.7, "d-newpost", (0.5, 0.5, 1.0, 0.7, 0.42, 1.3), "Then he adds a post of his own, tags the sweatshirt and checks it in the phone preview."))
+S.append(desk_scene(6.0, "d-grid", (0.5, 0.5, 1.0, 0.55, 0.4, 1.15), "Every post sits in one grid, from Instagram or made right here."))
+S.append(desk_scene(4.7, "d-single", (0.5, 0.5, 1.0, 0.62, 0.42, 1.25), "Opening a post shows the video beside its comments."))
 S.append(desk_scene(4.8, "ac-only", (0.5, 0.5, 1.0, 0.42, 0.33, 1.35), "He decides who can see the feed, post and comment."))
 S.append(desk_scene(4.6, "m-settings", (0.5, 0.5, 1.0, 0.64, 0.26, 1.3), "And when reported content should hide on its own."))
 # Karan, the app
-S.append(phone_scene(6.6, s_static("p-feed"), "Now meet Karan, a nurse who shops at Thread & Care. He opens the app and finds a new Feed tab.", taps=[((0.5, 0.965), 5.2)]))
-S.append(phone_scene(3.8, s_static("o-swipe"), "A short hint shows he can swipe up for more."))
+S.append(phone_scene(8.0, s_static("p-feed"), "Now meet Karan, a nurse who shops at Thread & Care. He opens the app and finds a new Feed tab.", taps=[((0.5, 0.965), 5.2)]))
+S.append(phone_scene(4.2, s_static("o-swipe"), "A short hint shows he can swipe up for more."))
 S.append(phone_scene(8.0, s_feed_scroll([(0, 0), (2.2, 1), (4.0, 2), (5.8, 3)], move=1.4), "He scrolls through the videos and answers a quick poll on the way.", taps=[((0.3, 0.722), 6.8)]))
 S.append(phone_scene(4.2, s_sequence([(0, "p-feed"), (2.1, "p-caption")]), "He likes a post and opens the full caption.", taps=[((0.915, 0.69), 0.9), ((0.68, 0.887), 1.8)]))
 S.append(phone_scene(8.6, s_pdp(2.6, scroll=(4.0, 8.2, 0.62)), "One video shows the sweatshirt he's been eyeing. A tap on the tag opens the product.", taps=[((0.35, 0.80), 2.6)]))
 S.append(phone_scene(4.2, s_sheet("p-feed", "p-comments", 1.0), "He asks about sizing in the comments.", taps=[((0.915, 0.765), 0.7)]))
-S.append(phone_scene(4.4, s_static("p-highlight"), "Later, a notification takes him straight back to the reply."))
+S.append(phone_scene(5.4, s_static("p-highlight"), "Later, a notification takes him straight back to the reply."))
 S.append(phone_scene(8.4, s_sequence([(0, "pdp-feed"), (1.6, "u-picker"), (3.6, "pdp-post"), (6.0, "u-review")]),
                      "A week later, he posts a video of his own from the product page, with the sweatshirt already tagged.",
                      taps=[((0.5, 0.66), 1.0), ((0.27, 0.62), 2.9), ((0.5, 0.87), 5.4)]))
-S.append(phone_scene(4.4, s_static("u-posted"), "Once the brand approves it, his post goes live in the feed."))
-S.append(phone_scene(5.4, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, he's told it couldn't be published, so he's never left guessing."))
+S.append(phone_scene(5.2, s_static("u-posted"), "Once the brand approves it, his post goes live in the feed."))
+S.append(phone_scene(7.7, s_sheet("u-v1", "u-rejected", 0.8), "If a post breaks the guidelines, he's told it couldn't be published, so he's never left guessing."))
 S.append(phone_scene(5.6, s_sequence([(0, "p-report"), (3.2, "p-report2")]), "On his own video, he can report a comment and give a reason.",
                      taps=[((0.1, 0.53), 1.0), ((0.5, 0.915), 2.5)]))
-S.append(phone_scene(4.8, s_static("a-feed"), "If the brand ever restricts him, he sees why instead of a blank screen."))
+S.append(phone_scene(8.1, s_static("a-feed"), "If the brand ever restricts him, he's told his access is restricted, not left with a blank screen."))
 # Back to Aditya
-S.append(desk_scene(6.6, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Back in the dashboard, offensive comments and ones with enough reports are already hidden. The rest wait for Aditya."))
+S.append(desk_scene(8.6, "m-reported", (0.5, 0.5, 1.0, 0.56, 0.42, 1.22), "Back in the dashboard, offensive comments and ones with enough reports are already hidden. The rest wait for Aditya."))
 S.append(desk_scene(4.8, "m-review", (0.5, 0.5, 1.0, 0.52, 0.48, 1.3), "He opens each one and decides whether it stays up."))
-S.append(desk_scene(3.8, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
+S.append(desk_scene(4.0, "m-reviewed", (0.5, 0.5, 1.0, 0.5, 0.4, 1.15), "Decided items move to the Reviewed tab."))
 S.append(title_scene(8.0, "Social Feed", "For Superfans"))
 S[-1].cap = "Videos the brand already had, now inside its own app, and shoppers who open it just to watch. That's the feed I designed."
 

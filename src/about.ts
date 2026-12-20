@@ -62,7 +62,7 @@ export const about = {
       color: "#0279BB",
       logo: "/assets/companies/brainstorm-force.png",
       logoFills: true,
-      body: "Designed for Astra and Spectra, then the CartFlows family, redesigning Cart Abandonment Recovery, launching ModernCart and helping build ForceUI.",
+      body: "Designed for Astra and Spectra, then the CartFlows family, growing Cart Abandonment Recovery into a full product, launching ModernCart and helping build ForceUI.",
       tags: [
         { label: "Astra" },
         { label: "Spectra" },
