@@ -666,7 +666,7 @@ function RichText({ text }: { text: string }) {
 
           return (
             <a
-              href={link[2]}
+              href={isExternal || !link[2].startsWith("/") ? link[2] : pageHref(link[2])}
               key={index}
               rel={isExternal ? "noreferrer" : undefined}
               target={isExternal ? "_blank" : undefined}
@@ -901,11 +901,15 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   const [open, setOpen] = useState<MediaFrame | null>(null);
   const frames: MediaFrame[] = item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full }] : []);
 
-  return (
-    <figure className={`shot${item.row ? " shot--row" : ""}${item.stack ? " shot--stack" : ""}${item.grid ? " shot--grid" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}`}>
-      <div className="shot-stage">
-        <div className="shot-stage__frames" style={{ ["--n" as string]: frames.length }}>
-          {frames.map((frame, index) => (
+  // Usually one line of screenshots. With `lines`, the row is split so each screenshot shows larger.
+  const lines: MediaFrame[][] = [];
+  let start = 0;
+  for (const count of item.lines ?? [frames.length]) {
+    lines.push(frames.slice(start, start + count));
+    start += count;
+  }
+
+  const renderFrame = (frame: MediaFrame, index: number) => (
             <div
               className={`shot-stage__item${frame.size[1] > frame.size[0] * 1.6 ? ` shot-stage__item--phone${frame.noDevice ? "" : " shot-stage__item--device"}` : ""}${
                 frame.paper || item.paper ? " shot-stage__item--paper" : ""
@@ -921,8 +925,16 @@ function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
                 </span>
               ) : null}
             </div>
-          ))}
-        </div>
+          );
+
+  return (
+    <figure className={`shot${item.row ? " shot--row" : ""}${item.lines ? " shot--lines" : ""}${item.sideBySide ? " shot--side" : ""}${item.stack ? " shot--stack" : ""}${item.grid ? " shot--grid" : ""}${item.phone ? " shot--phone" : ""}${thumb ? " shot--thumb" : ""}`}>
+      <div className="shot-stage">
+        {lines.map((line, lineIndex) => (
+          <div className="shot-stage__frames" key={lineIndex} style={{ ["--n" as string]: line.length }}>
+            {line.map(renderFrame)}
+          </div>
+        ))}
         {item.caption ? (
           <figcaption className="shot-stage__caption">
             <StatusTag status={item.status} />
@@ -2442,7 +2454,14 @@ function MoreCaseStudies({ current }: { current: CaseStudy }) {
               {item.previewScreens ? (
                 <span className="more-case__screens">
                   {item.previewScreens.map((src) => (
-                    <img alt="" decoding="async" key={src} loading="lazy" sizes="(max-width: 900px) 100vw, 560px" src={resolveSrc(src)} srcSet={cardSrcSet(src)} />
+                    <span className="more-case__phone" key={src}>
+                      <span className="iphone">
+                        <span className="iphone__screen">
+                          <img alt="" decoding="async" loading="lazy" src={resolveSrc(src)} />
+                        </span>
+                        <span className="iphone__island" />
+                      </span>
+                    </span>
                   ))}
                 </span>
               ) : (

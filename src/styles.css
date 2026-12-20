@@ -11334,3 +11334,126 @@ canvas {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ---------- Screenshots: one corner radius everywhere ---------- */
+/* Real phone screens get their corners from the iPhone frame. Every other screenshot, tall or wide,
+   shares the same radius and the same light border. */
+.shot-image,
+.shot-stage__item--phone .shot-image,
+.shot-stage__item--paper .shot-image,
+.zoom-image {
+  border-radius: 10px;
+}
+
+@media (max-width: 767px) {
+  .shot-image,
+  .shot-stage__item--phone .shot-image,
+  .shot-stage__item--paper .shot-image,
+  .zoom-image {
+    border-radius: 8px;
+  }
+}
+
+/* A row split over several lines, so each screenshot shows larger. */
+.shot--lines .shot-stage {
+  gap: 28px;
+}
+
+/* One tall screenshot on the left, the others stacked beside it. */
+@media (min-width: 768px) {
+  .shot--side.shot--row:not(.shot--thumb) .shot-stage__frames {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .shot--side .shot-stage__item:first-child {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Phones: both show one screenshot per line at full width, instead of a sideways scroll. */
+@media (max-width: 767px) {
+  .shot--lines.shot--row:not(.shot--thumb) .shot-stage__frames,
+  .shot--side.shot--row:not(.shot--thumb) .shot-stage__frames {
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+    gap: 24px;
+  }
+
+  .shot--lines.shot--row:not(.shot--thumb) .shot-stage__item,
+  .shot--side.shot--row:not(.shot--thumb) .shot-stage__item {
+    width: min(100%, calc(var(--a) * 440px));
+  }
+}
+
+/* Five future ideas: two designed ones on top, three below. */
+@media (min-width: 1024px) {
+  .case-future:has(> article:nth-of-type(5):last-of-type) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .case-future:has(> article:nth-of-type(5):last-of-type) > article {
+    grid-column: span 2;
+  }
+
+  .case-future:has(> article:nth-of-type(5):last-of-type) > article:nth-of-type(-n + 2) {
+    grid-column: span 3;
+  }
+}
+
+/* ---------- Keep exploring cards ---------- */
+/* A slimmer browser bar, so the screenshot gets the room. */
+.more-case__media .shot-browser {
+  height: 20px;
+  padding: 0 9px;
+}
+
+.more-case__media .shot-browser__dots {
+  gap: 4px;
+}
+
+.more-case__media .shot-browser i {
+  width: 6px;
+  height: 6px;
+}
+
+.more-case__media .shot-browser__url {
+  max-width: calc(100% - 90px);
+  padding: 1px 10px;
+  font-size: 9px;
+}
+
+/* Expenzo's screens sit in iPhone frames, like everywhere else. */
+.more-case__phone {
+  display: block;
+  container-type: inline-size;
+}
+
+.more-case__phone .iphone {
+  display: block;
+}
+
+.more-case__phone .iphone__screen {
+  display: block;
+  aspect-ratio: 784 / 1700;
+}
+
+.more-case__media .more-case__screens .more-case__phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+/* Tablets: the fifth idea takes the full last row instead of leaving a gap. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .case-future:has(> article:nth-of-type(5):last-of-type) > article:last-of-type {
+    grid-column: 1 / -1;
+  }
+}

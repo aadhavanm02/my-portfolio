@@ -44,6 +44,10 @@ export type MediaItem = {
   stack?: boolean;
   // Show the row's screenshots two per line, in a grid (four make a 2 by 2).
   grid?: boolean;
+  // Split the row's screenshots over several lines, with this many on each, so they show larger.
+  lines?: number[];
+  // One tall screenshot on the left, the rest stacked beside it.
+  sideBySide?: boolean;
   // Take the full width of a group instead of sharing a row.
   wide?: boolean;
   full?: FullShot;
@@ -470,19 +474,19 @@ const mcSizes = {
   "popup-empty": [1162, 1000],
   "popup-suggest": [1162, 1000],
   "popup-items": [1093, 1001],
-  "popup-items-tablet-box": [2228, 3280],
-  "popup-items-mobile-box": [1200, 2556],
+  "popup-items-tablet-box": [2216, 3268],
+  "popup-items-mobile-box": [1188, 2544],
   "slideout-full": [2000, 1250],
   "popup-full": [2000, 1250],
   "live-preview": [2000, 1157],
-  "custom-icon-card": [1760, 2060],
+  "custom-icon-card": [1701, 1961],
   "icon-preview-card": [1720, 2176],
 } satisfies Record<string, [number, number]>;
 
 type McShot = keyof typeof mcSizes;
 
 // Bumped whenever the ModernCart screenshots are replaced, so browsers fetch the new files instead of cached ones.
-const MC_VERSION = "2026-11-20b";
+const MC_VERSION = "2026-12-20";
 
 // Full screenshots behind the crops, and each crop's box in pixels (x, y, width, height).
 const CART_X = 1469; // left edge of the slide-out cart in storefront screenshots
@@ -506,8 +510,8 @@ const mcFull: Partial<Record<McShot, [string, [number, number], [number, number,
   "popup-empty": ["full/popup-empty", [2000, 1250], [419, 125, 1162, 1000]],
   "popup-suggest": ["full/popup-suggest", [2000, 1250], [419, 125, 1162, 1000]],
   "popup-items": ["popup-full", [2000, 1250], [452, 124, 1093, 1001]],
-  "popup-items-tablet-box": ["full/popup-tablet", [1536, 2048], [170, 144, 1196, 1760]],
-  "popup-items-mobile-box": ["full/popup-mobile", [780, 1690], [40, 100, 700, 1491]],
+  "popup-items-tablet-box": ["full/popup-tablet", [1536, 2048], [173, 147, 1190, 1754]],
+  "popup-items-mobile-box": ["full/popup-mobile", [780, 1690], [43, 104, 693, 1484]],
 };
 
 function mcFullShot(name: McShot): FullShot | undefined {
@@ -526,103 +530,112 @@ const mcRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", 
 
 const modernCartDecisions: DecisionItem[] = [
   {
-    title: "Why I wanted free users to see Pro features, not lose them",
-    hook: "Some features that free users relied on were moving to Pro. I argued they should stay visible. The team chose to hide them.",
+    title: "Why I wanted Pro features locked with a badge, not hidden",
+    hook: "Some features that free users relied on were moving to Pro. I wanted to show them locked, with a PRO badge. The team chose to hide them.",
     before: [
-      "The PM shared which features stayed Free and which moved to Pro. Some free users relied on features that were about to move. Nothing was decided yet about what they'd see the next time they opened settings.",
+      "The PM shared which features stayed Free and which moved to Pro. Some free users were already using features that were about to move. Nothing was decided yet about what those users would see the next time they opened settings.",
     ],
-    turningIntro: "For an owner who already used one of these features, a cleaner settings page would look like something had been taken away.",
+    turningIntro: "Either way, free users could no longer use these features. The question was whether the page should say where they went.",
     options: [
       {
         title: "Hide Pro features completely",
-        body: "The free dashboard stays clean and simple. But an owner who used a feature last week opens settings and finds it gone.",
+        body: "Free users see only the settings they can use, so the page stays clean. But an owner who used a feature last week opens settings and finds it gone, with nothing on the page to explain why.",
         chosen: true,
         badge: "Team's choice",
       },
       {
-        title: "Show them locked, with a PRO badge and upgrade note",
-        body: "The owner sees what moved and what Pro adds, without being blocked. The trade-off is a busier screen.",
-        dropped: "The team chose a cleaner free dashboard, so Pro features stay hidden for now.",
+        title: "Keep them on the page, but locked",
+        body: "The setting is greyed out, so it can't be changed. A PRO badge sits beside its name, with an “Upgrade now” note under it. Free users can't use the feature, but they can see it now belongs to Pro. The trade-off is a busier page.",
+        dropped: "With this many Pro settings, a badge on each one would make the page look cluttered and harder to use.",
         badge: "My proposal",
       },
     ],
     reasoning: [
-      "A feature that stays visible but locked tells people exactly what upgrading gets them. I put that case to the PM and leadership, with designs for both.",
+      "The team had a fair point about clutter. Hiding a setting here also leaves no gap, because the rows below it simply move up.",
+      "My concern was the timing. I wanted the locked settings to stay at the start, so owners could see what had moved to Pro, and be hidden later once people were used to the change. Hiding them straight away was too sudden. I put that case to the PM and leadership, with designs for both.",
     ],
     next: [
-      "I designed PRO badges, disabled fields with an inline “Upgrade now” note, an upgrade modal, and a Free vs Pro tab comparing every feature side by side.",
+      "I designed the locked settings with PRO badges and “Upgrade now” notes, an upgrade modal, and a Free vs Pro tab comparing every feature side by side.",
     ],
     result: [
-      "The team kept the free version focused on free features, and the live plugin still works that way. New owners get simpler settings, but owners who lost a feature are worse off. So they were told through an in-app notification, the changelog, a top bar message and email.",
-      "Hiding was possible because no part of these settings depended on the Pro features. In Cart Abandonment Recovery, some Pro sections had to stay on the dashboard, so there they're blurred with a PRO badge.",
-      "I didn't win this one, but the decision was made with both options in full view, and that was my part of the job. Where to draw the line between Free and Pro is a business call.",
+      "The team hid the Pro settings, and the live plugin still works that way. New owners get a simpler page, but owners who lost a feature are worse off. So they were told through an in-app notification, the changelog, a top bar message and email.",
+      "The same question had a different answer in [Cart Abandonment Recovery](/work/cart-abandonment-recovery). On that dashboard, the Pro-only Product Report sits beside the email report. Removing it would leave a gap or stretch the email report across the full width. So the card stays in place, with a PRO badge and an upgrade button instead of the data.",
+      "I still think hiding them on day one was too early. But the team decided with both options in front of them, and where to draw the line between Free and Pro is a business call.",
     ],
     media: [
-      { ...mcShot("My proposal for General: a PRO badge and an inline “Upgrade now” note on each locked setting.", "general-pro"), status: "dropped" },
-      mcShot("The upgrade modal, opened from a locked setting.", "upgrade-modal"),
-      mcShot("The Free vs Pro tab, comparing every feature.", "free-vs-pro"),
+      {
+        ...mcRow(
+          "My proposal with locked settings, the upgrade modal opened from a locked setting, and the Free vs Pro tab.",
+          { ...mc("general-pro", "Locked settings"), status: "dropped" },
+          mc("upgrade-modal", "Upgrade modal"),
+          mc("free-vs-pro", "Free vs Pro tab"),
+        ),
+        lines: [3],
+      },
     ],
   },
   {
-    title: "Why I added product suggestions to the cart to keep shoppers browsing",
-    hook: "A shopper opens an empty cart. It says “empty” and nothing else. That's a dead end at the best possible moment.",
+    title: "Why I added product suggestions to the cart",
+    hook: "An empty cart should say it's empty. It can also offer a suggestion.",
     before: [
-      "That message gave shoppers no next step. And once items were added, the cart was just a list of what the shopper had picked.",
+      "Shoppers don't always open the cart with a plan. Some tap the floating cart icon by mistake, and some just want to see what it does. The cart told them it was empty, which is right, but the rest of the panel went unused.",
+      "Once they added items, the cart listed what they had picked and nothing else.",
     ],
-    turningIntro: "The answer came from the competitor review. [FunnelKit Cart](https://funnelkit.com/woocommerce-cart/) already used this space to suggest products.",
+    turningIntro: "The idea came from the competitor review. [FunnelKit Cart](https://funnelkit.com/woocommerce-cart/) already used this space to suggest products.",
     options: [
       {
-        title: "Keep the cart as a plain list",
-        body: "Simple, nothing to distract from checkout.",
-        dropped: "An empty cart leads nowhere, and a full cart misses the moment when the shopper is most ready to buy.",
+        title: "Keep the cart as it is",
+        body: "It's simple and accurate, with nothing to distract from checkout.",
+        dropped: "It works, but a shopper who is only looking around sees nothing to look at.",
       },
       {
-        title: "Let the cart suggest products",
-        body: "A shopper who opens the cart is still shopping, so a suggestion lets them keep going. The risk is clutter that pulls attention away from checkout.",
+        title: "Suggest a product or two inside the cart",
+        body: "The cart still says it's empty, then offers something the shopper may like. They can add it, or ignore it and close the cart. The risk is clutter that pulls attention away from checkout.",
         chosen: true,
       },
     ],
     reasoning: [
-      "The goal was bigger orders, and the risk was slowing down checkout. A shopper who is still browsing gets something to explore. A shopper who is ready to pay gets one more thing to look past, so the suggestions sit below the items and show only one or two products.",
+      "It had to stay a suggestion, because someone who opened the cart out of curiosity hasn't asked to buy anything. A shopper who is ready to pay also gets one more thing to look past. So the suggestions sit below the items and show only one or two products.",
     ],
     next: [],
     nextList: [
-      "**Empty cart:** “Your Cart Is Empty, Let's Fix That,” a featured product to add in one tap, and a Shop Now button.",
+      "**Empty cart:** the message that the cart is empty, then one featured product they can add in one tap, and a Shop Now button.",
       "**Cart with items:** a small “You might also like” carousel below the items. Owners choose whether it shows one product or two.",
     ],
     result: [
-      "The team agreed straight away, and both shipped. The popup cart uses the same suggestions, and owners can rewrite the suggestion titles in the Text Label tab. Empty or full, the cart now always has a next step.",
+      "The team agreed straight away, and both shipped. The popup cart uses the same suggestions, and owners can rewrite the suggestion titles in the Text Label tab.",
     ],
     media: [
       mcRow(
-        "From an empty panel to something to explore.",
+        "The empty cart without and with a suggestion, and the cart with items and the carousel.",
         mc("popup-empty", "Empty, no suggestion"),
         mc("cart-empty-panel", "Empty, with a suggestion"),
-        mc("cart-two-panel", "Full, with the carousel"),
+        mc("cart-two-panel", "With items and the carousel"),
       ),
     ],
   },
   {
-    title: "Why I proposed a popup cart for stores that want the cart front and centre",
-    hook: "Every store got the same cart sliding in from the edge. Not every store wants its cart at the edge.",
+    title: "Why I proposed a popup cart as a second cart type",
+    hook: "Not every store wants a sliding cart. But it was the only type ModernCart offered.",
     before: [
-      "There was one slide-out panel for every store, whatever it sold and however its pages were laid out.",
+      "Owners could change the cart's colours and words, but not how it opened. If a sliding cart didn't suit their store, they had no other layout to try.",
     ],
-    turningIntro: "The slide-out wasn't the only cart WooCommerce owners knew. [WooCommerce Fast Cart](https://barn2.com/woocommerce-cart/) already opened its cart in a lightbox, in the centre of the page.",
+    turningIntro: "Owners already had other layouts to pick from elsewhere. [WooCommerce Fast Cart](https://barn2.com/woocommerce-cart/) opened its cart in a lightbox, in the centre of the page.",
     options: [
       {
-        title: "Keep only the slide-out",
-        body: "The shopper still sees the page behind it, so it feels light. But it's easy to glance past.",
+        title: "Offer only the sliding cart",
+        body: "The shopper still sees the page behind it, so it feels light. There is one layout to design and maintain.",
+        dropped: "Owners who want a different layout would have to find another plugin.",
       },
       {
-        title: "Add a popup that opens in the centre of the page",
-        body: "It gets the shopper's full attention. The trade-off is that it covers the page while it's open.",
+        title: "Add a popup cart as a second type",
+        body: "It opens in the centre of the page and gets the shopper's full attention. The trade-off is that it covers the page while it's open.",
         chosen: true,
         badge: "Added alongside",
       },
     ],
     reasoning: [
-      "Neither is right for every store, so I proposed both, with the slide-out as the default. Both open from the floating icon, like the chat buttons people already know. The popup suits stores that want the cart to have full attention. But shoppers lose sight of the page while it's open, so a store has to choose it.",
+      "The aim was to give owners a choice, not to replace the sliding cart. Neither type is right for every store, so I proposed offering both, with the sliding cart as the default. Both open from the floating cart icon, like the chat buttons people already know. With the popup, shoppers lose sight of the page while it's open, so a store has to choose it.",
     ],
     next: [
       "I designed every state of the popup. It can be empty, empty with suggestions, or full in two item styles, and each state has a desktop, tablet and mobile design. On small screens the carousel drops from two products to one so the cards stay readable.",
@@ -641,9 +654,9 @@ const modernCartDecisions: DecisionItem[] = [
   },
   {
     title: "Why every style setting can go back to its default",
-    hook: "An owner picks a new colour, hates it, and can't remember the old one. So next time, they don't try.",
+    hook: "An owner changes a colour, the cart's width and the animation speed, then can't remember what they were before. So next time, they leave everything alone.",
     before: [
-      "Owners hold back on restyling when they're not sure they can undo it. A colour picked by mistake, or a width typed without knowing whether it was in pixels or percent, could leave the cart looking wrong.",
+      "Owners hold back on restyling when they're not sure they can undo it. A wrong colour, a width typed without knowing whether it was in pixels or percent, or an animation set too slow could make the cart look or feel wrong.",
     ],
     turningIntro: "The weak spot was the moment after a change. Once a new value went in, the old one was gone.",
     options: [
@@ -665,7 +678,7 @@ const modernCartDecisions: DecisionItem[] = [
       "Every colour got a reset icon. Every number field shows its default below it, like “Default width: 450px”, with its unit inside the field. Fitting the unit in meant bending a ForceUI rule (see Design System).",
     ],
     result: [
-      "It shipped with the Styling tab. Any colour or width is safe to try.",
+      "It shipped with the Styling tab. Owners can try any colour, size or speed and still get back to the default.",
     ],
     media: [
       mcRow(
@@ -999,7 +1012,7 @@ const cartAbandonment: CaseStudy = {
 const modernCart: CaseStudy = {
   slug: "modern-cart",
   brand: "#F06434",
-  cardTitle: "ModernCart, a side cart",
+  cardTitle: "ModernCart",
   cardSummary:
     "A side cart that keeps shoppers browsing instead of leaving the page, and suggests products they are likely to add.",
   proof: "60K+ active installs, launch-ready in one week",
@@ -1036,7 +1049,7 @@ const modernCart: CaseStudy = {
       story: [
         {
           text: [
-            "A store owner installs the plugin and goes looking for the floating cart icon. It's buried inside General, among settings that have nothing to do with it. A shopper opens the cart before adding anything and finds one line of text and nowhere to go. Once they add a few items, the cart is only a list.",
+            "A store owner installs the plugin and goes looking for the floating cart icon. It's buried inside General, among settings that have nothing to do with it. A shopper opens the cart before adding anything, and it says it's empty and leaves the rest of the panel unused. Once they add a few items, it lists those items and the total, and never mentions anything that goes with them.",
             "WooCommerce's default cart sends shoppers to a separate page right when they're about to buy. Side carts fix that by opening on the page the shopper is already on, and competitors were already selling them. [Brainstorm Force](https://brainstormforce.com/) wanted ModernCart in that market, and we had one week to launch it.",
           ],
         },
@@ -1047,8 +1060,8 @@ const modernCart: CaseStudy = {
       ],
       mapping: [
         ["Scattered settings, with options like the floating cart buried in General", "Installs and good reviews, from a setup that owners can finish without help", "Work from the build developers already had"],
-        ["An empty cart with one line of text and no next step", "Turn an empty cart into a first sale", "No access to owners or shoppers"],
-        ["A full cart that was only a list", "More checkouts and bigger orders, with suggestions below the items", "Use ForceUI components as they are"],
+        ["An empty cart with one line of text, and the rest of the panel unused", "More first purchases, by suggesting a product shoppers may like", "No access to owners or shoppers"],
+        ["A cart with items showed only the list and a total. A shopper looking for a related product had to close the cart and search the store", "Bigger orders, by suggesting related products below the items", "Suggestions can't get in the way of shoppers who are ready to check out"],
         ["Spacing, type and colours that didn't follow the design system", "Launch on time with a cart that looks finished", "One week to launch"],
       ],
     },
@@ -1060,7 +1073,7 @@ const modernCart: CaseStudy = {
       title: "How shoppers add more without searching",
       story: [
         {
-          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He sees every cost before he pays, applies a coupon and checks out with one button. Vikram never writes a line of code, and Arjun never hits a dead end.",
+          text: "**Vikram** runs DNK, a clothing store on WooCommerce, and **Arjun** is about to shop there. The video shows the cart from both sides. Vikram sets it up tab by tab. The choices that matter most come first, every line shoppers read is already written for him, the cart icon gets a page of its own, and every colour has a reset. Arjun opens the cart and finds suggestions instead of an empty panel. As he adds items, a bar shows how close he is to free shipping. He sees every cost before he pays, applies a coupon and checks out with one button. Vikram never writes a line of code, and Arjun finds something new to look at without leaving the cart.",
         },
       ],
       video: {
@@ -1100,8 +1113,8 @@ const modernCart: CaseStudy = {
         {
           title: "A tab for the floating cart icon, with presets",
           noticed: "Shoppers see the floating cart icon on every page, but its settings were buried inside the General tab.",
-          did: "I gave the icon its own tab. Owners can set its position, hide it when the cart is empty, pick a preset icon or upload their own.",
-          why: "The icon is on every page, so owners should be able to find its settings quickly.",
+          did: "I gave the floating cart icon its own tab. Owners can set where it sits on the page, hide it when the cart is empty, and pick from a set of preset icons.",
+          why: "The floating cart icon stays on screen wherever a shopper goes in the store. If it covers something or doesn't suit the store's look, owners should be able to find its settings quickly.",
           media: mcShot("Position, hide when empty, and preset icons in their own tab.", "floating-icon-card"),
         },
         {
@@ -1133,7 +1146,7 @@ const modernCart: CaseStudy = {
       eyebrow: "Design System",
       title: "Built on ForceUI, from atoms to templates",
       intro:
-        "Every screen in ModernCart starts from ForceUI components. In the shopper's cart, I restyled them to suit the storefront. ForceUI is also why one week was enough to launch, because I could rebuild the old screens from ready-made parts instead of designing from scratch. ModernCart uses all four levels of the system.",
+        "Every screen in ModernCart starts from ForceUI components. In the shopper's cart, I restyled them to suit the storefront. ForceUI is also why one week was enough to launch. I could check the developers' build against parts that already existed, instead of designing new ones. ModernCart uses all four levels of the system.",
       levels: [
         {
           title: "Atoms",
@@ -1180,13 +1193,16 @@ const modernCart: CaseStudy = {
       steps: [
         {
           label: "Week 1",
-          title: "No time to redesign, so I made it feel finished",
-          body: "A week isn't enough to start over. So I rebuilt the screens with ForceUI parts, then went through the developer build with the PM and logged 20 to 30 issues in a shared sheet, each with a screenshot and a note.",
+          title: "I spent the first week checking, not redesigning",
+          body: "I didn't redesign anything that week. I compared the developers' build with ForceUI, our design system, one component at a time, and noted every place they didn't match. With the PM, I logged 20 to 30 issues in a shared sheet, each with a screenshot and the change I suggested.",
           details: [
-            "Developers fixed them while I prepared the assets they needed. The free version went live on schedule.",
+            "Developers made the changes while I prepared the assets they needed. The free version went live on schedule.",
           ],
-          points: ["Launched on schedule"],
-          media: mcShot("The General tab, rebuilt with ForceUI for launch.", "general-tab"),
+          media: mcRow(
+            "Two of the ForceUI component pages I compared the build with.",
+            { src: "/assets/modern-cart/forceui/buttons.webp?v=2026-11-20", size: [440, 625], label: "ForceUI buttons", full: { src: "/assets/modern-cart/forceui/full-buttons.webp?v=2026-11-20", size: [1432, 1008], crop: [0.317, 0.0744, 0.3073, 0.62] } },
+            { src: "/assets/modern-cart/forceui/input.webp?v=2026-11-20", size: [432, 414], label: "ForceUI inputs", full: { src: "/assets/modern-cart/forceui/full-input.webp?v=2026-11-20", size: [1425, 999], crop: [0.4477, 0.0511, 0.3032, 0.4144] } },
+          ),
         },
         {
           label: "After launch",
@@ -1194,13 +1210,7 @@ const modernCart: CaseStudy = {
           body: "With ModernCart live, the question changed from “is it ready?” to “what should it do next?” The company bought licences for five competing cart plugins. I installed each on a demo site and set it up as a store owner would.",
           details: [
             "That review shaped most of what came next. It led to preset and custom cart icons, cart position, style options for the cart, header and summary, and product suggestions in the cart.",
-          ],
-          points: [
-            "[Side Cart WooCommerce](https://wordpress.org/plugins/side-cart-woocommerce/)",
-            "[FunnelKit Cart](https://funnelkit.com/woocommerce-cart/)",
-            "[Mini Cart for WooCommerce](https://wordpress.org/plugins/mini-cart-for-woocommerce/)",
-            "[Side Cart & Checkout](https://woocommerce.com/products/side-cart-checkout/)",
-            "[Flycart](https://wordpress.org/plugins/woo-fly-cart/)",
+            "**Competitors** - [Side Cart WooCommerce](https://wordpress.org/plugins/side-cart-woocommerce/), [FunnelKit Cart](https://funnelkit.com/woocommerce-cart/), [Mini Cart for WooCommerce](https://wordpress.org/plugins/mini-cart-for-woocommerce/), [Side Cart & Checkout](https://woocommerce.com/products/side-cart-checkout/) and [Flycart](https://wordpress.org/plugins/woo-fly-cart/)",
           ],
           media: { caption: "", alt: "What each competitor offered, from its listing in 2025, next to ModernCart after the review. Not listed means the listing didn't mention it.", src: "/assets/modern-cart/competitors/table.webp?v=2026-12-08", size: [1910, 802] },
           moreMedia: {
@@ -1215,44 +1225,56 @@ const modernCart: CaseStudy = {
         },
         {
           label: "Tickets",
-          title: "The ideas became tickets, and the tickets shipped",
-          body: "I shared the list with the team, the PM set the order, and I wrote a Jira ticket for each idea with its designs. The Figma file followed the same structure, one section per ticket. These shipped.",
+          title: "The best ideas from the review became tickets",
+          body: "I shared the list with the team, the PM set the order, and I wrote a Jira ticket for each idea. The Figma file followed the same structure, one section per ticket. These are the main ones.",
           bullets: [
             "Product suggestions inside the cart, later reused in the popup cart",
             "A popup cart, now a Cart Type setting next to the slide-out",
-            "A live cart preview in the dashboard, showing the floating icon and the cart, empty and with items (version 1.0.8)",
-            "Cart header styling in the Styling tab (version 1.0.1)",
+            "A live cart preview in the dashboard, showing the floating cart icon and the cart, empty and with items",
+            "Cart header styling in the Styling tab",
             "Custom icon upload for the floating cart icon",
             "A clearer coupon field that opens from a link and shows the code as a removable tag",
           ],
-          media: mcRow(
-            "Ideas from the list as they shipped, product suggestions, the popup cart, the live preview and custom icon upload.",
-            mc("cart-two-panel", "Product suggestions"),
-            mc("popup-items", "Popup cart"),
-            { ...mc("live-preview", "Live preview"), browser: false },
-            mc("custom-icon-card", "Custom icon upload"),
-          ),
+          media: {
+            ...mcRow(
+              "Four of the ticketed ideas, product suggestions, the popup cart, the live preview and custom icon upload.",
+              mc("cart-two-panel", "Product suggestions"),
+              mc("popup-items", "Popup cart"),
+              mc("live-preview", "Live preview"),
+              mc("custom-icon-card", "Custom icon upload"),
+            ),
+            lines: [2, 2],
+          },
         },
         {
-          label: "No wireframes",
-          title: "No wireframes, on purpose",
-          body: "ForceUI already had the pieces, so I designed in high fidelity from the start. Sketching boxes would have meant redrawing parts that existed. The cost was less room for wild ideas early, which is why the competitor review mattered so much.",
-          media: mcRow(
-            "A ForceUI component page, and a settings card built from those parts.",
-            { src: "/assets/modern-cart/forceui/buttons.webp?v=2026-11-20", size: [440, 625], label: "ForceUI buttons", full: { src: "/assets/modern-cart/forceui/full-buttons.webp?v=2026-11-20", size: [1432, 1008], crop: [0.317, 0.0744, 0.3073, 0.62] } },
-            mc("floating-icon-card", "Built from them"),
-          ),
+          label: "Dashboard design",
+          title: "Then I started designing the dashboard itself",
+          body: "Until now I had reviewed and suggested, but not designed. With the tickets in place, I began reworking the dashboard. ForceUI already had the parts, so I skipped wireframes and worked in high fidelity from the start. The cost was less room for wild ideas early, which is why the competitor review mattered so much.",
+          details: [
+            "When something in the UI changed after that, I updated the design and told the developers what was different, and they updated the build to match.",
+          ],
+          media: {
+            ...mcRow(
+              "Two dashboard tabs I designed with ForceUI parts, General and Floating Cart Icon.",
+              mc("general-tab", "General"),
+              mc("floating-icon-card", "Floating Cart Icon"),
+            ),
+            lines: [1, 1],
+          },
         },
         {
           label: "Assumptions",
           title: "What I assumed, because nobody tested it",
           body: "There were no interviews or usability tests, so three choices rest on assumptions. The first is that shoppers who open the cart are still shopping. The second is that owners want to change the cart's look and words without code. The third is that owners are more willing to change a setting when they can see its default.",
-          media: mcRow(
-            "The three choices those assumptions shaped.",
-            mc("cart-one-panel", "Suggestions in the cart"),
-            mc("text-label-empty-fields", "Words without code"),
-            mc("styling-width", "Defaults beside settings"),
-          ),
+          media: {
+            ...mcRow(
+              "The three choices those assumptions shaped.",
+              mc("cart-one-panel", "Suggestions in the cart"),
+              mc("text-label-empty-fields", "Words without code"),
+              mc("styling-width", "Defaults beside settings"),
+            ),
+            sideBySide: true,
+          },
         },
       ],
     },
@@ -1261,9 +1283,17 @@ const modernCart: CaseStudy = {
       id: "future-scope",
       nav: "Future Scope",
       eyebrow: "Future Scope",
-      title: "What I'd test next, with 60K+ stores live",
+      title: "What comes next, with 60K+ stores live",
       tag: "Next",
       items: [
+        {
+          title: "Take the live preview further",
+          body: "Keep a preview of the cart beside the settings on every tab and update it with each change. Owners would see the result before they save, without opening their store in another window.",
+        },
+        {
+          title: "Make the floating cart icon fully theirs",
+          body: "Let every owner upload their own icon next to the presets, and see it on the cart button straight away, so the button matches the store's brand.",
+        },
         {
           title: "Do suggestions help or distract?",
           body: "Compare orders from carts with and without suggestions, to see whether they lift order size or slow checkout.",
@@ -1275,6 +1305,16 @@ const modernCart: CaseStudy = {
         {
           title: "Revisit the Free and Pro line",
           body: "With real upgrade numbers, the case for showing locked Pro features could be tested instead of argued.",
+        },
+      ],
+      media: [
+        {
+          ...mcRow(
+            "The designs for the live preview beside the settings, and for uploading a custom icon.",
+            mc("live-preview", "Live preview beside the settings"),
+            mc("custom-icon-card", "Custom icon upload"),
+          ),
+          lines: [2],
         },
       ],
     },
@@ -1309,8 +1349,8 @@ const modernCart: CaseStudy = {
       nav: "Outcome",
       eyebrow: "Outcome",
       title: "From an unreleased build to a launched cart",
-      intro: "ModernCart started as a working build that nobody had designed. A week later it was live. In the months after, it gained a dashboard built around tasks, a cart that always has a next step, and a second cart type. Today it runs on 60K+ stores.",
-      before: "A working build with no design behind it, scattered settings and an empty cart that led nowhere",
+      intro: "ModernCart started as a working build that nobody had designed. A week later it was live. In the months after, it gained a dashboard built around tasks, a cart that suggests products, and a second cart type. Today it runs on 60K+ stores.",
+      before: "A working build with no design behind it, scattered settings and a cart that only listed items",
       beforeStat: { value: "0", label: "Stores, still unreleased" },
       after: "A task-based dashboard, a cart that suggests, and a second cart type",
       stat: { value: "60K+", label: "Active installs today" },

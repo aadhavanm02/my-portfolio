@@ -201,7 +201,7 @@ export const skills: Skill[] = [
     visual: "writing",
     proofs: [
       { study: "modern-cart", section: "walkthrough", sectionLabel: "Walkthrough", text: "Made the cart's words editable, filled in with sensible defaults, so each store sounds like itself." },
-      { study: "modern-cart", section: "critical-decisions", sectionLabel: "Decision 02", text: "Rewrote the empty cart from a dead end into “Your Cart Is Empty, Let's Fix That.”" },
+      { study: "modern-cart", section: "critical-decisions", sectionLabel: "Decision 02", text: "Reworded the empty cart to “Your Cart Is Empty, Let's Fix That,” with a product shoppers can add or ignore." },
     ],
   },
   {
