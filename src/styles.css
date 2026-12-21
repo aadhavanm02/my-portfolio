@@ -11422,3 +11422,5 @@ canvas {
     grid-column: 1 / -1;
   }
 }
+
+.jobs-card__links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }

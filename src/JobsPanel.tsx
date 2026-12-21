@@ -20,6 +20,8 @@ export type Job = {
   why: string[];
   gaps: string[];
   pitch?: string;
+  // The resume sent with this application, as a link that opens it.
+  resume?: string;
 };
 
 type Status = { status: string; note: string; updated: string };
@@ -146,7 +148,10 @@ export default function JobsPanel({ api, password }: { api: string; password: st
                     <h3>{job.role}</h3>
                     <p className="jobs-card__company">{job.company}</p>
                   </div>
-                  <a className="jobs-card__open" href={job.url} rel="noreferrer" target="_blank">Open posting</a>
+                  <div className="jobs-card__links">
+                    {job.resume ? <a className="jobs-card__open" href={job.resume} rel="noreferrer" target="_blank">Resume sent</a> : null}
+                    <a className="jobs-card__open" href={job.url} rel="noreferrer" target="_blank">Open posting</a>
+                  </div>
                 </div>
                 <p className="jobs-card__meta">
                   {[job.location, job.mode, job.experience, job.salary].filter(Boolean).join(" · ")}
