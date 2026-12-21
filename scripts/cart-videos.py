@@ -26,7 +26,9 @@ def font(size, weight="Semibold"):
 _cache = {}
 def img(name):
     if name not in _cache:
-        _cache[name] = Image.open(f"{A}/{name}.webp").convert("RGB")
+        # "mock/x" is a mock-up from scripts/assets/cart-video (scripts/cart-mockups.html), the rest are product screenshots.
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "cart-video", name[5:]) if name.startswith("mock/") else f"{A}/{name}"
+        _cache[name] = Image.open(f"{path}.webp").convert("RGB")
     return _cache[name]
 
 def ease(x):
@@ -160,6 +162,94 @@ def popup(cap, taps=()):
             tap(canvas, wx + tx * view.width, wy + ty * view.height, t, t0)
     return Scene(6.0, draw, cap, "desk")
 
+# ---------- Rohan's phone ----------
+# Mock-up screens of the made-up Leaf & Loom store, from scripts/cart-mockups.html (in Figtree), shown in an iPhone
+# in the middle of the window's place, so the narration stays where it is.
+MOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "cart-video")
+PSH = 820
+PSW = round(PSH * 375 / 813)
+PBZ = 14
+PDW, PDH = PSW + 2 * PBZ, PSH + 2 * PBZ
+_pm = {}
+def phone_parts():
+    if not _pm:
+        _pm["screen"] = rounded_mask((PSW, PSH), 50)
+        dev = Image.new("RGBA", (PDW, PDH), (0, 0, 0, 0))
+        dev.paste(Image.new("RGBA", (PDW, PDH), (17, 17, 20, 255)), (0, 0), rounded_mask((PDW, PDH), 63))
+        ring = Image.new("RGBA", (PDW * 3, PDH * 3), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).rounded_rectangle((2, 2, PDW * 3 - 3, PDH * 3 - 3), 63 * 3, outline=(70, 70, 78, 255), width=6)
+        dev.alpha_composite(ring.resize((PDW, PDH), Image.LANCZOS))
+        _pm["device"] = dev
+        _pm["shadow"] = shadow((PDW, PDH), 63, 30, 160)
+    return _pm
+
+_mk_cache = {}
+def mock(name, w=PSW):
+    key = (name, w)
+    if key not in _mk_cache:
+        im = Image.open(f"{MOCK}/{name}.webp").convert("RGB")
+        _mk_cache[key] = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    return _mk_cache[key]
+
+def phone(steps, cap, taps=(), close_at=None, then=None):
+    """steps: (time, mock name) crossfades. taps: (x, y, time) in screen fractions.
+    close_at: the browser tab closes then. then: (time, mock name), a wide card that replaces the phone."""
+    def draw(canvas, t):
+        pa = phone_parts()
+        cur, nxt, k = steps[0][1], None, 0.0
+        for i, (st, name) in enumerate(steps):
+            if t >= st:
+                cur = name
+                if i + 1 < len(steps) and t > steps[i + 1][0] - 0.35:
+                    nxt, k = steps[i + 1][1], ease(seg(t, steps[i + 1][0] - 0.35, steps[i + 1][0]))
+        scr = mock(cur)
+        if nxt and k > 0:
+            scr = Image.blend(scr, mock(nxt), k)
+        if close_at is not None and t > close_at:
+            # Closing the tab: the page, still full size, swipes away to the left, and Safari shows "No Tabs".
+            sw = ease_io(seg(t, close_at, close_at + 0.55))
+            base = Image.new("RGB", (PSW, PSH), (28, 28, 30))
+            if sw > 0.4:
+                ImageDraw.Draw(base).text((PSW / 2, PSH / 2), "No Tabs", font=font(26, "Semibold"), fill=(150, 150, 156), anchor="mm")
+            if sw < 1:
+                base.paste(scr, (-int(sw * PSW * 1.05), 0))
+            scr = base
+        fade = 1.0
+        if then:
+            fade = 1 - ease(seg(t, then[0], then[0] + 0.5))
+        if fade > 0:
+            cx = PHONE_CX
+            x, y = cx - PDW // 2, (H - PDH) // 2
+            layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            sh, pad = pa["shadow"]
+            layer.alpha_composite(sh, (x - pad, y - pad))
+            layer.alpha_composite(pa["device"], (x, y))
+            layer.paste(scr, (x + PBZ, y + PBZ), pa["screen"])
+            d = ImageDraw.Draw(layer)
+            iw, ih = round(PSW * 0.3), round(PSW * 0.085)
+            ix, iy = x + PBZ + (PSW - iw) // 2, y + PBZ + 12
+            d.rounded_rectangle((ix, iy, ix + iw, iy + ih), ih // 2, fill=(4, 4, 4, 255))
+            for tx, ty, t0 in taps:
+                tap(layer, x + PBZ + tx * PSW, y + PBZ + ty * PSH, t, t0)
+            if fade < 1:
+                layer.putalpha(layer.getchannel("A").point(lambda a: int(a * fade)))
+            canvas.alpha_composite(layer)
+        if then and t > then[0]:
+            q = ease(seg(t, then[0] + 0.15, then[0] + 0.75))
+            card_ = mock(then[1], CARD_W)
+            sc = 0.94 + 0.06 * q
+            v = card_.resize((int(card_.width * sc), int(card_.height * sc)), Image.LANCZOS)
+            layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+            x, y = DESK_X + (CW - v.width) // 2, (H - v.height) // 2
+            sh, pad = shadow_for(v.size)
+            layer.alpha_composite(sh, (x - pad, y - pad))
+            layer.paste(v, (x, y), mask_for(v.size))
+            layer.putalpha(layer.getchannel("A").point(lambda a: int(a * q)))
+            canvas.alpha_composite(layer)
+    sc_ = Scene(6.0, draw, cap, "phone")
+    sc_.then_at = then[0] if then else None
+    return sc_
+
 # Told by the designer: one narrator, no character captions. add-voice reads every line in this voice.
 NARRATOR_VOICE = "Rishi"
 FULL = (0.5, 0.0, 1.0)
@@ -179,14 +269,18 @@ def cart_abandonment():
                "He sets it to go out after thirty minutes, and adds a rule so it only reaches the right shoppers.", [(0.954, 0.166, 4.0)]),
         screen("full/popups-list", [(0, FULL), (1.6, (0.63, 0.16, 1.4))],
                "Last, the email popup. He keeps it optional, and the list counts how many shoppers say no thanks."),
-        popup("Now meet Rohan, who's shopping at Leaf & Loom. He adds a lamp to his cart, and the popup asks for his email."),
-        popup("He isn't ready to share it, so he closes the popup and keeps browsing.", [(0.955, 0.075, 2.0)]),
-        screen("full/email-report-top", [(0, FULL), (1.8, (0.31, 0.2, 1.6))],
-               "At checkout he types his email, then gets distracted and closes the tab. The plugin marks his cart as abandoned."),
-        screen("email-drawer", [(0, (0.73, 0.3, 1.9)), (0.4, (0.73, 0.42, 2.0))],
-               "Thirty minutes later, Karthik's email goes out with a link back to the cart."),
-        screen("email-drawer", [(0, (0.73, 0.42, 2.0))],
-               "One click brings everything back, and this time Rohan buys the lamp.", [(0.582, 0.453, 1.1)]),
+        phone([(0, "product"), (4.1, "popup")],
+              "Now meet Rohan, who's shopping at Leaf & Loom. He adds a lamp to his cart, and the popup asks for his email.",
+              [(0.5, 0.803, 3.7)]),
+        phone([(0, "popup"), (2.6, "browse")],
+              "He isn't ready to share it, so he closes the popup and keeps browsing.", [(0.889, 0.28, 2.1)]),
+        phone([(0, "checkout-empty"), (2.2, "checkout-half"), (3.1, "checkout-typed")],
+              "At checkout he types his email, then gets distracted and closes the tab. The plugin marks his cart as abandoned.",
+              close_at=5.7, then=(7.0, "abandoned")),
+        phone([(0, "lockscreen"), (4.6, "mail")],
+              "Thirty minutes later, Karthik's email goes out with a link back to the cart.", [(0.5, 0.44, 4.2)]),
+        phone([(0, "mail"), (1.7, "restored"), (4.1, "thanks")],
+              "One click brings everything back, and this time Rohan buys the lamp.", [(0.35, 0.469, 1.2), (0.5, 0.74, 3.6)]),
         screen("full/email-report", [(0, FULL), (1.4, (0.677, 0.2, 1.55))],
                "Back in the admin, Karthik can search, filter and export every cart from one report.", [(0.69, 0.164, 3.0)]),
         screen("full/email-logs", [(0, FULL), (2.0, (0.5, 0.62, 1.0))],
@@ -222,7 +316,7 @@ def modern_cart():
                "Shipping, tax and savings are all listed before he pays, so nothing comes as a surprise."),
         screen([(0, "full/coupon-link"), (2.9, "full/coupon-field"), (5.0, "full/coupon-tag")], [(0, panel_low)],
                "Then he remembers a coupon. A quiet link opens into a field, and his code becomes a tag he can remove anytime.", [(0.79, 0.507, 2.4), (0.973, 0.5, 4.6)]),
-        screen("full/coupon-tag", [(0, panel_low)],
+        screen([(0, "full/coupon-tag"), (2.5, "mock/mc-checkout")], [(0, panel_low), (2.1, FULL)],
                "One clear button, and he's on his way to checkout.", [(0.868, 0.594, 1.6)]),
         screen("popup-full", [(0, FULL), (0.8, (0.503, 0.31, 1.2))],
                "And if Vikram ever wants the cart in the centre of the page, he can switch it to a popup."),
@@ -327,7 +421,11 @@ def narration(canvas, sc, lt):
     block_h = ME_SIZE + 30 + text_h
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     if sc.tag:
-        x, y = NARR_X, (H - block_h) // 2 - 13  # the line box sits a little low; this puts the words on the window's middle
+        x = NARR_X
+        if sc.tag == "phone":
+            k = ease(seg(lt, sc.then_at, sc.then_at + 0.6)) if sc.then_at is not None else 0.0
+            x = round(NARR_X_P + (NARR_X - NARR_X_P) * k)  # moves aside for the report card, which takes the dashboard's place
+        y = (H - block_h) // 2 - 13  # the line box sits a little low; this puts the words on the window's middle
         layer.alpha_composite(row, (x, y))
         ty = y + ME_SIZE + 30
         for l in lines:
@@ -361,6 +459,12 @@ _ws = [max(F_NARR.getlength(l) for l in wrap_even(sc.cap, F_NARR, NARR_W)) for s
 _tw = (sum(_ws) / len(_ws) + max(_ws)) / 2
 DESK_X = round((W - (CW + CGAP + _tw)) / 2)
 NARR_X = DESK_X + CW + CGAP
+# Rohan's phone and his lines are centred together the same way, on the phone's narrower width.
+PGAP = 100
+PHONE_X = round((W - (PDW + PGAP + _tw)) / 2)
+PHONE_CX = PHONE_X + PDW // 2
+NARR_X_P = PHONE_X + PDW + PGAP
+CARD_W = CW  # the report card that replaces the phone fills the dashboard window's place
 
 # ---------- timeline ----------
 starts, t = [], 0.0

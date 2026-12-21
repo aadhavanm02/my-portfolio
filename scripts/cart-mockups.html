@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- Mock-ups for the Cart Abandonment walkthrough video: Rohan's phone in the made-up Leaf & Loom store,
+     and one Follow Up Reports row in the plugin's style. Render with: node scripts/cart-mockups.mjs OUT_DIR -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Figtree"; src: url("../public/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Figtree", sans-serif; color: #2b2620; background: #fff; -webkit-font-smoothing: antialiased; }
+  .scr { display: none; width: 375px; height: 813px; position: relative; overflow: hidden; background: #fbf8f3; }
+  .scr.on { display: block; }
+  .serif { font-family: "Figtree", sans-serif; }
+  /* iOS status bar and Safari bars */
+  .status { height: 50px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 30px 8px 34px; font: 600 16px Figtree; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .sig { display: flex; gap: 2px; align-items: flex-end; } .sig i { width: 3px; background: #111; border-radius: 1px; display: block; }
+  .batt { width: 25px; height: 12px; border: 1.5px solid #888; border-radius: 4px; padding: 1.5px; } .batt i { display: block; height: 100%; width: 80%; background: #111; border-radius: 1.5px; }
+  .safari-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: rgba(246,244,240,.97); border-top: 1px solid #e4e0d8; padding: 9px 14px 0; }
+  .url { height: 40px; border-radius: 12px; background: #e9e6e0; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 15px Figtree; color: #222; }
+  .url svg { width: 11px; height: 11px; }
+  .toolbar { display: flex; justify-content: space-between; padding: 10px 18px 0; color: #0a7aff; font-size: 20px; }
+  .toolbar span { width: 22px; text-align: center; opacity: .9; }
+  /* store */
+  .hdr { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid #ece6dc; background: #fbf8f3; }
+  .logo { font-size: 22px; letter-spacing: .3px; color: #2f3b2c; }
+  .logo b { font-weight: 400; color: #b0794a; }
+  .ic { width: 24px; height: 24px; position: relative; }
+  .badge { position: absolute; right: -7px; top: -6px; min-width: 17px; height: 17px; border-radius: 9px; background: #2f3b2c; color: #fff; font: 700 10.5px/17px Figtree; text-align: center; }
+  .crumb { font-size: 12px; color: #8a8174; padding: 12px 18px 0; letter-spacing: .2px; }
+  .hero { margin: 10px 18px 0; height: 330px; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #f4ead9, #e9dcc5); display: flex; align-items: center; justify-content: center; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; } .dots i { width: 6px; height: 6px; border-radius: 3px; background: #d6cbb9; display: block; } .dots i:first-child { background: #2f3b2c; }
+  .pname { font-size: 25px; line-height: 1.15; margin: 14px 18px 0; color: #2b2620; }
+  .price { margin: 8px 18px 0; font: 600 19px Figtree; color: #2b2620; display: flex; align-items: center; gap: 10px; }
+  .stars { color: #c08a4f; font-size: 13px; letter-spacing: 1px; } .stars small { color: #8a8174; letter-spacing: 0; font: 400 12px Figtree; }
+  .desc { margin: 10px 18px 0; font-size: 14px; line-height: 1.5; color: #6b6257; }
+  .btn { margin: 16px 18px 0; height: 52px; border-radius: 12px; background: #2f3b2c; color: #fff; font: 600 16px/52px Figtree; text-align: center; }
+  .dim { position: absolute; inset: 0; background: rgba(20,16,12,.5); }
+  /* the plugin's popup, as configured in the plugin */
+  .pop { position: absolute; left: 16px; right: 16px; top: 205px; background: #fef3ee; border-radius: 16px; padding: 30px 22px 22px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .pop .x { position: absolute; right: 16px; top: 14px; width: 18px; height: 18px; }
+  .pop .cart { width: 76px; height: 76px; border-radius: 50%; background: #f06a35; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .pop h3 { font: 500 22px Figtree; color: #111; margin-top: 16px; }
+  .pop p { font-size: 13.5px; color: #9a9a9a; margin-top: 8px; line-height: 1.4; }
+  .pop .in { height: 46px; border: 1px solid #e3e3e3; background: #fff; border-radius: 6px; margin-top: 20px; text-align: left; padding: 0 13px; font: 400 15px/46px Figtree; color: #9a9a9a; }
+  .pop .add { height: 46px; border-radius: 6px; background: #f06a35; color: #fff; font: 500 15.5px/46px Figtree; margin-top: 12px; }
+  .pop .no { font-size: 14px; color: #6b6b6b; margin-top: 14px; text-decoration: underline; }
+  /* listing */
+  .cat { padding: 16px 18px 4px; font-size: 26px; }
+  .sub { padding: 0 18px; font-size: 13px; color: #8a8174; }
+  .chips { display: flex; gap: 8px; padding: 14px 18px 4px; } .chips span { border: 1px solid #ddd3c4; border-radius: 16px; padding: 6px 12px; font-size: 13px; color: #5b5349; } .chips span:first-child { background: #2f3b2c; color: #fff; border-color: #2f3b2c; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 12px 18px; }
+  .card .im { height: 168px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .card .n { font-size: 14px; margin-top: 8px; color: #2b2620; } .card .p { font: 600 14px Figtree; margin-top: 3px; }
+  /* checkout */
+  .ch { padding: 18px 18px 0; }
+  .ch h2 { font-size: 26px; font-weight: 400; }
+  .lbl { font: 600 13px Figtree; color: #2b2620; margin: 18px 0 8px; letter-spacing: .2px; }
+  .fld { height: 50px; border: 1px solid #d9d0c2; border-radius: 10px; background: #fff; padding: 0 14px; font: 400 16px/50px Figtree; color: #a59c8f; margin-bottom: 10px; }
+  .fld.f { border: 2px solid #2f3b2c; color: #2b2620; padding: 0 13px; line-height: 48px; }
+  .fld .caret { display: inline-block; width: 2px; height: 20px; background: #0a7aff; vertical-align: -4px; margin-left: 1px; }
+  .row2 { display: flex; gap: 10px; } .row2 .fld { flex: 1; }
+  .sum { margin: 8px 0 0; background: #f3ede3; border-radius: 12px; padding: 14px; }
+  .line { display: flex; align-items: center; gap: 12px; }
+  .th { width: 56px; height: 56px; border-radius: 10px; background: #e9dcc5; display: flex; align-items: center; justify-content: center; position: relative; }
+  .th .q { position: absolute; right: -6px; top: -6px; width: 19px; height: 19px; border-radius: 10px; background: #6b6257; color: #fff; font: 600 11px/19px Figtree; text-align: center; }
+  .tot { display: flex; justify-content: space-between; font-size: 14px; color: #6b6257; margin-top: 8px; }
+  .tot.b { font: 600 16px Figtree; color: #2b2620; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e0d6c6; }
+  /* keyboard */
+  .kb { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #d3d5db; padding: 8px 3px 0; }
+  .kr { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
+  .kr i { font-style: normal; width: 31px; height: 43px; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #898a8d; font: 400 22px/43px Figtree; text-align: center; color: #000; }
+  .kr i.w { width: 44px; background: #abb0ba; font-size: 15px; } .kr i.sp { width: 150px; font-size: 15px; } .kr i.go { width: 88px; background: #0a7aff; color: #fff; font-size: 15px; }
+  /* lock screen */
+  .lock { background: linear-gradient(170deg, #3f5a4a 0%, #6f8c6d 45%, #c9b48d 100%); color: #fff; }
+  .lock .date { text-align: center; font: 600 18px Figtree; margin-top: 70px; opacity: .9; }
+  .lock .time { text-align: center; font: 700 92px/1 Figtree; margin-top: 4px; letter-spacing: -2px; }
+  .note { position: absolute; left: 12px; right: 12px; top: 300px; border-radius: 20px; background: rgba(245,245,245,.78); backdrop-filter: blur(20px); color: #111; padding: 13px 14px; display: flex; gap: 11px; }
+  .note .app { width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(#59b9ff, #1a73e8); flex: none; display: flex; align-items: center; justify-content: center; }
+  .note .t { font: 600 15px Figtree; display: flex; justify-content: space-between; } .note .t small { font: 400 13px Figtree; color: #666; }
+  .note .s { font: 600 14.5px Figtree; margin-top: 2px; } .note .b { font: 400 14.5px/1.3 Figtree; color: #333; margin-top: 1px; }
+  .lock .bot { position: absolute; bottom: 44px; left: 46px; right: 46px; display: flex; justify-content: space-between; }
+  .lock .bot i { width: 50px; height: 50px; border-radius: 25px; background: rgba(0,0,0,.25); display: block; }
+  /* mail */
+  .mail { background: #fff; }
+  .mtop { display: flex; justify-content: space-between; padding: 8px 16px; color: #0a7aff; font-size: 17px; }
+  .msub { font: 700 24px Figtree; padding: 8px 18px 0; color: #111; }
+  .from { display: flex; gap: 11px; align-items: center; padding: 16px 18px; border-bottom: 1px solid #eee; }
+  .av { width: 42px; height: 42px; border-radius: 21px; background: #2f3b2c; color: #fff; display: flex; align-items: center; justify-content: center; font: 400 17px Figtree; }
+  .from .n { font: 600 16px Figtree; color: #111; } .from .m { font-size: 13.5px; color: #888; margin-top: 2px; }
+  .body { padding: 22px 22px; font-size: 16.5px; line-height: 1.55; color: #222; }
+  .body p { margin-bottom: 16px; }
+  .body a { color: #f06a35; font-weight: 600; text-decoration: underline; }
+  /* thank you */
+  .ok { width: 64px; height: 64px; border-radius: 32px; background: #2f3b2c; margin: 34px auto 0; display: flex; align-items: center; justify-content: center; }
+  .ty { text-align: center; font-size: 28px; margin-top: 16px; }
+  .tys { text-align: center; font-size: 14.5px; color: #6b6257; margin-top: 8px; line-height: 1.45; padding: 0 30px; }
+  .meta { margin: 22px 18px 0; border: 1px solid #e4dccf; border-radius: 12px; }
+  .meta div { display: flex; justify-content: space-between; padding: 12px 14px; font-size: 14px; color: #6b6257; border-bottom: 1px solid #eee6da; } .meta div:last-child { border: 0; }
+  .meta b { color: #2b2620; font-weight: 600; }
+  /* admin row, in the plugin's Follow Up Reports style */
+  .admin { display: none; width: 1100px; height: 330px; background: #f4f5fb; padding: 18px; font-family: "Figtree", sans-serif; }
+  .admin.on { display: block; }
+  .ab { background: #fff; border-radius: 12px; border: 1px solid #e8e9f0; height: 100%; padding: 22px 24px; }
+  .ab h4 { font: 600 21px Figtree; color: #111; }
+  .tbl { margin-top: 18px; border: 1px solid #ececf2; border-radius: 10px; overflow: hidden; }
+  .tr { display: grid; grid-template-columns: 150px 250px 120px 150px 100px 1fr; white-space: nowrap; align-items: center; padding: 0 18px; height: 54px; font: 400 15.5px Figtree; color: #6b7280; }
+  .tr.h { background: #fafafc; color: #111; font-weight: 500; height: 48px; border-bottom: 1px solid #ececf2; }
+  .tr.new { background: #fff7f2; color: #374151; }
+  .tr + .tr { border-top: 1px solid #f0f0f4; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 14px; }
+  .pill.a { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .pill.r { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+
+  /* ModernCart: the DNK store's checkout page, in the store's plain WooCommerce look */
+  .shop { display: none; width: 1000px; height: 625px; background: #fff; padding: 26px 34px; font-family: "Figtree", sans-serif; color: #333; }
+  .shop.on { display: block; }
+  .shop .bc { font-size: 12px; color: #777; } .shop h1 { font: 400 32px Figtree; color: #1a4f7c; margin-top: 8px; }
+  .shop .cols { display: flex; gap: 34px; margin-top: 20px; }
+  .shop .l { flex: 1.25; } .shop .r { flex: 1; border: 1px solid #e6e6e6; border-radius: 6px; padding: 18px 20px; align-self: flex-start; }
+  .shop h3 { font: 600 17px Figtree; color: #222; margin-bottom: 12px; }
+  .shop .f { margin-bottom: 11px; } .shop .f span { display: block; font-size: 12.5px; color: #555; margin-bottom: 5px; }
+  .shop .f i { display: block; height: 36px; border: 1px solid #d5d5d5; border-radius: 4px; background: #fafafa; }
+  .shop .two { display: flex; gap: 12px; } .shop .two .f { flex: 1; }
+  .shop .or { display: flex; justify-content: space-between; font-size: 14px; padding: 10px 0; border-bottom: 1px solid #eee; }
+  .shop .or.h { font-weight: 600; color: #222; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
+  .shop .tag { background: #eef0f2; border-radius: 4px; padding: 2px 8px; font-size: 13px; }
+  .shop .pay { margin-top: 14px; background: #f6f7f8; border-radius: 4px; padding: 12px; font-size: 13px; color: #555; line-height: 1.45; }
+  .shop .po { margin-top: 14px; height: 44px; border-radius: 4px; background: #0f72c1; color: #fff; font: 600 15px/44px Figtree; text-align: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- the brass arc lamp with a linen shade -->
+    <symbol id="lamp" viewBox="0 0 200 240">
+      <ellipse cx="100" cy="228" rx="58" ry="8" fill="#000" opacity=".12"/>
+      <path d="M62 222 h76 a6 6 0 0 0 -6 -12 h-64 a6 6 0 0 0 -6 12z" fill="#b8874f"/>
+      <rect x="96" y="92" width="8" height="120" rx="4" fill="#c99a5e"/>
+      <rect x="97.5" y="92" width="2.5" height="120" fill="#e5c08a" opacity=".7"/>
+      <path d="M58 30 h84 l20 66 h-124z" fill="#efe4d0"/>
+      <path d="M58 30 h84 l20 66 h-124z" fill="url(#shade)"/>
+      <rect x="38" y="94" width="124" height="5" rx="2.5" fill="#dccbb0"/>
+      <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#b9a37f" stop-opacity=".35"/></linearGradient></defs>
+    </symbol>
+    <symbol id="vase" viewBox="0 0 200 240"><ellipse cx="100" cy="226" rx="44" ry="7" fill="#000" opacity=".12"/><path d="M80 40 h40 v22 c30 18 40 50 34 90 c-6 40 -26 70 -54 70 c-28 0 -48 -30 -54 -70 c-6 -40 4 -72 34 -90z" fill="#7c8f74"/><path d="M84 60 c-20 20 -26 60 -18 100" stroke="#a5b59c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/><path d="M100 40 c-6 -20 -20 -28 -30 -30 M100 40 c4 -24 18 -30 30 -32" stroke="#5f7454" stroke-width="3" fill="none"/></symbol>
+    <symbol id="cushion" viewBox="0 0 200 240"><ellipse cx="100" cy="196" rx="70" ry="8" fill="#000" opacity=".12"/><path d="M30 70 q70 -20 140 0 q14 55 0 110 q-70 18 -140 0 q-14 -55 0 -110z" fill="#c98b5c"/><path d="M40 125 h120 M100 72 v105" stroke="#b07548" stroke-width="2" stroke-dasharray="5 6"/></symbol>
+    <symbol id="throw" viewBox="0 0 200 240"><ellipse cx="100" cy="200" rx="72" ry="8" fill="#000" opacity=".12"/><rect x="30" y="80" width="140" height="110" rx="14" fill="#e3d6bf"/><path d="M30 105 h140 M30 135 h140 M30 165 h140" stroke="#c9b48d" stroke-width="7"/><path d="M40 190 v12 M56 190 v12 M72 190 v12 M88 190 v12 M104 190 v12 M120 190 v12 M136 190 v12 M152 190 v12" stroke="#c9b48d" stroke-width="3"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 13H7z M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#2f3b2c" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="#2f3b2c" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="lock" viewBox="0 0 12 12"><rect x="2" y="5" width="8" height="6.5" rx="1.3" fill="#333"/><path d="M3.8 5V3.6a2.2 2.2 0 0 1 4.4 0V5" stroke="#333" stroke-width="1.3" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<template id="status"><div class="status"><span>%T</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span style="font:600 14px Figtree">5G</span><span class="batt"><i></i></span></span></div></template>
+<template id="safari"><div class="safari-bottom"><div class="url"><svg><use href="#lock"/></svg>leafandloom.com</div><div class="toolbar"><span>‹</span><span>›</span><span>⇪</span><span>⌘</span><span>⧉</span></div></div></template>
+<template id="hdr"><div class="hdr"><svg class="ic"><use href="#menu"/></svg><div class="logo serif">Leaf <b>&amp;</b> Loom</div><div class="ic"><svg class="ic"><use href="#bag"/></svg>%B</div></div></template>
+
+<div class="scr" id="product">
+  %STATUS %HDR
+  <div class="crumb">Home / Lighting / Table lamps</div>
+  <div class="hero"><svg width="230" height="276"><use href="#lamp"/></svg></div>
+  <div class="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pname serif">Brass Arc Table Lamp</div>
+  <div class="price">$86.00 <span class="stars">★★★★★ <small>(128)</small></span></div>
+  <div class="desc">Warm brass, a linen shade and a soft glow for the reading corner.</div>
+  <div class="btn">Add to cart</div>
+  %SAFARI
+</div>
+
+<div class="scr" id="popup">
+  %STATUS %HDR
+  <div class="crumb">Home / Lighting / Table lamps</div>
+  <div class="hero"><svg width="230" height="276"><use href="#lamp"/></svg></div>
+  <div class="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pname serif">Brass Arc Table Lamp</div>
+  <div class="price">$86.00 <span class="stars">★★★★★ <small>(128)</small></span></div>
+  <div class="desc">Warm brass, a linen shade and a soft glow for the reading corner.</div>
+  <div class="btn">Add to cart</div>
+  %SAFARI
+  <div class="dim"></div>
+  <div class="pop">
+    <svg class="x" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#8b8b8b" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div class="cart"><svg width="42" height="42" viewBox="0 0 24 24"><path d="M2.5 4h2.6l2.2 10.2h10.4l2-7.4H6.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M8.5 9.2h10M9.2 11.8h8.4M10.5 6.8v7.4M13.3 6.8v7.4M16.1 6.8v7.4" stroke="#fff" stroke-width="1.2"/><circle cx="9" cy="18.6" r="1.5" fill="#fff"/><circle cx="16.4" cy="18.6" r="1.5" fill="#fff"/></svg></div>
+    <h3>Please Enter Your Email</h3>
+    <p>To add this item to your cart, please enter your email address.</p>
+    <div class="in">Email address</div>
+    <div class="add">Add to Cart</div>
+    <div class="no">No Thanks</div>
+  </div>
+</div>
+
+<div class="scr" id="browse">
+  %STATUS %HDR
+  <div class="cat serif">Living room</div>
+  <div class="sub">48 pieces for slow evenings</div>
+  <div class="chips"><span>All</span><span>Lighting</span><span>Textiles</span><span>Vases</span></div>
+  <div class="grid">
+    <div class="card"><div class="im" style="background:#efe6d6"><svg width="120" height="144"><use href="#vase"/></svg></div><div class="n">Sage Stoneware Vase</div><div class="p">$34.00</div></div>
+    <div class="card"><div class="im" style="background:#f3e3d3"><svg width="130" height="156"><use href="#cushion"/></svg></div><div class="n">Rust Linen Cushion</div><div class="p">$28.00</div></div>
+    <div class="card"><div class="im" style="background:#ece4d6"><svg width="130" height="156"><use href="#throw"/></svg></div><div class="n">Oat Waffle Throw</div><div class="p">$58.00</div></div>
+    <div class="card"><div class="im" style="background:#f4ead9"><svg width="120" height="144"><use href="#lamp"/></svg></div><div class="n">Brass Arc Table Lamp</div><div class="p">$86.00</div></div>
+  </div>
+  %SAFARI
+</div>
+
+<div class="scr" id="checkout">
+  %STATUS %HDR
+  <div class="ch">
+    <h2 class="serif">Checkout</h2>
+    <div class="lbl">Contact</div>
+    <div class="fld f">%EMAIL</div>
+    <div class="lbl">Delivery</div>
+    <div class="row2"><div class="fld">First name</div><div class="fld">Last name</div></div>
+    <div class="fld">Address</div>
+    <div class="sum">
+      <div class="line"><div class="th"><svg width="44" height="53"><use href="#lamp"/></svg><span class="q">1</span></div><div style="flex:1;font-size:14px">Brass Arc Table Lamp</div><div style="font:600 14px Figtree">$86.00</div></div>
+      <div class="tot" style="margin-top:12px"><span>Shipping</span><span>Free</span></div>
+      <div class="tot b"><span>Total</span><span>$86.00</span></div>
+    </div>
+  </div>
+  %KB
+</div>
+
+<div class="scr" id="restored">
+  %STATUS %HDR
+  <div class="ch">
+    <h2 class="serif">Checkout</h2>
+    <div class="lbl">Contact</div>
+    <div class="fld" style="color:#2b2620">rohan@example.com</div>
+    <div class="lbl">Delivery</div>
+    <div class="row2"><div class="fld" style="color:#2b2620">Rohan</div><div class="fld" style="color:#2b2620">Kumar</div></div>
+    <div class="fld" style="color:#2b2620">12 Lake View Road, Chennai</div>
+    <div class="sum">
+      <div class="line"><div class="th"><svg width="44" height="53"><use href="#lamp"/></svg><span class="q">1</span></div><div style="flex:1;font-size:14px">Brass Arc Table Lamp</div><div style="font:600 14px Figtree">$86.00</div></div>
+      <div class="tot" style="margin-top:12px"><span>Shipping</span><span>Free</span></div>
+      <div class="tot b"><span>Total</span><span>$86.00</span></div>
+    </div>
+    <div class="btn" style="margin:18px 0 0">Place order</div>
+  </div>
+  %SAFARI
+</div>
+
+<div class="scr lock" id="lockscreen">
+  <div class="status" style="color:#fff"><span></span><span class="r"><span style="font:600 14px Figtree">5G</span></span></div>
+  <div class="date">Tuesday 14 October</div>
+  <div class="time">7:42</div>
+  <div class="note">
+    <div class="app"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#fff"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" stroke="#1a73e8" stroke-width="1.6" fill="none"/></svg></div>
+    <div style="flex:1">
+      <div class="t">Leaf &amp; Loom <small>now</small></div>
+      <div class="s">Purchase issue?</div>
+      <div class="b">Hi Rohan, we're having trouble processing your recent purchase. Would you mind completing it?</div>
+    </div>
+  </div>
+  <div class="bot"><i></i><i></i></div>
+</div>
+
+<div class="scr mail" id="mail">
+  %STATUS
+  <div class="mtop"><span>‹ Inbox</span><span>⌃ ⌄</span></div>
+  <div class="msub">Purchase issue?</div>
+  <div class="from"><div class="av">L</div><div><div class="n">Leaf &amp; Loom</div><div class="m">To: rohan@example.com · 7:42</div></div></div>
+  <div class="body">
+    <p>Hi Rohan,</p>
+    <p>We're having trouble processing your recent purchase. Would you mind completing it?</p>
+    <p>Here's a link to continue where you left off!</p>
+    <p><a>Continue Your Purchase Now</a></p>
+    <p style="margin-top:26px">Kindly,<br>Karthik<br>Leaf &amp; Loom</p>
+  </div>
+</div>
+
+<div class="scr" id="thanks">
+  %STATUS %HDR0
+  <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ty serif">Thank you, Rohan</div>
+  <div class="tys">Your order has been received. We'll email you when your lamp is on its way.</div>
+  <div class="meta">
+    <div><span>Order</span><b>#2481</b></div>
+    <div><span>Brass Arc Table Lamp × 1</span><b>$86.00</b></div>
+    <div><span>Total</span><b>$86.00</b></div>
+  </div>
+  %SAFARI
+</div>
+
+<div class="admin" id="abandoned">
+  <div class="ab">
+    <h4>Follow Up Reports</h4>
+    <div class="tbl">
+      <div class="tr h"><span>User Name</span><span>Email To</span><span>Cart Total</span><span>Order Status</span><span>Country</span><span>Date &amp; Time</span></div>
+      <div class="tr new"><span style="color:#111;font-weight:500">Rohan K</span><span>rohan@example.com</span><span>$86.00</span><span><span class="pill a">Abandoned</span></span><span>India</span><span>Oct 13, 2025 11:12 PM</span></div>
+      <div class="tr"><span>Olivia T</span><span>olivia.t@example.com</span><span>$450.00</span><span><span class="pill a">Abandoned</span></span><span>Italy</span><span>Oct 13, 2025 09:30 PM</span></div>
+      <div class="tr"><span>Noah W</span><span>noah.w@example.com</span><span>$725.00</span><span><span class="pill r">Recovered</span></span><span>Brazil</span><span>Oct 13, 2025 06:05 PM</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="shop" id="mc-checkout">
+  <div class="bc">Home / Checkout</div>
+  <h1>Checkout</h1>
+  <div class="cols">
+    <div class="l">
+      <h3>Billing details</h3>
+      <div class="two"><div class="f"><span>First name *</span><i></i></div><div class="f"><span>Last name *</span><i></i></div></div>
+      <div class="f"><span>Street address *</span><i></i></div>
+      <div class="two"><div class="f"><span>Town / City *</span><i></i></div><div class="f"><span>Postcode / ZIP *</span><i></i></div></div>
+      <div class="f"><span>Phone *</span><i></i></div>
+      <div class="f"><span>Email address *</span><i></i></div>
+    </div>
+    <div class="r">
+      <h3>Your order</h3>
+      <div class="or h"><span>Product</span><span>Subtotal</span></div>
+      <div class="or"><span>Leather belt - Black × 1</span><span>$18.00</span></div>
+      <div class="or"><span>Coupon <span class="tag">TAKE10</span></span><span>Applied</span></div>
+      <div class="or"><span>Shipping</span><span>Free</span></div>
+      <div class="or" style="font-weight:600;color:#222;border:0"><span>Total</span><span>$18.00</span></div>
+      <div class="pay">Cash on delivery. Pay with cash when your order arrives.</div>
+      <div class="po">Place order</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const t = (id) => document.getElementById(id).innerHTML;
+  const kb = `<div class="kb">
+    <div class="kr">${"qwertyuiop".split("").map(c => `<i>${c}</i>`).join("")}</div>
+    <div class="kr">${"asdfghjkl".split("").map(c => `<i>${c}</i>`).join("")}</div>
+    <div class="kr"><i class="w">⇧</i>${"zxcvbnm".split("").map(c => `<i>${c}</i>`).join("")}<i class="w">⌫</i></div>
+    <div class="kr"><i class="w">123</i><i class="w">@</i><i class="sp">space</i><i class="go">next</i></div></div>`;
+  const [name, q] = location.hash.slice(1).split(":");
+  const email = q === "typed" ? "rohan@example.com<span class=caret></span>" : q === "half" ? "rohan@exa<span class=caret></span>" : "<span class=caret></span><span style='color:#a59c8f'>Email</span>";
+  for (const el of document.querySelectorAll(".scr")) {
+    el.innerHTML = el.innerHTML
+      .replace("%STATUS", t("status").replace("%T", el.id === "mail" || el.id === "restored" || el.id === "thanks" ? "7:43" : "11:08"))
+      .replace("%HDR0", t("hdr").replace("%B", ""))
+      .replace("%HDR", t("hdr").replace("%B", ["browse", "checkout", "restored"].includes(el.id) ? '<span class="badge">1</span>' : ""))
+      .replace("%SAFARI", t("safari"))
+      .replace("%KB", kb)
+      .replace("%EMAIL", email);
+  }
+  document.getElementById(name)?.classList.add("on");
+</script>
+</body>
+</html>
