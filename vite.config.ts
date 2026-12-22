@@ -44,25 +44,37 @@ function securityHeaders(): Plugin {
 // but the home page is answered by 404.html with a "not found" status: it still shows, but search
 // engines and speed tests treat it as missing. A copy per page makes each one a normal page.
 function pageCopies(): Plugin {
-  const routes = [
-    "skills",
-    "playground",
-    "about",
-    ...caseStudies.map((study) => `work/${study.slug}`),
-    ...playgroundItems.filter((item) => item.study).map((item) => `playground/${item.id}`),
+  // Each page's link preview: its own title, description and image (public/og, made by scripts/og-images.mjs).
+  const pages: Array<[string, string, string]> = [
+    ["skills", "Skills | Aadhavan M", "Skills behind carts, feeds and dashboards, with the projects that show each one."],
+    ["playground", "Playground | Aadhavan M", "Ideas I turned into working apps, from a chess table to a neighbourhood library."],
+    ["about", "About | Aadhavan M", "I design products people can understand at a glance, and systems teams can build on."],
+    ...caseStudies.map((study): [string, string, string] => [`work/${study.slug}`, `${study.cardTitle} | Aadhavan M`, study.headline]),
+    ...playgroundItems
+      .filter((item) => item.study)
+      .map((item): [string, string, string] => [`playground/${item.id}`, `${item.title} | Aadhavan M`, item.tagline]),
   ];
+  const routes = pages.map(([route]) => route);
   return {
     name: "page-copies",
     apply: "build",
     closeBundle() {
       const html = readFileSync("dist/index.html", "utf8");
       const home = "https://aadhavanm02.github.io/my-portfolio/";
-      for (const route of routes) {
+      const attr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      const homeTitle = "Aadhavan M - Product Designer";
+      const homeDescription = html.match(/property="og:description"\s+content="([^"]*)"/)![1];
+      for (const [route, title, description] of pages) {
         mkdirSync(`dist/${route}`, { recursive: true });
-        // Each copy names its own address as the page's address, not the home page.
+        // Each copy names its own address, title, description and preview image, not the home page's.
         const page = html
           .replace(`<link rel="canonical" href="${home}" />`, `<link rel="canonical" href="${home}${route}/" />`)
-          .replace(`<meta property="og:url" content="${home}" />`, `<meta property="og:url" content="${home}${route}/" />`);
+          .replace(`<meta property="og:url" content="${home}" />`, `<meta property="og:url" content="${home}${route}/" />`)
+          .replaceAll(`${home}og/home.jpg`, `${home}og/${route.replace("/", "-")}.jpg`)
+          .replaceAll(`content="${homeTitle}"`, `content="${attr(title)}"`)
+          .replace(`<title>${homeTitle}</title>`, `<title>${attr(title)}</title>`)
+          .replaceAll(`content="${homeDescription}"`, `content="${attr(description)}"`)
+          .replace(`content="Aadhavan M portfolio home page"`, `content="The ${attr(title.replace(" | Aadhavan M", ""))} page of Aadhavan M's portfolio"`);
         writeFileSync(`dist/${route}/index.html`, page);
       }
       // A list of every page for search engines.
