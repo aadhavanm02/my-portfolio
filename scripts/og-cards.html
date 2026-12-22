@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<style>
+@font-face { font-family: "Figtree"; src: url("../public/fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; font-family: "Figtree", sans-serif; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--tint); }
+.text { position: absolute; left: 64px; top: 64px; bottom: 64px; width: 470px; display: flex; flex-direction: column; }
+.tag { align-self: flex-start; font-size: 18px; font-weight: 600; color: var(--brand); background: #fff; border-radius: 999px; padding: 8px 16px; letter-spacing: .01em; }
+h1 { margin-top: 28px; font-size: 60px; line-height: 1.04; font-weight: 600; color: #111; letter-spacing: -0.02em; }
+p { margin-top: 20px; font-size: 25px; line-height: 1.35; font-weight: 500; color: #4a4a4a; }
+.by { margin-top: auto; display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 600; color: #111; }
+.by img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.by span { color: #6b6b6b; font-weight: 500; }
+.visual { position: absolute; left: 590px; top: 64px; width: 680px; height: 640px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.05); }
+.visual img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, top left); display: block; }
+.grid { position: absolute; left: 590px; top: 64px; width: 680px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid div { height: 252px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.05); }
+.grid img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.photo { position: absolute; right: 80px; top: 64px; width: 440px; height: 502px; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.18); transform: rotate(2deg); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+</style></head>
+<body><div class="card" id="c"></div>
+<script>
+const d = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const A = "../public";
+const c = document.getElementById("c");
+c.style.setProperty("--brand", d.brand);
+c.style.setProperty("--tint", d.tint);
+if (d.pos) c.style.setProperty("--pos", d.pos);
+const vis = d.grid
+  ? `<div class="grid">${d.grid.map((s) => `<div><img src="${s.startsWith("/") ? A + s : s}"></div>`).join("")}</div>`
+  : d.photo ? `<div class="photo"><img src="${A + d.photo}"></div>`
+  : `<div class="visual"><img src="${d.img.startsWith("/") ? A + d.img : d.img}"></div>`;
+c.innerHTML = `<div class="text"><span class="tag">${d.tag}</span><h1>${d.title}</h1><p>${d.line}</p>
+<div class="by"><img src="${A}/assets/aadhavan-200.webp"><div>Aadhavan M <span>· Product Designer</span></div></div></div>${vis}`;
+</script></body></html>

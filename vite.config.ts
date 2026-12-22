@@ -44,7 +44,7 @@ function securityHeaders(): Plugin {
 // but the home page is answered by 404.html with a "not found" status: it still shows, but search
 // engines and speed tests treat it as missing. A copy per page makes each one a normal page.
 function pageCopies(): Plugin {
-  // Each page's link preview: its own title, description and image (public/og, made by scripts/og-images.mjs).
+  // Each page's link preview: its own title, description and image (public/og, made by scripts/og-cards.mjs).
   const pages: Array<[string, string, string]> = [
     ["skills", "Skills | Aadhavan M", "Skills behind carts, feeds and dashboards, with the projects that show each one."],
     ["playground", "Playground | Aadhavan M", "Ideas I turned into working apps, from a chess table to a neighbourhood library."],
