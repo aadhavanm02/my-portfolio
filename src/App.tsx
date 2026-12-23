@@ -4219,6 +4219,8 @@ function DesktopTip() {
 
 const AdminPage = lazy(() => import("./AdminPage"));
 const TrackerPage = lazy(() => import("./TrackerPage"));
+const PromisesConcept = lazy(() => import("./PromisesConcept"));
+const DreamteamIdea = lazy(() => import("./DreamteamIdea"));
 
 function App() {
   const path = currentPath();
@@ -4227,6 +4229,22 @@ function App() {
     return (
       <Suspense fallback={null}>
         <AdminPage />
+      </Suspense>
+    );
+  }
+  // A short pitch sent to one company. It stands alone, and nothing on the site links to it.
+  if (path === "/ideas/dreamteam") {
+    return (
+      <Suspense fallback={null}>
+        <DreamteamIdea />
+      </Suspense>
+    );
+  }
+  // The clickable demo inside the Dreamteam pitch.
+  if (path === "/ideas/dreamteam/demo") {
+    return (
+      <Suspense fallback={null}>
+        <PromisesConcept />
       </Suspense>
     );
   }

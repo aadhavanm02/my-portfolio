@@ -85,6 +85,18 @@ function pageCopies(): Plugin {
           .replace(`<link rel="canonical" href="${home}" />`, `<meta name="robots" content="noindex, nofollow" />`)
           .replace(`<title>${homeTitle}</title>`, "<title>Tracker</title>"),
       );
+      // Concepts sent to one company get the same treatment.
+      mkdirSync("dist/ideas/dreamteam/demo", { recursive: true });
+      const pitch = html
+        .replace(`<link rel="canonical" href="${home}" />`, `<meta name="robots" content="noindex, nofollow" />`)
+        .replace(`<meta property="og:url" content="${home}" />`, `<meta property="og:url" content="${home}ideas/dreamteam/" />`)
+        .replaceAll(`${home}og/home.jpg`, `${home}og/ideas-dreamteam.jpg`)
+        .replaceAll(`content="${homeTitle}"`, `content="Promises for Dreamteam | Aadhavan M"`)
+        .replace(`<title>${homeTitle}</title>`, `<title>Promises for Dreamteam | Aadhavan M</title>`)
+        .replaceAll(`content="${homeDescription}"`, `content="A Promises tab for the deal page, so nothing agreed on a call gets lost."`)
+        .replace(`content="Aadhavan M portfolio home page"`, `content="A concept for Dreamteam by Aadhavan M"`);
+      writeFileSync("dist/ideas/dreamteam/index.html", pitch);
+      writeFileSync("dist/ideas/dreamteam/demo/index.html", pitch);
       // A list of every page for search engines.
       const urls = ["", ...routes.map((route) => `${route}/`)].map((route) => `  <url><loc>${home}${route}</loc></url>`);
       writeFileSync(

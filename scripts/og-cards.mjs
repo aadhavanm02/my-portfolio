@@ -8,7 +8,7 @@ import path from "node:path";
 
 const dev = "http://localhost:5173/my-portfolio/";
 const here = new URL(".", import.meta.url).pathname;
-const out = path.join(here, "../public/og");
+const out = path.join(decodeURIComponent(here), "../public/og");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ogc-"));
 const tint = (b) => `color-mix(in srgb, ${b} 11%, #f7f7f5)`;
 const ink = "#111111";
@@ -21,6 +21,7 @@ const cards = {
   "work-cart-abandonment-recovery": { brand: "#F06434", tag: "Case study · 300K+ installs", title: "Cart Abandonment Recovery", line: "How a three-tab plugin grew into a complete cart recovery product.", img: "/assets/cart-abandonment.webp" },
   "work-modern-cart": { brand: "#F06434", tag: "Case study · WooCommerce", title: "ModernCart", line: "A side cart I got ready to launch in one week.", img: "/assets/modern-cart.webp" },
   "work-expenzo": { brand: "#3F6E4E", tag: "Case study · Concept app", title: "Expenzo", line: "An expense tracker for owners who spend the end of every month typing bills into Excel.", img: "/assets/expenzo/card.webp", pos: "center" },
+  "ideas-dreamteam": { brand: "#F92810", tag: "A concept for Dreamteam", title: "Keep the promises that win deals", line: "A Promises tab for the deal page, so nothing agreed on a call gets lost.", img: "/assets/ideas/dreamteam/demo.webp" },
   "playground-touch-move": { brand: "#81B64C", tag: "Playground", title: "Touch Move", line: "Over-the-board chess, with a real table, a real clock and someone across from you.", img: "/assets/playground/touch-move/table.jpg", pos: "center" },
   "playground-library": { brand: "#1F4D3F", tag: "Playground", title: "The Library", line: "A calm neighbourhood library you walk through, borrow from and read in.", img: "/assets/playground/library/setup.webp", pos: "left center" },
   "playground-shortlist": { brand: "#F06434", tag: "Playground", title: "Shortlist", line: "Daily job matches, a tailored resume for each one, and referrals from people inside.", img: "/assets/playground/shortlist-app.webp" },

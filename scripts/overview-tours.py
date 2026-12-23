@@ -1,5 +1,5 @@
 # Renders the silent, looping overview animations at the top of the case studies from the screenshots in public/assets.
-# Usage: python3 scripts/overview-tours.py <cart-abandonment|superfans|expenzo> OUT.mp4 [--sheet SHEET.png]
+# Usage: python3 scripts/overview-tours.py <cart-abandonment|superfans|expenzo|dreamteam> OUT.mp4 [--sheet SHEET.png]
 # Also saves the first frame next to the video as a .jpg poster. --sheet saves one frame a second and skips the video.
 # cart-abandonment and superfans: a cursor clicks through the dashboard. expenzo: four phones tell one story, left to right.
 import math, subprocess, sys
@@ -332,4 +332,28 @@ def expenzo():
         w.add(draw)
     w.close()
 
-{"cart-abandonment": cart_abandonment, "superfans": superfans, "expenzo": expenzo}[NAME]()
+# ---------- Dreamteam pitch ----------
+def dreamteam():
+    """Uses the captures from scripts/dreamteam-tour.mjs, in the folder named by the DREAMTEAM variable."""
+    import json, os
+    D = os.environ["DREAMTEAM"] + "/"
+    shots = [Image.open(D + "s%d.png" % i).convert("RGB") for i in range(11)]
+    k = shots[0].width / 1400
+    at = [(x * k, y * k) for x, y in json.load(open(D + "clicks.json"))]
+    start = (1000, 700)
+    T = Tour(shots[0].size, (1600, 1000), shots[0], start)
+    def go(i, sec, before=0.15, after=0.5):
+        T.move(*at[i], sec); T.hold(before); T.click(); T.to(shots[i + 1]); T.hold(after)
+    T.hold(1.8)
+    go(0, 0.9, after=0.5)
+    go(1, 0.6, after=1.5)
+    go(2, 0.6, after=1.4)
+    go(3, 0.7, after=0.6)
+    go(4, 0.6, 0.1, 0.35); go(5, 0.35, 0.1, 0.35); go(6, 0.35, 0.1, 0.6)
+    go(7, 0.9, after=2.2)
+    go(8, 0.9, after=1.0)
+    go(9, 1.0, after=2.8)
+    T.to(shots[0], sec=0.35); T.move(*start, 0.7); T.hold(0.1)
+    T.w.close()
+
+{"dreamteam": dreamteam, "cart-abandonment": cart_abandonment, "superfans": superfans, "expenzo": expenzo}[NAME]()
