@@ -52,7 +52,6 @@ body:has(.idea) { background: #fff; }
 .idea-steps div { position: relative; overflow: hidden; margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; }
 .idea-steps img { display: block; width: 100%; height: auto; }
 
-.idea-note { margin-top: 14px !important; font-size: 15px; }
 
 .idea-paths { display: grid; grid-template-columns: 0.8fr 2fr; gap: 14px; margin-top: 24px; }
 .idea-call { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 28px; border-radius: 16px; background: var(--ink); }
@@ -96,16 +95,12 @@ body:has(.idea) { background: #fff; }
 .idea-facts article { padding-top: 18px; border-top: 3px solid var(--red); }
 .idea-facts strong { display: block; margin-bottom: 8px; font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; }
 
-.idea-ends { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 56px; align-items: center; }
-.idea-ends ul { margin-top: 14px; list-style: none; }
-.idea-ends li { padding: 13px 0; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; text-wrap: pretty; }
-.idea-ends li:first-child { border-top: 0; }
-.idea-more { padding: 36px; border-radius: 20px; background: var(--red); color: #fff; }
-.idea-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; margin-top: 22px; padding: 0 24px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 600; }
+.idea-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 44px 48px; border-radius: 20px; background: var(--ink); color: #fff; }
+.idea-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 600; }
 .idea-more a:hover { background: var(--wash); }
 
 @media (max-width: 899px) {
-  .idea-top, .idea-paths, .idea-ends { grid-template-columns: minmax(0, 1fr); }
+  .idea-top, .idea-paths { grid-template-columns: minmax(0, 1fr); }
   .idea-three { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .idea section { margin-top: 56px; }
 }

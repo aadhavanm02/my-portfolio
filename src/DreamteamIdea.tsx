@@ -18,7 +18,7 @@ const steps: Array<{ image: string; phone?: [number, number, number, number]; ma
     note: { left: "64%", top: "30%", width: 340 },
     title: "Sally lists every promise",
     what: "Promises from every call and email sit in one tab on the deal page.",
-    why: "Action items stay inside each meeting's summary today, so nobody sees them together.",
+    why: "Action items stay inside each meeting's summary today, so I put every promise in one place.",
     alt: "The Promises tab, with the list of six promises marked.",
   },
   {
@@ -28,7 +28,7 @@ const steps: Array<{ image: string; phone?: [number, number, number, number]; ma
     note: { left: "30%", top: "36%", width: 340 },
     title: "Karthik reads the exact words",
     what: "Each promise opens to show who said it, when, and in which call or email.",
-    why: "A summary can be wrong. Here the customer was given two dates, and only the real words show that.",
+    why: "A summary can be wrong, so I show the real words. Here they reveal that the customer was given two dates.",
     alt: "What was said on the product demo and in the next steps email, marked. The two dates are January 15 and the end of January.",
   },
   {
@@ -38,7 +38,7 @@ const steps: Array<{ image: string; phone?: [number, number, number, number]; ma
     note: { left: "29%", top: "32%", width: 340 },
     title: "He settles the unclear ones",
     what: "Two dates, a broken rule or a maybe goes to the top. He confirms it, corrects it or asks for approval.",
-    why: "Fixing it the day a deal is won is easier than weeks later, in front of the customer.",
+    why: "I put these first because fixing them on the day of the win is easier than weeks later.",
     alt: "A promise of 60 days to pay, marked as outside the rules, with buttons to ask Naveen to approve or change it to 30 days.",
   },
   {
@@ -47,7 +47,7 @@ const steps: Array<{ image: string; phone?: [number, number, number, number]; ma
     note: { left: "1.5%", top: "34%", width: "23.5%" },
     title: "Rohan takes over",
     what: "He gets the checked list. Each promise has an owner, a date and a button to mark it as kept.",
-    why: "He wasn't on the calls. This way he can start without asking the customer to repeat anything.",
+    why: "He wasn't on the calls. I wanted him to start without asking the customer to repeat anything.",
     alt: "Rohan's view of the deal, with five promises, their owners and dates marked.",
   },
   {
@@ -56,7 +56,7 @@ const steps: Array<{ image: string; phone?: [number, number, number, number]; ma
     note: { left: "12.5%", bottom: "3%", width: 660 },
     title: "My Day reminds him",
     what: "Promises appear in his task list, next to the day's meetings and emails.",
-    why: "People already start their day there, so it needs no new page.",
+    why: "People already start their day there, so I didn't add a new page.",
     alt: "Rohan's My Day, with three promises in the marked task list.",
   },
 ];
@@ -187,7 +187,7 @@ export default function DreamteamIdea() {
   return (
     <main className="idea">
       <p className="idea-by">
-        <b>A concept for Dreamteam</b> by Aadhavan M, Product Designer
+        I'm Aadhavan M, a product designer. <b>This is my concept for Dreamteam.</b>
       </p>
 
       <header className="idea-top">
@@ -196,7 +196,7 @@ export default function DreamteamIdea() {
         </h1>
         <div>
           <p>
-            When a deal is won, a new team often takes over, and what was promised on calls gets lost. I added a <b>Promises tab</b> to your deal page, so each
+            When a deal is won, a new team often takes over, and what was promised on calls gets lost. I added a <b>Promises tab</b> to Dreamteam's deal page, so each
             promise moves on with an owner and a date.
           </p>
           <div className="idea-actions">
@@ -209,7 +209,6 @@ export default function DreamteamIdea() {
       </header>
 
       <img alt="The Promises tab on a deal page, with six promises made to Harbour Clinics." className="idea-screen" height={1250} src={shot("demo")} width={2000} />
-      <p className="idea-note">I made this on my own, using only your public pages. Every name and deal in it is made up.</p>
 
       <section id="walkthrough">
         <h2>Walkthrough</h2>
@@ -272,7 +271,7 @@ export default function DreamteamIdea() {
       </section>
 
       <section>
-        <h2>Three decisions</h2>
+        <h2>Three decisions I made</h2>
         <div className="idea-three">
           <article>
             <div aria-hidden="true" className="idea-pic">
@@ -288,9 +287,9 @@ export default function DreamteamIdea() {
               </div>
             </div>
             <h3>A list, not a note</h3>
-            <p>A handover note is read once. A list shows what's still open.</p>
+            <p>A handover note is read once. I chose a list because it shows what's still open.</p>
             <dl>
-              <dt>Dropped</dt>
+              <dt>I dropped</dt>
               <dd>A handover note written by AI. Lightfield has a template for one.</dd>
               <dt>Trade-off</dt>
               <dd>It only helps companies where another team takes over.</dd>
@@ -307,9 +306,9 @@ export default function DreamteamIdea() {
               </div>
             </div>
             <h3>A tab, not a new page</h3>
-            <p>The deal page already holds the calls and emails, so there's no new place to learn.</p>
+            <p>The deal page already holds the calls and emails, so I added a tab right there.</p>
             <dl>
-              <dt>Dropped</dt>
+              <dt>I dropped</dt>
               <dd>A Handovers page in the menu. People would have to leave the deal to use it.</dd>
               <dt>Trade-off</dt>
               <dd>The deal page goes from six tabs to seven.</dd>
@@ -317,16 +316,16 @@ export default function DreamteamIdea() {
           </article>
           <article>
             <div aria-hidden="true" className="idea-pic">
-              <q>Not today, but we could look at it.</q>
+              <q>Not today, but maybe later.</q>
               <div className="idea-ask">
                 <b>I promised this</b>
                 <span>Not a promise</span>
               </div>
             </div>
             <h3>A person checks, not only AI</h3>
-            <p>AI can mistake a maybe for a promise, and the next team would work on it.</p>
+            <p>AI can mistake a maybe for a promise, so I ask the salesperson to check each one.</p>
             <dl>
-              <dt>Dropped</dt>
+              <dt>I dropped</dt>
               <dd>One button to confirm everything. It's easy to click without reading.</dd>
               <dt>Trade-off</dt>
               <dd>One more step for sales, so a clear promise takes one click.</dd>
@@ -342,7 +341,7 @@ export default function DreamteamIdea() {
             <strong>47%</strong>
             <p>
               Under half of customer leaders call their handover from sales excellent, in a <Out href="https://onramp.us/2026-customer-engagement-report">survey of 182</Out>.
-              Your <Out href="https://dreamteam.ai/blog/introducing-dreamteam">launch post</Out> names forgotten promises too.
+              Dreamteam's <Out href="https://dreamteam.ai/blog/introducing-dreamteam">launch post</Out> names forgotten promises too.
             </p>
           </article>
           <article>
@@ -355,29 +354,19 @@ export default function DreamteamIdea() {
           <article>
             <strong>Next step</strong>
             <p>
-              You plan to <Out href="https://techcrunch.com/2026/11/16/freshworks-alums-raise-53m-to-take-on-salesforce-hubspot-with-ai-native-crm/">cover onboarding</Out>{" "}
-              after sales. The handover is where it begins, and it could bring more paid seats.
+              Dreamteam plans to <Out href="https://techcrunch.com/2026/11/16/freshworks-alums-raise-53m-to-take-on-salesforce-hubspot-with-ai-native-crm/">cover onboarding</Out>{" "}
+              after sales. I started with the handover because that's where it begins, and it could bring more paid seats.
             </p>
           </article>
         </div>
       </section>
 
-      <section className="idea-ends">
-        <div>
-          <h2>What I'd ask you first</h2>
-          <ul>
-            <li>Will salespeople check the list right after a win?</li>
-            <li>How often would Sally get a promise wrong?</li>
-            <li>Should an onboarding team need paid seats to mark promises as kept?</li>
-          </ul>
-        </div>
-        <div className="idea-more">
-          <h2>Want to see more of my work?</h2>
-          <a href={home}>
-            Open my portfolio
-            <ArrowUpRight aria-hidden="true" size={20} weight="bold" />
-          </a>
-        </div>
+      <section className="idea-more">
+        <h2>Want to see more of my work?</h2>
+        <a href={home}>
+          Open my portfolio
+          <ArrowUpRight aria-hidden="true" size={20} weight="bold" />
+        </a>
       </section>
     </main>
   );
