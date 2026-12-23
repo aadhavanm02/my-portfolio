@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { ArrowUpRight, CalendarX, Check, Handshake, Pause, Play } from "@phosphor-icons/react";
+import { ArrowUpRight, CalendarX, Check, Handshake } from "@phosphor-icons/react";
 import "./idea.css";
 
 // A short, unasked pitch for Dreamteam, meant to be read in one glance. It stands alone, without the site's menu or footer.
@@ -24,7 +24,6 @@ export default function DreamteamIdea() {
   const film = useRef<HTMLVideoElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [scale, setScale] = useState(1);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     document.title = "Promises for Dreamteam | Aadhavan M";
@@ -47,12 +46,6 @@ export default function DreamteamIdea() {
     event.preventDefault();
     setIsOpen(true);
     stage.current?.scrollIntoView({ block: "center", behavior: "smooth" });
-  };
-
-  const toggleFilm = () => {
-    const video = film.current;
-    if (video?.paused) void video.play();
-    else video?.pause();
   };
 
   return (
@@ -80,22 +73,15 @@ export default function DreamteamIdea() {
         {isOpen ? (
           <iframe height={DEMO.height} src={demoHref} style={{ transform: `scale(${scale})` }} title="Promises demo" width={DEMO.width} />
         ) : (
-          <>
-            <video
-              aria-label="Karthik checks each promise and hands the deal over. Rohan then sees them on the deal page and in My Day."
-              loop
-              muted
-              onPause={() => setIsPlaying(false)}
-              onPlay={() => setIsPlaying(true)}
-              playsInline
-              poster={`${home}assets/videos/dreamteam-tour.jpg?v=${V}`}
-              ref={film}
-              src={`${home}assets/videos/dreamteam-tour.mp4?v=${V}`}
-            />
-            <button aria-label={isPlaying ? "Pause" : "Play"} onClick={toggleFilm} type="button">
-              {isPlaying ? <Pause size={18} weight="fill" /> : <Play size={18} weight="fill" />}
-            </button>
-          </>
+          <video
+            aria-label="Karthik checks each promise and hands the deal over. Rohan then sees them on the deal page and in My Day."
+            loop
+            muted
+            playsInline
+            poster={`${home}assets/videos/dreamteam-tour.jpg?v=${V}`}
+            ref={film}
+            src={`${home}assets/videos/dreamteam-tour.mp4?v=${V}`}
+          />
         )}
       </div>
       <p className="idea-note">I made this on my own, using only your public pages. Every name and deal in it is made up.</p>
