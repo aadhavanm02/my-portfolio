@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import JobsPanel from "./JobsPanel";
 
 // Private page at /admin. It shows the daily Microsoft Clarity numbers that the
 // portfolio-clarity-stats Worker saves. The Worker checks the password, not this page.
@@ -96,7 +95,6 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [range, setRange] = useState<7 | 30 | 0>(7);
   const [note, setNote] = useState("");
-  const [tab, setTab] = useState<"visitors" | "jobs">(() => (location.hash === "#jobs" ? "jobs" : "visitors"));
 
   useEffect(() => {
     document.title = "Admin";
@@ -185,20 +183,8 @@ export default function AdminPage() {
 
   return (
     <main className="admin">
-      <nav className="admin-tabs" aria-label="Admin sections">
-        {(["visitors", "jobs"] as const).map((t) => (
-          <button
-            aria-current={tab === t ? "page" : undefined}
-            key={t}
-            onClick={() => {
-              setTab(t);
-              history.replaceState(null, "", t === "jobs" ? "#jobs" : location.pathname);
-            }}
-            type="button"
-          >
-            {t === "jobs" ? "Job hunt" : "Visitor stats"}
-          </button>
-        ))}
+      <div className="admin-tabs">
+        <h1>Admin</h1>
         <button
           className="admin-logout"
           onClick={() => {
@@ -210,22 +196,10 @@ export default function AdminPage() {
         >
           Log out
         </button>
-      </nav>
-      {tab === "jobs" ? (
-        <>
-          <header className="admin-head">
-            <div>
-              <h1>Job hunt</h1>
-              <p>Product design openings, scored against your work. Only you can see this.</p>
-            </div>
-          </header>
-          <JobsPanel api={STATS_API} password={password} />
-        </>
-      ) : (
-      <>
+      </div>
       <header className="admin-head">
         <div>
-          <h1>Visitor stats</h1>
+          <h2>Visitor stats</h2>
           <p>From Microsoft Clarity, saved once a day. Last saved {days.at(-1)?.date ?? "never"}.</p>
         </div>
         <div className="admin-actions">
@@ -297,8 +271,6 @@ export default function AdminPage() {
             <pre>{JSON.stringify(days.at(-1), null, 2)}</pre>
           </details>
         </>
-      )}
-      </>
       )}
     </main>
   );

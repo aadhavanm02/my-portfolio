@@ -77,6 +77,14 @@ function pageCopies(): Plugin {
           .replace(`content="Aadhavan M portfolio home page"`, `content="The ${attr(title.replace(" | Aadhavan M", ""))} page of Aadhavan M's portfolio"`);
         writeFileSync(`dist/${route}/index.html`, page);
       }
+      // The job tracker gets a plain copy that search engines are told to skip. It stays out of the sitemap.
+      mkdirSync("dist/tracker", { recursive: true });
+      writeFileSync(
+        "dist/tracker/index.html",
+        html
+          .replace(`<link rel="canonical" href="${home}" />`, `<meta name="robots" content="noindex, nofollow" />`)
+          .replace(`<title>${homeTitle}</title>`, "<title>Tracker</title>"),
+      );
       // A list of every page for search engines.
       const urls = ["", ...routes.map((route) => `${route}/`)].map((route) => `  <url><loc>${home}${route}</loc></url>`);
       writeFileSync(

@@ -12,4 +12,4 @@ id = "41e68bf9ea67457da76373f457f325fc"
 
 # Secrets are stored in Cloudflare, never in this file:
 #   npx wrangler secret put CLARITY_API_TOKEN   (Clarity > Settings > Data Export)
-#   npx wrangler secret put ADMIN_PASSWORD      (the password for /admin)
+#   npx wrangler secret put ADMIN_PASSWORD      (the password for /admin, and for editing /tracker)

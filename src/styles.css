@@ -10947,7 +10947,7 @@ canvas {
   box-shadow: inset 0 0 0 1px rgb(26 127 55 / 38%);
 }
 
-/* /admin tabs and the Job hunt tab */
+/* /admin and /tracker */
 .admin-tabs { display: flex; gap: 8px; align-items: center; margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--color-neutral-200); }
 .admin .admin-tabs button { background: transparent; color: var(--color-neutral-600); }
 .admin .admin-tabs button[aria-current="page"] { background: var(--color-neutral-900); color: #fff; }
@@ -11424,3 +11424,22 @@ canvas {
 }
 
 .jobs-card__links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+/* /tracker */
+.admin-tabs h1 { font-size: 20px; }
+.tracker-tabs { flex-wrap: wrap; margin-bottom: 24px; }
+.tracker-tabs select { margin-left: auto; height: 40px; padding: 0 12px; border: 1px solid var(--color-neutral-300); border-radius: 12px; font-size: 14px; background: #fff; }
+.tracker-unlock { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tracker-unlock input { height: 40px; width: 260px; max-width: 100%; padding: 0 14px; border: 1px solid var(--color-neutral-300); border-radius: 12px; font-size: 16px; background: #fff; }
+.tracker-unlock p { flex-basis: 100%; font-size: 14px; color: var(--color-neutral-600); }
+.tracker-state { justify-self: start; width: fit-content; margin-top: 16px; padding: 4px 12px; border: 1px solid var(--color-neutral-300); border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--color-neutral-700); }
+.jobs-card--pitch { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.jobs-card--pitch .jobs-card__cols p { font-size: 14px; line-height: 1.5; color: var(--color-neutral-800); }
+.jobs-card--pitch .jobs-card__cols p + p { margin-top: 4px; }
+.jobs-card__source .tracker-first { background: #e7f6ec; color: #1a7f37; font-weight: 600; }
+.tracker-email { font-weight: 600; color: var(--color-violet-700); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .tracker { padding: 32px 16px 64px; }
+  .tracker .jobs-stats { grid-template-columns: 1fr 1fr; }
+  .tracker-tabs select { margin-left: 0; width: 100%; }
+}

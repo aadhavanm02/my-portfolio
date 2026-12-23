@@ -4218,6 +4218,7 @@ function DesktopTip() {
 }
 
 const AdminPage = lazy(() => import("./AdminPage"));
+const TrackerPage = lazy(() => import("./TrackerPage"));
 
 function App() {
   const path = currentPath();
@@ -4226,6 +4227,14 @@ function App() {
     return (
       <Suspense fallback={null}>
         <AdminPage />
+      </Suspense>
+    );
+  }
+  // The job tracker stands alone too. It's open, but nothing on the site links to it.
+  if (path === "/tracker") {
+    return (
+      <Suspense fallback={null}>
+        <TrackerPage />
       </Suspense>
     );
   }

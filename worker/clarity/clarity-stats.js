@@ -1,4 +1,4 @@
-// Cloudflare Worker behind the portfolio's /admin page.
+// Cloudflare Worker behind the portfolio's /admin and /tracker pages.
 //
 // Clarity's Data Export API only returns the last 1 to 3 days and allows about 10 calls a day,
 // so this Worker asks once a day (cron) and keeps every day's answer in KV. That builds the history.
@@ -6,15 +6,19 @@
 //
 // GET  /stats    Authorization: Bearer <password>  -> { days: [{ date, savedAt, data }] }
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
-// GET  /jobs     Authorization: Bearer <password>  -> { jobs, status } (jobs are loaded with wrangler kv put)
-// POST /jobs/status { id, status, note }            -> saves where an application stands
+// GET  /jobs     open to anyone                    -> { jobs, status } (jobs are loaded with wrangler kv put)
+//                With the password it also returns the private notes, and unlocked: true.
+// POST /jobs/status { id, status, note }  password -> saves where an application or a pitch stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
 const CLARITY_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights";
 // One call without a breakdown, then one per breakdown. Four calls a day, well under the limit.
 const BREAKDOWNS = [null, "Channel", "Source", "URL"];
 const MAX_FAILED_LOGINS = 10; // per visitor address, per hour
-const JOB_STATUSES = ["new", "saved", "applied", "interviewing", "offer", "rejected", "not-a-fit"];
+const JOB_STATUSES = [
+  "new", "saved", "applied", "interviewing", "offer", "rejected", "not-a-fit", // openings
+  "building", "ready", "emailed", "replied", "passed", // pitches
+];
 
 function cors(origin) {
   return {
@@ -100,12 +104,21 @@ export default {
     if (!ALLOWED_ORIGINS.includes(origin)) return new Response("Not allowed", { status: 403 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
 
-    const auth = await isAdmin(request, env);
-    if (!auth.ok) {
+    const path = new URL(request.url).pathname;
+    const openRead = path === "/jobs" && request.method === "GET";
+    // The tracker opens without a password. A password sent along is still checked.
+    const auth = openRead && !request.headers.has("Authorization") ? { ok: false, visitor: true } : await isAdmin(request, env);
+    if (!auth.ok && !auth.visitor) {
       return json({ error: auth.locked ? "Too many tries. Wait an hour." : "Wrong password" }, auth.locked ? 429 : 401, origin);
     }
 
-    const path = new URL(request.url).pathname;
+    if (openRead) {
+      const [jobs, saved] = await Promise.all([env.STATS.get("jobs", "json"), env.STATS.get("job-status", "json")]);
+      const status = saved || {};
+      // Notes can name people, so visitors only get the status itself.
+      const shown = auth.ok ? status : Object.fromEntries(Object.entries(status).map(([id, s]) => [id, { ...s, note: "" }]));
+      return json({ jobs: jobs || { updated: null, items: [] }, status: shown, unlocked: auth.ok }, 200, origin);
+    }
     if (path === "/stats" && request.method === "GET") {
       return json({ days: await readDays(env), today: indiaDate() }, 200, origin);
     }
@@ -117,10 +130,6 @@ export default {
       await env.STATS.put(lockKey, "1", { expirationTtl: 2 * 86400 });
       const result = await saveSnapshot(env);
       return json(result, result.error ? 502 : 200, origin);
-    }
-    if (path === "/jobs" && request.method === "GET") {
-      const [jobs, status] = await Promise.all([env.STATS.get("jobs", "json"), env.STATS.get("job-status", "json")]);
-      return json({ jobs: jobs || { updated: null, items: [] }, status: status || {} }, 200, origin);
     }
     if (path === "/jobs/status" && request.method === "POST") {
       let body;
