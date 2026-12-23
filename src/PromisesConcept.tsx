@@ -656,27 +656,8 @@ export default function PromisesConcept() {
   }, [view]);
 
   const promises = PROMISES.map((p) => ({ ...p, answer: answers[p.id] ?? EXAMPLE[p.id] })).filter((p) => p.answer.status === "confirmed");
-  const steps: Array<[View, string]> = [
-    ["check", "Karthik checks"],
-    ["team", "Rohan takes over"],
-    ["day", "My Day"],
-  ];
-
   return (
     <div className="pm">
-      <div className="pm-concept">
-        <p>
-          <strong>A concept by Aadhavan M</strong>
-          <span>Not made with Dreamteam. All names are made up.</span>
-        </p>
-        <div className="pm-steps" role="group" aria-label="Screens">
-          {steps.map(([id, label], i) => (
-            <button key={id} type="button" aria-pressed={view === id} onClick={() => setView(id)}>
-              <span>{i + 1}</span> {label}
-            </button>
-          ))}
-        </div>
-      </div>
       <div className="pm-app">
         <Rail view={view} go={setView} />
         {view === "day" ? (

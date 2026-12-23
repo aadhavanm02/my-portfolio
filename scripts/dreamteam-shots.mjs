@@ -1,6 +1,5 @@
-// Films the Dreamteam demo in Chrome for its pitch page. Run the dev server first (npm run dev).
-// Usage: node scripts/dreamteam-tour.mjs OUT_DIR, then python3 scripts/overview-tours.py dreamteam public/assets/videos/dreamteam-tour.mp4
-// OUT_DIR gets a PNG of the window after each click, clicks.json with where each click landed, and still-*.png for the page.
+// Captures the Dreamteam demo for its pitch page, one screen per walkthrough step. Run the dev server first (npm run dev).
+// Usage: node scripts/dreamteam-shots.mjs OUT_DIR. Each step marks the part it explains in Dreamteam's red.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -28,11 +27,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const usDates = `document.querySelectorAll(".pm input[type=date]").forEach((el) => { const [y, m, d] = el.value.split("-"); el.type = "text"; el.value = d ? m + "/" + d + "/" + y : "mm/dd/yyyy"; })`;
 const save = async (name, clip) => (await run(usDates), fs.writeFileSync(path.join(out, `${name}.png`), Buffer.from((await send("Page.captureScreenshot", { ...(clip ? { clip: { ...clip, scale: 1 }, captureBeyondViewport: true } : {}) })).data, "base64")));
 
-async function open(width, height, scale, strip) {
+async function open(width, height, scale) {
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: false });
   await send("Page.navigate", { url: "http://localhost:5173/my-portfolio/ideas/dreamteam/demo" });
   await wait(2500);
-  if (!strip) await run(`(() => { const s = document.createElement("style"); s.textContent = ".pm-concept{display:none!important}.pm-app{min-height:100vh!important}"; document.head.append(s); })()`);
   await run("document.fonts.ready.then(() => 1)");
 }
 // Clicks the nth visible control containing the text, and reports the middle of it.
@@ -46,28 +44,66 @@ const click = (text, nth = 0) => run(`(() => {
 })()`);
 const clip = (selector) => run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height }; })()`);
 
-// The tour.
-await open(1400, 875, 10 / 7, false);
-const clicks = [];
-await save("s0");
-for (const [text, nth] of [["Jan 15"], ["Confirm promise"], ["Ask Naveen"], ["Not a promise"], ["Confirm promise"], ["Confirm promise"], ["Confirm promise"], ["Hand over"], ["Mark as kept", 2], ["My Day"]]) {
-  clicks.push(await click(text, nth));
-  await wait(200);
-  await save(`s${clicks.length}`);
-}
-fs.writeFileSync(path.join(out, "clicks.json"), JSON.stringify(clicks));
+// Rohan's screens come after the real handover.
+const handOver = async () => {
+  for (const text of ["Jan 15", "Confirm promise", "Ask Naveen", "Not a promise", "Confirm promise", "Confirm promise", "Confirm promise", "Hand over"]) {
+    await click(text);
+    await wait(120);
+  }
+};
 
-// The stills, larger and without the panels around them.
-await open(1340, 875, 2, false);
-await save("still-check", await clip(".pm-main > :last-child"));
-await click("60 days"); await wait(150); await save("still-rule", await clip(".pm-main > :last-child"));
-await click("Send reminders"); await wait(150); await save("still-not-sure", await clip(".pm-main > :last-child"));
-await open(1440, 900, 2, true);
-await save("still-demo");
-await open(1240, 875, 2, true);
-await click("Rohan takes over"); await wait(200); await save("still-team", await clip(".pm-main > :last-child"));
-await click("My Day"); await wait(200); const day = await clip(".pm-day");
-const tasks = await clip(".pm-tasks");
-await save("still-day", { ...day, height: tasks.y + tasks.height + 48 - day.y });
+// Large screens get the whole window, and marks.json says which part each step explains, in percent of the window.
+const marks = {};
+const mark = async (name, target) => {
+  await wait(150);
+  const b = await clip(target);
+  const pc = (n, of) => Math.round((n / of) * 10000) / 100;
+  marks[name] = [pc(b.x - 8, 1280), pc(b.y - 8, 800), pc(b.width + 16, 1280), pc(b.height + 16, 800)];
+  await save(`wide-${name}`);
+};
+await open(1280, 800, 2);
+await mark("list", ".pm-split > :first-child");
+await mark("words", ".pm-sources");
+await click("60 days");
+await mark("unclear", ".pm-panel");
+await click("Move their old");
+await handOver();
+await mark("handover", ".pm-rows");
+await click("My Day");
+await mark("day", ".pm-tasks");
+fs.writeFileSync(path.join(out, "marks.json"), JSON.stringify(marks));
+
+// Phones and tablets get a closer crop with the part already marked. It starts `skip` pixels down `frame` and is 4 wide by 3 high.
+const step = async (name, target, skip = 0, frame = ".pm-main") => {
+  await wait(200);
+  await run(`(() => {
+    const nodes = [${JSON.stringify(target)}].flat().map((s) => document.querySelector(s));
+    const boxes = nodes.map((n) => n.getBoundingClientRect());
+    const x = Math.min(...boxes.map((b) => b.left)), y = Math.min(...boxes.map((b) => b.top));
+    const mark = document.createElement("div");
+    mark.id = "mark";
+    mark.style.cssText = "position:absolute;z-index:99;border:3px solid #f92810;border-radius:14px;box-shadow:0 0 0 4000px rgb(27 29 31 / 0.16);left:" + (x - 8) + "px;top:" + (y + scrollY - 8) + "px;width:" + (Math.max(...boxes.map((b) => b.right)) - x + 16) + "px;height:" + (Math.max(...boxes.map((b) => b.bottom)) - y + 16) + "px";
+    document.body.append(mark);
+  })()`);
+  const box = await clip(frame);
+  await save(name, { ...box, y: box.y + skip, height: Math.round(box.width * 0.75) });
+  await run(`document.getElementById("mark").remove()`);
+};
+
+await open(1340, 900, 2);
+await step("list", ".pm-split > :first-child");
+await open(1180, 900, 2);
+await step("words", ".pm-sources");
+await click("60 days");
+await step("unclear", ".pm-panel", 130);
+await open(1180, 900, 2);
+await handOver();
+await step("handover", ".pm-rows", 110);
+await open(960, 900, 2);
+await handOver();
+await click("My Day");
+await step("day", ".pm-tasks", 0, ".pm-day");
+await open(1440, 900, 2);
+await save("demo");
 chrome.kill();
 process.exit();

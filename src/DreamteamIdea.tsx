@@ -1,15 +1,65 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight, CalendarX, Check, Handshake } from "@phosphor-icons/react";
 import "./idea.css";
 
 // A short, unasked pitch for Dreamteam, meant to be read in one glance. It stands alone, without the site's menu or footer.
-// The looping film comes from the demo (src/PromisesConcept.tsx), captured by scripts/dreamteam-tour.mjs.
-const V = "2026-12-23";
+// The screens come from the demo (src/PromisesConcept.tsx), captured by scripts/dreamteam-shots.mjs.
+const V = "2026-12-23c";
 const home = import.meta.env.BASE_URL;
 const demoHref = `${home}ideas/dreamteam/demo/`;
 
-// The demo is drawn at desktop size and scaled to fit. Smaller screens open it on its own page.
-const DEMO = { width: 1440, height: 900 };
+// One screen per step. `mark` is the part being explained (left, top, width and height, in percent of the screen, from marks.json),
+// `phone` is a closer crop of the smaller screenshot, and `note` is where the explanation sits on top of it.
+const steps: Array<{ image: string; phone?: [number, number, number, number]; mark: number[]; note: CSSProperties; title: string; what: string; why: string; alt: string }> = [
+  {
+    image: "list",
+    phone: [0, 14, 51, 72],
+    mark: [26.25, 21.5, 34.75, 66.63],
+    note: { left: "64%", top: "30%", width: 340 },
+    title: "Sally lists every promise",
+    what: "Promises from every call and email sit in one tab on the deal page.",
+    why: "Action items stay inside each meeting's summary today, so nobody sees them together.",
+    alt: "The Promises tab, with the list of six promises marked.",
+  },
+  {
+    image: "words",
+    phone: [48, 44, 52, 52],
+    mark: [62.8, 40.63, 34.47, 31.13],
+    note: { left: "30%", top: "36%", width: 340 },
+    title: "Karthik reads the exact words",
+    what: "Each promise opens to show who said it, when, and in which call or email.",
+    why: "A summary can be wrong. Here the customer was given two dates, and only the real words show that.",
+    alt: "What was said on the product demo and in the next steps email, marked. The two dates are January 15 and the end of January.",
+  },
+  {
+    image: "unclear",
+    phone: [48, 4, 52, 90],
+    mark: [61.32, 21.5, 37.43, 67.13],
+    note: { left: "29%", top: "32%", width: 340 },
+    title: "He settles the unclear ones",
+    what: "Two dates, a broken rule or a maybe goes to the top. He confirms it, corrects it or asks for approval.",
+    why: "Fixing it the day a deal is won is easier than weeks later, in front of the customer.",
+    alt: "A promise of 60 days to pay, marked as outside the rules, with buttons to ask Naveen to approve or change it to 30 days.",
+  },
+  {
+    image: "handover",
+    mark: [26.25, 32.75, 72.5, 66],
+    note: { left: "1.5%", top: "34%", width: "23.5%" },
+    title: "Rohan takes over",
+    what: "He gets the checked list. Each promise has an owner, a date and a button to mark it as kept.",
+    why: "He wasn't on the calls. This way he can start without asking the customer to repeat anything.",
+    alt: "Rohan's view of the deal, with five promises, their owners and dates marked.",
+  },
+  {
+    image: "day",
+    mark: [12.5, 32.75, 79.38, 32.75],
+    note: { left: "12.5%", bottom: "3%", width: 660 },
+    title: "My Day reminds him",
+    what: "Promises appear in his task list, next to the day's meetings and emails.",
+    why: "People already start their day there, so it needs no new page.",
+    alt: "Rohan's My Day, with three promises in the marked task list.",
+  },
+];
 
 function Out({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -19,34 +69,107 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-export default function DreamteamIdea() {
-  const stage = useRef<HTMLDivElement | null>(null);
-  const film = useRef<HTMLVideoElement | null>(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const [scale, setScale] = useState(1);
+const shot = (name: string) => `${home}assets/ideas/dreamteam/${name}.webp?v=${V}`;
 
+// On a wide screen the walkthrough happens on the mock-up. One part stays sharp, the rest is blurred, and the reader moves on when ready.
+function Tour() {
+  const [active, setActive] = useState(0);
+  const step = steps[active];
+  const [x, y, w, h] = step.mark;
+
+  return (
+    <section aria-label="Walkthrough" className="idea-tour">
+      {steps.map((item, index) => (
+        <div aria-hidden={index !== active} className={index === active ? "is-on" : undefined} key={item.image}>
+          <img alt="" className="idea-tour__soft" src={shot(`wide-${item.image}`)} />
+          <img
+            alt={item.alt}
+            src={shot(`wide-${item.image}`)}
+            style={{ clipPath: `inset(${item.mark[1]}% ${100 - item.mark[0] - item.mark[2]}% ${100 - item.mark[1] - item.mark[3]}% ${item.mark[0]}% round 14px)` }}
+          />
+        </div>
+      ))}
+      <span aria-hidden="true" className="idea-tour__ring" style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` }} />
+      <div className="idea-tour__note" style={step.note}>
+        <div aria-live="polite">
+          <small>
+            {active + 1} of {steps.length}
+          </small>
+          <h3>{step.title}</h3>
+          <p>{step.what}</p>
+          <p>
+            <b>Why</b> {step.why}
+          </p>
+        </div>
+        <div className="idea-tour__move">
+          {active > 0 ? (
+            <button onClick={() => setActive(active - 1)} type="button">
+              Back
+            </button>
+          ) : null}
+          {active < steps.length - 1 ? (
+            <button className="is-main" onClick={() => setActive(active + 1)} type="button">
+              Next
+            </button>
+          ) : (
+            <a className="is-main" href={demoHref} rel="noreferrer" target="_blank">
+              Try the demo
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const phoneCrop = ([x, y, w, h] = [0, 0, 100, 100]) =>
+  ({ "--ratio": (w * 4) / (h * 3), "--zoom": `${10000 / w}%`, "--left": `${(-x / w) * 100}%`, "--top": `${(-y / h) * 100}%` }) as CSSProperties;
+
+// Phones and tablets get the same steps one below the other, with closer screenshots.
+function Steps() {
+  return (
+    <ol className="idea-steps">
+      {steps.map((step, index) => (
+        <li key={step.image}>
+          <h3>
+            <i>{index + 1}</i>
+            {step.title}
+          </h3>
+          <p>{step.what}</p>
+          <p>
+            <b>Why</b> {step.why}
+          </p>
+          <div style={phoneCrop(step.phone)}>
+            <img alt={step.alt} height={1290} loading={index ? "lazy" : undefined} src={shot(step.image)} width={1720} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Walkthrough() {
+  const [isWide, setIsWide] = useState(() => window.matchMedia("(min-width: 1100px)").matches);
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 1100px)");
+    const update = () => setIsWide(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return isWide ? <Tour /> : <Steps />;
+}
+
+export default function DreamteamIdea() {
   useEffect(() => {
     document.title = "Promises for Dreamteam | Aadhavan M";
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";
     document.head.append(robots);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) void film.current?.play().catch(() => {});
-    const box = stage.current!;
-    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / DEMO.width));
-    observer.observe(box);
-    return () => {
-      robots.remove();
-      observer.disconnect();
-    };
+    return () => robots.remove();
   }, []);
-
-  const openDemo = (event: MouseEvent) => {
-    if (window.innerWidth < 900 || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    setIsOpen(true);
-    stage.current?.scrollIntoView({ block: "center", behavior: "smooth" });
-  };
 
   return (
     <main className="idea">
@@ -63,27 +186,13 @@ export default function DreamteamIdea() {
             When a deal is won, a new team often takes over, and what was promised on calls gets lost. I added a <b>Promises tab</b> to your deal page, so each
             promise moves on with an owner and a date.
           </p>
-          <a className="idea-button" href={demoHref} onClick={openDemo}>
+          <a className="idea-button" href={demoHref} rel="noreferrer" target="_blank">
             Try the demo
           </a>
         </div>
       </header>
 
-      <div className="idea-stage" ref={stage}>
-        {isOpen ? (
-          <iframe height={DEMO.height} src={demoHref} style={{ transform: `scale(${scale})` }} title="Promises demo" width={DEMO.width} />
-        ) : (
-          <video
-            aria-label="Karthik checks each promise and hands the deal over. Rohan then sees them on the deal page and in My Day."
-            loop
-            muted
-            playsInline
-            poster={`${home}assets/videos/dreamteam-tour.jpg?v=${V}`}
-            ref={film}
-            src={`${home}assets/videos/dreamteam-tour.mp4?v=${V}`}
-          />
-        )}
-      </div>
+      <Walkthrough />
       <p className="idea-note">I made this on my own, using only your public pages. Every name and deal in it is made up.</p>
 
       <section>
@@ -158,6 +267,12 @@ export default function DreamteamIdea() {
             </div>
             <h3>A list, not a note</h3>
             <p>A handover note is read once. A list shows what's still open.</p>
+            <dl>
+              <dt>Dropped</dt>
+              <dd>A handover note written by AI. Lightfield has a template for one.</dd>
+              <dt>Trade-off</dt>
+              <dd>It only helps companies where another team takes over.</dd>
+            </dl>
           </article>
           <article>
             <div aria-hidden="true" className="idea-pic">
@@ -171,6 +286,12 @@ export default function DreamteamIdea() {
             </div>
             <h3>A tab, not a new page</h3>
             <p>The deal page already holds the calls and emails, so there's no new place to learn.</p>
+            <dl>
+              <dt>Dropped</dt>
+              <dd>A Handovers page in the menu. People would have to leave the deal to use it.</dd>
+              <dt>Trade-off</dt>
+              <dd>The deal page goes from six tabs to seven.</dd>
+            </dl>
           </article>
           <article>
             <div aria-hidden="true" className="idea-pic">
@@ -181,7 +302,13 @@ export default function DreamteamIdea() {
               </div>
             </div>
             <h3>A person checks, not only AI</h3>
-            <p>AI can mistake a maybe for a promise. It's an extra step for sales, so a clear one takes one click.</p>
+            <p>AI can mistake a maybe for a promise, and the next team would work on it.</p>
+            <dl>
+              <dt>Dropped</dt>
+              <dd>One button to confirm everything. It's easy to click without reading.</dd>
+              <dt>Trade-off</dt>
+              <dd>One more step for sales, so a clear promise takes one click.</dd>
+            </dl>
           </article>
         </div>
       </section>
