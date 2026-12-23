@@ -69,6 +69,14 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+function DemoLink({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <a className={className} href={demoHref} rel="noreferrer" target="_blank">
+      {children}
+    </a>
+  );
+}
+
 const shot = (name: string) => `${home}assets/ideas/dreamteam/${name}.webp?v=${V}`;
 
 // On a wide screen the walkthrough happens on the mock-up. One part stays sharp, the rest is blurred, and the reader moves on when ready.
@@ -78,7 +86,7 @@ function Tour() {
   const [x, y, w, h] = step.mark;
 
   return (
-    <section aria-label="Walkthrough" className="idea-tour">
+    <div className="idea-tour">
       {steps.map((item, index) => (
         <div aria-hidden={index !== active} className={index === active ? "is-on" : undefined} key={item.image}>
           <img alt="" className="idea-tour__soft" src={shot(`wide-${item.image}`)} />
@@ -112,13 +120,11 @@ function Tour() {
               Next
             </button>
           ) : (
-            <a className="is-main" href={demoHref} rel="noreferrer" target="_blank">
-              Try the demo
-            </a>
+            <DemoLink className="is-main">Try the demo</DemoLink>
           )}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -158,7 +164,14 @@ function Walkthrough() {
     return () => query.removeEventListener("change", update);
   }, []);
 
-  return isWide ? <Tour /> : <Steps />;
+  return isWide ? (
+    <Tour />
+  ) : (
+    <>
+      <Steps />
+      <DemoLink className="idea-button">Try the demo</DemoLink>
+    </>
+  );
 }
 
 export default function DreamteamIdea() {
@@ -186,14 +199,23 @@ export default function DreamteamIdea() {
             When a deal is won, a new team often takes over, and what was promised on calls gets lost. I added a <b>Promises tab</b> to your deal page, so each
             promise moves on with an owner and a date.
           </p>
-          <a className="idea-button" href={demoHref} rel="noreferrer" target="_blank">
-            Try the demo
-          </a>
+          <div className="idea-actions">
+            <a className="idea-button" href="#walkthrough">
+              See the walkthrough
+            </a>
+            <DemoLink>or try the demo</DemoLink>
+          </div>
         </div>
       </header>
 
-      <Walkthrough />
+      <img alt="The Promises tab on a deal page, with six promises made to Harbour Clinics." className="idea-screen" height={1250} src={shot("demo")} width={2000} />
       <p className="idea-note">I made this on my own, using only your public pages. Every name and deal in it is made up.</p>
+
+      <section id="walkthrough">
+        <h2>Walkthrough</h2>
+        <p className="idea-lead">Karthik has just won a deal. Follow one of his promises until it reaches Rohan, who takes over.</p>
+        <Walkthrough />
+      </section>
 
       <section>
         <h2>One promise, two endings</h2>
