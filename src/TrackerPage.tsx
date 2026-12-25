@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-// The job tracker at /tracker. Anyone with the address can read it. Openings and companies to pitch are
-// researched and loaded into the Worker's storage. Saving a status asks for the admin password once per device,
-// and private notes and application answers only come back with it. The Worker checks the password, not this page.
+// The job tracker at /tracker, private behind the admin password, which is asked once per device.
+// Openings, answers and companies to pitch are researched and loaded into the Worker's storage.
+// The Worker checks the password, not this page, so nothing arrives without it.
 // Each opening has its own page at /tracker#job/<id>.
 
 const API = "https://portfolio-clarity-stats.aadhavanm8.workers.dev";
 const PASSWORD_KEY = "tracker-password";
+// Set by /admin while its tab is open. It is the same password, so it opens this page too.
+const ADMIN_KEY = "admin-password";
 
 export type Job = {
   id: string;
@@ -94,11 +96,10 @@ const fitLabel = (fit: number) => (fit >= 80 ? "Strong fit" : fit >= 65 ? "Good 
 const fitTone = (fit: number) => (fit >= 80 ? "strong" : fit >= 65 ? "good" : "stretch");
 
 export default function TrackerPage() {
-  const [password, setPassword] = useState(() => localStorage.getItem(PASSWORD_KEY) || "");
+  const [password, setPassword] = useState(() => localStorage.getItem(PASSWORD_KEY) || sessionStorage.getItem(ADMIN_KEY) || "");
   const [unlocked, setUnlocked] = useState(false);
-  const [asking, setAsking] = useState(false);
   const [typed, setTyped] = useState("");
-  const [unlockError, setUnlockError] = useState("");
+  const [checking, setChecking] = useState(false);
   const [tab, setTab] = useState<"openings" | "pitches">(() => (location.hash === "#pitches" ? "pitches" : "openings"));
   const [city, setCity] = useState("");
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -106,7 +107,7 @@ export default function TrackerPage() {
   const [updated, setUpdated] = useState<string | null>(null);
   const [status, setStatus] = useState<Record<string, Status>>({});
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(password));
   const [filter, setFilter] = useState<string>("open");
   const [sort, setSort] = useState<"mode" | "fit" | "posted">("mode");
   const [query, setQuery] = useState("");
@@ -142,48 +143,56 @@ export default function TrackerPage() {
   }, []);
 
   async function load(pass: string) {
-    const res = await fetch(`${API}/jobs`, pass ? { headers: { Authorization: `Bearer ${pass}` } } : undefined);
-    const body = await res.json();
-    if (!res.ok) throw Object.assign(new Error(body.error || "Couldn't load the tracker"), { status: res.status });
+    const res = await fetch(`${API}/jobs`, { headers: { Authorization: `Bearer ${pass}` } }).catch(() => null);
+    const body = await res?.json().catch(() => null);
+    if (!res?.ok || !body) {
+      throw Object.assign(new Error(body?.error || "Couldn't load the tracker. Try again."), { status: res?.status });
+    }
     setJobs(body.jobs.items || []);
     setPitches(body.jobs.pitches || []);
     setUpdated(body.jobs.updated);
     setStatus(body.status || {});
     setAnswers(body.answers || {});
-    setUnlocked(Boolean(body.unlocked));
+    localStorage.setItem(PASSWORD_KEY, pass);
+    setPassword(pass);
+    setUnlocked(true);
   }
 
-  function forget() {
+  function lock() {
     localStorage.removeItem(PASSWORD_KEY);
+    sessionStorage.removeItem(ADMIN_KEY);
     setPassword("");
-    setAnswers({});
     setUnlocked(false);
+    setJobs([]);
+    setPitches([]);
+    setStatus({});
+    setAnswers({});
+    setError("");
   }
 
   useEffect(() => {
+    if (!password) return;
     load(password)
       .catch((e) => {
-        // A saved password that no longer works shouldn't stop the page from opening.
-        if (!password || (e.status !== 401 && e.status !== 429)) throw e;
-        forget();
-        return load("");
+        // A saved password that no longer works is forgotten. A lost connection keeps it.
+        if (e.status === 401) lock();
+        setError(e.message);
       })
-      .catch(() => setError("Couldn't load the tracker. Refresh to try again."))
       .finally(() => setLoading(false));
-    // Only on first open.
+    // Only on first open, with a password saved on this device.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function unlock() {
-    setUnlockError("");
+  async function signIn() {
+    setError("");
+    setChecking(true);
     try {
       await load(typed);
-      localStorage.setItem(PASSWORD_KEY, typed);
-      setPassword(typed);
       setTyped("");
-      setAsking(false);
     } catch (e) {
-      setUnlockError(e instanceof Error ? e.message : "Couldn't check the password");
+      setError(e instanceof Error ? e.message : "Couldn't check the password");
+    } finally {
+      setChecking(false);
     }
   }
 
@@ -233,26 +242,52 @@ export default function TrackerPage() {
   const shownPitches = pitches.filter((p) => !city || p.city === city);
   const pitchCount = (...states: string[]) => pitches.filter((p) => states.includes(stateOf(p.id))).length;
 
-  const track = (id: string, name: string, options: ReadonlyArray<readonly [string, string]>) =>
-    unlocked ? (
-      <div className="jobs-card__track">
-        <select aria-label={`Status for ${name}`} onChange={(e) => save(id, e.target.value)} value={stateOf(id)}>
-          {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-        <input
-          aria-label={`Note for ${name}`}
-          defaultValue={status[id]?.note || ""}
-          onBlur={(e) => {
-            if (e.target.value !== (status[id]?.note || "")) save(id, stateOf(id), e.target.value);
-          }}
-          placeholder="Private note, like the next step"
-        />
-      </div>
-    ) : (
-      <p className="tracker-state">{options.find(([value]) => value === stateOf(id))?.[1]}</p>
-    );
+  const track = (id: string, name: string, options: ReadonlyArray<readonly [string, string]>) => (
+    <div className="jobs-card__track">
+      <select aria-label={`Status for ${name}`} onChange={(e) => save(id, e.target.value)} value={stateOf(id)}>
+        {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+      </select>
+      <input
+        aria-label={`Note for ${name}`}
+        defaultValue={status[id]?.note || ""}
+        onBlur={(e) => {
+          if (e.target.value !== (status[id]?.note || "")) save(id, stateOf(id), e.target.value);
+        }}
+        placeholder="Private note, like the next step"
+      />
+    </div>
+  );
 
   const openJob = jobs.find((job) => job.id === openId);
+
+  if (loading) return <main className="admin tracker"><p className="admin-empty">Loading...</p></main>;
+
+  if (!unlocked) {
+    return (
+      <main className="admin admin--login">
+        <form
+          className="admin-login"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (typed) signIn();
+          }}
+        >
+          <h1>Tracker</h1>
+          <p>This page is private. You only need to sign in once on this device.</p>
+          <input
+            aria-label="Password"
+            autoComplete="current-password"
+            onChange={(e) => setTyped(e.target.value)}
+            placeholder="Admin password"
+            type="password"
+            value={typed}
+          />
+          <button disabled={checking || !typed} type="submit">{checking ? "Checking..." : "Open"}</button>
+          {error && <p className="admin-error" role="alert">{error}</p>}
+        </form>
+      </main>
+    );
+  }
 
   return (
     <main className="admin tracker">
@@ -261,32 +296,8 @@ export default function TrackerPage() {
           <h1>Tracker</h1>
           <p>Product design roles and companies to pitch in Chennai, Bangalore and Hyderabad.</p>
         </div>
-        <button className="admin-logout" onClick={() => (unlocked ? (forget(), load("").catch(() => {})) : setAsking((v) => !v))} type="button">
-          {unlocked ? "Lock editing" : "Unlock editing"}
-        </button>
+        <button className="admin-logout" onClick={lock} type="button">Sign out</button>
       </header>
-
-      {asking && !unlocked && (
-        <form
-          className="tracker-unlock"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (typed) unlock();
-          }}
-        >
-          <input
-            aria-label="Password"
-            autoComplete="current-password"
-            autoFocus
-            onChange={(e) => setTyped(e.target.value)}
-            placeholder="Your admin password"
-            type="password"
-            value={typed}
-          />
-          <button disabled={!typed} type="submit">Unlock</button>
-          <p>{unlockError ? <span className="admin-error">{unlockError}</span> : "Asked once on this device. It lets you change statuses and see your notes and answers."}</p>
-        </form>
-      )}
 
       {openId ? null : <div className="admin-tabs tracker-tabs">
         {([["openings", "Openings", jobs.length], ["pitches", "Companies to pitch", pitches.length]] as const).map(([value, label, n]) => (
@@ -299,7 +310,7 @@ export default function TrackerPage() {
             }}
             type="button"
           >
-            {label}{loading ? "" : ` ${n}`}
+            {label} {n}
           </button>
         ))}
         <select aria-label="City" onChange={(e) => setCity(e.target.value)} value={city}>
@@ -309,7 +320,7 @@ export default function TrackerPage() {
       </div>}
 
       {error && <p className="admin-error">{error}</p>}
-      {loading ? <p className="admin-empty">Loading...</p> : openId ? jobPage(openJob) : tab === "openings" ? openings() : pitchList()}
+      {openId ? jobPage(openJob) : tab === "openings" ? openings() : pitchList()}
     </main>
   );
 
@@ -504,27 +515,16 @@ export default function TrackerPage() {
                 </ul>
               </>
             ) : null}
-            {!unlocked && (asked.length || job.apply) ? (
-              <>
-                {asked.length ? (
-                  <>
-                    <h4>They also ask</h4>
-                    <ul className="job-page__asked">{asked.map((f) => <li key={f.label}>{f.label}</li>)}</ul>
-                  </>
-                ) : null}
-                <button className="jobs-card__open" onClick={() => { setAsking(true); window.scrollTo(0, 0); }} type="button">Unlock to see your answers</button>
-              </>
-            ) : null}
           </section>
         ) : null}
 
-        {unlocked && !job.closed && written.length ? (
+        {!job.closed && written.length ? (
           <section className="job-page__answers">
             <h3>Answers to copy</h3>
             {written.map((item) => <AnswerCard item={item} key={item.q} required={required(item.q)} />)}
           </section>
         ) : null}
-        {unlocked && !job.closed && answers._common?.length ? (
+        {!job.closed && answers._common?.length ? (
           <details className="job-page__answers">
             <summary>If they ask something else</summary>
             {answers._common.map((item) => <AnswerCard item={item} key={item.q} />)}

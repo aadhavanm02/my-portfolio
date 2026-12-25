@@ -6,9 +6,8 @@
 //
 // GET  /stats    Authorization: Bearer <password>  -> { days: [{ date, savedAt, data }] }
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
-// GET  /jobs     open to anyone                    -> { jobs, status } (jobs are loaded with wrangler kv put)
-//                With the password it also returns the private notes, the application answers
-//                (loaded with wrangler kv put job-answers), and unlocked: true.
+// GET  /jobs     Authorization: Bearer <password>  -> { jobs, status, answers, unlocked: true }
+//                (jobs and job-answers are loaded with wrangler kv put)
 // POST /jobs/status { id, status, note }  password -> saves where an application or a pitch stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
@@ -53,15 +52,18 @@ async function sameText(a, b) {
 }
 
 async function isAdmin(request, env) {
+  const header = request.headers.get("Authorization") || "";
+  const given = header.startsWith("Bearer ") ? header.slice(7) : "";
+  // Nothing was typed, so it isn't a failed try.
+  if (!given) return { ok: false, locked: false };
+
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const hour = new Date().toISOString().slice(0, 13);
   const failKey = `fail:${ip}:${hour}`;
   const fails = Number((await env.STATS.get(failKey)) || 0);
   if (fails >= MAX_FAILED_LOGINS) return { ok: false, locked: true };
 
-  const header = request.headers.get("Authorization") || "";
-  const given = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (env.ADMIN_PASSWORD && given && (await sameText(given, env.ADMIN_PASSWORD))) return { ok: true };
+  if (env.ADMIN_PASSWORD && (await sameText(given, env.ADMIN_PASSWORD))) return { ok: true };
 
   await env.STATS.put(failKey, String(fails + 1), { expirationTtl: 3600 });
   return { ok: false, locked: false };
@@ -106,23 +108,18 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
 
     const path = new URL(request.url).pathname;
-    const openRead = path === "/jobs" && request.method === "GET";
-    // The tracker opens without a password. A password sent along is still checked.
-    const auth = openRead && !request.headers.has("Authorization") ? { ok: false, visitor: true } : await isAdmin(request, env);
-    if (!auth.ok && !auth.visitor) {
+    const auth = await isAdmin(request, env);
+    if (!auth.ok) {
       return json({ error: auth.locked ? "Too many tries. Wait an hour." : "Wrong password" }, auth.locked ? 429 : 401, origin);
     }
 
-    if (openRead) {
-      const [jobs, saved, answers] = await Promise.all([
+    if (path === "/jobs" && request.method === "GET") {
+      const [jobs, status, answers] = await Promise.all([
         env.STATS.get("jobs", "json"),
         env.STATS.get("job-status", "json"),
-        auth.ok ? env.STATS.get("job-answers", "json") : null,
+        env.STATS.get("job-answers", "json"),
       ]);
-      const status = saved || {};
-      // Notes can name people, so visitors only get the status itself.
-      const shown = auth.ok ? status : Object.fromEntries(Object.entries(status).map(([id, s]) => [id, { ...s, note: "" }]));
-      return json({ jobs: jobs || { updated: null, items: [] }, status: shown, unlocked: auth.ok, ...(auth.ok ? { answers: answers || {} } : {}) }, 200, origin);
+      return json({ jobs: jobs || { updated: null, items: [] }, status: status || {}, answers: answers || {}, unlocked: true }, 200, origin);
     }
     if (path === "/stats" && request.method === "GET") {
       return json({ days: await readDays(env), today: indiaDate() }, 200, origin);

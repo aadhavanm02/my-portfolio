@@ -4248,7 +4248,7 @@ function App() {
       </Suspense>
     );
   }
-  // The job tracker stands alone too. It's open, but nothing on the site links to it.
+  // The job tracker stands alone too, behind the same password as /admin.
   if (path === "/tracker") {
     return (
       <Suspense fallback={null}>
