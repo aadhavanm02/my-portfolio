@@ -7,7 +7,8 @@
 // GET  /stats    Authorization: Bearer <password>  -> { days: [{ date, savedAt, data }] }
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
 // GET  /jobs     open to anyone                    -> { jobs, status } (jobs are loaded with wrangler kv put)
-//                With the password it also returns the private notes, and unlocked: true.
+//                With the password it also returns the private notes, the application answers
+//                (loaded with wrangler kv put job-answers), and unlocked: true.
 // POST /jobs/status { id, status, note }  password -> saves where an application or a pitch stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
@@ -113,11 +114,15 @@ export default {
     }
 
     if (openRead) {
-      const [jobs, saved] = await Promise.all([env.STATS.get("jobs", "json"), env.STATS.get("job-status", "json")]);
+      const [jobs, saved, answers] = await Promise.all([
+        env.STATS.get("jobs", "json"),
+        env.STATS.get("job-status", "json"),
+        auth.ok ? env.STATS.get("job-answers", "json") : null,
+      ]);
       const status = saved || {};
       // Notes can name people, so visitors only get the status itself.
       const shown = auth.ok ? status : Object.fromEntries(Object.entries(status).map(([id, s]) => [id, { ...s, note: "" }]));
-      return json({ jobs: jobs || { updated: null, items: [] }, status: shown, unlocked: auth.ok }, 200, origin);
+      return json({ jobs: jobs || { updated: null, items: [] }, status: shown, unlocked: auth.ok, ...(auth.ok ? { answers: answers || {} } : {}) }, 200, origin);
     }
     if (path === "/stats" && request.method === "GET") {
       return json({ days: await readDays(env), today: indiaDate() }, 200, origin);
