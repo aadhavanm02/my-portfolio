@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { caseStudies } from "./src/caseStudies";
 import { playgroundItems } from "./src/playground";
 
@@ -107,9 +107,31 @@ function pageCopies(): Plugin {
   };
 }
 
+// The whole site stays out of search results. index.html carries the tag for the main pages; the Playground
+// apps are separate files, so the build adds it to any page that is missing it. The build stops if one can't take it.
+function hideFromSearch(): Plugin {
+  return {
+    name: "hide-from-search",
+    apply: "build",
+    enforce: "post",
+    closeBundle: {
+      order: "post",
+      sequential: true,
+      handler() {
+        for (const file of readdirSync("dist", { recursive: true, encoding: "utf8" }).filter((name) => name.endsWith(".html"))) {
+          const html = readFileSync(`dist/${file}`, "utf8");
+          if (/<meta name="robots" content="noindex/.test(html)) continue;
+          if (!/<head(\s[^>]*)?>/i.test(html)) throw new Error(`${file} has no <head> for the noindex tag`);
+          writeFileSync(`dist/${file}`, html.replace(/<head(\s[^>]*)?>/i, (head) => `${head}<meta name="robots" content="noindex, noarchive, noimageindex" />`));
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: "/my-portfolio/",
-  plugins: [react(), tailwindcss(), securityHeaders(), pageCopies()],
+  plugins: [react(), tailwindcss(), securityHeaders(), pageCopies(), hideFromSearch()],
   // Ship only minified code: no source maps, comments or console calls.
   build: {
     sourcemap: false,
