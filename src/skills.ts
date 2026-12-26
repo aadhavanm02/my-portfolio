@@ -311,7 +311,7 @@ export const skills: Skill[] = [
   },
   {
     id: "stakeholder-collaboration",
-    name: "Working with PMs & developers",
+    name: "Working with PMs & devs",
     group: "Delivery & Collaboration",
     definition: "Bringing clear options and trade-offs, so decisions are easy to make together.",
     visual: "options",
