@@ -11487,3 +11487,43 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   .job-page__apply { padding: 18px; }
   .answer-card h4 em { display: block; margin-left: 0; }
 }
+
+/* The two buttons on a Work card. */
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-actions .button--secondary .label-short {
+  display: none;
+}
+
+/* Narrower cards get the shorter label, so both buttons stay on one row. */
+@media (max-width: 1279px) {
+  .project-actions .button--secondary .label-short {
+    display: inline;
+  }
+
+  .project-actions .button--secondary .label-long {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Both buttons on one row, down to a 360px phone. */
+  .project-actions {
+    gap: 6px;
+  }
+
+  .project-actions .button {
+    min-height: 48px;
+    gap: 6px;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .project-actions .button:only-child {
+    padding-inline: 24px;
+  }
+}

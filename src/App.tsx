@@ -52,6 +52,7 @@ import {
   PencilSimpleLine,
   Phone,
   Play,
+  Presentation,
   SpeakerHigh,
   ShoppingCart,
   SpeakerX,
@@ -78,6 +79,7 @@ import {
 import { skillGroups, skills, type Skill, type SkillGroup, type SkillVisual } from "./skills";
 import { about } from "./about";
 import { logoPath } from "./logoPath";
+import { slideDecks, slidesHash, slugFromHash } from "./slides";
 import { playgroundBuildLog, playgroundItems, showBuildLog, type PlaygroundIcon, type PlaygroundItem } from "./playground";
 
 const navLinks = ["Work", "Skills", "Playground", "About"];
@@ -2277,7 +2279,49 @@ function CardVideo({ playing, poster, src }: { playing: boolean; poster: string;
   return <video loop muted playsInline poster={poster} preload="metadata" ref={ref} src={src} />;
 }
 
+const SlideViewer = lazy(() => import("./SlideViewer"));
+
+// Which slide deck is open. The address holds it, so Back closes the deck and a link opens straight into it.
+function useOpenDeck() {
+  const [slug, setSlug] = useState(slugFromHash);
+  const openedHere = useRef(false);
+
+  useEffect(() => {
+    const read = () => {
+      const next = slugFromHash();
+      setSlug(next);
+      if (!next) openedHere.current = false;
+    };
+    window.addEventListener("hashchange", read);
+    window.addEventListener("popstate", read);
+    return () => {
+      window.removeEventListener("hashchange", read);
+      window.removeEventListener("popstate", read);
+    };
+  }, []);
+
+  const open = useCallback((next: string) => {
+    window.history.pushState(null, "", slidesHash(next));
+    openedHere.current = true;
+    setSlug(next);
+  }, []);
+
+  const close = useCallback(() => {
+    if (openedHere.current) {
+      window.history.back();
+      return;
+    }
+    // Opened from a shared link: there is no earlier page to go back to, so stay on the Work page.
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setSlug(null);
+  }, []);
+
+  return { slug, open, close };
+}
+
 function HomePage() {
+  const deck = useOpenDeck();
+  const deckProject = projects.find((project) => project.slug === deck.slug);
   const [showMoreProjects, setShowMoreProjects] = useState(false);
   const visibleProjects = showMoreProjects ? workCards : workCards.slice(0, 4);
   const { playing, setHovered, watch } = usePlayingCard();
@@ -2328,9 +2372,18 @@ function HomePage() {
                       <p>{project.summary}</p>
                     </div>
                     {project.href ? (
-                      <a className="button" href={pageHref(project.href)}>
-                        Read More
-                      </a>
+                      <div className="project-actions">
+                        <a className="button" href={pageHref(project.href)}>
+                          Read More
+                        </a>
+                        {slideDecks[project.key] ? (
+                          <button className="button button--secondary" onClick={() => deck.open(project.key)} type="button">
+                            <Presentation aria-hidden="true" size={18} weight="bold" />
+                            <span className="label-long">Quick read in slides</span>
+                            <span className="label-short">Read in slides</span>
+                          </button>
+                        ) : null}
+                      </div>
                     ) : (
                       <span className="button button--soon">Case study coming soon</span>
                     )}
@@ -2378,6 +2431,19 @@ function HomePage() {
       </main>
 
       <SiteFooter />
+
+      {deckProject ? (
+        <Suspense fallback={null}>
+          <SlideViewer
+            caseHref={pageHref(`/work/${deckProject.slug}`)}
+            copyLink={() => copyText(window.location.href)}
+            key={deckProject.slug}
+            onClose={deck.close}
+            slug={deckProject.slug}
+            title={deckProject.cardTitle}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 }
@@ -4157,7 +4223,10 @@ function DesktopTip() {
 
   useEffect(() => {
     if (!shouldShowDesktopTip()) return;
-    const timer = window.setTimeout(() => setOpen(true), 1400);
+    // The slides show their own note about bigger screens, so one is enough.
+    const timer = window.setTimeout(() => {
+      if (!slugFromHash()) setOpen(true);
+    }, 1400);
     return () => window.clearTimeout(timer);
   }, []);
 
