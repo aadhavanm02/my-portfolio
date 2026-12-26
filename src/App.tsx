@@ -3283,13 +3283,17 @@ function SkillArt({ type }: { type: SkillVisual }) {
       );
     case "ai":
       return (
+        <div className="art art--interview">
+          <span className="art-chat art-chat--ask">Pick 3 products and save more</span>
+          <span className="art-chat art-chat--reply">How much should they save?</span>
+        </div>
+      );
+    case "control":
+      return (
         <div className="art art-sheet">
-          <small>Suggested edit</small>
-          <strong>Led design QA across the app and dashboard</strong>
-          <div>
-            <i>Reject</i>
-            <i className="is-accent">Accept</i>
-          </div>
+          <p><span>Offer</span><b>Lip mask</b></p>
+          <p><span>Headline</span><b>Written by AI</b></p>
+          <p className="is-accent"><span>Price</span><b>Set by owner</b></p>
         </div>
       );
     case "prototype":
@@ -3345,7 +3349,8 @@ const skillVisualStudy: Record<SkillVisual, string> = {
   states: "expenzo",
   contrast: "superfans-social-feed",
   prototype: "superfans-social-feed",
-  ai: "shortlist",
+  ai: "superfans-block-studio",
+  control: "cartflows-ai",
   code: "quanvas",
 };
 

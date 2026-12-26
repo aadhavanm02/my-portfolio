@@ -27,6 +27,7 @@ export type SkillVisual =
   | "states"
   | "contrast"
   | "ai"
+  | "control"
   | "prototype"
   | "code";
 
@@ -62,6 +63,7 @@ export const skills: Skill[] = [
     definition: "Taking a product from the first question to the screens people use, and staying with it after handoff.",
     visual: "journey",
     proofs: [
+      { study: "superfans-block-studio", section: "process", sectionLabel: "Process", text: "Suggested an AI block editor, then designed the path from the first message to the published block." },
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Took Social Feed from the PM's spec through two releases, brand demos and design QA." },
       { study: "expenzo", section: "process", sectionLabel: "Process", text: "Picked one problem out of 18, then took it from interviews to a tested prototype on my own." },
       { study: "cart-abandonment-recovery", section: "process", sectionLabel: "Process", text: "Designed every page of the admin before development began, so they all share one navigation and one layout." },
@@ -103,11 +105,12 @@ export const skills: Skill[] = [
   },
   {
     id: "product-thinking",
-    name: "Product thinking & trade-offs",
+    name: "Product thinking",
     group: "Research & Strategy",
     definition: "Weighing what the user needs against what the business needs, and knowing who a choice is worse for.",
     visual: "cart",
     proofs: [
+      { study: "superfans-block-studio", section: "critical-decisions", sectionLabel: "Decision 03", text: "Took out the iOS and Android switch, because it changed nothing people could see." },
       { study: "cart-abandonment-recovery", section: "critical-decisions", sectionLabel: "Decision 04", text: "Weighed the emails a store collects against the shoppers it might lose, and let owners choose." },
       { study: "modern-cart", section: "critical-decisions", sectionLabel: "Decision 02", text: "Turned the empty cart into product suggestions, kept small so shoppers ready to pay aren't slowed down." },
       { study: "superfans-social-feed", section: "critical-decisions", sectionLabel: "Decision 02", text: "Improved the post view instead of redesigning it, so the feature could ship on time." },
@@ -120,6 +123,7 @@ export const skills: Skill[] = [
     definition: "Structuring a product so people find things where they expect them, and so it has room to grow.",
     visual: "nav",
     proofs: [
+      { study: "superfans-block-studio", section: "critical-decisions", sectionLabel: "Decision 04", text: "Sorted every tool by who needs it, so people who don't code can finish a block in two of the three tabs." },
       { study: "cart-abandonment-recovery", section: "critical-decisions", sectionLabel: "Decision 01", text: "Compared four ways to place reports and chose a dropdown, so a new report never crowds the top bar." },
       { study: "modern-cart", section: "solution", sectionLabel: "Solution", text: "Regrouped scattered settings into five tabs, each with one job." },
     ],
@@ -131,6 +135,7 @@ export const skills: Skill[] = [
     definition: "Choosing the right pattern for the moment, whether a quick edit, a detailed read or a small action.",
     visual: "interaction",
     proofs: [
+      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Put the layout choices inside the wait, so owners have something to decide while the AI writes." },
       { study: "cart-abandonment-recovery", section: "critical-decisions", sectionLabel: "Decision 02", text: "Moved Email Logs from a narrow drawer to a full page, because it's a detailed read and not a quick edit." },
       { study: "expenzo", section: "critical-decisions", sectionLabel: "Decision 02", text: "Moved receipt scanning to the background with a notification, so owners never wait on a pop-up." },
       { study: "superfans-social-feed", section: "critical-decisions", sectionLabel: "Decision 04", text: "Took access controls through four versions, until each question fit in one dropdown." },
@@ -154,6 +159,7 @@ export const skills: Skill[] = [
     definition: "Helping shoppers move from looking to buying, without getting in their way.",
     visual: "checkout",
     proofs: [
+      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Designed a funnel builder that covers six pages, from the landing page to the thank you page." },
       { study: "modern-cart", section: "solution", sectionLabel: "Solution", text: "Designed the cart shoppers use, with a tidier coupon field and an order summary that shows savings." },
       { study: "superfans-social-feed", section: "solution", sectionLabel: "Solution", text: "Put product tags inside the feed, so a shopper can buy from the video they're watching." },
       { study: "cart-abandonment-recovery", section: "solution", sectionLabel: "Solution", text: "Designed the emails, popups and reports stores use to win back abandoned carts." },
@@ -166,6 +172,7 @@ export const skills: Skill[] = [
     definition: "Designing what happens when things go wrong, not only when they go right.",
     visual: "states",
     proofs: [
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 02", text: "When one of six pages fails, the other five stay as they are and the message names the cause." },
       { study: "expenzo", section: "solution", sectionLabel: "Solution", text: "When a receipt won't scan, the owner can retake it or type it in, with the photo already attached." },
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Covered files that are too large or the wrong type, and every state a post goes through after sharing." },
       { study: "shortlist", section: "", sectionLabel: "Playground", text: "Mapped more than 40 edge cases for a job app, like a referral that never gets a reply." },
@@ -189,6 +196,7 @@ export const skills: Skill[] = [
     definition: "Helping people start, or discover something new, right where they already are.",
     visual: "onboarding",
     proofs: [
+      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Made the first step read the store, so owners aren't asked for what WooCommerce already knows." },
       { study: "superfans-social-feed", section: "solution", sectionLabel: "Solution", text: "Put a feed icon on the product page, so shoppers can post with the product already tagged." },
       { study: "expenzo", section: "process", sectionLabel: "Process", text: "Added short tutorial videos after an owner with no finance background didn't know where to start." },
     ],
@@ -200,6 +208,7 @@ export const skills: Skill[] = [
     definition: "Choosing words that guide people, and letting products speak in their own voice.",
     visual: "writing",
     proofs: [
+      { study: "superfans-block-studio", section: "critical-decisions", sectionLabel: "Decision 01", text: "Replaced a list of file names with plain lines, such as “Adds every picked product in one tap.”" },
       { study: "modern-cart", section: "walkthrough", sectionLabel: "Walkthrough", text: "Made the cart's words editable, filled in with sensible defaults, so each store sounds like itself." },
       { study: "modern-cart", section: "critical-decisions", sectionLabel: "Decision 02", text: "Reworded the empty cart to “Your Cart Is Empty, Let's Fix That,” with a product shoppers can add or ignore." },
     ],
@@ -211,6 +220,7 @@ export const skills: Skill[] = [
     definition: "Building shared parts so products look and behave like one family.",
     visual: "layers",
     proofs: [
+      { study: "superfans-block-studio", section: "design-system", sectionLabel: "Design System", text: "Added chat, approval and phone preview parts to Supernova, so an AI agent fits the same dashboard." },
       { study: "superfans-social-feed", section: "design-system", sectionLabel: "Design System", text: "Built Supernova alone, around 1,500 components and variants that the Superfans dashboard runs on." },
       { study: "modern-cart", section: "design-system", sectionLabel: "Design System", text: "Helped build ForceUI, used it from atoms to templates, and knew when to bend one of its rules." },
       { study: "expenzo", section: "design-system", sectionLabel: "Design System", text: "Set up text styles, colours and components from scratch, with green and red kept for money in and out." },
@@ -223,6 +233,7 @@ export const skills: Skill[] = [
     definition: "Turning numbers into something people can act on at a glance.",
     visual: "chart",
     proofs: [
+      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Kept the weekly report to two numbers and one fix, with the reason beside it." },
       { study: "cart-abandonment-recovery", section: "critical-decisions", sectionLabel: "Decision 03", text: "Chose a fixed chart comparing two numbers over one that changed with a hidden click." },
       { study: "cart-abandonment-recovery", section: "solution", sectionLabel: "Solution", text: "Put open and click rates beside each follow-up email, so owners can see which ones work." },
       { study: "expenzo", section: "solution", sectionLabel: "Solution", text: "Designed analytics with a weekly chart and filters that match what accountants ask for." },
@@ -254,12 +265,25 @@ export const skills: Skill[] = [
     id: "ai-product-design",
     name: "AI product design",
     group: "AI & Prototyping",
-    definition: "Designing products where AI does part of the work and the person stays in charge.",
+    definition: "Designing products where AI does the heavy work, and asks when it isn't sure.",
     visual: "ai",
     proofs: [
+      { study: "superfans-block-studio", section: "solution", sectionLabel: "Solution", text: "Designed an agent that turns a sentence into an app block, after a few questions with answers already picked." },
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 01", text: "Added a seven-line brief before the build, so a wrong guess is caught before six pages are written from it." },
+      { study: "strip", section: "", sectionLabel: "Playground", text: "A photo of a prescription becomes a plan, and anything unclear is asked as one question." },
+    ],
+  },
+  {
+    id: "trust-in-ai",
+    name: "Trust & control in AI",
+    group: "AI & Prototyping",
+    definition: "Deciding what AI may do alone, what needs a yes, and how people take it back.",
+    visual: "control",
+    proofs: [
+      { study: "superfans-block-studio", section: "critical-decisions", sectionLabel: "Decision 01", text: "People approve the rules before the build and the changes after it, both in plain words." },
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 03", text: "AI writes the offer and leaves the price empty, because only the owner decides what to charge." },
       { study: "shortlist", section: "", sectionLabel: "Playground", text: "AI suggests resume edits that people accept or reject one by one, and it never invents experience." },
       { study: "quanvas", section: "", sectionLabel: "Playground", text: "Nothing is searched until the person taps Look up, so the app never guesses wrong on a private note." },
-      { study: "strip", section: "", sectionLabel: "Playground", text: "A photo of a prescription becomes a plan, and anything unclear is asked as one question." },
     ],
   },
   {
@@ -269,6 +293,7 @@ export const skills: Skill[] = [
     definition: "Making an idea real enough to react to, before anyone builds it.",
     visual: "prototype",
     proofs: [
+      { study: "superfans-block-studio", section: "process", sectionLabel: "Process", text: "Compared six editor layouts as quick wireframes, so the discussion was about real screens." },
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Made a Figma prototype in each brand's own colours and videos. More than 20 brands signed up." },
       { study: "expenzo", section: "process", sectionLabel: "Process", text: "Built a prototype complete enough for owners to work through 14 steps on their own." },
     ],
@@ -291,6 +316,7 @@ export const skills: Skill[] = [
     definition: "Bringing clear options and trade-offs, so decisions are easy to make together.",
     visual: "options",
     proofs: [
+      { study: "superfans-block-studio", section: "process", sectionLabel: "Process", text: "Wanted a simpler layout than the first release had time for, so I helped that version and kept mine for later." },
       { study: "superfans-social-feed", section: "critical-decisions", sectionLabel: "Decision 03", text: "Argued for tick and cross buttons, then designed the PM's dropdown once it was clearly the better call." },
       { study: "modern-cart", section: "critical-decisions", sectionLabel: "Decision 01", text: "Proposed showing Pro features locked. The team chose to hide them, and I designed that version." },
       { study: "cart-abandonment-recovery", section: "critical-decisions", sectionLabel: "Decision 02", text: "Laid out one cart's full data to settle a disagreement with the PM and developers." },
@@ -314,6 +340,7 @@ export const skills: Skill[] = [
     definition: "Checking the built product against the designs until the details match.",
     visual: "qa",
     proofs: [
+      { study: "superfans-block-studio", section: "process", sectionLabel: "Process", text: "Went through a working version screen by screen and wrote more than 50 notes." },
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Compared every built screen with its design and logged each issue with a screenshot." },
     ],
   },

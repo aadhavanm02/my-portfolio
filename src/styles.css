@@ -11592,3 +11592,9 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 :is([data-study="superfans-block-studio"], [data-study="cartflows-ai"]) :is(p, li, dd, td, figcaption, strong, span) {
   text-wrap: pretty;
 }
+
+/* Skills: the same for definitions and proofs. */
+.skill-detail__definition,
+.skill-proof__text {
+  text-wrap: pretty;
+}
