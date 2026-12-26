@@ -53,6 +53,28 @@ const flows: Record<string, { screen: number; steps: Shot[][] }> = {
       [{ src: "modern-cart/slideout-full", side: "modern-cart/cart-two-panel", hold: 700, clicks: [[0.93, 0.917]] }],
     ],
   },
+  "superfans-block-studio": {
+    screen: 823,
+    steps: [
+      [{ src: "block-studio/flow/start", hold: 300, clicks: [[0.208, 0.488]] }, { src: "block-studio/flow/typed", hold: 500, clicks: [[0.324, 0.945]] }],
+      [{ src: "block-studio/flow/asks", hold: 700, clicks: [[0.296, 0.543]] }, { src: "block-studio/flow/answers" }],
+      [{ src: "block-studio/flow/options", hold: 300, clicks: [[0.274, 0.510]] }, { src: "block-studio/flow/grid", hold: 400, clicks: [[0.140, 0.510]] }, { src: "block-studio/flow/options", clicks: [[0.283, 0.825]] }],
+      [{ src: "block-studio/flow/spec", hold: 400, clicks: [[0.109, 0.555]] }, { src: "block-studio/flow/rules", hold: 800, clicks: [[0.109, 0.555]] }, { src: "block-studio/flow/spec", clicks: [[0.282, 0.770]] }],
+      [{ src: "block-studio/flow/building" }, { src: "block-studio/flow/proposed", hold: 500, clicks: [[0.297, 0.824]] }, { src: "block-studio/flow/accepted", clicks: [[0.474, 0.043]] }],
+      [{ src: "block-studio/flow/settings", hold: 500, clicks: [[0.330, 0.043]] }, { src: "block-studio/flow/save", hold: 300, clicks: [[0.625, 0.693]] }, { src: "block-studio/flow/published", hold: 500 }],
+    ],
+  },
+  "cartflows-ai": {
+    screen: 844,
+    steps: [
+      [{ src: "cartflows-ai/flow/start", hold: 400, clicks: [[0.342, 0.675]] }, { src: "cartflows-ai/flow/reading" }, { src: "cartflows-ai/flow/found", clicks: [[0.662, 0.557]] }],
+      [{ src: "cartflows-ai/flow/confirm", hold: 400, clicks: [[0.685, 0.809]] }, { src: "cartflows-ai/flow/product", hold: 300, clicks: [[0.885, 0.965]] }],
+      [{ src: "cartflows-ai/flow/questions", hold: 1200, clicks: [[0.514, 0.596]] }],
+      [{ src: "cartflows-ai/flow/brief", hold: 1200, clicks: [[0.672, 0.708]] }],
+      [{ src: "cartflows-ai/flow/layout", hold: 400, clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/checkout", clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/bump", clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/upsell" }],
+      [{ src: "cartflows-ai/flow/review", hold: 600, clicks: [[0.895, 0.966]] }, { src: "cartflows-ai/flow/live", hold: 600 }],
+    ],
+  },
   expenzo: {
     screen: 277,
     steps: [
@@ -66,7 +88,8 @@ const flows: Record<string, { screen: number; steps: Shot[][] }> = {
   },
 };
 
-export const flowSlide = (slug: string) => (slug in flows ? 4 : -1);
+// Block Studio has one problem slide, so its Final Solution comes a slide earlier.
+export const flowSlide = (slug: string) => (slug in flows ? (slug === "superfans-block-studio" ? 3 : 4) : -1);
 
 // Everything below is in the slide's own 1920 by 1080 units.
 const PANEL = { x: 96, y: 316, w: 1080, h: 688 };

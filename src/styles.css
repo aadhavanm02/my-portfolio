@@ -306,6 +306,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   width: fit-content;
   min-height: 54px;
   padding: 16px 24px;
@@ -1401,6 +1402,20 @@ button {
 
 .protected-section__button:active {
   transform: translateY(1px);
+}
+
+.case-study--locked .case-hero {
+  padding: 40px 0 0;
+}
+
+.case-study--locked .case-back {
+  margin-bottom: 28px;
+}
+
+/* The code boxes sit near the top, so they show without scrolling. */
+.case-study--locked .protected-section__overlay {
+  align-items: start;
+  padding-top: 24px;
 }
 
 .protected-case-section {
@@ -7628,6 +7643,14 @@ body.is-video-expanded .case-topic-nav {
   aspect-ratio: 16 / 9;
 }
 
+/* The walkthrough and the table use the same corners as the overview and the metrics, at every size. */
+.case-journey__video,
+.case-journey__video .case-hero-media,
+.case-journey__video .case-hero-media.case-video,
+.case-section .case-mapping {
+  border-radius: var(--radius-card);
+}
+
 /* ---------- Visual-first: body text uses the full width it has ---------- */
 .case-section-heading span,
 .case-goals__intro,
@@ -8608,7 +8631,7 @@ body.is-video-expanded .case-topic-nav {
 .case-hero-image .shot-image,
 .case-hero-image .zoom-image {
   overflow: hidden;
-  border-radius: var(--radius-media);
+  border-radius: var(--radius-card);
 }
 
 .case-hero-image .shot-image--browser {
@@ -8773,6 +8796,26 @@ body.is-video-expanded .case-topic-nav {
   }
 }
 
+/* Block Studio and CartFlows AI work cards: the videos are framed for this window, so nothing important is cut. */
+.project-media--browser .project-shot.project-image--framed {
+  left: 0;
+  width: 100%;
+  height: calc(100% - 34px);
+}
+
+.project-media--browser .project-image--framed video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top; /* the left edge always shows; narrow windows cut the right */
+}
+
+@media (max-width: 767px) {
+  .project-media--browser .project-shot.project-image--framed {
+    height: calc(100% - 24px);
+  }
+}
+
 /* Browser bar: the address sits centered; on narrow screenshots only the dots show. */
 .shot-browser {
   container-type: inline-size;
@@ -8798,7 +8841,7 @@ body.is-video-expanded .case-topic-nav {
 
 .case-hero-image .zoom-image {
   overflow: hidden;
-  border-radius: var(--radius-media);
+  border-radius: var(--radius-card);
 }
 
 /* Ticket list in Process: real bullet points. */
@@ -9090,7 +9133,7 @@ body.is-video-expanded .case-topic-nav {
 
   .case-hero-media,
   .case-journey__video {
-    border-radius: 14px;
+    border-radius: var(--radius-card);
   }
 
   a.more-case {
@@ -11511,19 +11554,41 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 }
 
 @media (max-width: 767px) {
-  /* Both buttons on one row, down to a 360px phone. */
+  /* Both buttons on one row, down to a 360px phone. The side padding takes the room the phone has to spare. */
   .project-actions {
-    gap: 6px;
+    gap: 8px;
   }
 
   .project-actions .button {
     min-height: 48px;
     gap: 6px;
-    padding: 12px;
-    font-size: 16px;
+    padding: 12px clamp(14px, calc((100vw - 302px) / 4), 24px);
+    font-size: 15px;
+  }
+
+  .project-actions .button svg {
+    width: 16px;
+    height: 16px;
   }
 
   .project-actions .button:only-child {
     padding-inline: 24px;
   }
+}
+
+/* The smallest phones stack the two buttons, so the padding can stay full. */
+@media (max-width: 359px) {
+  .project-actions .button {
+    padding-inline: 24px;
+  }
+}
+
+/* Block Studio and CartFlows AI: no line ends on a lone word. Headings split evenly,
+   and longer text pulls a second word down to the last line. */
+:is([data-study="superfans-block-studio"], [data-study="cartflows-ai"]) :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:is([data-study="superfans-block-studio"], [data-study="cartflows-ai"]) :is(p, li, dd, td, figcaption, strong, span) {
+  text-wrap: pretty;
 }

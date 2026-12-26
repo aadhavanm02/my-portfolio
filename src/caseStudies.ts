@@ -158,6 +158,8 @@ export type CaseSection = SectionBase &
     | { kind: "journey"; video?: MediaItem; lanes: JourneyLane[] }
     | {
         kind: "solution";
+        // Names for the three beats, when they aren't What I noticed, What I did and Why I chose it.
+        labels?: [string, string, string];
         items: ChangeItem[];
       }
     | { kind: "decisions"; items: DecisionItem[] }
@@ -182,6 +184,8 @@ export type CaseSection = SectionBase &
 
 export type CaseStudy = {
   slug: string;
+  // Asks for the access code before any of the case study is shown. The card on the home page stays visible.
+  locked?: boolean;
   // The case study's brand color. Every accent inside it (tags, numbers, highlights, the
   // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
@@ -2464,5 +2468,872 @@ const expenzo: CaseStudy = {
   ],
 };
 
-export const caseStudies: CaseStudy[] = [superfansSocialFeed, cartAbandonment, modernCart, expenzo];
+// ---------- Block Studio screenshots ----------
+// Exported from the project's Figma file at 2x. Bump when replaced. "live-" is the live layout, from the Code Editor file.
+const BS_VERSION = "2026-12-26p";
+
+const bsSizes = {
+  "custom": [2000, 1455],
+  "theme": [2000, 1455],
+  "accepted": [2000, 1455],
+  "asks": [2000, 1455],
+  "changes": [2000, 1455],
+  "checks": [2000, 1455],
+  "data": [2000, 1455],
+  "ds-chat": [980, 1432],
+  "ds-choices": [980, 1432],
+  "ds-preview": [2760, 1780],
+  "failed": [2000, 1455],
+  "first-chat": [2000, 1300],
+  "first-code": [2000, 1300],
+  "flow-build": [2400, 1148],
+  "flow-wireframes": [2400, 1423],
+  "grid": [2000, 1455],
+  "layout": [2000, 1455],
+  "leave": [2000, 1455],
+  "live-checks": [2000, 1455],
+  "live-design": [2000, 1455],
+  "live-diff": [2000, 1455],
+  "live-options": [2000, 1455],
+  "live-playground": [2000, 1455],
+  "live-preview": [2000, 1455],
+  "live-publish": [2000, 1455],
+  "options": [2000, 1455],
+  "popup": [2000, 1455],
+  "proposed": [2000, 1455],
+  "rejected": [2000, 1455],
+  "review-changes": [1920, 1122],
+  "review-spec": [1920, 1122],
+  "rules": [2000, 1455],
+  "save": [2000, 1455],
+  "settings": [2000, 1455],
+  "spec": [2000, 1455],
+  "spec-short": [2000, 1455],
+  "start": [2000, 1455],
+  "stopped": [2000, 1455],
+  "style": [2000, 1455],
+  "voice": [2000, 1455],
+} as const;
+
+type BsShot = keyof typeof bsSizes;
+
+const bs = (name: BsShot, label?: string): MediaFrame => ({ src: `/assets/block-studio/${name}.webp?v=${BS_VERSION}`, size: [...bsSizes[name]] as [number, number], label, ...(/^(ds|flow)-/.test(name) ? { browser: false } : {}) });
+const bsRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row });
+const bsShot = (alt: string, name: BsShot): MediaItem => ({ caption: "", alt, src: bs(name).src, size: bs(name).size });
+
+const blockStudioDecisions: DecisionItem[] = [
+  {
+    title: "How people approve work they can't read",
+    hook: "The agent writes code. The person who says yes to it usually can't read code.",
+    before: [
+      "In the first working version, a finished build listed five parts, HTML, CSS, JS, Head and input fields. Each one was marked “pending”, with an Accept all button underneath. Someone from pre-sales could press it without knowing what shoppers were about to see.",
+    ],
+    turningIntro: "There are two different things to check. Did the agent understand the offer, and did it build what was agreed? One button at the end can't answer both.",
+    options: [
+      {
+        title: "Show the files and ask once",
+        body: "Quick to design and honest about what changed.",
+        dropped: "Only a developer could give a real answer.",
+      },
+      {
+        title: "Skip the approval and trust the preview",
+        body: "The fastest way to a finished block.",
+        dropped: "A preview shows one moment. It can't show what happens when a product sells out or the cart fails.",
+      },
+      {
+        title: "Ask twice, in plain words",
+        body: "First the rules, before anything is built. Then the result, with each change written as something the block now does.",
+        chosen: true,
+      },
+    ],
+    reasoning: [
+      "This is worse for anyone in a hurry, because they stop twice. Developers lose a little too. The files sit behind View code instead of being the first thing on the card.",
+    ],
+    next: [
+      "For the first stop, I cut 17 rules down to four key points, such as “Picking 2 gives 10% off, picking 3 gives 15% off”. The full rules stay folded below them.",
+      "For the second, I replaced the five file names with four short lines, such as “Adds every picked product in one tap”. Accepting isn't final either, because Undo stays beside every accepted change.",
+    ],
+    result: ["A wrong discount can be caught while it is still a sentence, before it becomes a block in the brand's app."],
+    media: [bsRow("The spec with four key points and folded rules, and the finished changes listed in plain words with a link to the code.", bs("spec", "Before the build"), bs("proposed", "After the build"))],
+  },
+  {
+    title: "Sample products or the brand's own",
+    hook: "Both previews are useful, but they answer different questions.",
+    before: [
+      "A bundle needs products in it before anyone can judge it. In a review with the team, someone asked for the store's real products in the preview, so people could see exactly what shoppers would get.",
+    ],
+    turningIntro: "Real products bring real problems. A new store may have two items, a missing photo or a very long name, and it's hard to tell if the design is wrong or the product is.",
+    options: [
+      {
+        title: "Real products everywhere",
+        body: "Closest to what shoppers see.",
+        dropped: "A half-filled store would make a good block look broken on the first try.",
+      },
+      {
+        title: "Sample products everywhere",
+        body: "Tidy and predictable.",
+        dropped: "A block could go live before anyone saw the brand's products in it.",
+      },
+      {
+        title: "Sample first, then the brand's own",
+        body: "Preview uses sample products while the design is being decided. Edit switches to the collection picked for the block.",
+        chosen: true,
+      },
+    ],
+    reasoning: ["This is worse for a brand that wants to see its own products straight away, because they are one tab further."],
+    next: [
+      "I put a line under the phone that always says which products are showing, such as “With your products from Daily routine”. The bundle, the prices and the discount stay the same in both tabs, so only the products can differ.",
+      "In the Test view, developers can also pick an empty collection, to see how the block behaves with nothing in it.",
+    ],
+    result: ["The design gets judged on its own first, and the real products are still checked before the block is published."],
+    media: [bsRow("The Preview tab with sample products, and the Edit tab with products from the brand's own collection.", bs("accepted", "Preview, sample products"), bs("settings", "Edit, the brand's products"))],
+  },
+  {
+    title: "Why the preview has no iOS and Android switch",
+    hook: "A switch that changes nothing still makes people wonder what it changed.",
+    before: [
+      "A block runs on iPhone and Android, so a switch between the two seemed a natural thing to offer. The team's review questioned it. The layout stayed the same on both, and only a value inside the code was different.",
+    ],
+    turningIntro: "Two options look like two things to design. People would check both, find no difference and wonder why.",
+    options: [
+      {
+        title: "Keep the switch",
+        body: "Shows that a block works on both phones.",
+        dropped: "It adds a second check with nothing to find.",
+      },
+      {
+        title: "One phone for both",
+        body: "The block is designed once, and it runs on both.",
+        chosen: true,
+      },
+    ],
+    reasoning: [
+      "This is worse for a developer who writes code for one platform only, because they can no longer flip a switch to test it. That is a rare case, and most people using this screen will never have it.",
+    ],
+    next: ["I took the switch out of all three tabs, so nobody goes looking for it. Zoom, preview data and undo stayed, because each one changes what is on the phone."],
+    result: ["Every control left in the toolbar does something people can see."],
+    media: [bsShot("The Style view with the add to cart button selected. The toolbar has zoom, preview data and undo, with one phone in the middle.", "layout")],
+  },
+  {
+    title: "One workspace for pre-sales and developers",
+    hook: "Pre-sales may never open the code. Some developers open nothing else.",
+    before: [
+      "The same block may be described by someone in pre-sales and finished by a developer. The first design had a switch between Chat and Code. The working version went the other way and gave every tool a tab, five in all.",
+    ],
+    turningIntro: "With the switch, the chat disappeared as soon as the code opened. With five tabs, someone who doesn't code meets names like Diff and Playground that mean little to them. So how much should people have to ignore?",
+    options: [
+      {
+        title: "Switch between chat and code",
+        body: "The simplest screen, and the preview stays large.",
+        dropped: "A developer couldn't ask the agent for a change while reading the code.",
+      },
+      {
+        title: "Every tool in its own tab",
+        body: "Nothing is hidden, and a developer saves a click.",
+        dropped: "People who don't code would have to learn which tabs to avoid.",
+      },
+      {
+        title: "Three tabs, with the code tools together",
+        body: "Preview, Edit and Code. Files, changes and tests all sit inside Code.",
+        chosen: true,
+      },
+    ],
+    reasoning: ["This is worse for developers, who click once more to reach a test or a change. They open this screen knowing what they want. Someone building their first block doesn't."],
+    next: [
+      "I sorted every tool by who needs it. Design and the simple half of Playground became Edit. Files, Diff and the testing half became Code. The chat stays on the left in all three tabs, so either person can ask for a change.",
+      "In Test, Run all tries the block against every rule approved in the spec. In the example, 16 of 17 pass, and the failed one explains what happened and offers to fix it.",
+    ],
+    result: ["In my design, a block can be finished in two tabs, and the same screen can be handed to a developer. The first release keeps all five, because the team wanted to launch soon. The plan is to move to the simpler layout later."],
+    media: [bsRow("The same step in both layouts. The launch version has Preview, Design, Playground, Files and Diff. My design has Preview, Edit and Code.", bs("live-preview", "Launch version, five tabs"), bs("proposed", "My design, three tabs"))],
+  },
+];
+
+const blockStudio: CaseStudy = {
+  slug: "superfans-block-studio",
+  brand: "#915EE9",
+  cardTitle: "Block Studio for Superfans",
+  cardSummary: "An AI agent that builds custom app blocks from a sentence, and shows every change in plain words before shoppers see it.",
+  proof: "Built by the development team and getting ready for launch",
+  tone: "violet",
+  image: `/assets/block-studio/overview.webp?v=${BS_VERSION}`,
+  imageClass: "project-image--framed",
+  browserUrl: "superfans.io/dashboard · Block Studio",
+  headline: "An AI agent that builds app blocks for people who don't code",
+  summary:
+    "Superfans turns Shopify stores into shopping apps. When a brand signs up, the pre-sales team designs its app and adds custom blocks, such as a product bundle or a discount popup. Block Studio lets them describe a block in a chat, and an AI agent writes the code.",
+  lead: [
+    "The team was already looking for ways to bring AI into the product, and I suggested an editor that builds blocks. I designed the path from the first message to the published block, with the chat on the left and the block taking shape on a phone beside it.",
+    "The development team has built a working version, and it is getting ready for launch. The screens here are the design I suggest, so some details differ from the version going out first.",
+  ],
+  stats: [
+    { value: "5,000+", label: "Shopify brands use Superfans" },
+    { value: "4 steps", label: "From sentence to block" },
+    { value: "50+", label: "Design notes I wrote" },
+    { value: "4.9 / 5", label: "Superfans, live on Shopify", href: "https://apps.shopify.com/vajro" },
+  ],
+  meta: [],
+  hero: {
+    caption: "Building a bundle builder in Block Studio, from the first message to the design, the spec, the build and the published block.",
+    src: `/assets/videos/block-studio-tour.mp4?v=${BS_VERSION}`,
+    poster: `/assets/videos/block-studio-tour.jpg?v=${BS_VERSION}`,
+  },
+  sections: [
+    {
+      kind: "problem",
+      id: "the-problem",
+      nav: "The Problem",
+      eyebrow: "The Problem",
+      title: "AI-written blocks didn't look like the brand's app",
+      story: [
+        {
+          text: [
+            "Some brands want something their app doesn't have yet. Developers used to write each custom block by hand, and one block could take half a day or a full day. Later, AI coding tools wrote the code, and it was pasted into the dashboard's code editor.",
+            "But those tools knew nothing about the brand's app. The colours, fonts and spacing came out different, and developers still had to step in to fix a block or connect it to other screens.",
+            "An agent inside the dashboard can start from the app's own style. It still has to understand the request, though. “Pick 3 products and save more” doesn't say what the discount is, or what happens when a product sells out, so the agent has to ask.",
+          ],
+        },
+        {
+          label: "What was at stake",
+          text: "The block goes into the app that shoppers buy from. A wrong discount or a button that doesn't work costs the brand money. Customer-facing teams had already reported blocks that looked right in the dashboard but wrong in the app itself.",
+        },
+      ],
+      mapping: [
+        ["One sentence leaves a lot unsaid", "Ask for what's missing before building", "Too many questions and people give up"],
+        ["Pasted code ignores the app's style", "Start from the app's own colours, fonts and buttons", "Some brands want a different look"],
+        ["Pre-sales can't check code", "Describe every change in plain words", "Developers still need every line"],
+        ["Builds can stop or fail", "Always say what happened and what to do next", "Only part of the screen is free for messages"],
+        ["Chat and preview share one screen", "Keep both visible the whole time", "Each gets a narrow space"],
+      ],
+    },
+    {
+      kind: "journey",
+      id: "walkthrough",
+      nav: "Final Solution",
+      eyebrow: "Final Solution",
+      title: "How one sentence becomes a product bundle",
+      story: [
+        {
+          text: "**Naveen** runs a skincare brand's shopping app on Superfans. He wants shoppers to buy three products together, and he builds the block himself, without writing code. The video follows him as he describes the bundle, answers three short questions and compares two designs on the phone. He checks the rules before the agent builds anything, accepts the finished block, sees it with his own products and publishes it.",
+        },
+      ],
+      video: {
+        kind: "video",
+        caption: "",
+        alt: "Block Studio walkthrough. Naveen describes a bundle builder, answers the agent's questions, picks a design, approves the rules, accepts the finished block, checks it with his own products and publishes it.",
+        src: `/assets/videos/block-studio-walkthrough.mp4?v=${BS_VERSION}`,
+        poster: `/assets/videos/block-studio-walkthrough.webp?v=${BS_VERSION}`,
+      },
+      lanes: [],
+    },
+    {
+      kind: "solution",
+      id: "solution",
+      nav: "Solution Explanation",
+      eyebrow: "Solution Explanation",
+      title: "One clear choice at a time, from message to Publish",
+      intro:
+        "The version going out first and the screens I suggest follow the same four steps. Where I chose something different, both are shown. The launch screens have a discount popup and mine have a product bundle, so the layout is the part to compare.",
+      items: [
+        {
+          area: "Ask",
+          title: "A few questions, with an answer already picked",
+          noticed: "A request like “pick 3 and save more” never says how much more. A blank text box would hand that problem back to the person asking.",
+          did: "I gave each question a short list of answers with a likely one selected. If an answer isn't clear, the agent asks once more about that point only.",
+          why: "Choosing from a list takes a second, and it also shows what the agent can do.",
+          media: bsRow("The start of a chat with three suggestions, and the agent asking how the discount should work, with one answer selected.", bs("start", "First message"), bs("asks", "Questions")),
+        },
+        {
+          area: "Design",
+          title: "Two designs side by side, one shown large",
+          noticed: "The launch version places its previews one above the other. That suits a wide popup, but a bundle is a tall list, so the next one would drop out of view.",
+          did: "I put both designs next to each other in the chat, and the selected one fills the phone. “Use store theme” builds it with the app's own colours, fonts and buttons, and “Customize” is there for a different look.",
+          why: "Two designs can be compared by looking, without remembering the first one or knowing any design words.",
+          media: bsRow("Picking a design. The launch version stacks its popup previews, and my design places two bundle previews side by side.", bs("live-options", "Launch version, a popup"), bs("grid", "My design, a bundle")),
+        },
+        {
+          area: "Recover",
+          title: "A failed build never leaves a blank phone",
+          noticed: "Builds go wrong. A discount may be missing in Shopify, or a developer may leave a mistake in the code.",
+          did: "When a build stops, the chat names the step and offers two ways forward. When new code breaks the block, the phone keeps the last version that worked and the chat links to the error.",
+          why: "An empty screen can look like lost work.",
+          media: bsRow("The preview keeping the last working version after a failed build, and a build that stopped at the discount rules with two ways to continue.", bs("failed", "Code mistake"), bs("stopped", "Build stopped")),
+        },
+        {
+          area: "Edit",
+          title: "One tab for every edit",
+          noticed: "In the launch version, Design sets how a block looks and Playground sets the words and values inside it. Someone fixing a heading may need both.",
+          did: "I brought them together in Edit. Style is for colours, text and spacing. Settings is for words, products and discounts, and the phone updates with every letter typed.",
+          why: "Changing 10% to 12% takes one field, and nobody has to work out which tab holds it.",
+          media: bsRow("Changing a button. The launch version uses the Design tab, and my design uses Style inside the Edit tab.", bs("live-design", "Launch version, Design"), bs("style", "My design, Edit")),
+        },
+        {
+          area: "Test",
+          title: "Test tools move next to the code",
+          noticed: "A block gets tested before it goes live. In the launch version this happens in Playground, where test data, the event log and Run all sit beside the everyday fields.",
+          did: "I kept the fields in Edit, and gave Data, Events & log and the results of Run all their own Test view inside Code.",
+          why: "Filling in a heading doesn't need test tools beside it. The cost falls on developers, who switch tabs between tests.",
+          media: bsRow("The launch Playground tab with fields and test tools together, and the Test view in my design with the results of a run.", bs("live-playground", "Launch version, Playground"), bs("checks", "My design, Test")),
+        },
+        {
+          area: "Review",
+          title: "Old and new code in one column",
+          noticed: "The launch Diff tab puts old code on the left and new code on the right. When a block is new there is no old code, so half the space stays empty.",
+          did: "I used one column. A removed line is red, and the line that replaces it sits close by in green.",
+          why: "The code gets the full width, and a small change reads from top to bottom. Two columns are still better for comparing a long rewrite.",
+          media: bsRow("The launch Diff tab with two columns, and the Changes view in my design with one.", bs("live-diff", "Launch version, Diff"), bs("changes", "My design, Changes")),
+        },
+        {
+          area: "Publish",
+          title: "One form, and only the fields that matter",
+          noticed: "Naming a block, saving it and adding it to a page are one job in people's minds. The team's review also pointed out that a popup doesn't belong to a page, so asking for one makes no sense.",
+          did: "I put the name, page, position and audience in one form, with Save as draft beside Publish. Popups and full screen blocks don't show the page field.",
+          why: "A field that doesn't apply makes people stop and wonder what they should enter.",
+          media: bsRow("The publish form for a block that sits on the product page, and the details of a popup, which has no page field.", bs("save", "Block on a page"), bs("popup", "Popup")),
+        },
+      ],
+    },
+    {
+      kind: "decisions",
+      id: "critical-decisions",
+      nav: "Decisions",
+      eyebrow: "Critical Decisions",
+      title: "Four choices about trust and control",
+      items: blockStudioDecisions,
+    },
+    {
+      kind: "system",
+      id: "design-system",
+      nav: "Design System",
+      eyebrow: "Design System",
+      title: "Supernova, with new parts for an AI agent",
+      intro:
+        "Block Studio sits inside the Superfans dashboard, so it uses Supernova, the design system I built. The sidebar, buttons, inputs, sliders, chips and tabs came straight from the library. A conversation with an agent needed parts the library didn't have, so I designed those with the same type, colours and spacing.",
+      levelsMedia: bsRow(
+        "New parts for Block Studio. The chat has a suggestion, a sent message, a question card and the message box. The approvals have an approved spec, folding rules and the list of proposed changes.",
+        bs("ds-chat", "Chat"),
+        bs("ds-choices", "Approval"),
+      ),
+      patterns: [
+        { title: "Chat", body: "Suggestions, sent messages, question cards and the message box. Each question shows an answer already picked." },
+        { title: "Approval", body: "The spec, rules that fold, and one card for every change waiting for a yes." },
+        { title: "Phone preview", body: "One phone with a clear state for empty, building and finished, so nobody wonders whether the agent is still working." },
+      ],
+      gallery: [{ ...bsShot("The three states of the phone preview. No block yet, building your block, and the finished bundle builder.", "ds-preview"), browser: false, wide: true }],
+      tokens: [
+        { sample: "type", label: "Type", value: "Figtree, mostly at 12px and 14px to suit a narrow chat" },
+        { sample: "color", label: "Colours", value: "Brand purple for the selected answer and the main button, grays for the rest" },
+        { sample: "icons", label: "Icons", value: "The same outline icons as the rest of the dashboard" },
+      ],
+    },
+    {
+      kind: "process",
+      id: "process",
+      nav: "Process",
+      eyebrow: "Process",
+      title: "From one suggestion to a version ready to launch",
+      steps: [
+        {
+          label: "The idea",
+          title: "An editor that already knows the app",
+          body: "The product team was discussing where AI could help. I suggested an editor where people describe a block and AI builds it. The agent would read the app's colours, fonts, buttons and products first, so a new block starts in the brand's own style.",
+          details: ["Anyone who wants a different look can still change it. I also suggested an onboarding step, where an agent reads a brand's website and builds the first version of its app."],
+          media: bsRow("How the idea looks in the final design. Both options start in the app's own theme, and a window lets people change the colours, type, shape and effects.", bs("theme", "Starts in the app's theme"), bs("custom", "Change the look")),
+        },
+        {
+          label: "Wireframes",
+          title: "Six ways to arrange the same four things",
+          body: "A block editor needs a chat, a preview, the code and its files. Other code editors each fit them together differently. I compared six rough layouts, made as quick wireframes with an AI tool, so the discussion was about real screens and not descriptions.",
+          details: ["Putting everything in one window was too cramped at 1280px wide. The fourth layout worked best because it keeps the preview large, and one side switches between chat and code."],
+          media: bsShot("Six wireframes for the block editor. Everything at once, chat beside the code, preview in the centre, chat or code, which is marked as chosen, code and preview, and a full screen editor.", "flow-wireframes"),
+        },
+        {
+          label: "Chat first",
+          title: "The first design was mostly a conversation",
+          body: "The first full screens followed that layout. People asked for a change, saw it on the phone, and pressed Keep or Undo. The files opened from a switch beside the chat.",
+          details: ["The development team wanted people to customise a block themselves and to see its code more easily. A chat with one switch didn't leave room for that, so the approach had to change."],
+          media: bsRow("The first design. A chat with a finished change and the buttons Undo and Keep, and the same block with the code open in place of the chat.", bs("first-chat", "Chat"), bs("first-code", "Code")),
+        },
+        {
+          label: "Working version",
+          title: "More than 50 notes on something people could use",
+          body: "The development team then built a working version, with questions, a spec to approve and five tabs. I went through it screen by screen, compared it with the design system I built for Superfans and wrote down everything that might confuse someone who doesn't code.",
+          details: ["Many notes were about size and spacing. The bigger ones were about understanding. The spec was long and cut off some of its text, and a finished build listed file parts instead of what the block does. Fixing those two shaped the rest of my design."],
+          media: bsRow("Two of the review notes, marked in red on the working version. The proposed changes list five parts marked pending, and the spec shows its settings in two narrow columns.", bs("review-changes", "Note on the changes"), bs("review-spec", "Note on the spec")),
+        },
+        {
+          label: "Flow",
+          title: "Following one block from start to finish",
+          body: "I set out the screens in the order people meet them, from finding Block Studio to editing a block weeks later. That became seven flows, and the last one shows what the shopper sees.",
+          details: ["One bundle builder runs through all of them, with the same products, prices and discount. If a total or a name changed between two screens, I could spot the mistake straight away."],
+          media: bsShot("The build and review flow in Figma. The top row goes from building to accepted changes, and the bottom row has a stopped build, rejected changes and a failed build.", "flow-build"),
+        },
+        {
+          label: "Edge cases",
+          title: "Drawing the bad days too",
+          body: "Every step can go wrong, so I drew those screens as well. A build can stop, a change can be rejected, a product can sell out, and someone can leave without saving.",
+          details: ["Each of these screens had to say what happened and what to do next. The shopper's side got the same care, with screens for a sold out product and a list that doesn't load."],
+          media: bsRow("Two of the edge cases. A block after its changes were rejected, and the warning when someone leaves without saving.", bs("rejected", "Changes rejected"), bs("leave", "Leaving without saving")),
+        },
+        {
+          label: "Simplify",
+          title: "Taking out what people would have to work out",
+          body: "I went back over my own layouts and reworked five of them. The tabs went down to three, the spec moved its key points to the top, and saving and publishing became one step.",
+          details: ["The spec was the longest part. All 17 rules matter to a developer, but most people would stop reading halfway. It now folds down to one line, and each group of rules opens only when someone needs it."],
+          media: bsRow("The spec folded to one line with the approve button, and the same spec with one group of rules open.", bs("spec-short", "Folded"), bs("rules", "One group open")),
+        },
+        {
+          label: "Team review",
+          title: "Using the questions people asked",
+          body: "The team reviewed the screens, and their questions led to one phone preview and a shorter popup form.",
+          details: ["Another question was about showing the store's real products. I kept sample products for the first look, then added a choice of live store, sample data and an empty collection for testing."],
+          media: bsRow("The test data view with a choice of live store, sample data and an empty collection, and the shorter details form for a popup.", bs("data", "Choosing the products"), bs("popup", "Shorter popup form")),
+        },
+        {
+          label: "Launch version",
+          title: "Bringing the ideas to the version going out first",
+          body: "I went through my design and the working version side by side and listed what could move across without changing its layout. The test results and a short publish form are now drawn for that version too.",
+          details: ["I found the working version very detailed for someone who doesn't code, and I wanted something closer to a simple chat. The team wanted to launch soon, so the first release keeps its five tabs, and the simpler layout is the direction after that."],
+          media: bsRow("Two screens drawn for the launch version. The results after Run all, and a short publish form.", bs("live-checks", "Results after Run all"), bs("live-publish", "Publish form")),
+        },
+      ],
+    },
+    {
+      kind: "future",
+      id: "future-scope",
+      nav: "Future Scope",
+      eyebrow: "Future Scope",
+      title: "What could come next",
+      tag: "Not built yet",
+      items: [
+        { title: "Say it instead of typing it", body: "I designed a voice option that shows the words as they are heard, so people can check them before sending." },
+        { title: "Choose the page first", body: "An idea from the team's review. If the agent knows the page before it starts, it can ask fewer questions." },
+        { title: "An agent that fixes itself", body: "Another idea from the team. A debug mode where the agent finds a problem, tries a few fixes and shows what worked." },
+      ],
+      media: [{ ...bsShot("The voice option. The message box shows a timer, a sound wave and the words heard so far, with buttons to cancel or stop and send.", "voice") }],
+    },
+    {
+      kind: "learnings",
+      id: "learnings",
+      nav: "Learnings",
+      eyebrow: "Learnings",
+      title: "What designing around an AI agent taught me",
+      items: [
+        { title: "A person answers for the result", body: "AI can write the block, but a person has to trust it. So the screens that ask for approval got the most care, more than the ones that show off the AI." },
+        { title: "Check the idea before the result", body: "A wrong rule is easy to fix in a sentence, and much harder to notice in a finished block." },
+        { title: "Every control makes a promise", body: "If a switch changes nothing people can see, removing it helps more than explaining it." },
+        { title: "A simpler version can come second", body: "I wanted something closer to a plain chat. The team wanted to launch soon, so I helped the first version where I could and saved the simpler layout for later." },
+      ],
+    },
+    {
+      kind: "outcome",
+      id: "outcome",
+      nav: "Outcome",
+      eyebrow: "Outcome",
+      title: "A complete design and a version ready to launch",
+      intro: "The development team has built and tested Block Studio, and the launch comes next. My design covers everyone the block touches, from the person who asks for it to the shopper who uses it.",
+      before: "Written by hand or pasted from an AI tool, then corrected to match the brand's app",
+      beforeStat: { value: "1 day", label: "At most, for one custom block" },
+      after: "Built in the app's own style, with the rules agreed first and every change in plain words",
+      stat: { value: "4 steps", label: "From sentence to block" },
+    },
+  ],
+};
+
+// ---------- CartFlows AI screenshots ----------
+// Exported from the project's Figma file while the design is still moving. Bump this after every new export.
+const CF_VERSION = "2026-12-26c";
+
+const cfSizes = {
+  "brand": [2000, 1250],
+  "ds-suggest": [2560, 667],
+  "ds-tracker": [2560, 1225],
+  "pick-checkout": [1800, 1280],
+  "pick-upsell": [1800, 1280],
+  "ready": [2000, 1056],
+  "report": [2000, 1056],
+  "split": [2000, 1056],
+  "blocked": [1440, 760],
+  "brief": [1440, 800],
+  "choice": [1440, 760],
+  "credits": [1440, 1024],
+  "editor": [1440, 1024],
+  "failed": [1440, 1024],
+  "first-choice": [1198, 611],
+  "first-describe": [1198, 611],
+  "first-start": [1198, 611],
+  "first-structure": [1198, 611],
+  "flow-describe": [2400, 888],
+  "ideas": [1440, 1024],
+  "layout": [1440, 1024],
+  "live": [1440, 1024],
+  "missing": [1440, 640],
+  "no-products": [1440, 1024],
+  "offer": [1440, 1024],
+  "questions": [1440, 760],
+  "regenerate": [1440, 1024],
+  "review": [1440, 1024],
+  "section": [1440, 1024],
+  "slow": [1440, 1024],
+  "steps": [1440, 800],
+  "voice": [1440, 860],
+  "wireframes": [1552, 484],
+} as const;
+
+type CfShot = keyof typeof cfSizes;
+
+const cf = (name: CfShot, label?: string): MediaFrame => ({ src: `/assets/cartflows-ai/${name}.webp?v=${CF_VERSION}`, size: [...cfSizes[name]] as [number, number], label });
+const cfRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row });
+const cfShot = (alt: string, name: CfShot): MediaItem => ({ caption: "", alt, src: cf(name).src, size: cf(name).size });
+
+const cartflowsDecisions: DecisionItem[] = [
+  {
+    title: "Why the AI writes a brief before it writes a page",
+    hook: "Six pages built on one wrong guess means six pages to fix.",
+    before: [
+      "A funnel is a chain. The landing page promises an offer, the checkout charges for it, and the upsell builds on it. In the first design, the owner filled in one text box, pressed Next and watched a progress bar. If the AI had misread the offer, nobody would know until the pages were done.",
+    ],
+    turningIntro: "Checking six finished pages is slow, and most people would only read the first one properly. The misunderstanding has to be caught while it is still one line of text.",
+    options: [
+      {
+        title: "Build straight from the answers",
+        body: "The owner answers the questions and the pages start building.",
+        dropped: "It feels faster, but the first chance to spot a wrong offer is after all six pages exist.",
+      },
+      {
+        title: "One brief to check first",
+        body: "Goal, product, audience, offer, voice, brand and steps on a single screen. Each line can be edited, and it guides every page.",
+        chosen: true,
+      },
+    ],
+    reasoning: [
+      "This is worse for an owner who wants to see something straight away, because one more screen comes first.",
+    ],
+    next: [
+      "I kept the brief to seven short lines, each with its own edit button. The offer reads like a sentence, “Subscription first, first box 20% off”, so a wrong one stands out.",
+      "It also shows which steps the AI added by itself. The order bump, upsell and downsell carry a Suggested label and can be switched off, while the landing page, checkout and thank you page stay on.",
+    ],
+    result: ["The brief stays useful after the build. It is saved with the funnel, and later AI edits read from it."],
+    media: [cfRow("The funnel brief with seven lines that can each be edited, and the panel for switching suggested steps on or off.", cf("brief", "The brief"), cf("steps", "Funnel steps"))],
+  },
+  {
+    title: "What happens when one page out of six fails",
+    hook: "AI will fail sometimes. I had to decide how much of the funnel goes down with it.",
+    before: ["Six pages are written one after another. A photo that doesn't load, or a slow connection, can stop any of them."],
+    turningIntro: "An error for the whole build would throw away five good pages. Hiding the problem would be worse, because a broken upsell page is shown to someone who has just paid.",
+    options: [
+      {
+        title: "Stop and start again",
+        body: "One clear error message and one button.",
+        dropped: "The owner loses finished pages, and may have to spend AI credits a second time.",
+      },
+      {
+        title: "Finish the page anyway",
+        body: "Fill the gap with a placeholder and carry on.",
+        dropped: "Nobody may notice the placeholder until a shopper does.",
+      },
+      {
+        title: "Set that page aside and keep the rest",
+        body: "The page is marked in amber, says what went wrong, and offers three ways forward.",
+        chosen: true,
+      },
+    ],
+    reasoning: ["This is worse for someone who wants the AI to sort it out alone, because they have to choose. Each choice is safe though. Trying again, picking another layout or skipping the step all leave the other five pages as they are."],
+    next: [
+      "I wrote the message around the cause. “The night cream photo did not load” tells the owner what to fix, and the page stops just before that section so nothing broken goes live.",
+      "I used the same rule for bigger interruptions. Running out of AI credits keeps the brief, and the owner can build later, use templates or upgrade. Closing the browser keeps the build going.",
+    ],
+    result: ["A failure costs the owner one page and one decision, and the message names the exact cause."],
+    media: [cfRow("The upsell page marked as needing attention, with the reason and options to try again, change the layout or skip. Beside it, the message for running out of AI credits, which keeps the brief.", cf("failed", "One page failed"), cf("credits", "Out of credits"))],
+  },
+  {
+    title: "How much the AI can do without asking",
+    hook: "Before launch a bad suggestion costs a minute. After launch it costs sales.",
+    before: ["Once a funnel is live, the AI can see where shoppers drop off and which products go together. It could act alone."],
+    turningIntro: "The page is now taking real money. A new headline or an extra offer is easy to add and hard to notice, and the owner is the one who answers for it.",
+    options: [
+      {
+        title: "Improve pages automatically",
+        body: "The AI changes a live page whenever it sees a better option.",
+        dropped: "If sales fall, the owner has no idea what changed.",
+      },
+      {
+        title: "Suggest, then wait",
+        body: "Ideas appear inside the funnel, at the step they belong to. Nothing goes live until the owner reviews and adds it.",
+        chosen: true,
+      },
+    ],
+    reasoning: ["This is worse for a busy owner who would happily hand it over, because a good idea waits until they look at it. A setting to skip the question for live pages isn't offered at all, since it is the one that could do real damage."],
+    next: [
+      "I split the offer into what the AI may fill in and what it may not. It picks the lip mask and writes the headline. The price field stays empty with the regular price below it, because only the owner decides what to charge.",
+      "The same care applies to the owner's own work. If they ask the AI to rewrite a page they have edited by hand, “Keep my edits” is already selected.",
+    ],
+    result: ["The AI does the noticing and the writing. The owner keeps the decision."],
+    media: [cfRow("A suggested offer for the thank you page, waiting for review with its price left empty, and the message that keeps manual edits when a page is written again.", cf("offer", "Reviewing an offer"), cf("regenerate", "Keeping manual edits"))],
+  },
+];
+
+const cartflowsAi: CaseStudy = {
+  slug: "cartflows-ai",
+  brand: "#F06434",
+  cardTitle: "CartFlows AI",
+  cardSummary: "A funnel builder that reads your store, asks a few questions, and builds every page from the landing page to the thank you page.",
+  proof: "One brief, six funnel pages",
+  tone: "peach",
+  image: `/assets/cartflows-ai/layout.webp?v=${CF_VERSION}`,
+  imageClass: "project-image--framed",
+  browserUrl: "glownest.com/wp-admin · CartFlows",
+  headline: "From adding a template to building the whole funnel with AI",
+  summary:
+    "CartFlows helps WooCommerce stores sell through funnels, a set of pages that takes a shopper from a product to a finished order. This is my design for an AI builder that makes the whole funnel, and helps the owner improve it after launch.",
+  lead: [
+    "I worked on the CartFlows family of plugins at Brainstorm Force. The first AI design was a short wizard. The owner described the funnel in one text box and picked a page template. The team felt it was too basic, so I designed a builder that knows the store, makes every page and stays useful after launch.",
+    "I have since left the company, and this is work in progress. It hasn't been built from these designs as far as I know, so there are no results to share.",
+  ],
+  stats: [
+    { value: "48", label: "Screens designed so far" },
+    { value: "6", label: "Pages in every funnel" },
+    { value: "12", label: "Screens for edge cases" },
+    { value: "In progress", label: "Design not final yet" },
+  ],
+  meta: [],
+  hero: {
+    caption: "Building a funnel in CartFlows AI, from reading the store to the brief, the six pages, the review and the launch.",
+    src: `/assets/videos/cartflows-ai-tour.mp4?v=${CF_VERSION}`,
+    poster: `/assets/videos/cartflows-ai-tour.jpg?v=${CF_VERSION}`,
+  },
+  sections: [
+    {
+      kind: "problem",
+      id: "the-problem",
+      nav: "The Problem",
+      eyebrow: "The Problem",
+      title: "A template gives you a page, not a funnel",
+      story: [
+        {
+          text: [
+            "A funnel can have a landing page, a checkout, an order bump, an upsell, a downsell and a thank you page. Each one has to repeat the same offer in the same voice, and each one asks for something different.",
+            "The first AI design covered three of those pages, and it stopped at the template. The photos, prices and offers were still up to the owner, and so was working out what to fix once shoppers arrived.",
+          ],
+        },
+        {
+          label: "What was at stake",
+          text: "These pages take payments. A weak headline loses a visitor, but a wrong price or a broken upsell reaches someone who has already trusted the store with a card.",
+        },
+      ],
+      mapping: [
+        ["Owners start from an empty template", "Start from what the store already has", "Some stores have no logo, brand or products yet"],
+        ["Every page is written separately", "Keep one offer and one voice across six pages", "Owners don't want to write a long brief"],
+        ["AI output can be wrong", "Let owners catch mistakes early and cheaply", "Checking shouldn't take longer than writing"],
+        ["The help ends at launch", "Keep suggesting improvements on live funnels", "Nothing on a live page changes without a yes"],
+      ],
+    },
+    {
+      kind: "journey",
+      id: "walkthrough",
+      nav: "Final Solution",
+      eyebrow: "Final Solution",
+      title: "How one serum becomes a complete funnel",
+      story: [
+        {
+          text: "**Karthik** runs GlowNest, a small skincare store on WooCommerce. He wants to sell more of his Vitamin C serum, mostly as a subscription. He picks the AI builder, which reads his products and brand from the store. He answers three short questions, and the assistant asks one more because he mentioned a subscription box. He checks the brief, picks a layout for each page while the AI writes them, and reviews all six before launch. Weeks later, the funnel page suggests a lip mask for the thank you page, and it waits for his yes.",
+        },
+      ],
+      video: {
+        kind: "video",
+        caption: "",
+        alt: "CartFlows AI walkthrough. Karthik picks a product, answers three questions, checks the brief, picks a layout for each page, reviews all six and launches the funnel.",
+        src: `/assets/videos/cartflows-ai-walkthrough.mp4?v=${CF_VERSION}`,
+        poster: `/assets/videos/cartflows-ai-walkthrough.webp?v=${CF_VERSION}`,
+      },
+      lanes: [],
+    },
+    {
+      kind: "solution",
+      id: "solution",
+      nav: "Solution Explanation",
+      eyebrow: "Solution Explanation",
+      title: "The AI types, and the owner makes the calls",
+      items: [
+        {
+          area: "Store",
+          title: "It never asks for what it can already see",
+          noticed: "The first design began by asking for the store's name. A WooCommerce store already holds that, along with its logo, language, products and brand colours.",
+          did: "I made the first step a reading step. Each item ticks off as it is found, and anything missing gets its own link, so a store without a logo can still carry on. Someone with no brand colours can pick them here, or paste a link to a site they like and copy its style.",
+          why: "Asking for something the store already knows is a poor first impression for AI. This way, the owner sees what it knows before trusting what it writes.",
+          media: cfRow("The store check with the logo and brand colours missing, each with a link to add them, and the screen for choosing colours and fonts or copying them from a website.", cf("missing", "Store check"), cf("brand", "Adding a brand")),
+        },
+        {
+          area: "Describe",
+          title: "A short form, with a follow-up only when it helps",
+          noticed: "The first design had one large text box for the whole funnel. An empty box is hard to answer well, and a long form is easy to abandon.",
+          did: "I kept three questions in a form and put an assistant beside it. It speaks up when an answer changes the funnel, such as asking whether a subscription should come first. The voice is chosen by reading the owner's own headline in three styles.",
+          why: "People find it easier to pick a sentence that sounds like them than to describe their tone.",
+          media: cfRow("The product questions with an assistant asking about the subscription, and the same headline written in three voices.", cf("questions", "Questions"), cf("voice", "Voice")),
+        },
+        {
+          area: "Build",
+          title: "Something to decide while the AI is writing",
+          noticed: "Six pages take minutes to write, and a progress bar leaves the owner with nothing to do until then.",
+          did: "I put the layout choices inside the wait. The owner picks one of three layouts for the next page while the current one is written. When a page is ready, one section can be changed without touching the rest.",
+          why: "The waiting time goes into choices only the owner can make.",
+          media: cfRow("Picking a landing page layout with a live preview, and changing the layout of only the benefits section.", cf("layout", "Pick a layout"), cf("section", "Change one section")),
+        },
+        {
+          area: "Launch",
+          title: "Checks that know what can wait",
+          noticed: "A missing tracking pixel and a missing payment method are both unfinished, but only one of them stops shoppers from paying.",
+          did: "I separated the two. Optional items show in amber and the funnel can still go live. If there is no payment method, publishing waits, and the screen says why with a button to fix it.",
+          why: "If every warning looks serious, the serious one gets ignored.",
+          media: cfRow("The review page with all six pages and a list of checks, and the launch screen held back because no payment method is set up.", cf("review", "Review"), cf("blocked", "Can't publish yet")),
+        },
+        {
+          area: "Improve",
+          title: "Edits that can be taken back",
+          noticed: "Asking an AI for a better headline is only useful if the old one is still there when the new one is worse.",
+          did: "I designed the page editor so a request changes only the selected section. The previous text stays in the chat, with Undo and Try Another beside it, and every version is kept in History.",
+          why: "People try more ideas when going back is easy.",
+          media: cfShot("The page editor with the hero selected. The assistant has written a new headline, shows the old one crossed out, and offers Undo and Try Another.", "editor"),
+        },
+        {
+          area: "Learn",
+          title: "One fix a week, with the reason beside it",
+          noticed: "The first design stopped at the template. Once a funnel was live, working out what to change was left to the owner.",
+          did: "I designed a weekly email with two numbers and one thing the AI noticed, such as shoppers on phones leaving at the checkout. If the owner isn't sure about an idea, a split test shows both versions to shoppers first.",
+          why: "One clear fix is more likely to get done than a long list of advice.",
+          media: cfRow("The weekly report with one finding and a button to apply the fix, and the split test settings with the current headline beside the one AI wrote.", cf("report", "Weekly report"), cf("split", "Split test")),
+        },
+      ],
+    },
+    {
+      kind: "decisions",
+      id: "critical-decisions",
+      nav: "Decisions",
+      eyebrow: "Critical Decisions",
+      title: "Three questions about trust",
+      items: cartflowsDecisions,
+    },
+    {
+      kind: "system",
+      id: "design-system",
+      nav: "Design System",
+      eyebrow: "Design System",
+      title: "ForceUI, with new parts for AI",
+      intro:
+        "The builder sits inside CartFlows, so it uses ForceUI, the same system as the other plugins in the family. AI needed a few parts the library didn't have, so I built them from the same colours, type and spacing. An indigo label points to the AI's work, and a dashed border means an offer isn't in the funnel yet.",
+      levelsMedia: cfShot("Eighteen layout drawings, three for each of the six funnel pages.", "wireframes"),
+      patterns: [
+        { title: "Layout drawings", body: "Eighteen small drawings, three for each page, so layouts can be compared at a glance." },
+        { title: "AI labels", body: "Anything the AI suggested or wrote is marked in indigo, apart from the orange used for the owner's actions." },
+        { title: "Build tracker", body: "One row for all six pages, showing which are waiting, being written, ready or need attention." },
+      ],
+      gallery: [
+        { ...cfShot("The build tracker in three states. Picking a layout for the order bump, writing the thank you page, and the upsell needing attention.", "ds-tracker"), browser: false, wide: true },
+        { ...cfShot("Two kinds of suggestion. A weekly fix with the reason beside it, and an offer with a dashed border because it isn't part of the funnel yet.", "ds-suggest"), browser: false, wide: true },
+      ],
+      tokens: [
+        { sample: "type", label: "Type", value: "Figtree in the plugin, and the store's own fonts in the preview" },
+        { sample: "color", label: "Colours", value: "CartFlows' orange for actions, indigo for AI, amber for attention" },
+        { sample: "icons", label: "Icons", value: "Outline icons, with one spark that always means AI" },
+      ],
+    },
+    {
+      kind: "process",
+      id: "process",
+      nav: "Process",
+      eyebrow: "Process",
+      title: "How I turned a basic wizard into an assisted builder",
+      steps: [
+        {
+          label: "First design",
+          title: "It started with something much smaller",
+          body: "It was a wizard with a few steps. The owner named the store, picked a goal and described the funnel in one box. After a progress bar, they chose a structure for the landing, checkout and thank you pages.",
+          details: ["The team decided not to go ahead with it, because it was too basic. It could start a funnel, but it added little that a template didn't already offer."],
+          media: cfRow("Two screens from the first design. One text box to describe the whole funnel, and three grey page structures to choose from.", cf("first-describe", "Describe the funnel"), cf("first-structure", "Choose a structure")),
+        },
+        {
+          label: "Rethink",
+          title: "Listing what was still left to the owner",
+          body: "I went through that first design and wrote down every job it left behind. The owner still had to add an upsell, set up offers, check the pages and work out what to improve later.",
+          details: ["Those jobs became the plan for an assisted builder, where the AI does the work and the owner approves it. Templates are still there, and the AI option now says up front what it will read from the store."],
+          media: cfRow("The first screen of both designs, where the owner chooses between AI and templates. The new one lists what the AI will do.", cf("first-choice", "First design"), cf("choice", "New design")),
+        },
+        {
+          label: "Structure",
+          title: "Six parts, in the order an owner meets them",
+          body: "I grouped the work into store, describe, build, launch, after launch, and editing inside the funnel. In Figma, each part has its main path on top and its edge cases below.",
+          details: ["One skincare store runs through all six parts, with the same serum, brand and offers. That makes it easy to see when one screen disagrees with another."],
+          media: cfShot("The Describe part in Figma. The top row goes from the questions to the brief and its steps, and the bottom row has the edge cases.", "flow-describe"),
+        },
+        {
+          label: "Layouts",
+          title: "Three ways to build each page",
+          body: "Letting the AI choose the layout would leave the owner with no say in how a page looks. I drew three layouts for each of the six pages, and the AI recommends one of them.",
+          details: ["The owner sees the layout with their own product and brand before that page is written. A short line under each option says what it suits, such as “Everything in one column. Best on phones.”"],
+          media: cfRow("Picking a checkout layout and an upsell layout. Each has three options, with one recommended and a preview of the store's own page.", cf("pick-checkout", "Checkout"), cf("pick-upsell", "Upsell")),
+        },
+        {
+          label: "Edge cases",
+          title: "Twelve screens for when things go wrong",
+          body: "Next to the main path I designed what happens when a store has no products, a brand link can't be read, the credits run out, the build is slow or a payment method is missing.",
+          details: ["In each one the owner's work is kept, and there is always something to do next. A store with no products can add its first one right there, and someone who closes the browser gets an email once it's ready."],
+          media: cfRow("Two of the edge cases. Adding a first product when the store has none, and the message for a slow build or a lost connection.", cf("no-products", "No products yet"), cf("slow", "Slow or offline")),
+        },
+        {
+          label: "Coming back",
+          title: "Bringing people back to the funnel",
+          body: "The build carries on without the owner, so I designed how they find their way back. The funnel list marks the new one as ready to review, and the same link goes out by email.",
+          details: ["The new funnel sits in the list the owner already uses, next to all their other funnels. A small label shows it was built with AI, and nothing else about managing it changes."],
+          media: cfShot("The funnel list with a message that the GlowNest funnel is ready. Its row has a Built with AI label and a Review button, above two live funnels and a draft.", "ready"),
+        },
+        {
+          label: "Now",
+          title: "Still being designed",
+          body: "The full path is on screen, and I'm still changing parts of it. My latest pass was about making every screen agree with the others.",
+          details: ["The AI was building six pages, but the brief listed five. I added the downsell to the brief, so the owner now approves every page before it is written, and finds the same six in the live funnel."],
+          media: cfRow("The launch message for a funnel with six pages, and the same six on the funnel page with their numbers.", cf("live", "Funnel is live"), cf("ideas", "The live funnel")),
+        },
+      ],
+    },
+    {
+      kind: "future",
+      id: "future-scope",
+      nav: "Future Scope",
+      eyebrow: "Future Scope",
+      title: "What I'd like to do next",
+      tag: "Not done yet",
+      items: [
+        { title: "Put it in front of store owners", body: "I'd like to watch owners go from a product to a finished funnel, and see where they stop reading what the AI wrote." },
+        { title: "Flag claims worth checking", body: "AI can write a line such as “dermatologist tested” that nobody has confirmed. I want the review step to point those out." },
+        { title: "Show whether an idea worked", body: "When an owner accepts a suggestion, the funnel page could show sales before and after it, so the next suggestion is easier to judge." },
+      ],
+    },
+    {
+      kind: "learnings",
+      id: "learnings",
+      nav: "Learnings",
+      eyebrow: "Learnings",
+      title: "What designing an AI builder taught me",
+      items: [
+        { title: "The first draft is the easy part", body: "Most of the design work went into checking, changing and undoing what the AI made." },
+        { title: "Waiting is time to design for", body: "A slow step feels shorter when there is a real choice to make during it." },
+        { title: "Some things stay manual", body: "Prices and live pages belong to the owner, even when the AI has a good idea." },
+        { title: "AI has to beat the template", body: "The first wizard could start a funnel, but so could a template. The AI only earns its place when it takes work off the owner." },
+      ],
+    },
+    {
+      kind: "outcome",
+      id: "outcome",
+      nav: "Outcome",
+      eyebrow: "Outcome",
+      title: "A full plan for AI in CartFlows",
+      intro: "This is a design, not a released product, so I can't say how store owners respond to it. It shows how an AI builder could take a store from one product to a live funnel, and keep helping after that.",
+      before: "A short wizard that set up three pages from a template and left the rest to the owner",
+      beforeStat: { value: "3", label: "Page types in the first design" },
+      after: "A builder that covers the whole funnel, from reading the store to suggesting the next offer",
+      stat: { value: "6", label: "Pages built from one brief" },
+    },
+  ],
+};
+
+export const caseStudies: CaseStudy[] = [blockStudio, cartflowsAi, superfansSocialFeed, cartAbandonment, modernCart, expenzo];
 

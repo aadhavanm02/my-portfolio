@@ -1,10 +1,54 @@
 // The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
 // exported from Figma, and [section, title] here is what a screen reader hears for it.
-export const slidesVersion = "2026-12-26c";
+export const slidesVersion = "2026-12-26j";
 
-const decision = (n: number) => `Critical Decision ${n} of 4`;
+const decision = (n: number, of = 4) => `Critical Decision ${n} of ${of}`;
 
 export const slideDecks: Record<string, Array<[section: string, title: string]>> = {
+  "superfans-block-studio": [
+    ["Cover", "Block Studio for Superfans"],
+    ["Overview", "Describe a block, and an AI agent builds it"],
+    ["The Problem", "AI-written blocks didn’t look like the brand’s app"],
+    ["Final Solution", "How one sentence becomes a product bundle"],
+    ["Solution Explanation", "One clear choice at a time, from message to Publish"],
+    ["Solution Explanation", "Where my design differs from the first release"],
+    [decision(1), "How can people approve work they can’t read?"],
+    [decision(1), "I ask twice, before the build and after it"],
+    [decision(2), "Sample products, or the brand’s own?"],
+    [decision(2), "The design is judged first, then the real products"],
+    [decision(3), "Does the preview need an iOS and Android switch?"],
+    [decision(3), "I removed the switch, because it changed nothing people could see"],
+    [decision(4), "How do pre-sales and developers share one screen?"],
+    [decision(4), "Three tabs, with the code tools kept together"],
+    ["Design System", "Supernova, with new parts for an AI agent"],
+    ["Process", "It started with a suggestion and six rough layouts"],
+    ["Process", "Then I designed the whole path, including the parts that go wrong"],
+    ["Future Scope", "What could come next"],
+    ["Learnings", "What designing around an AI agent taught me"],
+    ["Outcome", "A complete design and a version ready to launch"],
+  ],
+  "cartflows-ai": [
+    ["Cover", "CartFlows AI"],
+    ["Overview", "An AI builder that makes the whole funnel, not one page"],
+    ["The Problem", "A template gives you a page, not a funnel"],
+    ["The Problem", "What the design had to do"],
+    ["Final Solution", "How one serum becomes a complete funnel"],
+    ["Solution Explanation", "The AI reads the store, then asks only what it can’t see"],
+    ["Solution Explanation", "The owner decides while the AI writes, and can undo any edit"],
+    [decision(1, 3), "When should the owner check the AI’s work?"],
+    [decision(1, 3), "The AI writes a brief before it writes a page"],
+    [decision(2, 3), "What happens when one page out of six fails?"],
+    [decision(2, 3), "One failure costs one page and one decision"],
+    [decision(3, 3), "How much can the AI do without asking?"],
+    [decision(3, 3), "The AI suggests, and the owner keeps the decision"],
+    ["Design System", "ForceUI, with new parts for AI"],
+    ["Process", "It started with a much smaller design"],
+    ["Process", "The jobs the first design left out became the plan"],
+    ["Process", "I designed the whole funnel, not one good screen"],
+    ["Future Scope", "What I’d like to do next"],
+    ["Learnings", "What designing an AI builder taught me"],
+    ["Outcome", "A full plan for AI in CartFlows"],
+  ],
   "superfans-social-feed": [
     ["Cover", "Social Feed for Superfans"],
     ["Overview", "A video feed inside each brand’s own shopping app"],

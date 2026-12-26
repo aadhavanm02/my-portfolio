@@ -46,6 +46,7 @@ import {
   GitFork,
   LinkedinLogo,
   List,
+  LockSimple,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
   Pause,
@@ -230,6 +231,7 @@ const cardWidths: Record<string, number> = {
   "/assets/modern-cart.webp": 1546,
   "/assets/superfans/overview.webp": 2560,
   "/assets/expenzo/card.webp": 2188,
+  "/assets/block-studio/overview.webp": 2560,
 };
 
 function cardSrcSet(src: string) {
@@ -1351,6 +1353,7 @@ function JourneyView({ section }: { section: Extract<CaseSection, { kind: "journ
 }
 
 function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solution" }> }) {
+  const [noticed, did, why] = section.labels ?? ["What I noticed", "What I did", "Why I chose it"];
   return (
     <div className="case-features">
       {section.items.map((item, index) => (
@@ -1369,7 +1372,7 @@ function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solu
                 <div className="case-story3__step">
                   <span className="case-story3__label">
                     <MagnifyingGlass aria-hidden="true" size={14} weight="bold" />
-                    What I noticed
+                    {noticed}
                   </span>
                   <p>
                     <RichText text={item.noticed} />
@@ -1378,7 +1381,7 @@ function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solu
                 <div className="case-story3__step">
                   <span className="case-story3__label">
                     <PencilSimpleLine aria-hidden="true" size={14} weight="bold" />
-                    What I did
+                    {did}
                   </span>
                   <p>
                     <RichText text={item.did} />
@@ -1387,7 +1390,7 @@ function SolutionView({ section }: { section: Extract<CaseSection, { kind: "solu
                 <div className="case-story3__step case-story3__step--why">
                   <span className="case-story3__label">
                     <Lightbulb aria-hidden="true" size={14} weight="bold" />
-                    Why I chose it
+                    {why}
                   </span>
                   <p>
                     <RichText text={item.why} />
@@ -1877,11 +1880,14 @@ function PasswordProtectedContent({
   isUnlocked,
   onUnlock,
   projectSlug,
+  wholePage = false,
 }: {
   children: ReactNode;
   isUnlocked: boolean;
   onUnlock: () => void;
   projectSlug: string;
+  // The code opens the whole case study, not one section of it.
+  wholePage?: boolean;
 }) {
   const errorId = useId();
   const [digits, setDigits] = useState(["", "", "", ""]);
@@ -1982,9 +1988,11 @@ function PasswordProtectedContent({
       <div className="protected-section__overlay">
         <div className="protected-section__card">
           <span className="protected-section__badge">NDA</span>
-          <h3>Protected case study details</h3>
+          <h3>{wholePage ? "This case study is locked" : "Protected case study details"}</h3>
           <p>
-            This section includes private product context covered by NDA. Enter the 4-digit access code to continue.
+            {wholePage
+              ? "It covers private product work. Enter the 4-digit access code to read it."
+              : "This section includes private product context covered by NDA. Enter the 4-digit access code to continue."}
           </p>
 
           <form className="password-form protected-section__form" onSubmit={handleSubmit}>
@@ -2019,7 +2027,7 @@ function PasswordProtectedContent({
             </p>
 
             <button className="protected-section__button" type="submit">
-              Unlock section
+              {wholePage ? "Unlock case study" : "Unlock section"}
             </button>
           </form>
         </div>
@@ -2186,6 +2194,7 @@ type WorkCard = {
   href?: string;
   brand?: string;
   browserUrl?: string;
+  locked?: boolean;
 };
 
 // Work shown on the home page before it has a full case study. Add `href` once the case study exists.
@@ -2204,6 +2213,7 @@ const workCards: WorkCard[] = [
     href: `/work/${project.slug}`,
     brand: project.brand,
     browserUrl: project.browserUrl,
+    locked: project.locked,
   })),
 ];
 
@@ -2267,7 +2277,14 @@ function usePlayingCard() {
   return { playing: hovered ?? inView, setHovered, watch };
 }
 
-// The ModernCart card video plays and pauses with its card.
+// Cards that show the product as a video instead of a screenshot.
+const cardVideos: Record<string, { poster: string; src: string }> = {
+  "superfans-block-studio": { poster: "/assets/videos/block-studio-card.jpg?v=2026-12-26n", src: "/assets/videos/block-studio-card.mp4?v=2026-12-26n" },
+  "cartflows-ai": { poster: "/assets/videos/cartflows-ai-card.jpg?v=2026-12-26a", src: "/assets/videos/cartflows-ai-card.mp4?v=2026-12-26a" },
+  "modern-cart": { poster: "/assets/videos/modern-cart-card.jpg?v=2026-11-21", src: "/assets/videos/modern-cart-card.mp4?v=2026-12-26" },
+};
+
+// A card video plays and pauses with its card.
 function CardVideo({ playing, poster, src }: { playing: boolean; poster: string; src: string }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
@@ -2323,7 +2340,7 @@ function HomePage() {
   const deck = useOpenDeck();
   const deckProject = projects.find((project) => project.slug === deck.slug);
   const [showMoreProjects, setShowMoreProjects] = useState(false);
-  const visibleProjects = showMoreProjects ? workCards : workCards.slice(0, 4);
+  const visibleProjects = showMoreProjects ? workCards : workCards.slice(0, 6);
   const { playing, setHovered, watch } = usePlayingCard();
 
   return (
@@ -2374,9 +2391,11 @@ function HomePage() {
                     {project.href ? (
                       <div className="project-actions">
                         <a className="button" href={pageHref(project.href)}>
+                          {project.locked ? <LockSimple aria-hidden="true" size={18} weight="bold" /> : null}
                           Read More
+                          {project.locked ? <span className="sr-only"> (needs an access code)</span> : null}
                         </a>
-                        {slideDecks[project.key] ? (
+                        {slideDecks[project.key] && !project.locked ? (
                           <button className="button button--secondary" onClick={() => deck.open(project.key)} type="button">
                             <Presentation aria-hidden="true" size={18} weight="bold" />
                             <span className="label-long">Quick read in slides</span>
@@ -2396,9 +2415,9 @@ function HomePage() {
                     <PhoneCarousel screens={expenzoCarousel} />
                   ) : (
                   <div className={`project-shot ${project.imageClass ?? ""}`}>
-                    {project.key === "modern-cart" ? (
-                      // The dashboard tabs, clicked and scrolled through on a loop.
-                      <CardVideo playing={playing === project.key} poster={resolveSrc("/assets/videos/modern-cart-card.jpg?v=2026-11-21")} src={resolveSrc("/assets/videos/modern-cart-card.mp4?v=2026-12-26")} />
+                    {cardVideos[project.key] ? (
+                      // The product, clicked through on a loop.
+                      <CardVideo playing={playing === project.key} poster={resolveSrc(cardVideos[project.key].poster)} src={resolveSrc(cardVideos[project.key].src)} />
                     ) : (
                       <>
                         <img alt="" decoding="async" loading="lazy" sizes="(max-width: 900px) 100vw, 1140px" src={resolveSrc(project.image)} srcSet={cardSrcSet(project.image)} />
@@ -2412,7 +2431,7 @@ function HomePage() {
             ))}
           </div>
 
-{workCards.length > 4 ? (
+{workCards.length > 6 ? (
           <button
             aria-expanded={showMoreProjects}
             className="view-more-button"
@@ -2709,12 +2728,47 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
     );
   }
 
+  if (project.locked && !isNdaUnlocked) {
+    return (
+      <>
+        <Header />
+
+        <main
+          className={`case-study case-study--locked${project.brand ? " brand-scope" : ""}`}
+          style={project.brand ? { ["--brand" as string]: project.brand } : undefined}
+        >
+          <section className="case-hero" id="overview">
+            <a className="case-back" href={withBasePath("/#work")}>
+              ← All case studies
+            </a>
+            <h1>{project.cardTitle}</h1>
+          </section>
+
+          <PasswordProtectedContent
+            isUnlocked={false}
+            onUnlock={() => {
+              setIsNdaUnlocked(true);
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
+            projectSlug={project.slug}
+            wholePage
+          >
+            {null}
+          </PasswordProtectedContent>
+        </main>
+
+        <SiteFooter />
+      </>
+    );
+  }
+
   return (
     <BrowserUrl.Provider value={project.browserUrl}>
       <Header />
 
       <main
         className={`case-study${project.brand ? " brand-scope" : ""}${project.iphoneFrames ? " case-study--iphone" : ""}`}
+        data-study={project.slug}
         style={project.brand ? { ["--brand" as string]: project.brand } : undefined}
       >
         <nav

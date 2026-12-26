@@ -13,7 +13,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ogc-"));
 const tint = (b) => `color-mix(in srgb, ${b} 11%, #f7f7f5)`;
 const ink = "#111111";
 const cards = {
-  home: { brand: ink, tag: "Portfolio", title: "Aadhavan M", line: "Complex features don’t need crowded screens. Four case studies from ecommerce and SaaS.", grid: ["/assets/superfans/overview.webp", "/assets/cart-abandonment.webp", "/assets/modern-cart.webp", "/assets/expenzo/card.webp"] },
+  home: { brand: ink, tag: "Portfolio", title: "Aadhavan M", line: "Complex features don’t need crowded screens. Six case studies from ecommerce and SaaS.", grid: ["/assets/superfans/overview.webp", "/assets/cart-abandonment.webp", "/assets/modern-cart.webp", "/assets/expenzo/card.webp"] },
   skills: { brand: ink, tag: "Skills", title: "Skills behind carts, feeds and dashboards", line: "Each skill, with the projects that show it.", img: "SKILLS", pos: "top left" },
   playground: { brand: ink, tag: "Playground", title: "Ideas I turned into working apps", line: "A chess table, a neighbourhood library and more.", grid: ["/assets/playground/touch-move/table.jpg", "/assets/playground/library/setup.webp", "/assets/playground/quanvas.webp", "/assets/playground/strip.webp"] },
   about: { brand: ink, tag: "About", title: "Hi, I’m Aadhavan", line: "I design products people can understand at a glance, and systems teams can build on.", photo: "/assets/aadhavan.webp" },
@@ -21,6 +21,8 @@ const cards = {
   "work-cart-abandonment-recovery": { brand: "#F06434", tag: "Case study · 300K+ installs", title: "Cart Abandonment Recovery", line: "How a three-tab plugin grew into a complete cart recovery product.", img: "/assets/cart-abandonment.webp" },
   "work-modern-cart": { brand: "#F06434", tag: "Case study · WooCommerce", title: "ModernCart", line: "A side cart I got ready to launch in one week.", img: "/assets/modern-cart.webp" },
   "work-expenzo": { brand: "#3F6E4E", tag: "Case study · Concept app", title: "Expenzo", line: "An expense tracker for owners who spend the end of every month typing bills into Excel.", img: "/assets/expenzo/card.webp", pos: "center" },
+  "work-superfans-block-studio": { brand: "#915EE9", tag: "Case study · Superfans", title: "Block Studio", line: "An AI agent that builds app blocks for people who don’t code.", img: "/assets/block-studio/overview.webp" },
+  "work-cartflows-ai": { brand: "#F06434", tag: "Case study · CartFlows", title: "CartFlows AI", line: "One short brief becomes a full sales funnel, checked page by page.", img: "/assets/cartflows-ai/layout.webp" },
   "ideas-dreamteam": { brand: "#F92810", tag: "A concept for Dreamteam", title: "Keep the promises that win deals", line: "A Promises tab for the deal page, so nothing agreed on a call gets lost.", img: "/assets/ideas/dreamteam/demo.webp" },
   "playground-touch-move": { brand: "#81B64C", tag: "Playground", title: "Touch Move", line: "Over-the-board chess, with a real table, a real clock and someone across from you.", img: "/assets/playground/touch-move/table.jpg", pos: "center" },
   "playground-library": { brand: "#1F4D3F", tag: "Playground", title: "The Library", line: "A calm neighbourhood library you walk through, borrow from and read in.", img: "/assets/playground/library/setup.webp", pos: "left center" },

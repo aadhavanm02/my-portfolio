@@ -190,7 +190,7 @@
   transition: opacity 0.3s ease;
 }
 
-.flow[data-deck="superfans-social-feed"] {
+.flow:is([data-deck="superfans-social-feed"], [data-deck="superfans-block-studio"]) {
   --flow: #7340cf;
   --flow-soft: #f4effd;
 }
