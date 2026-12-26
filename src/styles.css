@@ -11471,67 +11471,6 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 .admin .answer-card button { flex: none; min-width: 76px; height: 36px; padding: 0 14px; border-radius: 10px; background: var(--color-violet-600); color: #fff; font-size: 13px; font-weight: 600; }
 .answer-card__text { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--color-neutral-800); white-space: pre-line; overflow-wrap: anywhere; }
 .answer-card__check { margin-top: 10px; font-size: 13px; line-height: 1.45; color: #9f3512; }
-/* Applications and LinkedIn posts. A table on wide screens, one block per row on phones. */
-.tracker-tabs__list { display: flex; gap: 8px; min-width: 0; }
-.track-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--color-neutral-200); border-radius: 16px; background: #fff; overflow: hidden; font-size: 14px; text-align: left; }
-.track-table th, .track-table td { padding: 14px 16px; vertical-align: top; font-weight: 400; line-height: 1.45; color: var(--color-neutral-800); }
-.track-table thead th { padding-block: 12px; background: var(--color-neutral-50); font-size: 13px; font-weight: 600; color: var(--color-neutral-600); white-space: nowrap; }
-.track-table tbody tr { position: relative; }
-.track-table tbody th, .track-table tbody td { border-top: 1px solid var(--color-neutral-200); }
-.track-table tbody th { width: 34%; }
-.track-table tbody th a { font-size: 15px; font-weight: 700; color: var(--color-neutral-900); text-decoration: none; }
-.track-table tbody th a::after { content: ""; position: absolute; inset: 0; }
-.track-table tbody th a:focus-visible { outline: none; }
-.track-table tbody tr:focus-within { outline: 2px solid var(--color-violet-600); outline-offset: -2px; }
-.track-table tbody th span { display: block; margin-top: 2px; color: var(--color-neutral-600); }
-.track-table td[data-label="Posted"], .track-table td[data-label="Applied"], .track-table td[data-label="Date"] { white-space: nowrap; }
-.track-table--posts td { font-variant-numeric: tabular-nums; }
-@media (hover: hover) { .track-table tbody tr:hover > * { background: var(--color-neutral-50); } }
-.track-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--color-neutral-100); font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--color-neutral-700); }
-.track-pill--applied { background: var(--color-violet-50); color: var(--color-violet-700); }
-.track-pill--interviewing, .track-pill--offer { background: #e7f6ec; color: #1a7f37; }
-.track-pill--rejected { background: #fff3eb; color: #9f3512; }
-.track-section { margin-top: 32px; font-size: 15px; line-height: 1.5; color: var(--color-neutral-800); }
-.track-small { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--color-neutral-600); }
-.track-log { display: grid; gap: 12px; }
-.track-log li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
-.track-log b { font-weight: 600; overflow-wrap: anywhere; }
-.track-person { display: grid; gap: 12px; }
-.track-person + .track-person { margin-top: 12px; }
-.track-person > div > a { font-size: 16px; font-weight: 700; color: var(--color-violet-700); text-decoration: underline; text-underline-offset: 3px; }
-.track-person p { font-size: 14px; line-height: 1.45; color: var(--color-neutral-800); }
-.track-person p.track-small { font-size: 13px; color: var(--color-neutral-600); }
-.admin .track-lessons { margin: 0 0 24px; }
-.track-lessons h3 { margin-bottom: 12px; font-size: 18px; font-weight: 700; }
-.track-lessons ul { display: grid; gap: 8px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.5; color: var(--color-neutral-800); }
-@media (max-width: 767px) {
-  .tracker-tabs__list { width: calc(100% + 32px); margin-inline: -16px; padding-inline: 16px; overflow-x: auto; scrollbar-width: none; }
-  .tracker-tabs__list button { flex: none; min-height: 44px; }
-  .tracker .jobs-toolbar .admin-range { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .tracker .jobs-toolbar .admin-range button { flex: none; min-height: 44px; }
-  .tracker input, .tracker select { height: 44px; font-size: 16px; }
-  /* The whole card opens the job. Status and notes are on its page, so the list stays short. */
-  .jobs-card:not(.jobs-card--pitch) { position: relative; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; padding: 16px; }
-  .jobs-card:not(.jobs-card--pitch) .jobs-fit { display: grid; grid-auto-flow: row; place-content: center; width: 56px; height: 56px; padding: 0; border-radius: 14px; }
-  .jobs-card:not(.jobs-card--pitch) .jobs-fit strong { font-size: 22px; }
-  .jobs-card:not(.jobs-card--pitch) .jobs-fit span, .jobs-card:not(.jobs-card--pitch) .jobs-card__open, .jobs-card:not(.jobs-card--pitch) .jobs-card__track { display: none; }
-  .jobs-card:not(.jobs-card--pitch) h3 { font-size: 16px; line-height: 1.3; }
-  .jobs-card__title::after { content: ""; position: absolute; inset: 0; }
-  .track-table, .track-table tbody { display: block; }
-  .track-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .track-table tbody tr { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 16px; }
-  .track-table tbody tr + tr { border-top: 1px solid var(--color-neutral-200); }
-  .track-table tbody th, .track-table tbody td { padding: 0; border: 0; }
-  .track-table tbody th { flex: 1 1 60%; width: auto; }
-  .track-table tbody th a { font-size: 16px; }
-  .track-table td[data-label]::before { content: attr(data-label) " "; color: var(--color-neutral-600); }
-  .track-table td[data-label="Response"] { flex-basis: 100%; }
-  .track-table td[data-label="Response"]::before { content: none; }
-  .track-table--posts tbody th { flex-basis: 100%; }
-  .track-table .track-table__none { display: none; }
-  .track-log li { grid-template-columns: 1fr; gap: 2px; }
-  .admin .answer-card button { height: 44px; }
-}
 .tracker-email { font-weight: 600; color: var(--color-violet-700); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media (max-width: 767px) {
   .tracker { padding: 32px 16px 64px; }

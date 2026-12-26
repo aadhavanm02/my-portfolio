@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, CalendarBlank, CaretRight, ChatCircle, CheckCircle, Clock, EnvelopeSimple, Eye, Heart, MagnifyingGlass, UsersThree, Wallet, WarningCircle, XCircle } from "@phosphor-icons/react";
+import "./tracker.css";
 
 // The job tracker at /tracker, private behind the admin password, which is asked once per device.
 // Openings, answers and companies to pitch are researched and loaded into the Worker's storage.
@@ -132,6 +134,12 @@ const shortDate = (date?: string) =>
   date && /^\d{4}-\d{2}-\d{2}$/.test(date)
     ? new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
     : date || "Not known";
+// "26 December 2026" as the heading over everything sent that day.
+const longDate = (date: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
+    : "Date not known";
+const weekday = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { weekday: "short" });
 const statusLabel = (value: string) => STATUSES.find(([v]) => v === value)?.[1] || "New";
 
 const niceDate = (date: string) =>
@@ -368,26 +376,21 @@ export default function TrackerPage() {
 
       {openId || openPost ? null : <div className="admin-tabs tracker-tabs">
         <nav aria-label="Tracker" className="tracker-tabs__list">
-          {([["applied", "Applied", sent.length], ["openings", "To apply", toApply.length], ["posts", "LinkedIn posts", posts.items.length], ["pitches", "Companies to pitch", pitches.length]] as const).map(([value, label, n]) => (
+          {([["applied", "Applied", sent.length], ["openings", "To apply", toApply.length], ["posts", "LinkedIn", posts.items.length], ["pitches", "To pitch", pitches.length]] as const).map(([value, label, n]) => (
             <button
               aria-current={tab === value ? "page" : undefined}
               key={value}
-              onClick={() => {
+              onClick={(e) => {
+                e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
                 setTab(value);
                 history.replaceState(null, "", `#${value}`);
               }}
               type="button"
             >
-              {label} {n}
+              {label} <span>{n}</span>
             </button>
           ))}
         </nav>
-        {tab === "posts" ? null : (
-          <select aria-label="City" onChange={(e) => setCity(e.target.value)} value={city}>
-            <option value="">All three cities</option>
-            {CITIES.map((c) => <option key={c} value={c}>{c === "Bengaluru" ? "Bangalore" : c}</option>)}
-          </select>
-        )}
       </div>}
 
       {error && <p className="admin-error" role="alert">{error}</p>}
@@ -400,56 +403,91 @@ export default function TrackerPage() {
     </main>
   );
 
-  function reply(job: Job) {
-    const t = tracking[job.id];
-    if (t?.response) return t.response.text;
+  // What came back, and how it reads: good, waiting, worth checking, or a no.
+  function reply(job: Job): { text: string; tone: "got" | "wait" | "check" | "no" } {
+    const state = stateOf(job.id);
+    const saved = tracking[job.id]?.response?.text;
+    if (saved) return { text: saved, tone: state === "rejected" ? "no" : /^(No confirmation|LinkedIn says)/.test(saved) ? "check" : "got" };
     const date = appliedOn(job);
     const days = date ? daysSince(date) : 0;
-    return days > 0 ? `No reply yet, ${days} ${days === 1 ? "day" : "days"}` : "No reply yet";
+    return { text: days > 0 ? `No reply yet, ${days} ${days === 1 ? "day" : "days"}` : "No reply yet", tone: "wait" };
+  }
+
+  function replyLine(job: Job) {
+    const { text, tone } = reply(job);
+    const Icon = { got: CheckCircle, wait: Clock, check: WarningCircle, no: XCircle }[tone];
+    return <span className={`tk-reply tk-reply--${tone}`}><Icon aria-hidden size={18} weight={tone === "wait" ? "regular" : "fill"} />{text}</span>;
+  }
+
+  // One bar split by share, with its parts below as filters.
+  function shareBar(total: number, label: string, parts: { key: string; label: string; n: number }[], picked: string, pick: (key: string) => void) {
+    return (
+      <section className="tk-share">
+        <p className="tk-share__total"><strong>{total}</strong> {label}</p>
+        <div aria-hidden className="tk-share__bar">
+          {parts.filter((x) => x.n).map((x) => <i className={`tk-tone--${x.key}`} key={x.key} style={{ flexGrow: x.n }} />)}
+        </div>
+        <div aria-label="Show" className="tk-share__parts" role="group">
+          {parts.map((x) => (
+            <button aria-pressed={picked === x.key} disabled={!x.n} key={x.key} onClick={() => pick(picked === x.key ? "all" : x.key)} type="button">
+              <i aria-hidden className={`tk-tone--${x.key}`} />{x.label} <b>{x.n}</b>
+            </button>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  function citySelect() {
+    return (
+      <select aria-label="City" onChange={(e) => setCity(e.target.value)} value={city}>
+        <option value="">All cities</option>
+        {CITIES.map((c) => <option key={c} value={c}>{c === "Bengaluru" ? "Bangalore" : c}</option>)}
+      </select>
+    );
+  }
+
+  function searchBox(label: string) {
+    return (
+      <label className="tk-search">
+        <MagnifyingGlass aria-hidden size={18} />
+        <input aria-label={label} onChange={(e) => setQuery(e.target.value)} placeholder="Search company or role" type="search" value={query} />
+      </label>
+    );
   }
 
   function sentList() {
+    const days = [...new Set(shownSent.map(appliedOn))];
     return (
-      <div className="jobs">
-        <section className="admin-stats jobs-stats">
-          <div><span>Sent</span><strong>{sent.length}</strong></div>
-          <div><span>Waiting</span><strong>{counts.applied || 0}</strong></div>
-          <div><span>Interviewing</span><strong>{(counts.interviewing || 0) + (counts.offer || 0)}</strong></div>
-          <div><span>Rejected</span><strong>{counts.rejected || 0}</strong></div>
-        </section>
-        <div className="jobs-toolbar">
-          <div aria-label="Show" className="admin-range" role="group">
-            {[["all", "All"], ...STATUSES.filter(([v]) => SENT.includes(v))].map(([value, label]) => (
-              <button aria-pressed={sentFilter === value} key={value} onClick={() => setSentFilter(value)} type="button">{label}</button>
-            ))}
-          </div>
-          <div className="jobs-toolbar__right">
-            <input aria-label="Search applications" onChange={(e) => setQuery(e.target.value)} placeholder="Search role or company" value={query} />
-          </div>
-        </div>
-        {shownSent.length === 0 ? (
-          <section className="admin-card"><p className="admin-empty">Nothing here with this filter.</p></section>
-        ) : (
-          <table className="track-table">
-            <thead>
-              <tr><th scope="col">Company and role</th><th scope="col">Status</th><th scope="col">Posted</th><th scope="col">Applied</th><th scope="col">Response</th></tr>
-            </thead>
-            <tbody>
-              {shownSent.map((job) => (
-                <tr key={job.id}>
-                  <th scope="row">
-                    <a href={`#job/${job.id}`}>{job.company}</a>
-                    <span>{job.role}</span>
-                  </th>
-                  <td><span className={`track-pill track-pill--${stateOf(job.id)}`}>{statusLabel(stateOf(job.id))}</span></td>
-                  <td data-label="Posted">{shortDate(job.posted)}</td>
-                  <td data-label="Applied">{shortDate(appliedOn(job))}</td>
-                  <td data-label="Response">{reply(job)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+      <div className="tk">
+        {shareBar(sent.length, "applications sent", SENT.map((key) => ({ key, label: key === "applied" ? "Waiting" : statusLabel(key), n: counts[key] || 0 })), sentFilter, setSentFilter)}
+        <div className="tk-tools">{searchBox("Search applications")}{citySelect()}</div>
+        {days.length === 0 ? <p className="tk-none">Nothing matches. Clear the search or the filter.</p> : null}
+        {days.map((day) => {
+          const list = shownSent.filter((job) => appliedOn(job) === day);
+          return (
+            <section className="tk-day" key={day}>
+              <h2>{longDate(day)} <span>{list.length} sent</span></h2>
+              <ul className="tk-list">
+                {list.map((job) => (
+                  <li key={job.id}>
+                    <a className="tk-row" href={`#job/${job.id}`}>
+                      <Mark name={job.company} />
+                      <span className="tk-row__main">
+                        <b>{job.company}</b>
+                        <span>{job.role}</span>
+                      </span>
+                      <span className="tk-row__posted">{job.posted ? `Posted ${shortDate(job.posted)}` : "Post date not known"}</span>
+                      {replyLine(job)}
+                      {stateOf(job.id) === "applied" ? null : <span className={`tk-tag tk-tag--${stateOf(job.id)}`}>{statusLabel(stateOf(job.id))}</span>}
+                      <CaretRight aria-hidden className="tk-row__go" size={16} weight="bold" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     );
   }
@@ -458,46 +496,67 @@ export default function TrackerPage() {
     const now = today();
     const items = [...posts.items].sort((a, b) => a.date.localeCompare(b.date));
     const last = (p: Post) => p.checks?.[p.checks.length - 1];
-    const next = items.find((p) => p.date >= now);
-    const due = items.find((p) => p.checkOn && p.date <= now && !p.checks?.length);
-    const best = items.reduce((max, p) => Math.max(max, last(p)?.impressions || 0), 0);
-    // Coming up first in date order, then the published ones, newest first.
-    const ordered = [...items.filter((p) => p.date >= now), ...items.filter((p) => p.date < now).reverse()];
+    const measured = items.filter(last).sort((a, b) => last(b)!.impressions - last(a)!.impressions);
+    const waiting = items.filter((p) => p.date <= now && !last(p));
+    const coming = items.filter((p) => p.date > now && !last(p));
+    const next = waiting[0] || coming[0];
+    const rest = [...waiting, ...coming].filter((p) => p !== next);
+    const most = measured.length ? last(measured[0])!.impressions : 1;
     return (
-      <div className="jobs">
-        <section className="admin-stats jobs-stats">
-          <div><span>Next post</span><strong>{next ? shortDate(next.date) : "None"}</strong></div>
-          <div><span>Next check</span><strong>{due ? shortDate(due.checkOn) : next ? shortDate(next.checkOn) : "None"}</strong></div>
-          <div><span>Published</span><strong>{items.filter((p) => last(p)).length}</strong></div>
-          <div><span>Most views</span><strong>{best.toLocaleString("en-IN")}</strong></div>
-        </section>
+      <div className="tk">
+        <div className="tk-top">
+          {next ? (
+            <a className="tk-next" href={`#post/${next.id}`}>
+              <span className="tk-next__when"><CalendarBlank aria-hidden size={18} weight="fill" />{next.date <= now ? "Posted" : "Next post"} {weekday(next.date)} {shortDate(next.date)}{next.time ? `, ${next.time}` : ""}</span>
+              <b>{next.title}</b>
+              <span className="tk-next__line">{next.text.split("\n").filter((x) => x && !x.startsWith("#")).slice(0, 4).map((x) => <span key={x}>{x}</span>)}</span>
+              <span className="tk-next__check">Read the numbers on {shortDate(next.checkOn)}</span>
+            </a>
+          ) : <p className="tk-none">No post is queued.</p>}
+          {measured.length ? (
+            <section className="tk-views">
+              <h2>Views per post</h2>
+              <ul>
+                {measured.slice(0, 8).map((p) => (
+                  <li key={p.id}>
+                    <a href={`#post/${p.id}`}>
+                      <span>{p.title}</span>
+                      <b>{last(p)!.impressions.toLocaleString("en-IN")}</b>
+                      <i aria-hidden><i style={{ width: `${Math.max(1, (last(p)!.impressions / most) * 100)}%` }} /></i>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
         {posts.lessons?.length ? (
-          <section className="job-page__apply track-lessons">
-            <h3>What the numbers say so far</h3>
+          <section className="tk-lessons">
+            <h2>What the numbers say so far</h2>
             <ul>{posts.lessons.map((l) => <li key={l}>{l}</li>)}</ul>
           </section>
         ) : null}
-        {ordered.length === 0 ? (
-          <section className="admin-card"><p className="admin-empty">No posts here yet.</p></section>
-        ) : (
-          <table className="track-table track-table--posts">
-            <thead>
-              <tr><th scope="col">Post</th><th scope="col">Date</th><th scope="col">Check on</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th></tr>
-            </thead>
-            <tbody>
-              {ordered.map((p) => (
-                <tr key={p.id}>
-                  <th scope="row"><a href={`#post/${p.id}`}>{p.title}</a>{p.kind ? <span>{p.kind}</span> : null}</th>
-                  <td data-label="Date">{p.when || shortDate(p.date)}</td>
-                  <td data-label="Check on">{last(p) ? "Checked" : shortDate(p.checkOn)}</td>
-                  <td className={last(p) ? undefined : "track-table__none"} data-label="Views">{last(p)?.impressions.toLocaleString("en-IN") ?? "–"}</td>
-                  <td className={last(p) ? undefined : "track-table__none"} data-label="Likes">{last(p)?.likes ?? "–"}</td>
-                  <td className={last(p) ? undefined : "track-table__none"} data-label="Comments">{last(p)?.comments ?? "–"}</td>
-                </tr>
+        {rest.length ? (
+          <section className="tk-day">
+            <h2>After that <span>{rest.length} posts</span></h2>
+            <ul className="tk-list">
+              {rest.map((p) => (
+                <li key={p.id}>
+                  <a className="tk-row tk-row--post" href={`#post/${p.id}`}>
+                    <span className="tk-date"><b>{Number(p.date.slice(8))}</b>{new Date(`${p.date}T00:00:00`).toLocaleDateString("en-GB", { month: "short" })}</span>
+                    <span className="tk-row__main">
+                      <b>{p.title}</b>
+                      <span>{p.text.split("\n")[0]}</span>
+                    </span>
+                    {p.kind ? <span className="tk-tag">{p.kind}</span> : null}
+                    <span className="tk-row__posted">Check {shortDate(p.checkOn)}</span>
+                    <CaretRight aria-hidden className="tk-row__go" size={16} weight="bold" />
+                  </a>
+                </li>
               ))}
-            </tbody>
-          </table>
-        )}
+            </ul>
+          </section>
+        ) : null}
       </div>
     );
   }
@@ -506,39 +565,35 @@ export default function TrackerPage() {
     if (!post) {
       return (
         <div className="job-page">
-          <a className="job-page__back" href="#posts">All posts</a>
-          <p className="admin-empty">This post isn't on the tracker.</p>
+          <a className="tk-back" href="#posts"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
+          <p className="tk-none">This post isn't on the tracker.</p>
         </div>
       );
     }
+    const c = post.checks?.[post.checks.length - 1];
+    const older = post.checks?.slice(0, -1) || [];
     return (
-      <article className="job-page">
-        <a className="job-page__back" href="#posts">All posts</a>
-        <h2>{post.title}</h2>
-        <p className="jobs-card__source">
-          {post.kind ? <span>{post.kind}</span> : null}
-          <span>{post.date > today() ? "Goes out" : "Posted"} {post.when?.replace("About", "about") || niceDate(post.date)}{post.time ? `, ${post.time}` : ""}</span>
-          {post.checkOn && !post.checks?.length ? <span>Check on {niceDate(post.checkOn)}</span> : null}
-        </p>
-        {post.link ? <div className="job-page__links"><a className="jobs-card__open" href={post.link} rel="noreferrer" target="_blank">Open on LinkedIn</a></div> : null}
-        <section className="track-section">
-          <h3>Numbers</h3>
-          {post.checks?.length ? (
-            <ul className="track-log">
-              {post.checks.map((c) => (
-                <li key={c.date}>
-                  <b>{niceDate(c.date)}</b>
-                  <span>{c.impressions.toLocaleString("en-IN")} views, {c.likes} likes, {c.comments} comments{c.note ? `. ${c.note}` : ""}</span>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="admin-empty">No numbers yet.{post.checkOn ? ` They get read on ${niceDate(post.checkOn)}.` : ""}</p>}
-        </section>
-        {post.lesson ? <p className="jobs-card__pitch"><b>Lesson</b> {post.lesson}</p> : null}
-        <section className="job-page__answers">
-          <h3>Post text</h3>
-          <AnswerCard item={{ q: post.title, a: post.text }} />
-        </section>
+      <article className="job-page tk">
+        <a className="tk-back" href="#posts"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
+        <header className="tk-head">
+          <div>
+            <h2>{post.title}</h2>
+            <p>{post.date > today() ? "Goes out" : "Posted"} {post.when?.replace("About", "about") || longDate(post.date)}{post.time ? `, ${post.time}` : ""}</p>
+          </div>
+          {post.kind ? <span className="tk-tag">{post.kind}</span> : null}
+        </header>
+        {c ? (
+          <dl className="tk-numbers">
+            <div><dt><Eye aria-hidden size={18} />Views</dt><dd>{c.impressions.toLocaleString("en-IN")}</dd></div>
+            <div><dt><Heart aria-hidden size={18} />Likes</dt><dd>{c.likes}</dd></div>
+            <div><dt><ChatCircle aria-hidden size={18} />Comments</dt><dd>{c.comments}</dd></div>
+          </dl>
+        ) : <p className="tk-callout"><CalendarBlank aria-hidden size={20} weight="fill" />The numbers get read on {post.checkOn ? longDate(post.checkOn) : "the next check"}.</p>}
+        {c ? <p className="track-small">Read on {niceDate(c.date)}{c.note ? `. ${c.note}` : ""}</p> : null}
+        {older.length ? <ul className="track-small">{older.map((o) => <li key={o.date}>{niceDate(o.date)}, {o.impressions.toLocaleString("en-IN")} views, {o.likes} likes, {o.comments} comments</li>)}</ul> : null}
+        {post.lesson ? <section className="tk-lessons"><h2>What I take from it</h2><p>{post.lesson}</p></section> : null}
+        <section className="job-page__answers"><AnswerCard item={{ q: "Post text", a: post.text }} /></section>
+        {post.link ? <a className="jobs-card__open" href={post.link} rel="noreferrer" target="_blank">Open on LinkedIn</a> : null}
       </article>
     );
   }
@@ -552,6 +607,7 @@ export default function TrackerPage() {
           <div><span>Emailed</span><strong>{pitchCount("emailed", "replied")}</strong></div>
           <div><span>Replied</span><strong>{pitchCount("replied")}</strong></div>
         </section>
+        <div className="tk-tools tk-tools--pitch">{citySelect()}</div>
         <p className="admin-empty jobs-updated">Funded recently, with no product design opening found on 23 Dec 2026.</p>
         {shownPitches.length === 0 ? (
           <section className="admin-card"><p className="admin-empty">No companies here yet.</p></section>
@@ -596,76 +652,55 @@ export default function TrackerPage() {
   }
 
   function openings() {
+    const open = toApply;
+    const tone = (key: string) => open.filter((j) => fitTone(j.fit) === key).length;
+    const list = shown.filter((j) => !["strong", "good", "stretch"].includes(filter) || fitTone(j.fit) === filter);
     return (
-    <div className="jobs">
-      <section className="admin-stats jobs-stats">
-        <div><span>To apply</span><strong>{toApply.length}</strong></div>
-        <div><span>Strong fit</span><strong>{toApply.filter((j) => j.fit >= 80).length}</strong></div>
-        <div><span>On-site</span><strong>{toApply.filter((j) => j.mode === "On-site").length}</strong></div>
-        <div><span>With a contact</span><strong>{toApply.filter((j) => tracking[j.id]?.people?.length || tracking[j.id]?.emails?.length).length}</strong></div>
-      </section>
-
-      <div className="jobs-toolbar">
-        <div className="admin-range" role="group" aria-label="Show">
-          {[["open", "Open"], ["saved", "Saved"], ["not-a-fit", "Not a fit"], ["all", "All"]].map(([value, label]) => (
-            <button aria-pressed={filter === value} key={value} onClick={() => setFilter(value)} type="button">
-              {label}
-              {value !== "open" && value !== "all" && counts[value] ? <em>{counts[value]}</em> : null}
-            </button>
-          ))}
-        </div>
-        <div className="jobs-toolbar__right">
-          <input aria-label="Search jobs" onChange={(e) => setQuery(e.target.value)} placeholder="Search role, company, city" value={query} />
+      <div className="tk">
+        {shareBar(open.length, "jobs to apply for", [["strong", "Strong fit"], ["good", "Good fit"], ["stretch", "Stretch"]].map(([key, label]) => ({ key, label, n: tone(key) })), filter, (key) => setFilter(key === "all" ? "open" : key))}
+        <div className="tk-tools">
+          {searchBox("Search jobs")}
+          {citySelect()}
+          <select aria-label="Show" onChange={(e) => setFilter(e.target.value)} value={["strong", "good", "stretch"].includes(filter) ? "open" : filter}>
+            <option value="open">Open</option>
+            <option value="saved">Saved</option>
+            <option value="not-a-fit">Not a fit</option>
+            <option value="all">Everything</option>
+          </select>
           <select aria-label="Sort" onChange={(e) => setSort(e.target.value as "mode" | "fit" | "posted")} value={sort}>
-            <option value="mode">On-site first</option>
-            <option value="fit">Best fit first</option>
-            <option value="posted">Newest first</option>
+            <option value="mode">On-site</option>
+            <option value="fit">Best fit</option>
+            <option value="posted">Newest</option>
           </select>
         </div>
+        {list.length === 0 ? <p className="tk-none">{jobs.length ? "Nothing matches. Clear the search or the filter." : "No jobs yet."}</p> : (
+          <ul className="tk-cards">
+            {list.map((job) => {
+              const t = tracking[job.id];
+              const friend = t?.people?.find((x) => x.how.startsWith("You're already connected"));
+              return (
+                <li key={job.id}>
+                  <a className="tk-card" href={`#job/${job.id}`}>
+                    <span className="tk-card__head">
+                      <Mark name={job.company} />
+                      <span className="tk-row__main"><b>{job.role}</b><span>{job.company}</span></span>
+                      <span className={`tk-fit tk-fit--${fitTone(job.fit)}`}><b>{job.fit}</b><span className="tk-hide">out of 100, {fitLabel(job.fit)}</span></span>
+                    </span>
+                    <span className="tk-card__meta">{[job.location, job.mode, job.experience].filter((x) => x && !x.startsWith("Not stated")).join(" · ")}</span>
+                    <span className="tk-card__foot">
+                      {job.closed ? <span className="tk-tag tk-tag--rejected">Closed</span> : null}
+                      {t?.pay ? <span><Wallet aria-hidden size={18} />Ask {t.pay.ask}</span> : null}
+                      {friend ? <span className="tk-friend"><UsersThree aria-hidden size={18} weight="fill" />You know {friend.name.split(" ")[0]}</span>
+                        : t?.people?.length ? <span><UsersThree aria-hidden size={18} />{t.people.length} to ask</span> : null}
+                      {job.posted ? <span>Posted {shortDate(job.posted)}</span> : null}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
-
-      {updated && <p className="admin-empty jobs-updated">Listings last researched {updated}.</p>}
-
-      {shown.length === 0 ? (
-        <section className="admin-card"><p className="admin-empty">{jobs.length ? "Nothing here with this filter." : "No listings yet."}</p></section>
-      ) : (
-        <ul className="jobs-list">
-          {shown.map((job) => (
-            <li className="jobs-card" key={job.id}>
-              <div className={`jobs-fit jobs-fit--${fitTone(job.fit)}`}>
-                <strong>{job.fit}</strong>
-                <span>{fitLabel(job.fit)}</span>
-              </div>
-              <div className="jobs-card__body">
-                <div className="jobs-card__head">
-                  <div>
-                    <h3><a className="jobs-card__title" href={`#job/${job.id}`}>{job.role}</a></h3>
-                    <p className="jobs-card__company">{job.company}</p>
-                  </div>
-                  <a aria-label={`Details for ${job.role} at ${job.company}`} className="jobs-card__open" href={`#job/${job.id}`}>View details</a>
-                </div>
-                {meta(job)}
-                {track(job.id, `${job.role} at ${job.company}`, STATUSES)}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-  }
-
-  function meta(job: Job) {
-    return (
-      <>
-        <p className="jobs-card__meta">{[job.location, job.mode, job.experience, job.salary].filter((part) => part && !part.startsWith("Not stated")).join(" · ")}</p>
-        <p className="jobs-card__source">
-          {job.closed ? <span className="tracker-closed">Closed</span> : null}
-          <span>{job.source}</span>
-          {job.domain ? <span>{job.domain}</span> : null}
-          {job.posted ? <span>Posted {niceDate(job.posted)}</span> : null}
-        </p>
-      </>
     );
   }
 
@@ -673,8 +708,8 @@ export default function TrackerPage() {
     if (!job) {
       return (
         <div className="job-page">
-          <a className="job-page__back" href="#openings">Jobs to apply for</a>
-          <p className="admin-empty">This opening isn't on the tracker.</p>
+          <a className="tk-back" href="#openings"><ArrowLeft aria-hidden size={16} weight="bold" />Jobs to apply for</a>
+          <p className="tk-none">This opening isn't on the tracker.</p>
         </div>
       );
     }
@@ -695,23 +730,21 @@ export default function TrackerPage() {
       ) : null;
 
     return (
-      <article className="job-page">
-        <a className="job-page__back" href={back}>{wasSent ? "All applications" : "Jobs to apply for"}</a>
-        <header className="job-page__head">
+      <article className="job-page tk">
+        <a className="tk-back" href={back}><ArrowLeft aria-hidden size={16} weight="bold" />{wasSent ? "All applications" : "Jobs to apply for"}</a>
+        <header className="tk-head">
+          <Mark big name={job.company} />
           <div>
             <h2>{job.role}</h2>
-            <p className="jobs-card__company">{job.company}</p>
-            {meta(job)}
+            <p>{job.company}</p>
+            <p>{[job.location, job.mode, job.experience, job.salary].filter((x) => x && !x.startsWith("Not stated")).join(" · ")}</p>
           </div>
-          <div className={`jobs-fit jobs-fit--${fitTone(job.fit)}`}>
-            <strong>{job.fit}</strong>
-            <span>{fitLabel(job.fit)}</span>
-          </div>
+          <span className={`tk-fit tk-fit--${fitTone(job.fit)}`}><b>{job.fit}</b><span>{fitLabel(job.fit)}</span></span>
         </header>
-        {job.closed ? <p className="job-page__closed">{job.closed}</p> : null}
+        {job.closed ? <p className="tk-callout tk-callout--check"><WarningCircle aria-hidden size={20} weight="fill" />{job.closed}</p> : null}
         <div className="job-page__links">
-          {job.apply && !job.closed ? <a className="jobs-card__open" href={job.apply.url} rel="noreferrer" target="_blank">Open the application</a> : null}
-          {job.apply?.url === job.url && !job.closed ? null : <a className="jobs-card__open job-page__second" href={job.url} rel="noreferrer" target="_blank">Read the posting</a>}
+          {job.apply && !job.closed && !wasSent ? <a className="jobs-card__open" href={job.apply.url} rel="noreferrer" target="_blank">Open the application</a> : null}
+          {job.apply?.url === job.url && !job.closed && !wasSent ? null : <a className="jobs-card__open job-page__second" href={job.url} rel="noreferrer" target="_blank">Read the posting</a>}
           {job.resume ? <a className="jobs-card__open job-page__second" href={job.resume} rel="noreferrer" target="_blank">Resume sent</a> : null}
         </div>
         {track(job.id, `${job.role} at ${job.company}`, STATUSES)}
@@ -719,20 +752,23 @@ export default function TrackerPage() {
         {wasSent ? (
           <section className="track-section">
             <h3>Your application</h3>
-            <ul className="track-log">
-              {job.posted ? <li><b>{niceDate(job.posted)}</b><span>Job posted</span></li> : null}
-              {appliedOn(job) ? <li><b>{niceDate(appliedOn(job))}</b><span>Applied{t?.via ? ` ${t.via}` : ""}</span></li> : null}
-              {t?.log?.map((l) => <li key={l.date + l.text}><b>{niceDate(l.date)}</b><span>{l.text}</span></li>)}
-              {t?.response ? <li><b>{niceDate(t.response.date)}</b><span>{t.response.text}</span></li> : <li><b>Response</b><span>{reply(job)}</span></li>}
-            </ul>
+            <ol className="tk-steps">
+              {job.posted ? <li><b>Job posted</b><span>{niceDate(job.posted)}</span></li> : null}
+              {appliedOn(job) ? <li className="is-done"><b>Applied{t?.via ? ` ${t.via}` : ""}</b><span>{niceDate(appliedOn(job))}</span></li> : null}
+              {t?.log?.map((l) => <li className="is-done" key={l.date + l.text}><b>{l.text}</b><span>{niceDate(l.date)}</span></li>)}
+              <li className={`is-${reply(job).tone}`}><b>{reply(job).text}</b>{t?.response ? <span>{niceDate(t.response.date)}</span> : null}</li>
+            </ol>
           </section>
         ) : null}
 
         {t?.pay ? (
-          <section className="track-section">
-            <h3>Pay</h3>
-            <p><b>Ask for {t.pay.ask}.</b> {t.pay.range}</p>
-            {t.pay.source ? <p className="track-small">{t.pay.source}</p> : null}
+          <section className="tk-pay">
+            <Wallet aria-hidden size={24} weight="fill" />
+            <div>
+              <h3>{wasSent ? "Pay to ask for" : "Ask for"} {t.pay.ask}</h3>
+              <p>{t.pay.range}</p>
+              {t.pay.source ? <p className="track-small">{t.pay.source}</p> : null}
+            </div>
           </section>
         ) : null}
 
@@ -740,13 +776,16 @@ export default function TrackerPage() {
           <section className="job-page__answers">
             <h3>People who can help</h3>
             {t.people.map((p) => (
-              <div className="track-person" key={p.link}>
-                <div>
-                  <a href={p.link} rel="noreferrer" target="_blank">{p.name}</a>
-                  <p>{p.role}</p>
-                  <p className="track-small">{p.how}</p>
+              <div className="tk-person" key={p.link}>
+                <div className="tk-person__who">
+                  <Mark name={p.name} round />
+                  <div>
+                    <a href={p.link} rel="noreferrer" target="_blank">{p.name}</a>
+                    <p>{p.role}</p>
+                    <p className={p.how.startsWith("You're already connected") ? "tk-friend" : "track-small"}>{p.how}</p>
+                  </div>
                 </div>
-                {p.message ? <AnswerCard item={{ q: `Message to ${p.name.split(" ")[0]}`, a: p.message }} /> : null}
+                {p.message ? <AnswerCard item={{ q: "Message to send", a: p.message }} /> : null}
               </div>
             ))}
           </section>
@@ -755,11 +794,9 @@ export default function TrackerPage() {
         {t?.emails?.length ? (
           <section className="track-section">
             <h3>Emails</h3>
-            <ul className="track-log">
-              {t.emails.map((e) => (
-                <li key={e.to}><b><a className="tracker-email" href={`mailto:${e.to}`}>{e.to}</a></b><span>{e.subject}{e.note ? `. ${e.note}` : ""}</span></li>
-              ))}
-            </ul>
+            {t.emails.map((e) => (
+              <p className="tk-callout" key={e.to}><EnvelopeSimple aria-hidden size={20} weight="fill" /><span><a className="tracker-email" href={`mailto:${e.to}`}>{e.to}</a><br />{e.subject}{e.note ? `. ${e.note}` : ""}</span></p>
+            ))}
           </section>
         ) : null}
 
@@ -802,6 +839,14 @@ export default function TrackerPage() {
       </article>
     );
   }
+}
+
+// A company or person as two letters on a soft colour, always the same one for the same name.
+function Mark({ name, big, round }: { name: string; big?: boolean; round?: boolean }) {
+  const words = name.replace(/^Company not named.*through /, "").replace(/\(.*/, "").replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/);
+  const letters = (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || "?").slice(0, 2)).toUpperCase();
+  const tone = [...name].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 997, 7) % 6;
+  return <span aria-hidden className={`tk-mark tk-mark--${tone}${big ? " tk-mark--big" : ""}${round ? " tk-mark--round" : ""}`}>{letters}</span>;
 }
 
 function AnswerCard({ item, required }: { item: Answer; required?: boolean }) {
