@@ -506,7 +506,7 @@ const mcSizes = {
 type McShot = keyof typeof mcSizes;
 
 // Bumped whenever the ModernCart screenshots are replaced, so browsers fetch the new files instead of cached ones.
-const MC_VERSION = "2026-12-20";
+const MC_VERSION = "2026-12-26";
 
 // Full screenshots behind the crops, and each crop's box in pixels (x, y, width, height).
 const CART_X = 1469; // left edge of the slide-out cart in storefront screenshots
@@ -1093,7 +1093,7 @@ const modernCart: CaseStudy = {
   meta: [],
   hero: {
     caption: "The ModernCart dashboard, clicking through each settings tab and the Free vs Pro page.",
-    src: "/assets/videos/modern-cart-tour.mp4?v=2026-11-28",
+    src: "/assets/videos/modern-cart-tour.mp4?v=2026-12-26",
     poster: "/assets/videos/modern-cart-tour.jpg?v=2026-11-21",
   },
   sections: [
@@ -1416,7 +1416,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-17";
+const SF_VERSION = "2026-12-26";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1672,7 +1672,7 @@ const superfansSocialFeed: CaseStudy = {
     "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
   proof: "20+ brands signed up after a Social Feed demo",
   tone: "violet",
-  image: "/assets/superfans/overview.webp?v=2026-11-26",
+  image: "/assets/superfans/overview.webp?v=2026-12-26",
   imageClass: "project-image--superfans",
   browserUrl: "superfans.io/dashboard · Social Feed",
   headline: "A shopping video feed for brand apps, and the demo that signed 20+ brands",
@@ -1691,8 +1691,8 @@ const superfansSocialFeed: CaseStudy = {
   meta: [],
   hero: {
     caption: "The merchant's Social Feed dashboard, opening a post, importing from Instagram, reviewing a reported post and the feed settings.",
-    src: "/assets/videos/superfans-tour.mp4?v=2026-12-20",
-    poster: "/assets/videos/superfans-tour.jpg?v=2026-12-20",
+    src: "/assets/videos/superfans-tour.mp4?v=2026-12-26",
+    poster: "/assets/videos/superfans-tour.jpg?v=2026-12-26",
   },
   sections: [
     {

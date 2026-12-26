@@ -2337,7 +2337,7 @@ function HomePage() {
               {about.photo ? <img className="hero__photo" src={assetPath(about.photo.replace(".webp", "-200.webp"))} alt="Aadhavan M" /> : null}
               <div className="hero__name">
                 <strong>Aadhavan M</strong>
-                <span>Product Designer with 4+ years of experience</span>
+                <span>Product Designer for ecommerce and SaaS, 4+ years of experience</span>
               </div>
             </div>
             <h1 id="hero-title">
@@ -2398,7 +2398,7 @@ function HomePage() {
                   <div className={`project-shot ${project.imageClass ?? ""}`}>
                     {project.key === "modern-cart" ? (
                       // The dashboard tabs, clicked and scrolled through on a loop.
-                      <CardVideo playing={playing === project.key} poster={resolveSrc("/assets/videos/modern-cart-card.jpg?v=2026-11-21")} src={resolveSrc("/assets/videos/modern-cart-card.mp4?v=2026-11-28")} />
+                      <CardVideo playing={playing === project.key} poster={resolveSrc("/assets/videos/modern-cart-card.jpg?v=2026-11-21")} src={resolveSrc("/assets/videos/modern-cart-card.mp4?v=2026-12-26")} />
                     ) : (
                       <>
                         <img alt="" decoding="async" loading="lazy" sizes="(max-width: 900px) 100vw, 1140px" src={resolveSrc(project.image)} srcSet={cardSrcSet(project.image)} />

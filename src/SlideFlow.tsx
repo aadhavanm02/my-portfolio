@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { slidesVersion } from "./slides";
 
 // A point on the screen, as a share of its width and height.
 type Spot = readonly [across: number, down: number];
@@ -140,8 +141,8 @@ export default function SlideFlow({ slug, base, running, paused }: { slug: strin
               key={i}
               style={{ left: wide(x), top: wide(y), width: wide(w), height: wide(h) }}
             >
-              <img alt="" className={shot.scroll && on && beat.do === "scroll" ? "is-scrolled" : ""} draggable={false} src={`${base}/assets/${shot.src}.webp`} />
-              {shot.side ? <img alt="" className="flow__side" draggable={false} src={`${base}/assets/${shot.side}.webp`} /> : null}
+              <img alt="" className={shot.scroll && on && beat.do === "scroll" ? "is-scrolled" : ""} draggable={false} src={`${base}/assets/${shot.src}.webp?v=${slidesVersion}`} />
+              {shot.side ? <img alt="" className="flow__side" draggable={false} src={`${base}/assets/${shot.side}.webp?v=${slidesVersion}`} /> : null}
             </div>
           );
         })}

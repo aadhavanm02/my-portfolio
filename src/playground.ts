@@ -537,4 +537,4 @@ export const playgroundBuildLog: Record<string, string[]> = {
 };
 
 // Set to false to hide the grid.
-export const showBuildLog = true;
+export const showBuildLog = false;
