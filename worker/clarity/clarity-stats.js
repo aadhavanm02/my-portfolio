@@ -6,8 +6,8 @@
 //
 // GET  /stats    Authorization: Bearer <password>  -> { days: [{ date, savedAt, data }] }
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
-// GET  /jobs     Authorization: Bearer <password>  -> { jobs, status, answers, unlocked: true }
-//                (jobs and job-answers are loaded with wrangler kv put)
+// GET  /jobs     Authorization: Bearer <password>  -> { jobs, status, answers, tracking, posts, unlocked: true }
+//                (all but status are loaded with wrangler kv put)
 // POST /jobs/status { id, status, note }  password -> saves where an application or a pitch stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
@@ -114,12 +114,14 @@ export default {
     }
 
     if (path === "/jobs" && request.method === "GET") {
-      const [jobs, status, answers] = await Promise.all([
+      const [jobs, status, answers, tracking, posts] = await Promise.all([
         env.STATS.get("jobs", "json"),
         env.STATS.get("job-status", "json"),
         env.STATS.get("job-answers", "json"),
+        env.STATS.get("job-tracking", "json"),
+        env.STATS.get("linkedin-posts", "json"),
       ]);
-      return json({ jobs: jobs || { updated: null, items: [] }, status: status || {}, answers: answers || {}, unlocked: true }, 200, origin);
+      return json({ jobs: jobs || { updated: null, items: [] }, status: status || {}, answers: answers || {}, tracking: tracking || {}, posts: posts || { items: [] }, unlocked: true }, 200, origin);
     }
     if (path === "/stats" && request.method === "GET") {
       return json({ days: await readDays(env), today: indiaDate() }, 200, origin);
