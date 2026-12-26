@@ -131,15 +131,15 @@
   --gap: 24px;
   width: min(100cqw - var(--gap) * 2, (100cqh - var(--gap)) * 16 / 9);
   aspect-ratio: 16 / 9;
-  overflow: hidden;
   border-radius: 12px;
-  background: #fff;
 }
 
+/* The image is rounded itself, with nothing behind it, so no light edge shows at the corners of a dark slide. */
 .slides__slide img {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: inherit;
 }
 
 /* Full screen, and phones: the slide gets all the space, with the controls on top of it. */
