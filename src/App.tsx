@@ -2872,7 +2872,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
               </p>
             ))}
           </div>
-          {project.hero.kind === "video" && project.hero.src ? (
+          {project.heroHidden ? null : project.hero.kind === "video" && project.hero.src ? (
             <CaseHeroVideo coverImage={resolveSrc(project.image)} title={project.cardTitle} videoSrc={resolveSrc(project.hero.src)} />
           ) : (
             <figure className="case-hero-media case-hero-image">

@@ -205,6 +205,8 @@ export type CaseStudy = {
   stats: Stat[];
   meta: Array<[string, string]>;
   hero: MediaItem;
+  // Keeps the overview animation in place but doesn't show it. Remove it to show the animation again.
+  heroHidden?: boolean;
   // The address in the browser bar on desktop screenshots, like the walkthrough video preview.
   browserUrl?: string;
   // Phone screens shown side by side in the Keep exploring card, in place of the card image.
@@ -2672,6 +2674,7 @@ const blockStudio: CaseStudy = {
     { value: "4.9 / 5", label: "Superfans, live on Shopify", href: "https://apps.shopify.com/vajro" },
   ],
   meta: [],
+  heroHidden: true,
   hero: {
     caption: "Building a bundle builder in Block Studio, from the first message to the design, the spec, the build and the published block.",
     src: `/assets/videos/block-studio-tour.mp4?v=${BS_VERSION}`,
@@ -3101,6 +3104,7 @@ const cartflowsAi: CaseStudy = {
     { value: "In progress", label: "Design not final yet" },
   ],
   meta: [],
+  heroHidden: true,
   hero: {
     caption: "Building a funnel in CartFlows AI, from reading the store to the brief, the six pages, the review and the launch.",
     src: `/assets/videos/cartflows-ai-tour.mp4?v=${CF_VERSION}`,
