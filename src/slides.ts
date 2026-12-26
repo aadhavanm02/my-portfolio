@@ -1,6 +1,6 @@
 // The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
 // exported from Figma, and [section, title] here is what a screen reader hears for it.
-export const slidesVersion = "2026-12-26a";
+export const slidesVersion = "2026-12-26c";
 
 const decision = (n: number) => `Critical Decision ${n} of 4`;
 

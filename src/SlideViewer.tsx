@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
-import { ArrowsInSimple, ArrowsOutSimple, CaretLeft, CaretRight, Desktop, X } from "@phosphor-icons/react";
+import { ArrowsInSimple, ArrowsOutSimple, CaretLeft, CaretRight, Desktop, MagnifyingGlassMinus, MagnifyingGlassPlus, Pause, Play, X } from "@phosphor-icons/react";
+import SlideFlow, { flowSlide } from "./SlideFlow";
 import { slideDecks, slidesVersion } from "./slides";
+import { slideScreens } from "./slideScreens";
+import { useSlideZoom } from "./useSlideZoom";
 import "./slides.css";
 
 const NOTE_KEY = "slides-phone-note-seen";
@@ -51,6 +54,12 @@ export default function SlideViewer({
   const [awake, setAwake] = useState(true);
   // A phone held upright shows the slides sideways, so they fill the screen once the phone is turned.
   const turned = phone && upright;
+  // The slide that was zoomed last keeps its original pictures on top until the reader moves on.
+  const [sharp, setSharp] = useState(-1);
+  const { zoomed, zoomedRef, step, pan, reset } = useSlideZoom({ track, index: indexRef, slug, turned, onZoom: setSharp });
+  const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [paused, setPaused] = useState(false);
+  const flowAt = still ? -1 : flowSlide(slug);
 
   const go = useCallback(
     (target: number | ((from: number) => number)) => {
@@ -60,11 +69,12 @@ export default function SlideViewer({
       const from = Date.now() - jump.current.at < 500 ? jump.current.to : indexRef.current;
       const to = Math.min(last, Math.max(0, typeof target === "number" ? target : target(from)));
       jump.current = { to, at: Date.now() };
+      if (to !== indexRef.current) reset(false);
       setReached((value) => Math.max(value, to));
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       node.scrollTo({ left: to * node.clientWidth, behavior: still ? "instant" : "smooth" });
     },
-    [last],
+    [last, reset],
   );
 
   // Open as a modal window: the page behind is out of reach, and focus goes back to the button afterwards.
@@ -95,10 +105,13 @@ export default function SlideViewer({
   // Turning the phone or going full screen changes the slide width, so stay on the same slide.
   useEffect(() => {
     const node = track.current!;
-    const observer = new ResizeObserver(() => node.scrollTo({ left: indexRef.current * node.clientWidth, behavior: "instant" }));
+    const observer = new ResizeObserver(() => {
+      reset(false);
+      node.scrollTo({ left: indexRef.current * node.clientWidth, behavior: "instant" });
+    });
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [reset]);
 
   // The slides sit side by side. A sideways swipe scrolls them by itself; an up or down scroll moves one slide
   // each time. A trackpad keeps sending movement after the fingers lift, so that tail is ignored.
@@ -108,7 +121,7 @@ export default function SlideViewer({
     let lastEvent = 0;
     let lastSize = 0;
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      if (event.ctrlKey || zoomedRef.current || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
       event.preventDefault();
       const size = Math.abs(event.deltaY);
       const fresh = event.timeStamp - lastEvent > 140 || size > lastSize * 1.4 + 4;
@@ -120,7 +133,7 @@ export default function SlideViewer({
     };
     node.addEventListener("wheel", onWheel, { passive: false });
     return () => node.removeEventListener("wheel", onWheel);
-  }, [go]);
+  }, [go, zoomedRef]);
 
   const toggleFull = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
@@ -134,7 +147,13 @@ export default function SlideViewer({
       const onControl = (event.target as Element | null)?.closest?.("button, a");
       if (event.key === " " && onControl) return;
       const back = event.key === " " && event.shiftKey;
-      if (back || ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) go((from) => from - 1);
+      const far = track.current!.clientWidth * 0.15;
+      if (event.key === "+" || event.key === "=") step(true);
+      else if (event.key === "-" || event.key === "_") step(false);
+      else if (event.key === "0") reset();
+      else if (zoomedRef.current && event.key.startsWith("Arrow"))
+        pan(event.key === "ArrowLeft" ? far : event.key === "ArrowRight" ? -far : 0, event.key === "ArrowUp" ? far : event.key === "ArrowDown" ? -far : 0, true);
+      else if (back || ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key)) go((from) => from - 1);
       else if ([" ", "ArrowRight", "ArrowDown", "PageDown"].includes(event.key)) go((from) => from + 1);
       else if (event.key === "Home") go(0);
       else if (event.key === "End") go(last);
@@ -144,7 +163,7 @@ export default function SlideViewer({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, last, note, toggleFull]);
+  }, [go, last, note, pan, reset, step, toggleFull, zoomedRef]);
 
   // Keep the keyboard on the slides, not on a button, so arrow keys don't bring the controls back in full screen.
   useEffect(() => {
@@ -176,14 +195,13 @@ export default function SlideViewer({
     start.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
   };
   const onTouchEnd = (event: TouchEvent) => {
-    if (!turned || !start.current) return;
+    if (!turned || zoomedRef.current || !start.current) return;
     const touch = event.changedTouches[0];
     const across = touch.clientY - start.current.y;
     const down = start.current.x - touch.clientX;
     start.current = null;
     const move = Math.abs(across) > Math.abs(down) ? across : down;
     if (Math.abs(move) > 36) go((from) => from + (move < 0 ? 1 : -1));
-    else if (Math.abs(move) < 10) go((from) => from + (touch.clientY > window.innerHeight / 2 ? 1 : -1));
   };
 
   const src = (i: number, small = false) => `${base}/assets/slides/${slug}/${String(i + 1).padStart(2, "0")}${small ? "-1280" : ""}.webp?v=${slidesVersion}`;
@@ -194,7 +212,8 @@ export default function SlideViewer({
       className="slides"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (zoomedRef.current) reset();
+        else onClose();
       }}
       ref={dialog}
     >
@@ -209,7 +228,7 @@ export default function SlideViewer({
             </span>
             <div className="desktop-tip__text">
               <strong>Slides are better on a desktop</strong>
-              <p>The screenshots have small details that need a bigger screen. If you continue here, the slides open sideways, so turn your phone and swipe through them.</p>
+              <p>The screenshots have small details that need a bigger screen. If you continue here, the slides open sideways, so turn your phone, swipe to move and tap a screenshot to zoom in.</p>
             </div>
             <div className="desktop-tip__actions">
               <button className="desktop-tip__copy" onClick={async () => setCopied(await copyLink())} type="button">
@@ -254,6 +273,19 @@ export default function SlideViewer({
           </div>
           <div className="slides__actions">
             <a href={caseHref}>Full case study</a>
+            {index === flowAt ? (
+              <button aria-label={paused ? "Play the steps" : "Pause the steps"} onClick={() => setPaused((value) => !value)} type="button">
+                {paused ? <Play aria-hidden="true" size={18} weight="fill" /> : <Pause aria-hidden="true" size={18} weight="fill" />}
+              </button>
+            ) : null}
+            {zoomed ? (
+              <button aria-label="Zoom out" onClick={() => step(false)} type="button">
+                <MagnifyingGlassMinus aria-hidden="true" size={18} weight="bold" />
+              </button>
+            ) : null}
+            <button aria-label="Zoom in" onClick={() => step(true)} type="button">
+              <MagnifyingGlassPlus aria-hidden="true" size={18} weight="bold" />
+            </button>
             {document.fullscreenEnabled ? (
               <button aria-label={full ? "Leave full screen" : "Full screen"} onClick={toggleFull} type="button">
                 {full ? <ArrowsInSimple aria-hidden="true" size={18} weight="bold" /> : <ArrowsOutSimple aria-hidden="true" size={18} weight="bold" />}
@@ -266,13 +298,14 @@ export default function SlideViewer({
         </div>
 
         <div
-          className="slides__track"
+          className={`slides__track${zoomed ? " is-zoomed" : ""}`}
           onScroll={(event) => {
             const node = event.currentTarget;
             const next = Math.min(last, Math.max(0, Math.round(node.scrollLeft / node.clientWidth)));
             if (next === indexRef.current) return;
             indexRef.current = next;
             setIndex(next);
+            setSharp(-1);
             setReached((value) => Math.max(value, next));
           }}
           onTouchEnd={onTouchEnd}
@@ -287,6 +320,7 @@ export default function SlideViewer({
                   <img
                     alt={`Slide ${i + 1}, ${section}. ${heading}`}
                     decoding="async"
+                    draggable={false}
                     height={1440}
                     sizes={turned ? "min(100vh, 178vw)" : "min(100vw, 178vh)"}
                     src={src(i, true)}
@@ -294,6 +328,23 @@ export default function SlideViewer({
                     width={2560}
                   />
                 ) : null}
+                {i === sharp ? (
+                  <div aria-hidden="true" className="slides__sharp">
+                    {slideScreens[slug][i].map(([x, y, w, h, radius, original]) =>
+                      original ? (
+                        <img
+                          alt=""
+                          draggable={false}
+                          key={`${x}-${y}`}
+                          onLoad={(event) => event.currentTarget.classList.add("is-ready")}
+                          src={`${base}/assets/${original}.webp`}
+                          style={{ left: `${x / 19.2}%`, top: `${y / 10.8}%`, width: `${w / 19.2}%`, height: `${h / 10.8}%`, borderRadius: `${radius / 19.2}cqw` }}
+                        />
+                      ) : null,
+                    )}
+                  </div>
+                ) : null}
+                {i === flowAt && Math.abs(i - index) < 2 ? <SlideFlow base={base} paused={paused} running={i === index && !note} slug={slug} /> : null}
               </div>
             </div>
           ))}
