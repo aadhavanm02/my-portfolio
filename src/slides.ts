@@ -1,0 +1,100 @@
+// The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
+// exported from Figma, and [section, title] here is what a screen reader hears for it.
+export const slidesVersion = "2026-12-26a";
+
+const decision = (n: number) => `Critical Decision ${n} of 4`;
+
+export const slideDecks: Record<string, Array<[section: string, title: string]>> = {
+  "superfans-social-feed": [
+    ["Cover", "Social Feed for Superfans"],
+    ["Overview", "A video feed inside each brand’s own shopping app"],
+    ["The Problem", "Brands’ best videos lived outside their app"],
+    ["The Problem", "What the design had to do"],
+    ["Final Solution", "How a brand’s short video becomes a sale"],
+    ["Solution Explanation", "A feed where shoppers can watch, shop and post"],
+    [decision(1), "What should a dashboard for videos look like?"],
+    [decision(1), "I chose a layout where brands see their videos"],
+    [decision(2), "How do brands find Edit, with the release days away?"],
+    [decision(2), "I improved the view we had, so it could ship on time"],
+    [decision(3), "How should a brand decide what stays up?"],
+    [decision(3), "The PM was right, so I redesigned it around a dropdown"],
+    [decision(4), "How do three questions with three answers stay simple?"],
+    [decision(4), "Four versions in three weeks led to one dropdown per question"],
+    ["Design System", "On Supernova, the design system I built"],
+    ["Process", "Two releases, and a design that sold itself"],
+    ["Future Scope", "What would help the feed grow next"],
+    ["Learnings", "What a social feature for brands taught me"],
+    ["Outcome", "20+ brands signed up after seeing the design"],
+  ],
+  "cart-abandonment-recovery": [
+    ["Cover", "Cart Abandonment Recovery"],
+    ["Overview", "A plugin that brings back shoppers who leave at checkout"],
+    ["The Problem", "A useful plugin that looked like any settings page"],
+    ["The Problem", "What the design had to do"],
+    ["Final Solution", "How a forgotten checkout becomes a sale"],
+    ["Solution Explanation", "Five changes, from clearer emails to new channels"],
+    [decision(1), "Where do all the new reports go?"],
+    [decision(1), "Reports became a dropdown, after we tried the familiar options"],
+    [decision(2), "Should Email Logs open in a drawer or on a full page?"],
+    [decision(2), "One cart’s worth of data settled it, and I changed my mind"],
+    [decision(3), "What should the dashboard chart show?"],
+    [decision(3), "The chart always compares what’s left with what came back"],
+    [decision(4), "Should shoppers have to give their email?"],
+    [decision(4), "Shoppers can skip the popup, unless the owner decides otherwise"],
+    ["Design System", "Built on ForceUI, a system I helped create"],
+    ["Process", "From a board of competitor screens to a full admin"],
+    ["Future Scope", "What the new dashboard makes possible next"],
+    ["Learnings", "What a plugin people rely on taught me"],
+    ["Outcome", "The same job, with many more ways to do it well"],
+  ],
+  "modern-cart": [
+    ["Cover", "ModernCart"],
+    ["Overview", "A side cart that lets shoppers check out without leaving the page"],
+    ["The Problem", "Built, but not ready for the people using it"],
+    ["The Problem", "What the design had to do"],
+    ["Final Solution", "How shoppers add more without searching"],
+    ["Solution Explanation", "What made the cart feel finished for everyone"],
+    [decision(1), "What should free users see when a feature moves to Pro?"],
+    [decision(1), "The team hid them, after seeing both options"],
+    [decision(2), "What should a cart show besides the items in it?"],
+    [decision(2), "The cart suggests one or two products, and stays out of the way"],
+    [decision(3), "What if a sliding cart doesn’t suit the store?"],
+    [decision(3), "I added a popup cart, and kept the sliding cart as the default"],
+    [decision(4), "Why were owners likely to leave the styling alone?"],
+    [decision(4), "Every style setting can go back to its default"],
+    ["Design System", "Built on ForceUI, which made one week enough to launch"],
+    ["Process", "One week to launch, then three months to improve"],
+    ["Future Scope", "What comes next, with 60K+ stores live"],
+    ["Learnings", "What shipping in one week taught me"],
+    ["Outcome", "From an unreleased build to a cart on 60K+ stores"],
+  ],
+  expenzo: [
+    ["Cover", "Expenzo"],
+    ["Overview", "An app that reads the receipt, so owners don’t have to type it"],
+    ["The Problem", "Bookkeeping in notebooks, and a rush every month"],
+    ["The Problem", "What the design had to do"],
+    ["Final Solution", "How a GST reminder becomes a ready file"],
+    ["Solution Explanation", "Five screens that replace the notebook and Excel"],
+    [decision(1), "Which fields does an expense form really need?"],
+    [decision(1), "The form copies the ledgers owners already keep"],
+    [decision(2), "Should an owner wait while a receipt is being read?"],
+    [decision(2), "Scanning runs in the background, and the owner checks the result"],
+    [decision(3), "Which choices belong on a “please wait” pop-up?"],
+    [decision(3), "“Add Manually” moved to the moment it’s needed"],
+    [decision(4), "Is a menu item enough for exporting GST records?"],
+    [decision(4), "Exporting got its own screen, so owners get the right file"],
+    ["Design System", "A small system built for money on a phone"],
+    ["Process", "From a guess about receipts to a prototype"],
+    ["Future Scope", "Where Expenzo could go after the prototype"],
+    ["Learnings", "What paper-first businesses taught me"],
+    ["Outcome", "From typing receipts to reviewing scans"],
+  ],
+};
+
+// A deck has its own address, /#slides/<slug>, so it can be shared and the Back button closes it.
+export const slidesHash = (slug: string) => `#slides/${slug}`;
+
+export function slugFromHash() {
+  const slug = window.location.hash.match(/^#slides\/([\w-]+)$/)?.[1];
+  return slug && slideDecks[slug] ? slug : null;
+}

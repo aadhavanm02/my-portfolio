@@ -1,0 +1,242 @@
+/* The slide decks, opened over the Work page. */
+.slides {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #141414;
+  color: #fff;
+  overscroll-behavior: contain;
+}
+
+.slides::backdrop {
+  background: #141414;
+}
+
+.slides__stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  background: #141414;
+}
+
+.slides__bar {
+  display: grid;
+  height: 64px;
+  flex: 0 0 auto;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px 0 24px;
+  transition: opacity 0.25s ease;
+}
+
+.slides__title {
+  overflow: hidden;
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slides__pager,
+.slides__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slides__actions {
+  justify-content: flex-end;
+}
+
+.slides__count {
+  min-width: 64px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.slides__bar button,
+.slides__bar a {
+  display: grid;
+  min-width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.slides__bar a {
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.slides__bar button:hover:not(:disabled),
+.slides__bar a:hover {
+  background: rgb(255 255 255 / 22%);
+}
+
+.slides__bar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slides__bar :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.slides__track {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  container-type: size;
+  overflow: auto hidden;
+  outline: none;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slides__page {
+  display: grid;
+  width: 100cqw;
+  height: 100cqh;
+  flex: 0 0 auto;
+  place-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* The largest 16 by 9 slide that fits the space. */
+.slides__slide {
+  --gap: 24px;
+  width: min(100cqw - var(--gap) * 2, (100cqh - var(--gap)) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.slides__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Full screen, and phones: the slide gets all the space, with the controls on top of it. */
+.slides__stage.is-full .slides__bar {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  background: rgb(20 20 20 / 88%);
+}
+
+.slides__stage.is-full.is-idle {
+  cursor: none;
+}
+
+.slides__stage.is-full.is-idle .slides__bar:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slides__stage.is-full .slides__slide,
+.slides__stage.is-phone .slides__slide {
+  --gap: 0px;
+  border-radius: 0;
+}
+
+.slides__stage.is-phone .slides__bar {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  height: auto;
+  padding: 0;
+  pointer-events: none;
+}
+
+.slides__stage.is-phone .slides__title,
+.slides__stage.is-phone .slides__pager button,
+.slides__stage.is-phone .slides__actions > :not(.slides__close) {
+  display: none;
+}
+
+.slides__stage.is-phone .slides__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgb(20 20 20 / 72%);
+  pointer-events: auto;
+}
+
+.slides__stage.is-phone .slides__count {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(20 20 20 / 72%);
+  font-size: 12px;
+}
+
+/* A phone held upright: the whole stage lies on its side. */
+.slides__stage.is-turned {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 100dvh;
+  height: 100vw;
+  transform: rotate(90deg);
+  transform-origin: 0 0;
+}
+
+.slides__stage.is-turned .slides__track {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.slides__note {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  place-items: center;
+  padding: 20px;
+  background: #141414;
+}
+
+@media (max-width: 767px) {
+  .slides__bar {
+    padding: 0 10px 0 16px;
+  }
+
+  .slides__title,
+  .slides__bar a {
+    display: none;
+  }
+
+  .slides__bar {
+    grid-template-columns: auto 1fr;
+  }
+}
