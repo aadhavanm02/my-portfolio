@@ -95,7 +95,20 @@ type Post = {
   checks?: PostCheck[];
   lesson?: string;
 };
-type Posts = { updated?: string; lessons?: string[]; items: Post[] };
+// A topic found by the daily search, with a first draft. Picking or skipping it is saved like a job's status.
+type Idea = {
+  id: string;
+  title: string;
+  kind?: string;
+  added: string;
+  // What makes it different from what others have said.
+  why: string;
+  // What to confirm yourself before it goes out.
+  check?: string;
+  text: string;
+  sources?: { title: string; url: string }[];
+};
+type Posts = { updated?: string; lessons?: string[]; items: Post[]; ideas?: Idea[] };
 
 const STATUSES = [
   ["new", "New"],
@@ -155,6 +168,24 @@ const longDate = (date: string) =>
     ? new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
     : "Date not known";
 const weekday = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", { weekday: "short" });
+const isFullDate = (date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date);
+// Out once its day and hour have passed in India. "11 AM" is how the time is saved.
+const isOut = (post: Post) => {
+  if (!isFullDate(post.date)) return true;
+  const [, hour, minute, half] = post.time?.match(/^(\d{1,2})(?::(\d{2}))? (AM|PM)$/) || [];
+  const at = hour ? `${String((Number(hour) % 12) + (half === "PM" ? 12 : 0)).padStart(2, "0")}:${minute || "00"}` : "00:00";
+  return Date.now() >= Date.parse(`${post.date}T${at}:00+05:30`);
+};
+// "2026-08" as "Aug 2026".
+const monthOnly = (date: string) => new Date(`${date}-01T00:00:00`).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+const lastCheck = (post: Post) => post.checks?.[post.checks.length - 1];
+const postStatus = (post: Post, current?: Post): { key: string; label: string } => {
+  if (!isOut(post)) return { key: "scheduled", label: "Scheduled" };
+  if (lastCheck(post)) return { key: "reviewed", label: "Reviewed" };
+  if (post.checkOn && post.checkOn <= today()) return { key: "due", label: "Review due" };
+  return post === current ? { key: "live", label: "Live now" } : { key: "due", label: "Waiting for review" };
+};
+const StatusTag = ({ status }: { status: { key: string; label: string } }) => <span className={`tk-tag tk-tag--${status.key}`}>{status.label}</span>;
 const statusLabel = (value: string) => STATUSES.find(([v]) => v === value)?.[1] || "New";
 
 const niceDate = (date: string) =>
@@ -186,6 +217,7 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
   const [openPost, setOpenPost] = useState(() => idFromHash("post"));
   const [tracking, setTracking] = useState<Record<string, Tracking>>({});
   const [posts, setPosts] = useState<Posts>({ items: [] });
+  const [postTab, setPostTab] = useState<"coming" | "posted" | "ideas">("coming");
   const [sentFilter, setSentFilter] = useState("all");
   const [answers, setAnswers] = useState<Record<string, Answer[]>>({});
 
@@ -413,7 +445,7 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
       </div>}
 
       {error && <p className="admin-error" role="alert">{error}</p>}
-      {page === "posts" ? (openPost ? postPage(posts.items.find((p) => p.id === openPost)) : postList())
+      {page === "posts" ? (openPost ? postPage(posts.items.find((p) => p.id === openPost), posts.ideas?.find((i) => i.id === openPost)) : postList())
         : openId ? jobPage(openJob)
         : tab === "applied" ? sentList()
         : tab === "openings" ? openings()
@@ -510,74 +542,188 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
   }
 
   function postList() {
-    const now = today();
-    const items = [...posts.items].sort((a, b) => a.date.localeCompare(b.date));
-    const last = (p: Post) => p.checks?.[p.checks.length - 1];
-    const measured = items.filter(last).sort((a, b) => last(b)!.impressions - last(a)!.impressions);
-    const waiting = items.filter((p) => p.date <= now && !last(p));
-    const coming = items.filter((p) => p.date > now && !last(p));
-    const next = waiting[0] || coming[0];
-    const rest = [...waiting, ...coming].filter((p) => p !== next);
-    const most = measured.length ? last(measured[0])!.impressions : 1;
+    // Posts with only a month ("2026-08") are the old ones, from before the queue.
+    const dated = posts.items.filter((p) => isFullDate(p.date)).sort((a, b) => a.date.localeCompare(b.date));
+    const out = dated.filter(isOut);
+    // The newest post stays on top until the next one goes live.
+    const current = out[out.length - 1] || dated[0];
+    const live = Boolean(current && isOut(current));
+    const after = current ? dated[dated.indexOf(current) + 1] : undefined;
+    const coming = dated.filter((p) => !isOut(p) && p !== current);
+    const posted = posts.items
+      .filter((p) => p !== current && !coming.includes(p))
+      .sort((a, b) => b.date.localeCompare(a.date));
+    const views = posted.filter(lastCheck).map((p) => lastCheck(p)!.impressions).sort((a, b) => a - b);
+    const half = Math.floor(views.length / 2);
+    const usual = views.length ? Math.round(views.length % 2 ? views[half] : (views[half - 1] + views[half]) / 2) : 0;
+    const showPosted = postTab === "posted";
+    const rows = showPosted ? posted : coming;
+    const skipped = (i: Idea) => (ideaStatus(i).key === "skipped" ? 1 : 0);
+    const ideas = [...(posts.ideas || [])].sort((a, b) => skipped(a) - skipped(b) || b.added.localeCompare(a.added));
+    const tabs = [["coming", "Coming up", coming.length], ["posted", "Posted", posted.length], ["ideas", "New ideas", ideas.filter((i) => !skipped(i)).length]] as const;
     return (
       <div className="tk">
-        <div className="tk-top">
-          {next ? (
-            <a className="tk-next" href={`#post/${next.id}`}>
-              {next.video ? <Cover id={next.id} password={password} title={next.title} /> : null}
-              <span className="tk-next__text">
-              <span className="tk-next__when"><CalendarBlank aria-hidden size={18} weight="fill" />{next.date <= now ? "Posted" : "Next post"} {weekday(next.date)} {shortDate(next.date)}{next.time ? `, ${next.time}` : ""}</span>
-              <b>{next.title}</b>
-              <span className="tk-next__line">{next.text.split("\n").filter((x) => x && !x.startsWith("#")).slice(0, 4).map((x) => <span key={x}>{x}</span>)}</span>
-              <span className="tk-next__check">Read the numbers on {shortDate(next.checkOn)}</span>
-              </span>
-            </a>
-          ) : <p className="tk-none">No post is queued.</p>}
-          {measured.length ? (
-            <section className="tk-views">
-              <h2>Views per post</h2>
-              <ul>
-                {measured.slice(0, 8).map((p) => (
-                  <li key={p.id}>
-                    <a href={`#post/${p.id}`}>
-                      <span>{p.title}</span>
-                      <b>{last(p)!.impressions.toLocaleString("en-IN")}</b>
-                      <i aria-hidden><i style={{ width: `${Math.max(1, (last(p)!.impressions / most) * 100)}%` }} /></i>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </div>
+        {current ? hero(current, live, after, usual) : <p className="tk-none">No post is queued.</p>}
+        <section className="tk-posts">
+          <div aria-label="Other posts" className="tk-switch" role="group">
+            {tabs.map(([value, label, n]) => (
+              <button aria-pressed={postTab === value} key={value} onClick={() => setPostTab(value)} type="button">{label} <span>{n}</span></button>
+            ))}
+          </div>
+          {postTab === "ideas" ? ideaTable(ideas) : rows.length ? (
+            <table className={`tk-table${showPosted ? " tk-table--posted" : ""}`}>
+              <caption className="tk-hide">{showPosted ? "Posts that are out, with their numbers" : "Posts that are scheduled"}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Post</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">{showPosted ? "Posted" : "Goes live"}</th>
+                  {showPosted
+                    ? <><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Comments</th></>
+                    : <th scope="col">Review</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((p) => {
+                  const c = lastCheck(p);
+                  return (
+                    <tr key={p.id}>
+                      <th scope="row">
+                        <a href={`#post/${p.id}`}>
+                          {p.video ? <Cover id={p.id} password={password} title={p.title} /> : null}
+                          <span>{p.title}</span>
+                        </a>
+                      </th>
+                      <td className="tk-table__status"><StatusTag status={postStatus(p, current)} /></td>
+                      <td>{p.kind || ""}</td>
+                      <td>{isFullDate(p.date) ? `${weekday(p.date)} ${shortDate(p.date)}` : monthOnly(p.date)}</td>
+                      {showPosted ? (
+                        <>
+                          <td data-label="Views">{c ? c.impressions.toLocaleString("en-IN") : "–"}</td>
+                          <td data-label="Likes">{c ? c.likes : "–"}</td>
+                          <td data-label="Comments">{c ? c.comments : "–"}</td>
+                        </>
+                      ) : <td data-label="Review">{shortDate(p.checkOn)}</td>}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          ) : <p className="tk-none">{showPosted ? "Nothing is posted yet." : "Nothing else is queued."}</p>}
+        </section>
         {posts.lessons?.length ? (
           <section className="tk-lessons">
             <h2>What the numbers say so far</h2>
             <ul>{posts.lessons.map((l) => <li key={l}>{l}</li>)}</ul>
           </section>
         ) : null}
-        {rest.length ? (
-          <section className="tk-day">
-            <h2>After that <span>{rest.length} posts</span></h2>
-            <ul className="tk-gallery">
-              {rest.map((p) => (
-                <li key={p.id}>
-                  <a href={`#post/${p.id}`}>
-                    {p.video ? <Cover id={p.id} password={password} title={p.title} /> : null}
-                    <b>{p.title}</b>
-                    <span>{weekday(p.date)} {shortDate(p.date)}{p.kind ? ` · ${p.kind}` : ""}</span>
-                    <span>Check {shortDate(p.checkOn)}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
       </div>
     );
   }
 
-  function postPage(post?: Post) {
+  function ideaStatus(idea: Idea) {
+    const state = stateOf(idea.id);
+    return state === "saved" ? { key: "picked", label: "Picked" } : state === "not-a-fit" ? { key: "skipped", label: "Skipped" } : { key: "idea", label: "New idea" };
+  }
+
+  function ideaTable(ideas: Idea[]) {
+    if (!ideas.length) return <p className="tk-none">No ideas yet. New ones are added every day.</p>;
+    return (
+      <table className="tk-table tk-table--ideas">
+        <caption className="tk-hide">Ideas for new posts</caption>
+        <thead>
+          <tr><th scope="col">Idea</th><th scope="col">Status</th><th scope="col">Type</th><th scope="col">Added</th></tr>
+        </thead>
+        <tbody>
+          {ideas.map((i) => (
+            <tr key={i.id}>
+              <th scope="row"><a href={`#post/${i.id}`}><span>{i.title}<small>{i.why}</small></span></a></th>
+              <td className="tk-table__status"><StatusTag status={ideaStatus(i)} /></td>
+              <td>{i.kind || ""}</td>
+              <td>{shortDate(i.added)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+
+  function ideaPage(idea: Idea) {
+    const state = stateOf(idea.id);
+    const choose = (next: string) => save(idea.id, state === next ? "new" : next);
+    return (
+      <article className="job-page tk tk-post tk-post--plain">
+        <a className="tk-back" href="#"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
+        <header className="tk-head">
+          <div>
+            <h2>{idea.title}</h2>
+            <p>Added {shortDate(idea.added)}{idea.kind ? ` · ${idea.kind}` : ""}</p>
+          </div>
+          <StatusTag status={ideaStatus(idea)} />
+        </header>
+        <div className="tk-choose">
+          <button aria-pressed={state === "saved"} onClick={() => choose("saved")} type="button">{state === "saved" ? "Picked" : "Use this idea"}</button>
+          <button aria-pressed={state === "not-a-fit"} className="is-quiet" onClick={() => choose("not-a-fit")} type="button">{state === "not-a-fit" ? "Skipped" : "Not for me"}</button>
+        </div>
+        <section className="tk-lessons">
+          <h2>What's new about it</h2>
+          <p>{idea.why}</p>
+          {idea.check ? <><h2>Check this yourself first</h2><p>{idea.check}</p></> : null}
+        </section>
+        <section className="job-page__answers"><AnswerCard item={{ q: "First draft", a: idea.text }} /></section>
+        {idea.sources?.length ? (
+          <section className="tk-lessons">
+            <h2>Where the facts come from</h2>
+            <ul>{idea.sources.map((x) => <li key={x.url}><a href={x.url} rel="noreferrer" target="_blank">{x.title}</a></li>)}</ul>
+          </section>
+        ) : null}
+      </article>
+    );
+  }
+
+  // The post that is live now, or the first one to go out, with its own numbers beside it.
+  function hero(post: Post, live: boolean, after: Post | undefined, usual: number) {
+    const c = lastCheck(post);
+    const days = Math.round((Date.parse(post.date) - Date.parse(today())) / 86400000);
+    const when = live ? "Live now" : days <= 0 ? "Out today" : days === 1 ? "Out tomorrow" : `Out in ${days} days`;
+    const times = c && usual ? c.impressions / usual : 0;
+    return (
+      <section aria-label={live ? "Live post" : "Next post"} className="tk-hero">
+        <a className="tk-hero__post" href={`#post/${post.id}`}>
+          {post.video ? <Cover id={post.id} password={password} title={post.title} /> : null}
+          <span className="tk-hero__text">
+            <span className={`tk-hero__when${live ? " is-live" : ""}`}>{when}</span>
+            <b>{post.title}</b>
+            <span className="tk-hero__date">{weekday(post.date)} {shortDate(post.date)}{post.time ? `, ${post.time}` : ""}{post.kind ? ` · ${post.kind}` : ""}</span>
+            <span className="tk-hero__open">Open post<CaretRight aria-hidden size={16} weight="bold" /></span>
+          </span>
+        </a>
+        <div className="tk-hero__side">
+          <h2>{live ? "How it's doing" : "Numbers"}</h2>
+          <dl className={`tk-hero__numbers${c ? "" : " is-empty"}`}>
+            <div><dt><Eye aria-hidden size={18} />Views</dt><dd>{c ? c.impressions.toLocaleString("en-IN") : "–"}</dd></div>
+            <div><dt><Heart aria-hidden size={18} />Likes</dt><dd>{c ? c.likes : "–"}</dd></div>
+            <div><dt><ChatCircle aria-hidden size={18} />Comments</dt><dd>{c ? c.comments : "–"}</dd></div>
+          </dl>
+          {usual ? (
+            <p className="tk-hero__usual">
+              {c ? `${times >= 1.15 ? "Better than usual" : times <= 0.85 ? "Lower than usual" : "About the same as usual"}. ` : ""}
+              Your posts usually get about {(Math.round(usual / 10) * 10).toLocaleString("en-IN")} views.
+            </p>
+          ) : null}
+          <ol className="tk-steps">
+            <li className={live ? "is-done" : ""}><b>{live ? "Went live" : "Goes live"}</b><span>{weekday(post.date)} {shortDate(post.date)}{post.time ? `, ${post.time}` : ""}</span></li>
+            <li className={c ? "is-done" : ""}><b>{c ? "Reviewed" : "Review the numbers"}</b><span>{c ? post.lesson || `Read on ${shortDate(c.date)}` : post.checkOn ? `${weekday(post.checkOn)} ${shortDate(post.checkOn)}` : "Date not set"}</span></li>
+            {after ? <li><b>Improve the next post</b><span>{after.title}, live on {weekday(after.date)} {shortDate(after.date)}</span></li> : null}
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
+  function postPage(post?: Post, idea?: Idea) {
+    if (idea) return ideaPage(idea);
     if (!post) {
       return (
         <div className="job-page">
@@ -587,18 +733,20 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
       );
     }
     const c = post.checks?.[post.checks.length - 1];
+    const liveNow = posts.items.filter((p) => isFullDate(p.date) && isOut(p)).sort((a, b) => b.date.localeCompare(a.date))[0];
     const older = post.checks?.slice(0, -1) || [];
     return (
-      <article className="job-page tk">
+      <article className={`job-page tk tk-post${post.video ? "" : " tk-post--plain"}`}>
         <a className="tk-back" href="#"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
         <header className="tk-head">
           <div>
             <h2>{post.title}</h2>
-            <p>{post.date > today() ? "Goes out" : "Posted"} {post.when?.replace("About", "about") || longDate(post.date)}{post.time ? `, ${post.time}` : ""}</p>
+            <p>{isOut(post) ? "Posted" : "Goes out"} {post.when?.replace("About", "about") || longDate(post.date)}{post.time ? `, ${post.time}` : ""}{post.kind ? ` · ${post.kind}` : ""}</p>
           </div>
-          {post.kind ? <span className="tk-tag">{post.kind}</span> : null}
+          <StatusTag status={postStatus(post, liveNow)} />
         </header>
         {post.video ? <PostVideo id={post.id} key={post.id} password={password} title={post.title} /> : null}
+        <div className="tk-post__info">
         {c ? (
           <dl className="tk-numbers">
             <div><dt><Eye aria-hidden size={18} />Views</dt><dd>{c.impressions.toLocaleString("en-IN")}</dd></div>
@@ -611,6 +759,7 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
         {post.lesson ? <section className="tk-lessons"><h2>What I take from it</h2><p>{post.lesson}</p></section> : null}
         <section className="job-page__answers"><AnswerCard item={{ q: "Post text", a: post.text }} /></section>
         {post.link ? <a className="jobs-card__open" href={post.link} rel="noreferrer" target="_blank">Open on LinkedIn</a> : null}
+        </div>
       </article>
     );
   }
@@ -891,23 +1040,26 @@ function Cover({ id, password, title }: { id: string; password: string; title: s
   return <span className="tk-cover" ref={box}>{src ? <img alt={`A frame from the video for ${title}`} src={src} /> : null}</span>;
 }
 
+// Starts by itself, without sound. If the phone blocks that, the play button in the controls still works.
 function PostVideo({ id, password, title }: { id: string; password: string; title: string }) {
   const [src, setSrc] = useState("");
-  const [state, setState] = useState<"" | "loading" | "failed">("");
-  if (src) return <video aria-label={`Video for ${title}`} autoPlay className="tk-video" controls loop muted playsInline src={src} />;
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    let live = true;
+    setFailed(false);
+    loadMedia(`${id}.mp4`, password).then((url) => live && setSrc(url)).catch(() => live && setFailed(true));
+    return () => { live = false; };
+  }, [id, password, tries]);
+  if (src) return <video aria-label={`Video for ${title}`} autoPlay={!still} className="tk-video" controls loop muted playsInline src={src} />;
   return (
-    <button
-      aria-label={`Play the video for ${title}`}
-      className="tk-video tk-video--cover"
-      onClick={() => {
-        setState("loading");
-        loadMedia(`${id}.mp4`, password).then(setSrc).catch(() => setState("failed"));
-      }}
-      type="button"
-    >
+    <div className="tk-video tk-video--cover">
       <Cover id={id} password={password} title={title} />
-      <span className="tk-video__play"><Play aria-hidden size={20} weight="fill" />{state === "loading" ? "Loading" : state === "failed" ? "Didn't load, try again" : "Play video"}</span>
-    </button>
+      {failed
+        ? <button className="tk-video__play" onClick={() => setTries((n) => n + 1)} type="button"><Play aria-hidden size={20} weight="fill" />Didn't load, try again</button>
+        : <span className="tk-video__play" role="status">Loading video</span>}
+    </div>
   );
 }
 
