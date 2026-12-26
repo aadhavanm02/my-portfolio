@@ -155,7 +155,7 @@ export type CaseSection = SectionBase &
         // Each row reads Challenge, Goal and, optionally, Constraint.
         mapping: Array<[string, string, string?]>;
       }
-    | { kind: "journey"; video?: MediaItem; lanes: JourneyLane[] }
+    | { kind: "journey"; video?: MediaItem; /* Shown in place of the video while the video is being redone. Remove it to bring the video back. */ animation?: { alt: string; src: string; poster: string }; lanes: JourneyLane[] }
     | {
         kind: "solution";
         // Names for the three beats, when they aren't What I noticed, What I did and Why I chose it.
@@ -2713,7 +2713,7 @@ const blockStudio: CaseStudy = {
       title: "How one sentence becomes a product bundle",
       story: [
         {
-          text: "**Naveen** runs a skincare brand's shopping app on Superfans. He wants shoppers to buy three products together, and he builds the block himself, without writing code. The video follows him as he describes the bundle, answers three short questions and compares two designs on the phone. He checks the rules before the agent builds anything, accepts the finished block, sees it with his own products and publishes it.",
+          text: "**Naveen** runs a skincare brand's shopping app on Superfans. He wants shoppers to buy three products together, and he builds the block himself, without writing code. He describes the bundle, answers three short questions and compares two designs on the phone. He checks the rules before the agent builds anything, accepts the finished block, sees it with his own products and publishes it.",
         },
       ],
       video: {
@@ -2722,6 +2722,11 @@ const blockStudio: CaseStudy = {
         alt: "Block Studio walkthrough. Naveen describes a bundle builder, answers the agent's questions, picks a design, approves the rules, accepts the finished block, checks it with his own products and publishes it.",
         src: `/assets/videos/block-studio-walkthrough.mp4?v=${BS_VERSION}`,
         poster: `/assets/videos/block-studio-walkthrough.webp?v=${BS_VERSION}`,
+      },
+      animation: {
+        alt: "A block being built in Block Studio, from the first message to the questions, the design, the rules, the finished block and publishing.",
+        src: `/assets/videos/block-studio-tour.mp4?v=${BS_VERSION}`,
+        poster: `/assets/videos/block-studio-tour.jpg?v=${BS_VERSION}`,
       },
       lanes: [],
     },
@@ -3144,6 +3149,11 @@ const cartflowsAi: CaseStudy = {
         alt: "CartFlows AI walkthrough. Karthik picks a product, answers three questions, checks the brief, picks a layout for each page, reviews all six and launches the funnel.",
         src: `/assets/videos/cartflows-ai-walkthrough.mp4?v=${CF_VERSION}`,
         poster: `/assets/videos/cartflows-ai-walkthrough.webp?v=${CF_VERSION}`,
+      },
+      animation: {
+        alt: "A funnel being built in CartFlows AI, from reading the store to the brief, the six pages, the review and the launch.",
+        src: `/assets/videos/cartflows-ai-tour.mp4?v=${CF_VERSION}`,
+        poster: `/assets/videos/cartflows-ai-tour.jpg?v=${CF_VERSION}`,
       },
       lanes: [],
     },

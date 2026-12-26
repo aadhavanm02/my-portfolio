@@ -1295,11 +1295,18 @@ function JourneyView({ section }: { section: Extract<CaseSection, { kind: "journ
   const tabsId = useId();
   const lane = section.lanes[activeLane];
 
-  const video = section.video;
+  const { animation, video } = section;
 
   return (
     <div className="case-journey">
-      {video?.src ? (
+      {animation ? (
+        <figure className="case-hero-media case-hero-image">
+          <div className="shot-image shot-image--video case-hero-browser shot-image--browser">
+            <BrowserBar />
+            <InViewVideo aria-label={animation.alt} poster={resolveSrc(animation.poster)} src={resolveSrc(animation.src)} />
+          </div>
+        </figure>
+      ) : video?.src ? (
         <div className="case-journey__video">
           <CaseHeroVideo
             coverImage={resolveSrc(video.poster ?? video.src)}
