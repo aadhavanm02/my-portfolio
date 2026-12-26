@@ -4256,6 +4256,14 @@ function App() {
       </Suspense>
     );
   }
+  // Its sister page for LinkedIn posts, with the same password.
+  if (path === "/linkedin-posts") {
+    return (
+      <Suspense fallback={null}>
+        <TrackerPage page="posts" />
+      </Suspense>
+    );
+  }
   const slug = path.replace(/^\/work\//, "");
   const project = path.startsWith("/work/") ? projects.find((item) => item.slug === slug) : undefined;
 

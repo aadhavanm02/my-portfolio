@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, CalendarBlank, CaretRight, ChatCircle, CheckCircle, Clock, EnvelopeSimple, Eye, Heart, MagnifyingGlass, UsersThree, Wallet, WarningCircle, XCircle } from "@phosphor-icons/react";
+import { ArrowLeft, CalendarBlank, CaretRight, ChatCircle, EnvelopeSimple, Eye, Heart, MagnifyingGlass, Play, UsersThree, Wallet, WarningCircle, XCircle } from "@phosphor-icons/react";
 import "./tracker.css";
 
 // The job tracker at /tracker, private behind the admin password, which is asked once per device.
@@ -66,6 +66,8 @@ type Status = { status: string; note: string; updated: string };
 
 // What happened after applying, who can help, and the pay to ask for. Only the Worker's locked route sends it.
 type Tracking = {
+  // What came back while it is still open: a confirmation email, none though one was expected, or nothing.
+  stage?: "confirmed" | "unconfirmed" | "silent";
   applied?: string;
   via?: string;
   response?: { date: string; text: string };
@@ -86,6 +88,8 @@ type Post = {
   time?: string;
   text: string;
   link?: string;
+  // Set when the post's video and its cover are in the Worker's storage, under the post's id.
+  video?: boolean;
   // The day to go back and read the numbers, two days after posting.
   checkOn?: string;
   checks?: PostCheck[];
@@ -120,12 +124,23 @@ const modeRank = (job: Job) => (job.mode === "On-site" ? 0 : job.mode === "Remot
 const idFromHash = (kind: "job" | "post") =>
   location.hash.startsWith(`#${kind}/`) ? decodeURIComponent(location.hash.slice(kind.length + 2)) : "";
 
-const TABS = ["applied", "openings", "posts", "pitches"] as const;
+const TABS = ["applied", "openings", "pitches"] as const;
 type Tab = (typeof TABS)[number];
-const tabFromHash = (): Tab => TABS.find((t) => location.hash === `#${t}`) || (idFromHash("post") ? "posts" : "applied");
+const tabFromHash = (): Tab => TABS.find((t) => location.hash === `#${t}`) || "applied";
 
 // Everything that has been sent. The rest is still to apply for, or was passed on.
 const SENT = ["applied", "interviewing", "offer", "rejected"];
+
+// Where a sent application stands, best news first and rejections last. The list follows this order.
+const STAGES = [
+  ["offer", "Offer", "They want to hire you."],
+  ["interviewing", "Interviewing", "They answered and want to talk."],
+  ["confirmed", "Confirmed", "They emailed that they got it."],
+  ["unconfirmed", "No confirmation email", "Sent on the company's site, but no email came."],
+  ["silent", "No reply yet", "Sent on LinkedIn, Naukri or by email. Nothing back so far."],
+  ["rejected", "Rejected", "They said no."],
+] as const;
+const stageLabel = (key: string) => STAGES.find(([k]) => k === key)?.[1] || key;
 
 // Today in India, as YYYY-MM-DD, to match how the dates are saved.
 const today = () => new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -150,7 +165,8 @@ const niceDate = (date: string) =>
 const fitLabel = (fit: number) => (fit >= 80 ? "Strong fit" : fit >= 65 ? "Good fit" : "Stretch");
 const fitTone = (fit: number) => (fit >= 80 ? "strong" : fit >= 65 ? "good" : "stretch");
 
-export default function TrackerPage() {
+// The jobs live at /tracker and the posts at /linkedin-posts. Both use the same password and the same data.
+export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts" }) {
   const [password, setPassword] = useState(() => localStorage.getItem(PASSWORD_KEY) || sessionStorage.getItem(ADMIN_KEY) || "");
   const [unlocked, setUnlocked] = useState(false);
   const [typed, setTyped] = useState("");
@@ -196,13 +212,13 @@ export default function TrackerPage() {
   }, [openId, openPost]);
 
   useEffect(() => {
-    document.title = "Tracker";
+    document.title = page === "posts" ? "LinkedIn posts" : "Job tracker";
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex, nofollow";
     document.head.appendChild(meta);
     return () => meta.remove();
-  }, []);
+  }, [page]);
 
   async function load(pass: string) {
     const res = await fetch(`${API}/jobs`, { headers: { Authorization: `Bearer ${pass}` } }).catch(() => null);
@@ -306,11 +322,15 @@ export default function TrackerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [jobs, status, filter, sort, query, city]);
 
+  const stageOf = (job: Job): string => {
+    const state = stateOf(job.id);
+    return state === "applied" ? tracking[job.id]?.stage || "silent" : state;
+  };
   const appliedOn = (job: Job) => tracking[job.id]?.applied || status[job.id]?.updated?.slice(0, 10) || "";
   const sent = jobs.filter((job) => SENT.includes(stateOf(job.id)));
   const toApply = jobs.filter((job) => !SENT.includes(stateOf(job.id)) && stateOf(job.id) !== "not-a-fit" && !job.closed);
   const shownSent = sent
-    .filter((job) => (sentFilter === "all" || stateOf(job.id) === sentFilter) && (!city || job.location.includes(city)))
+    .filter((job) => (sentFilter === "all" || stageOf(job) === sentFilter) && (!city || job.location.includes(city)))
     .filter((job) => [job.role, job.company].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
     .sort((a, b) => appliedOn(b).localeCompare(appliedOn(a)) || a.company.localeCompare(b.company));
 
@@ -347,7 +367,7 @@ export default function TrackerPage() {
             if (typed) signIn();
           }}
         >
-          <h1>Tracker</h1>
+          <h1>{page === "posts" ? "LinkedIn posts" : "Job tracker"}</h1>
           <p>This page is private. You only need to sign in once on this device.</p>
           <input
             aria-label="Password"
@@ -368,15 +388,14 @@ export default function TrackerPage() {
     <main className="admin tracker">
       <header className="admin-head">
         <div>
-          <h1>Tracker</h1>
-          <p>Applications, jobs to apply for, and LinkedIn posts.</p>
+          <h1>{page === "posts" ? "LinkedIn posts" : "Job tracker"}</h1>
         </div>
         <button className="admin-logout" onClick={lock} type="button">Sign out</button>
       </header>
 
-      {openId || openPost ? null : <div className="admin-tabs tracker-tabs">
+      {page === "posts" || openId ? null : <div className="admin-tabs tracker-tabs">
         <nav aria-label="Tracker" className="tracker-tabs__list">
-          {([["applied", "Applied", sent.length], ["openings", "To apply", toApply.length], ["posts", "LinkedIn", posts.items.length], ["pitches", "To pitch", pitches.length]] as const).map(([value, label, n]) => (
+          {([["applied", "Applied", sent.length], ["openings", "To apply", toApply.length], ["pitches", "To pitch", pitches.length]] as const).map(([value, label, n]) => (
             <button
               aria-current={tab === value ? "page" : undefined}
               key={value}
@@ -394,32 +413,26 @@ export default function TrackerPage() {
       </div>}
 
       {error && <p className="admin-error" role="alert">{error}</p>}
-      {openId ? jobPage(openJob)
-        : openPost ? postPage(posts.items.find((p) => p.id === openPost))
+      {page === "posts" ? (openPost ? postPage(posts.items.find((p) => p.id === openPost)) : postList())
+        : openId ? jobPage(openJob)
         : tab === "applied" ? sentList()
         : tab === "openings" ? openings()
-        : tab === "posts" ? postList()
         : pitchList()}
     </main>
   );
 
   // What came back, and how it reads: good, waiting, worth checking, or a no.
+  // What came back, for the last step on a job's page.
   function reply(job: Job): { text: string; tone: "got" | "wait" | "check" | "no" } {
-    const state = stateOf(job.id);
-    const saved = tracking[job.id]?.response?.text;
-    if (saved) return { text: saved, tone: state === "rejected" ? "no" : /^(No confirmation|LinkedIn says)/.test(saved) ? "check" : "got" };
+    const stage = stageOf(job);
     const date = appliedOn(job);
     const days = date ? daysSince(date) : 0;
-    return { text: days > 0 ? `No reply yet, ${days} ${days === 1 ? "day" : "days"}` : "No reply yet", tone: "wait" };
+    const silent = days > 0 ? `No reply yet, ${days} ${days === 1 ? "day" : "days"}` : "No reply yet";
+    const tone = stage === "rejected" ? "no" : stage === "unconfirmed" ? "check" : stage === "silent" ? "wait" : "got";
+    return { text: tracking[job.id]?.response?.text || silent, tone };
   }
 
-  function replyLine(job: Job) {
-    const { text, tone } = reply(job);
-    const Icon = { got: CheckCircle, wait: Clock, check: WarningCircle, no: XCircle }[tone];
-    return <span className={`tk-reply tk-reply--${tone}`}><Icon aria-hidden size={18} weight={tone === "wait" ? "regular" : "fill"} />{text}</span>;
-  }
-
-  // One bar split by share, with its parts below as filters.
+  // One bar split by share, with its parts below as filters. Parts with nothing in them are left out.
   function shareBar(total: number, label: string, parts: { key: string; label: string; n: number }[], picked: string, pick: (key: string) => void) {
     return (
       <section className="tk-share">
@@ -428,8 +441,9 @@ export default function TrackerPage() {
           {parts.filter((x) => x.n).map((x) => <i className={`tk-tone--${x.key}`} key={x.key} style={{ flexGrow: x.n }} />)}
         </div>
         <div aria-label="Show" className="tk-share__parts" role="group">
-          {parts.map((x) => (
-            <button aria-pressed={picked === x.key} disabled={!x.n} key={x.key} onClick={() => pick(picked === x.key ? "all" : x.key)} type="button">
+          <button aria-pressed={!parts.some((x) => x.key === picked)} onClick={() => pick("all")} type="button">All <b>{total}</b></button>
+          {parts.filter((x) => x.n).map((x) => (
+            <button aria-pressed={picked === x.key} key={x.key} onClick={() => pick(picked === x.key ? "all" : x.key)} type="button">
               <i aria-hidden className={`tk-tone--${x.key}`} />{x.label} <b>{x.n}</b>
             </button>
           ))}
@@ -457,29 +471,32 @@ export default function TrackerPage() {
   }
 
   function sentList() {
-    const days = [...new Set(shownSent.map(appliedOn))];
+    const inStage = (key: string, list: Job[]) => list.filter((job) => stageOf(job) === key);
     return (
       <div className="tk">
-        {shareBar(sent.length, "applications sent", SENT.map((key) => ({ key, label: key === "applied" ? "Waiting" : statusLabel(key), n: counts[key] || 0 })), sentFilter, setSentFilter)}
+        {shareBar(sent.length, "applications sent", STAGES.map(([key, label]) => ({ key, label, n: inStage(key, sent).length })), sentFilter, setSentFilter)}
         <div className="tk-tools">{searchBox("Search applications")}{citySelect()}</div>
-        {days.length === 0 ? <p className="tk-none">Nothing matches. Clear the search or the filter.</p> : null}
-        {days.map((day) => {
-          const list = shownSent.filter((job) => appliedOn(job) === day);
+        {shownSent.length === 0 ? <p className="tk-none">Nothing matches. Clear the search or the filter.</p> : null}
+        {STAGES.map(([key, label, about]) => {
+          const list = inStage(key, shownSent);
+          if (!list.length) return null;
           return (
-            <section className="tk-day" key={day}>
-              <h2>{longDate(day)} <span>{list.length} sent</span></h2>
+            <section className="tk-day" key={key}>
+              <div className="tk-stage">
+                <h2><i aria-hidden className={`tk-tone--${key}`} />{label} <span>{list.length}</span></h2>
+                <p>{about}</p>
+              </div>
               <ul className="tk-list">
                 {list.map((job) => (
                   <li key={job.id}>
-                    <a className="tk-row" href={`#job/${job.id}`}>
+                    <a className="tk-row tk-row--sent" href={`#job/${job.id}`}>
                       <Mark name={job.company} />
                       <span className="tk-row__main">
                         <b>{job.company}</b>
                         <span>{job.role}</span>
                       </span>
-                      <span className="tk-row__posted">{job.posted ? `Posted ${shortDate(job.posted)}` : "Post date not known"}</span>
-                      {replyLine(job)}
-                      {stateOf(job.id) === "applied" ? null : <span className={`tk-tag tk-tag--${stateOf(job.id)}`}>{statusLabel(stateOf(job.id))}</span>}
+                      <span className="tk-row__dates"><span>Applied {shortDate(appliedOn(job))}</span><span>{job.posted ? `Posted ${shortDate(job.posted)}` : "Post date not known"}</span></span>
+                      <span className={`tk-tag tk-tag--${key}`}>{label}</span>
                       <CaretRight aria-hidden className="tk-row__go" size={16} weight="bold" />
                     </a>
                   </li>
@@ -507,10 +524,13 @@ export default function TrackerPage() {
         <div className="tk-top">
           {next ? (
             <a className="tk-next" href={`#post/${next.id}`}>
+              {next.video ? <Cover id={next.id} password={password} title={next.title} /> : null}
+              <span className="tk-next__text">
               <span className="tk-next__when"><CalendarBlank aria-hidden size={18} weight="fill" />{next.date <= now ? "Posted" : "Next post"} {weekday(next.date)} {shortDate(next.date)}{next.time ? `, ${next.time}` : ""}</span>
               <b>{next.title}</b>
               <span className="tk-next__line">{next.text.split("\n").filter((x) => x && !x.startsWith("#")).slice(0, 4).map((x) => <span key={x}>{x}</span>)}</span>
               <span className="tk-next__check">Read the numbers on {shortDate(next.checkOn)}</span>
+              </span>
             </a>
           ) : <p className="tk-none">No post is queued.</p>}
           {measured.length ? (
@@ -539,18 +559,14 @@ export default function TrackerPage() {
         {rest.length ? (
           <section className="tk-day">
             <h2>After that <span>{rest.length} posts</span></h2>
-            <ul className="tk-list">
+            <ul className="tk-gallery">
               {rest.map((p) => (
                 <li key={p.id}>
-                  <a className="tk-row tk-row--post" href={`#post/${p.id}`}>
-                    <span className="tk-date"><b>{Number(p.date.slice(8))}</b>{new Date(`${p.date}T00:00:00`).toLocaleDateString("en-GB", { month: "short" })}</span>
-                    <span className="tk-row__main">
-                      <b>{p.title}</b>
-                      <span>{p.text.split("\n")[0]}</span>
-                    </span>
-                    {p.kind ? <span className="tk-tag">{p.kind}</span> : null}
-                    <span className="tk-row__posted">Check {shortDate(p.checkOn)}</span>
-                    <CaretRight aria-hidden className="tk-row__go" size={16} weight="bold" />
+                  <a href={`#post/${p.id}`}>
+                    {p.video ? <Cover id={p.id} password={password} title={p.title} /> : null}
+                    <b>{p.title}</b>
+                    <span>{weekday(p.date)} {shortDate(p.date)}{p.kind ? ` · ${p.kind}` : ""}</span>
+                    <span>Check {shortDate(p.checkOn)}</span>
                   </a>
                 </li>
               ))}
@@ -565,7 +581,7 @@ export default function TrackerPage() {
     if (!post) {
       return (
         <div className="job-page">
-          <a className="tk-back" href="#posts"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
+          <a className="tk-back" href="#"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
           <p className="tk-none">This post isn't on the tracker.</p>
         </div>
       );
@@ -574,7 +590,7 @@ export default function TrackerPage() {
     const older = post.checks?.slice(0, -1) || [];
     return (
       <article className="job-page tk">
-        <a className="tk-back" href="#posts"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
+        <a className="tk-back" href="#"><ArrowLeft aria-hidden size={16} weight="bold" />All posts</a>
         <header className="tk-head">
           <div>
             <h2>{post.title}</h2>
@@ -582,6 +598,7 @@ export default function TrackerPage() {
           </div>
           {post.kind ? <span className="tk-tag">{post.kind}</span> : null}
         </header>
+        {post.video ? <PostVideo id={post.id} key={post.id} password={password} title={post.title} /> : null}
         {c ? (
           <dl className="tk-numbers">
             <div><dt><Eye aria-hidden size={18} />Views</dt><dd>{c.impressions.toLocaleString("en-IN")}</dd></div>
@@ -738,6 +755,7 @@ export default function TrackerPage() {
             <h2>{job.role}</h2>
             <p>{job.company}</p>
             <p>{[job.location, job.mode, job.experience, job.salary].filter((x) => x && !x.startsWith("Not stated")).join(" · ")}</p>
+            {wasSent ? <p><span className={`tk-tag tk-tag--${stageOf(job)}`}>{stageLabel(stageOf(job))}</span></p> : null}
           </div>
           <span className={`tk-fit tk-fit--${fitTone(job.fit)}`}><b>{job.fit}</b><span>{fitLabel(job.fit)}</span></span>
         </header>
@@ -839,6 +857,58 @@ export default function TrackerPage() {
       </article>
     );
   }
+}
+
+// Covers and videos of posts that aren't out yet, so they come through the locked Worker, not a public link.
+const loaded = new Map<string, Promise<string>>();
+function loadMedia(file: string, password: string) {
+  let url = loaded.get(file);
+  if (!url) {
+    url = fetch(`${API}/media/${file}`, { headers: { Authorization: `Bearer ${password}` } }).then(async (res) => {
+      if (!res.ok) throw new Error("Couldn't load it");
+      return URL.createObjectURL(await res.blob());
+    });
+    url.catch(() => loaded.delete(file));
+    loaded.set(file, url);
+  }
+  return url;
+}
+
+function Cover({ id, password, title }: { id: string; password: string; title: string }) {
+  const [src, setSrc] = useState("");
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    let live = true;
+    // Only fetched once it is about to be seen.
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      loadMedia(`${id}.jpg`, password).then((url) => live && setSrc(url)).catch(() => {});
+    }, { rootMargin: "300px" });
+    if (box.current) seen.observe(box.current);
+    return () => { live = false; seen.disconnect(); };
+  }, [id, password]);
+  return <span className="tk-cover" ref={box}>{src ? <img alt={`A frame from the video for ${title}`} src={src} /> : null}</span>;
+}
+
+function PostVideo({ id, password, title }: { id: string; password: string; title: string }) {
+  const [src, setSrc] = useState("");
+  const [state, setState] = useState<"" | "loading" | "failed">("");
+  if (src) return <video aria-label={`Video for ${title}`} autoPlay className="tk-video" controls loop muted playsInline src={src} />;
+  return (
+    <button
+      aria-label={`Play the video for ${title}`}
+      className="tk-video tk-video--cover"
+      onClick={() => {
+        setState("loading");
+        loadMedia(`${id}.mp4`, password).then(setSrc).catch(() => setState("failed"));
+      }}
+      type="button"
+    >
+      <Cover id={id} password={password} title={title} />
+      <span className="tk-video__play"><Play aria-hidden size={20} weight="fill" />{state === "loading" ? "Loading" : state === "failed" ? "Didn't load, try again" : "Play video"}</span>
+    </button>
+  );
 }
 
 // A company or person as two letters on a soft colour, always the same one for the same name.

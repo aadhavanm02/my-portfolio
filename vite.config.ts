@@ -77,14 +77,16 @@ function pageCopies(): Plugin {
           .replace(`content="Aadhavan M portfolio home page"`, `content="The ${attr(title.replace(" | Aadhavan M", ""))} page of Aadhavan M's portfolio"`);
         writeFileSync(`dist/${route}/index.html`, page);
       }
-      // The job tracker gets a plain copy that search engines are told to skip. It stays out of the sitemap.
-      mkdirSync("dist/tracker", { recursive: true });
-      writeFileSync(
-        "dist/tracker/index.html",
-        html
-          .replace(`<link rel="canonical" href="${home}" />`, `<meta name="robots" content="noindex, nofollow" />`)
-          .replace(`<title>${homeTitle}</title>`, "<title>Tracker</title>"),
-      );
+      // The two private trackers get a plain copy that search engines are told to skip. They stay out of the sitemap.
+      for (const [folder, title] of [["tracker", "Job tracker"], ["linkedin-posts", "LinkedIn posts"]]) {
+        mkdirSync(`dist/${folder}`, { recursive: true });
+        writeFileSync(
+          `dist/${folder}/index.html`,
+          html
+            .replace(`<link rel="canonical" href="${home}" />`, `<meta name="robots" content="noindex, nofollow" />`)
+            .replace(`<title>${homeTitle}</title>`, `<title>${title}</title>`),
+        );
+      }
       // Concepts sent to one company get the same treatment.
       mkdirSync("dist/ideas/dreamteam/demo", { recursive: true });
       const pitch = html

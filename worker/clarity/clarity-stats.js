@@ -8,6 +8,7 @@
 // POST /refresh  Authorization: Bearer <password>  -> saves today's snapshot now (once a day at most)
 // GET  /jobs     Authorization: Bearer <password>  -> { jobs, status, answers, tracking, posts, unlocked: true }
 //                (all but status are loaded with wrangler kv put)
+// GET  /media/<file>  Authorization: Bearer <password>  -> a LinkedIn post's cover or video
 // POST /jobs/status { id, status, note }  password -> saves where an application or a pitch stands
 
 const ALLOWED_ORIGINS = ["https://aadhavanm02.github.io", "http://localhost:5173"];
@@ -122,6 +123,15 @@ export default {
         env.STATS.get("linkedin-posts", "json"),
       ]);
       return json({ jobs: jobs || { updated: null, items: [] }, status: status || {}, answers: answers || {}, tracking: tracking || {}, posts: posts || { items: [] }, unlocked: true }, 200, origin);
+    }
+    if (path.startsWith("/media/") && request.method === "GET") {
+      // A post's cover or video. Kept here, not on the public site, because most posts aren't out yet.
+      const file = path.slice(7);
+      if (!/^[a-z0-9-]+\.(jpg|mp4)$/.test(file)) return json({ error: "Not found" }, 404, origin);
+      const body = await env.STATS.get(`media:${file}`, "stream");
+      if (!body) return json({ error: "Not found" }, 404, origin);
+      const type = file.endsWith(".mp4") ? "video/mp4" : "image/jpeg";
+      return new Response(body, { headers: { "Content-Type": type, "Cache-Control": "private, max-age=86400", ...cors(origin) } });
     }
     if (path === "/stats" && request.method === "GET") {
       return json({ days: await readDays(env), today: indiaDate() }, 200, origin);
