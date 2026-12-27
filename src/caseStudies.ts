@@ -204,6 +204,7 @@ export type CaseStudy = {
     name: string;
     about: string;
     logo: string;
+    // Three short facts, each on one line. The last one is always how long the project took.
     stats: Array<{ value: string; label: string }>;
     // Empty for a concept with nothing live to visit.
     links: Array<{ label: string; href: string }>;
@@ -760,9 +761,8 @@ const cartAbandonment: CaseStudy = {
     logo: "/assets/products/cart-abandonment.webp",
     stats: [
       { value: "300K+", label: "Active installs" },
-      { value: "4.8 / 5", label: "WordPress.org rating" },
+      { value: "6", label: "Rival plugins studied" },
       { value: "2 months", label: "May to June 2025" },
-      { value: "Designer", label: "With a PM and developers" },
     ],
     links: [
       { label: "See it on WordPress", href: "https://wordpress.org/plugins/woo-cart-abandonment-recovery/" },
@@ -1126,9 +1126,8 @@ const modernCart: CaseStudy = {
     logo: "/assets/products/modern-cart.webp",
     stats: [
       { value: "60K+", label: "Active installs" },
-      { value: "4.9 / 5", label: "WordPress.org rating" },
+      { value: "1 week", label: "To get launch ready" },
       { value: "3 months", label: "April to June 2025" },
-      { value: "Only designer", label: "With a PM and developers" },
     ],
     links: [
       { label: "See it on WordPress", href: "https://wordpress.org/plugins/modern-cart/" },
@@ -1733,10 +1732,9 @@ const superfansSocialFeed: CaseStudy = {
     about: "Turns Shopify stores into shopping apps",
     logo: "/assets/companies/superfans.png",
     stats: [
-      { value: "20+", label: "Brands signed up after the demo" },
-      { value: "4.9 / 5", label: "Shopify App Store rating" },
-      { value: "3 months", label: "Both releases designed" },
-      { value: "Only designer", label: "Spec to QA" },
+      { value: "5,000+", label: "Shopify brands" },
+      { value: "20+", label: "Signed up after demo" },
+      { value: "3 months", label: "For both releases" },
     ],
     links: [
       { label: "See it on Shopify", href: "https://apps.shopify.com/vajro" },
@@ -2240,10 +2238,9 @@ const expenzo: CaseStudy = {
     about: "A concept app for small business owners",
     logo: "/assets/products/expenzo.webp",
     stats: [
-      { value: "Concept", label: "Self-initiated, not shipped" },
+      { value: "Concept", label: "Not shipped" },
+      { value: "5 owners", label: "Interviewed" },
       { value: "3 months", label: "Sep to Nov 2024" },
-      { value: "5 owners", label: "Interviewed for research" },
-      { value: "Designer", label: "Solo, research to prototype" },
     ],
     links: [],
   },
@@ -2742,8 +2739,7 @@ const blockStudio: CaseStudy = {
     logo: "/assets/companies/superfans.png",
     stats: [
       { value: "5,000+", label: "Shopify brands" },
-      { value: "4.9 / 5", label: "Shopify App Store rating" },
-      { value: "890+", label: "Reviews from merchants" },
+      { value: "50+", label: "Review notes written" },
     ],
     links: [
       { label: "See it on Shopify", href: "https://apps.shopify.com/vajro" },
@@ -3203,8 +3199,7 @@ const cartflowsAi: CaseStudy = {
     logo: "/assets/products/cartflows.webp",
     stats: [
       { value: "200K+", label: "Active installs" },
-      { value: "4.8 / 5", label: "WordPress.org rating" },
-      { value: "520+", label: "Reviews from store owners" },
+      { value: "6", label: "Pages in every funnel" },
     ],
     links: [
       { label: "See it on WordPress", href: "https://wordpress.org/plugins/cartflows/" },

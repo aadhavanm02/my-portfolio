@@ -11691,15 +11691,21 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   margin-top: 2px;
 }
 
-.product-box__name span,
-.product-box__stats dt {
+.product-box__name span {
   text-wrap: balance;
+}
+
+.product-box .product-box__stats dt,
+.product-box .product-box__stats dd {
+  text-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .product-box__stats {
   display: grid;
   flex: 1 0 100%;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   margin: 0;
   padding: 24px 0;
   border-radius: 18px;
@@ -11766,26 +11772,9 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   outline-offset: 3px;
 }
 
-.product-box__stats--four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.product-box__stats--four > div {
-  padding: 0 24px;
-}
-
-.product-box__stats--four dd {
-  font-size: 30px;
-}
-
 @media (min-width: 768px) and (max-width: 1199px) {
-  .product-box__stats--four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 28px;
-  }
-
-  .product-box__stats--four > div:nth-child(3) {
-    border-left: 0;
+  .product-box__stats > div {
+    padding: 0 20px;
   }
 }
 
@@ -11923,7 +11912,7 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 
   .product-box__stats {
     flex: none;
-    grid-template-columns: 1fr;
+    grid-auto-flow: row;
     padding: 4px 16px;
   }
 
@@ -11971,4 +11960,18 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 button.mobile-toc-button .mobile-toc-button__label {
   text-wrap: nowrap;
   white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .product-box .product-box__stats {
+    padding: 4px 12px;
+  }
+
+  .product-box .product-box__stats dt {
+    font-size: 13px;
+  }
+
+  .product-box .product-box__stats dd {
+    font-size: 19px;
+  }
 }

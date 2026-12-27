@@ -1224,7 +1224,7 @@ function ProductBox({ product }: { product: NonNullable<CaseStudy["product"]> })
           ))}
         </div>
       ) : null}
-      <dl className={`product-box__stats${product.stats.length > 3 ? " product-box__stats--four" : ""}`}>
+      <dl className="product-box__stats">
         {product.stats.map((stat) => (
           <div key={stat.label}>
             <dt>{stat.label}</dt>
