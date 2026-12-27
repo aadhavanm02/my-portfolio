@@ -11776,6 +11776,10 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   .product-box__stats > div {
     padding: 0 20px;
   }
+
+  .product-box .product-box__stats dd {
+    font-size: 30px;
+  }
 }
 
 /* A user flow: one card per step, joined by arrows. */
