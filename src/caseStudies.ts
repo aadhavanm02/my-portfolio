@@ -761,7 +761,7 @@ const cartAbandonment: CaseStudy = {
     logo: "/assets/products/cart-abandonment.webp",
     stats: [
       { value: "300K+", label: "Active installs" },
-      { value: "5", label: "New plugin areas" },
+      { value: "4.8 / 5", label: "WordPress.org rating" },
       { value: "2 months", label: "May to June 2025" },
     ],
     links: [
@@ -2739,7 +2739,7 @@ const blockStudio: CaseStudy = {
     logo: "/assets/companies/superfans.png",
     stats: [
       { value: "5,000+", label: "Shopify brands" },
-      { value: "Under 3 min", label: "For a test build" },
+      { value: "Under 3 min", label: "To build a block" },
       { value: "3 months", label: "Project duration" },
     ],
     links: [
@@ -3200,7 +3200,7 @@ const cartflowsAi: CaseStudy = {
     logo: "/assets/products/cartflows.webp",
     stats: [
       { value: "200K+", label: "Active installs" },
-      { value: "1 brief", label: "Builds a full funnel" },
+      { value: "1 brief", label: "Becomes a full funnel" },
       { value: "2 months", label: "Project duration" },
     ],
     links: [
