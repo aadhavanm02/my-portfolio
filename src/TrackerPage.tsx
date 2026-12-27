@@ -75,6 +75,21 @@ type Tracking = {
   people?: { name: string; role: string; link: string; how: string; message?: string }[];
   emails?: { to: string; subject: string; note?: string }[];
   pay?: { range: string; ask: string; source?: string };
+  told?: Told;
+};
+// What the form or email said, so an interview answer matches it.
+type Told = {
+  pay?: string;
+  current?: string;
+  notice?: string;
+  // What to say about pay when they never asked, or anything to add when they did.
+  say?: string;
+  warn?: string;
+  by?: string;
+  resume?: string;
+  answers?: Answer[];
+  // Sent without the tracker's help, so nobody noted the answers.
+  unknown?: boolean;
 };
 
 type PostCheck = { date: string; impressions: number; likes: number; comments: number; note?: string };
@@ -527,7 +542,7 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
                         <b>{job.company}</b>
                         <span>{job.role}</span>
                       </span>
-                      <span className="tk-row__dates"><span>Applied {shortDate(appliedOn(job))}</span><span>{job.posted ? `Posted ${shortDate(job.posted)}` : "Post date not known"}</span></span>
+                      <span className="tk-row__dates">{toldPay(tracking[job.id]?.told)}<span>Applied {shortDate(appliedOn(job))}</span><span>{job.posted ? `Posted ${shortDate(job.posted)}` : "Post date not known"}</span></span>
                       <span className={`tk-tag tk-tag--${key}`}>{label}</span>
                       <CaretRight aria-hidden className="tk-row__go" size={16} weight="bold" />
                     </a>
@@ -916,6 +931,17 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
         </div>
         {track(job.id, `${job.role} at ${job.company}`, STATUSES)}
 
+        {wasSent && t?.told ? toldSection(t.told, t.pay) : t?.pay ? (
+          <section className="tk-pay">
+            <Wallet aria-hidden size={24} weight="fill" />
+            <div>
+              <h3>{wasSent ? "Pay to ask for" : "Ask for"} {t.pay.ask}</h3>
+              <p>{t.pay.range}</p>
+              {t.pay.source ? <p className="track-small">{t.pay.source}</p> : null}
+            </div>
+          </section>
+        ) : null}
+
         {wasSent ? (
           <section className="track-section">
             <h3>Your application</h3>
@@ -925,17 +951,6 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
               {t?.log?.map((l) => <li className="is-done" key={l.date + l.text}><b>{l.text}</b><span>{niceDate(l.date)}</span></li>)}
               <li className={`is-${reply(job).tone}`}><b>{reply(job).text}</b>{t?.response ? <span>{niceDate(t.response.date)}</span> : null}</li>
             </ol>
-          </section>
-        ) : null}
-
-        {t?.pay ? (
-          <section className="tk-pay">
-            <Wallet aria-hidden size={24} weight="fill" />
-            <div>
-              <h3>{wasSent ? "Pay to ask for" : "Ask for"} {t.pay.ask}</h3>
-              <p>{t.pay.range}</p>
-              {t.pay.source ? <p className="track-small">{t.pay.source}</p> : null}
-            </div>
           </section>
         ) : null}
 
@@ -991,7 +1006,7 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
           </section>
         ) : null}
 
-        {!job.closed && written.length ? (
+        {!job.closed && written.length && !(wasSent && t?.told) ? (
           <section className="job-page__answers">
             <h3>Answers to copy</h3>
             {written.map((item) => <AnswerCard item={item} key={item.q} required={required(item.q)} />)}
@@ -1006,6 +1021,45 @@ export default function TrackerPage({ page = "jobs" }: { page?: "jobs" | "posts"
       </article>
     );
   }
+}
+
+// The pay you asked for, short enough for the list.
+function toldPay(told?: Told) {
+  if (!told || told.unknown) return null;
+  return told.pay ? <b>Asked {told.pay.split(",")[0]}</b> : <span>Pay not asked</span>;
+}
+
+function toldSection(told: Told, pay?: Tracking["pay"]) {
+  if (told.unknown) {
+    return (
+      <section className="track-section tk-told">
+        <h3>What you told them</h3>
+        <p className="tk-callout"><WarningCircle aria-hidden size={20} weight="fill" /><span>You sent this one yourself, so I don't have your answers or the pay you gave. If you remember them, add them to the note above.</span></p>
+      </section>
+    );
+  }
+  const facts = [["Current pay", told.current], ["Notice period", told.notice], ["Resume sent", told.resume]].filter(([, value]) => value);
+  return (
+    <section className="track-section tk-told">
+      <h3>What you told them</h3>
+      <div className={`tk-pay${told.pay ? "" : " tk-pay--none"}`}>
+        <Wallet aria-hidden size={24} weight="fill" />
+        <div>
+          <h4>{told.pay ? `You asked for ${told.pay}` : "You haven't given them a number"}</h4>
+          {told.say ? <p>{told.say}</p> : null}
+          {pay ? <p className="track-small">{pay.range} {pay.source}</p> : null}
+        </div>
+      </div>
+      {told.warn ? <p className="tk-callout tk-callout--check"><WarningCircle aria-hidden size={20} weight="fill" /><span>{told.warn}</span></p> : null}
+      {facts.length || told.answers?.length ? (
+        <dl className="tk-told__list">
+          {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          {told.answers?.map((item) => <div key={item.q}><dt>{item.q}</dt><dd>{item.a}</dd></div>)}
+        </dl>
+      ) : null}
+      {told.by ? <p className="track-small">{told.by}</p> : null}
+    </section>
+  );
 }
 
 // Covers and videos of posts that aren't out yet, so they come through the locked Worker, not a public link.

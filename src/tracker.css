@@ -132,6 +132,17 @@
 .tk-pay > svg { flex: none; color: #14683a; }
 .tracker .tk-pay h3 { margin-bottom: 4px; }
 .tk-pay p { font-size: 15px; line-height: 1.45; color: var(--color-neutral-800); }
+.tk-pay--none { background: var(--color-neutral-100); }
+.tk-pay--none > svg { color: var(--tk-soft); }
+.tk-told { display: grid; gap: 12px; }
+.tracker .tk-told h3, .tk-told > p { margin: 0; }
+.tk-pay h4 { margin-bottom: 4px; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--color-neutral-900); }
+.tk-told__list { border: 1px solid var(--tk-line); border-radius: 20px; background: #fff; }
+.tk-told__list > div { display: grid; gap: 4px; padding: 14px 20px; }
+.tk-told__list > div + div { border-top: 1px solid var(--tk-line); }
+.tk-told__list dt { font-size: 14px; line-height: 1.4; color: var(--tk-soft); }
+.tk-told__list dd { margin: 0; font-size: 15px; line-height: 1.5; color: var(--color-neutral-900); white-space: pre-line; overflow-wrap: anywhere; }
+.tk-row__dates b { font-weight: 600; color: var(--color-neutral-900); }
 .tk .track-small, .tk-pay .track-small { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--tk-soft); }
 .tk-callout { display: flex; gap: 12px; padding: 16px; border-radius: 16px; background: var(--color-violet-50); font-size: 15px; line-height: 1.5; color: var(--color-neutral-800); overflow-wrap: anywhere; }
 .tk-callout + .tk-callout { margin-top: 8px; }
