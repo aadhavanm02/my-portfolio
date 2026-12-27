@@ -1460,7 +1460,7 @@ const modernCart: CaseStudy = {
 };
 
 // Built from the "Social Feed Case Study" doc. The brand and people in the walkthrough are made up.
-const SF_VERSION = "2026-12-26";
+const SF_VERSION = "2026-12-26sb";
 
 const sfSizes = {
   "a-comment": [750, 1627],
@@ -1716,7 +1716,7 @@ const superfansSocialFeed: CaseStudy = {
     "A video feed shoppers can buy from, and merchants can moderate, inside each brand's own Shopify app.",
   proof: "20+ brands signed up after a Social Feed demo",
   tone: "violet",
-  image: "/assets/superfans/overview.webp?v=2026-12-26",
+  image: "/assets/superfans/overview.webp?v=2026-12-26n",
   imageClass: "project-image--superfans",
   browserUrl: "superfans.io/dashboard · Social Feed",
   headline: "A shopping video feed for brand apps, and the demo that signed 20+ brands",
@@ -1744,8 +1744,8 @@ const superfansSocialFeed: CaseStudy = {
   meta: [],
   hero: {
     caption: "The merchant's Social Feed dashboard, opening a post, importing from Instagram, reviewing a reported post and the feed settings.",
-    src: "/assets/videos/superfans-tour.mp4?v=2026-12-26",
-    poster: "/assets/videos/superfans-tour.jpg?v=2026-12-26",
+    src: "/assets/videos/superfans-tour.mp4?v=2026-12-26n",
+    poster: "/assets/videos/superfans-tour.jpg?v=2026-12-26n",
   },
   sections: [
     {
@@ -1788,8 +1788,8 @@ const superfansSocialFeed: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Social Feed walkthrough. Aditya fills the feed and sets who can take part, Karan watches, answers a poll, shops, comments, posts and reports a comment, and Aditya reviews what was reported.",
-        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-21v",
-        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-17c",
+        src: "/assets/videos/superfans-walkthrough.mp4?v=2026-12-26n",
+        poster: "/assets/videos/superfans-walkthrough.webp?v=2026-12-26n",
       },
       lanes: [],
     },

@@ -1,6 +1,6 @@
 // The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
 // exported from Figma, and [section, title] here is what a screen reader hears for it.
-export const slidesVersion = "2026-12-27a";
+export const slidesVersion = "2026-12-27b";
 
 const decision = (n: number, of = 4) => `Critical Decision ${n} of ${of}`;
 
@@ -66,6 +66,7 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     [decision(4), "Four versions in three weeks led to one dropdown per question"],
     ["Design System", "On Supernova, the design system I built"],
     ["Process", "Two releases, and a design that sold itself"],
+    ["Process", "How posting and commenting got simpler for shoppers"],
     ["Future Scope", "What would help the feed grow next"],
     ["Learnings", "What a social feature for brands taught me"],
     ["Outcome", "20+ brands signed up after seeing the design"],
@@ -87,6 +88,7 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     [decision(4), "Shoppers can skip the popup, unless the owner decides otherwise"],
     ["Design System", "Built on ForceUI, a system I helped create"],
     ["Process", "From a board of competitor screens to a full admin"],
+    ["Process", "Nothing existing owners relied on could go missing"],
     ["Future Scope", "What the new dashboard makes possible next"],
     ["Learnings", "What a plugin people rely on taught me"],
     ["Outcome", "The same job, with many more ways to do it well"],
@@ -108,6 +110,7 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     [decision(4), "Every style setting can go back to its default"],
     ["Design System", "Built on ForceUI, which made one week enough to launch"],
     ["Process", "One week to launch, then three months to improve"],
+    ["Process", "What I assumed, because nobody tested it"],
     ["Future Scope", "What comes next, with 60K+ stores live"],
     ["Learnings", "What shipping in one week taught me"],
     ["Outcome", "From an unreleased build to a cart on 60K+ stores"],
@@ -129,6 +132,7 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     [decision(4), "Exporting got its own screen, so owners get the right file"],
     ["Design System", "A small system built for money on a phone"],
     ["Process", "From a guess about receipts to a prototype"],
+    ["Process", "What three of the five owners told me"],
     ["Future Scope", "Where Expenzo could go after the prototype"],
     ["Learnings", "What paper-first businesses taught me"],
     ["Outcome", "From typing receipts to reviewing scans"],
