@@ -3,6 +3,8 @@
 // `study` is a case study slug and `section` is that section's id (see caseStudies.ts).
 // A Playground proof uses the project's id from playground.ts and an empty `section`.
 
+import { hiddenStudies } from "./caseStudies";
+
 export type SkillGroup = "Research & Strategy" | "UX & Interaction" | "Visual & Systems" | "AI & Prototyping" | "Delivery & Collaboration";
 
 export type SkillVisual =
@@ -55,7 +57,7 @@ export const skillGroups: SkillGroup[] = [
   "Delivery & Collaboration",
 ];
 
-export const skills: Skill[] = [
+const allSkills: Skill[] = [
   {
     id: "end-to-end-design",
     name: "End-to-end product design",
@@ -345,3 +347,8 @@ export const skills: Skill[] = [
     ],
   },
 ];
+
+// A hidden case study takes its proofs off the Skills page with it.
+export const skills: Skill[] = allSkills
+  .map((skill) => ({ ...skill, proofs: skill.proofs.filter((proof) => !hiddenStudies.includes(proof.study)) }))
+  .filter((skill) => skill.proofs.length > 0);

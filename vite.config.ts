@@ -1,8 +1,8 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { caseStudies } from "./src/caseStudies";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { caseStudies, hiddenStudies } from "./src/caseStudies";
 import { playgroundItems } from "./src/playground";
 
 // The live site only loads its own files. Anything injected from elsewhere is refused.
@@ -76,6 +76,12 @@ function pageCopies(): Plugin {
           .replaceAll(`content="${homeDescription}"`, `content="${attr(description)}"`)
           .replace(`content="Aadhavan M portfolio home page"`, `content="The ${attr(title.replace(" | Aadhavan M", ""))} page of Aadhavan M's portfolio"`);
         writeFileSync(`dist/${route}/index.html`, page);
+      }
+      // A hidden case study's pictures, slides, videos and link preview stay out of the build too.
+      for (const slug of hiddenStudies) {
+        for (const folder of [`dist/assets/${slug}`, `dist/assets/slides/${slug}`]) rmSync(folder, { recursive: true, force: true });
+        for (const file of readdirSync("dist/assets/videos").filter((name) => name.startsWith(`${slug}-`))) rmSync(`dist/assets/videos/${file}`);
+        rmSync(`dist/og/work-${slug}.jpg`, { force: true });
       }
       // The two private trackers get a plain copy that search engines are told to skip. They stay out of the sitemap.
       for (const [folder, title] of [["tracker", "Job tracker"], ["linkedin-posts", "LinkedIn posts"]]) {

@@ -195,6 +195,8 @@ export type CaseStudy = {
   slug: string;
   // Asks for the access code before any of the case study is shown. The card on the home page stays visible.
   locked?: boolean;
+  // Work in progress: keeps the case study off the published site (page, card, Skills links), but shows it on the local dev server.
+  hidden?: boolean;
   // The case study's brand color. Every accent inside it (tags, numbers, highlights, the
   // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
@@ -3178,6 +3180,7 @@ const cartflowsDecisions: DecisionItem[] = [
 
 const cartflowsAi: CaseStudy = {
   slug: "cartflows-ai",
+  hidden: true,
   brand: "#F06434",
   cardTitle: "CartFlows AI",
   cardSummary: "A funnel builder that reads your store, asks a few questions, and builds every page from the landing page to the thank you page.",
@@ -3454,5 +3457,10 @@ const cartflowsAi: CaseStudy = {
   ],
 };
 
-export const caseStudies: CaseStudy[] = [blockStudio, cartflowsAi, superfansSocialFeed, cartAbandonment, modernCart, expenzo];
+const allCaseStudies: CaseStudy[] = [blockStudio, cartflowsAi, superfansSocialFeed, cartAbandonment, modernCart, expenzo];
+
+// VITE_SHOW_HIDDEN=1 npx vite build makes a local build with the hidden ones in it, for checking.
+const showHidden = import.meta.env?.DEV || import.meta.env?.VITE_SHOW_HIDDEN === "1";
+export const hiddenStudies = showHidden ? [] : allCaseStudies.filter((study) => study.hidden).map((study) => study.slug);
+export const caseStudies = allCaseStudies.filter((study) => !hiddenStudies.includes(study.slug));
 

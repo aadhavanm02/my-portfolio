@@ -76,6 +76,7 @@ import {
 } from "@phosphor-icons/react";
 import {
   caseStudies,
+  hiddenStudies,
   type CaseSection,
   type CaseStudy,
   type DecisionItem,
@@ -3385,6 +3386,16 @@ function SkillArt({ type }: { type: SkillVisual }) {
         </div>
       );
     case "control":
+      // While CartFlows AI is hidden, the same idea is drawn from Block Studio.
+      if (hiddenStudies.includes("cartflows-ai")) {
+        return (
+          <div className="art art-sheet">
+            <p><span>Block</span><b>Bundle builder</b></p>
+            <p><span>Code</span><b>Written by AI</b></p>
+            <p className="is-accent"><span>Changes</span><b>Accepted by you</b></p>
+          </div>
+        );
+      }
       return (
         <div className="art art-sheet">
           <p><span>Offer</span><b>Lip mask</b></p>
@@ -3446,7 +3457,7 @@ const skillVisualStudy: Record<SkillVisual, string> = {
   contrast: "superfans-social-feed",
   prototype: "superfans-social-feed",
   ai: "superfans-block-studio",
-  control: "cartflows-ai",
+  control: hiddenStudies.includes("cartflows-ai") ? "superfans-block-studio" : "cartflows-ai",
   code: "quanvas",
 };
 
