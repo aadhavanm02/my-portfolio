@@ -126,8 +126,13 @@ export type ProcessStep = {
   // A plain bullet list under the text.
   bullets?: string[];
   media?: MediaItem;
-  // A numbered path with a small screenshot for each step, joined by arrows.
-  flow?: Array<{ title: string; body: string; shot: MediaFrame }>;
+  // A user flow: an icon and one line for what the person does, then what the agent does next.
+  flow?: Array<{
+    icon: "describe" | "answer" | "design" | "approve" | "accept" | "edit" | "test" | "publish";
+    title: string;
+    body: string;
+    then: string;
+  }>;
   // A second image under the first, for example screenshots under a comparison table.
   moreMedia?: MediaItem;
 };
@@ -193,9 +198,9 @@ export type CaseStudy = {
   // The case study's brand color. Every accent inside it (tags, numbers, highlights, the
   // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
-  // The live product behind the case study: its numbers and a button to its public page.
-  // Shown in place of the plain metrics strip.
-  product?: { name: string; about: string; logo: string; href: string; cta: string; stats: Stat[] };
+  // The live product behind the case study: one line with its numbers, then buttons to its public pages.
+  // It closes the overview text, in place of the metrics strip.
+  product?: { text: string; links: Array<{ label: string; href: string }> };
   cardTitle: string;
   // Phone screenshots sit inside an iPhone frame.
   iphoneFrames?: boolean;
@@ -2480,7 +2485,7 @@ const expenzo: CaseStudy = {
 // ---------- Block Studio screenshots ----------
 // Exported from the project's Figma file at 2x. Bump when replaced. "launch-" is a real screenshot of the working product,
 // "live-" is drawn in the launch layout, and "dropped-" shows an idea that was set aside in a decision.
-const BS_VERSION = "2026-12-27a";
+const BS_VERSION = "2026-12-27b";
 
 const bsSizes = {
   "custom": [2000, 1455],
@@ -2490,9 +2495,9 @@ const bsSizes = {
   "changes": [2000, 1455],
   "checks": [2000, 1455],
   "data": [2000, 1455],
-  "ds-chat": [980, 1432],
-  "ds-choices": [980, 1432],
-  "ds-preview": [2760, 1780],
+  "ds-chat": [2000, 1455],
+  "ds-approval": [2000, 1455],
+  "building": [2000, 1455],
   "failed": [2000, 1455],
   "first-chat": [2000, 1300],
   "first-code": [2000, 1300],
@@ -2502,10 +2507,6 @@ const bsSizes = {
   "layout": [2000, 1455],
   "leave": [2000, 1455],
   "live-checks": [2000, 1455],
-  "live-design": [2000, 1455],
-  "live-diff": [2000, 1455],
-  "live-options": [2000, 1455],
-  "live-playground": [2000, 1455],
   "live-preview": [2000, 1455],
   "live-publish": [2000, 1455],
   "options": [2000, 1455],
@@ -2518,7 +2519,6 @@ const bsSizes = {
   "save": [2000, 1455],
   "settings": [2000, 1455],
   "spec": [2000, 1455],
-  "spec-short": [2000, 1455],
   "start": [2000, 1455],
   "stopped": [2000, 1455],
   "style": [2000, 1455],
@@ -2526,20 +2526,21 @@ const bsSizes = {
   "idea-app": [2016, 1467],
   "idea-block": [2016, 1467],
   "dropped-full-photos": [2000, 1455],
-  "dropped-no-approval": [2000, 1455],
   "dropped-os-switch": [2000, 1455],
   "launch-changes": [1440, 1048],
   "launch-designs": [1440, 1048],
   "launch-edit": [1440, 1048],
   "launch-files": [1440, 1048],
   "launch-proposed": [1440, 1048],
+  "launch-rules": [1440, 1048],
+  "launch-run": [1440, 1048],
   "launch-spec": [1440, 1048],
-  "launch-test": [1440, 1048],
+  "launch-spec-end": [1440, 1048],
 } as const;
 
 type BsShot = keyof typeof bsSizes;
 
-const bs = (name: BsShot, label?: string): MediaFrame => ({ src: `/assets/block-studio/${name}.webp?v=${BS_VERSION}`, size: [...bsSizes[name]] as [number, number], label, ...(/^(ds|flow|idea)-/.test(name) ? { browser: false } : {}) });
+const bs = (name: BsShot, label?: string): MediaFrame => ({ src: `/assets/block-studio/${name}.webp?v=${BS_VERSION}`, size: [...bsSizes[name]] as [number, number], label, ...(/^(flow|idea)-/.test(name) ? { browser: false } : {}) });
 const bsRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row });
 const bsDropped = (name: BsShot, label: string): MediaFrame => ({ ...bs(name, label), status: "dropped" });
 const bsFinal = (name: BsShot, label: string): MediaFrame => ({ ...bs(name, label), status: "final" });
@@ -2551,19 +2552,19 @@ const blockStudioDecisions: DecisionItem[] = [
     title: "How people approve work they can't read",
     hook: "The agent writes code. The person who says yes to it usually can't read code.",
     before: [
-      "In the first working version, a finished build listed five parts, HTML, CSS, JS, Head and input fields. Each one was marked “pending”, with an Accept all button underneath. Someone from pre-sales could press it without knowing what shoppers were about to see.",
+      "In the launch version, the spec for one bundle holds 22 rules in five groups, such as “Picking products” and “Loading and failure”. The finished build then lists five parts, HTML, CSS, JS, Head and input fields, each marked “pending”. Someone from pre-sales could press Accept all without knowing what shoppers were about to see.",
     ],
     turningIntro: "There are two different things to check. Did the agent understand the offer, and did it build what was agreed? One button at the end can't answer both.",
     options: [
       {
-        title: "Show the files and ask once",
-        body: "Quick to design and honest about what changed.",
-        dropped: "Only a developer could give a real answer.",
+        title: "Open every rule",
+        body: "Nothing is hidden, so nobody can say they weren't told.",
+        dropped: "It's too long to read. The one rule about the discount gets lost among the loading and animation rules.",
       },
       {
-        title: "Skip the approval and trust the preview",
-        body: "The fastest way to a finished block.",
-        dropped: "A preview shows one moment. It can't show what happens when a product sells out or the cart fails.",
+        title: "List the files and ask once",
+        body: "Quick to design, and honest about what the agent made.",
+        dropped: "Only a developer could give a real answer.",
       },
       {
         title: "Ask twice, in plain words",
@@ -2575,11 +2576,11 @@ const blockStudioDecisions: DecisionItem[] = [
       "This is worse for anyone in a hurry, because they stop twice. Developers lose a little too. The files sit behind View code instead of being the first thing on the card.",
     ],
     next: [
-      "For the first stop, I cut 17 rules down to four key points, such as “Picking 2 gives 10% off, picking 3 gives 15% off”. The full rules stay folded below them.",
+      "The first stop opens with four key points, such as “Picking 2 gives 10% off, picking 3 gives 15% off”. All 17 rules are still there, folded into four groups below.",
       "For the second, I replaced the five file names with four short lines, such as “Adds every picked product in one tap”. Accepting isn't final either, because Undo stays beside every accepted change.",
     ],
     result: ["A wrong discount can be caught while it is still a sentence, before it becomes a block in the brand's app."],
-    media: [bsLines("Two dropped versions and the final one. A finished build listed as five files marked pending. A finished block with nothing to approve. The final design, with four key points to approve before the build and plain changes to accept after it.", [2, 2], bsDropped("launch-proposed", "A. The files, marked pending"), bsDropped("dropped-no-approval", "B. No approval at all"), bsFinal("spec", "C. The rules, before the build"), bsFinal("proposed", "C. The changes, after the build"))],
+    media: [bsLines("Two dropped versions and the final one. A spec with every rule open. A finished build listed as five files marked pending. The final design, with four key points to approve before the build and plain changes to accept after it.", [2, 2], bsDropped("launch-rules", "A. Every rule open"), bsDropped("launch-proposed", "B. The files, marked pending"), bsFinal("spec", "C. Key points, before the build"), bsFinal("proposed", "C. The changes, after the build"))],
   },
   {
     title: "Which product photos the preview should use",
@@ -2611,20 +2612,20 @@ const blockStudioDecisions: DecisionItem[] = [
       "Preview borrows sample products while the design is still being decided. In Edit, the brand's own products take their place, and a line under the phone says so, “With your products from Daily routine”.",
     ],
     result: ["Before publishing, people see the block with the same products and photos their shoppers will see."],
-    media: [bsLines("Two dropped versions and the final one. Grey boxes with one letter in place of photos. A full size photo that fills the phone. The final design, with four products and a small photo beside each.", [2, 1], bsDropped("launch-proposed", "A. Grey boxes"), bsDropped("dropped-full-photos", "B. Photos at full size"), bsFinal("settings", "C. Photos sized to fit"))],
+    media: [bsLines("Two dropped versions and the final one. Grey boxes with one letter in place of photos. A full size photo that fills the phone. The final design, with four products and a small photo beside each.", [3], bsDropped("launch-proposed", "A. Grey boxes"), bsDropped("dropped-full-photos", "B. Photos at full size"), bsFinal("settings", "C. Photos sized to fit"))],
   },
   {
-    title: "Why the preview has no iOS and Android switch",
-    hook: "A switch that changes nothing still makes people wonder what it changed.",
+    title: "Why the preview has no iOS and Android option",
+    hook: "An option that changes nothing still makes people wonder what it changed.",
     before: [
-      "A block runs on iPhone and Android, so a switch between the two seemed a natural thing to offer. The team's review questioned it. The layout stayed the same on both, and only a value inside the code was different.",
+      "A block runs on iPhone and Android, so one idea was a dropdown under the phone to switch between iOS and Android. It was debated and never built. The layout stays the same on both, and only the code behind it is different.",
     ],
-    turningIntro: "Two options look like two things to design. People would check both, find no difference and wonder why.",
+    turningIntro: "A choice of two looks like two things to design. People would check both, find no difference and wonder why.",
     options: [
       {
-        title: "Keep the switch",
-        body: "Shows that a block works on both phones.",
-        dropped: "It adds a second check with nothing to find.",
+        title: "A dropdown under the phone",
+        body: "Shows that a block works on both iOS and Android.",
+        dropped: "It adds a second check, with nothing new to find.",
       },
       {
         title: "One phone for both",
@@ -2633,11 +2634,11 @@ const blockStudioDecisions: DecisionItem[] = [
       },
     ],
     reasoning: [
-      "This is worse for a developer who writes code for one platform only, because they can no longer flip a switch to test it. That is a rare case, and most people using this screen will never have it.",
+      "This is worse for a developer who writes code for one platform only, because they can't see that platform on its own. That is a rare case, and most people using this screen will never have it.",
     ],
-    next: ["I took the switch out of all three tabs, so nobody goes looking for it. Zoom, preview data and undo stayed, because each one changes what is on the phone."],
+    next: ["I left the dropdown out, so nobody goes looking for a difference. Zoom, preview data and undo stayed, because each one changes what is on the phone."],
     result: ["Every control left in the toolbar does something people can see."],
-    media: [bsRow("The Style view with and without the switch. The dropped version has iOS and Android buttons in the toolbar. The final one has zoom, preview data and undo.", bsDropped("dropped-os-switch", "A. With the switch"), bsFinal("layout", "B. One phone for both"))],
+    media: [bsRow("The dropped idea and the final design. The dropped idea has a dropdown under the phone, open on iOS with Android below it. The final design has the phone alone.", bsDropped("dropped-os-switch", "A. iOS and Android dropdown"), bsFinal("layout", "B. One phone for both"))],
   },
   {
     title: "One workspace for pre-sales and developers",
@@ -2692,19 +2693,13 @@ const blockStudio: CaseStudy = {
   ],
   stats: [],
   product: {
-    name: "Superfans",
-    about: "Turns Shopify stores into shopping apps",
-    logo: "/assets/companies/superfans.png",
-    href: "https://apps.shopify.com/vajro",
-    cta: "See it on Shopify",
-    stats: [
-      { value: "5,000+", label: "Shopify brands use it" },
-      { value: "4.9 / 5", label: "Shopify App Store rating" },
-      { value: "890+", label: "Reviews from merchants" },
+    text: "**5,000+ Shopify brands** use Superfans, and it's rated **4.9 out of 5** from **890+ reviews** on Shopify.",
+    links: [
+      { label: "See it on Shopify", href: "https://apps.shopify.com/vajro" },
+      { label: "Visit Superfans", href: "https://superfans.io" },
     ],
   },
   meta: [],
-  heroHidden: true,
   hero: {
     caption: "Building a bundle builder in Block Studio, from the first message to the design, the spec, the build and the published block.",
     src: `/assets/videos/block-studio-tour.mp4?v=${BS_VERSION}`,
@@ -2756,11 +2751,6 @@ const blockStudio: CaseStudy = {
         src: `/assets/videos/block-studio-walkthrough.mp4?v=${BS_VERSION}`,
         poster: `/assets/videos/block-studio-walkthrough.webp?v=${BS_VERSION}`,
       },
-      animation: {
-        alt: "A block being built in Block Studio, from the first message to the questions, the design, the rules, the finished block and publishing.",
-        src: `/assets/videos/block-studio-tour.mp4?v=${BS_VERSION}`,
-        poster: `/assets/videos/block-studio-tour.jpg?v=${BS_VERSION}`,
-      },
       lanes: [],
     },
     {
@@ -2799,18 +2789,18 @@ const blockStudio: CaseStudy = {
         {
           area: "Edit",
           title: "One tab for every edit",
-          noticed: "The launch Design tab lists the parts of a block by their code names, such as h2.bundle-title, beside a long panel of pixel values. Products and discounts are set in another tab, Playground.",
-          did: "I brought both into Edit and gave every part a plain name, such as Heading or Product card. Style changes how a part looks. Settings holds the words, products and discounts.",
+          noticed: "The launch version shows settings as small boxes in the chat, some with their text cut off. Later edits are split between two tabs, and Design names each part by its code, such as h2.bundle-title.",
+          did: "I put both in one Edit tab, beside the phone. Settings holds the words, products and discounts at full width. Style lists the parts by plain names, such as Heading or Product card.",
           why: "People can find a part by what they see on the phone, and nobody has to work out which tab holds it.",
-          media: bsRow("Editing a block. The launch Design tab lists code names and pixel values. My Edit tab lists plain names such as Heading and Product card.", bs("launch-edit", "Launch version, Design"), bs("style", "My design, Edit")),
+          media: bsLines("Editing a block. The launch version shows its settings and colours as small boxes in the chat, and its Design tab lists code names and pixel values. My Edit tab has Settings with full width fields, and Style with plain names.", [2, 2], bs("launch-spec", "Launch version, settings in the chat"), bs("launch-edit", "Launch version, Design tab"), bs("settings", "My design, Settings"), bs("style", "My design, Style")),
         },
         {
           area: "Test",
-          title: "Everyday fields in one place, tests in another",
-          noticed: "The launch Playground tab does two jobs. It has the fields people fill in, such as the heading and the button label. It also has the tools for testing, such as Data, Events & log and Run all.",
-          did: "I split the two. The fields moved to Edit, under Settings. The testing tools moved to Code, under Test, where the results have the space to themselves.",
-          why: "Someone changing a heading never has to look past test tools. The cost falls on developers, who switch tabs to change a field between tests.",
-          media: bsRow("Testing a block. The launch Playground tab has the fields and the test tools together. The Test view in my design has only Data, Events and log, and Checks.", bs("launch-test", "Launch version, Playground"), bs("checks", "My design, Code and Test")),
+          title: "Test results anyone can read",
+          noticed: "The launch version can write test cases and run them all at once. The results are written for developers, though. One failed line reads “.preview-note is missing or hidden”, and the panel offers no next step.",
+          did: "I tied the tests to the rules people already approved, in the same groups and the same words. The failed rule opens by itself, says what happened on the phone and offers “Fix it for me”.",
+          why: "The person who approved the rules can also understand the result. The cost falls on developers, who open Code and then Test to reach it.",
+          media: bsRow("Test results. The launch version lists six cases with checks written in code terms, and one has failed. My design shows 16 of 17 rules passed, with the failed one explained and a button to fix it.", bs("launch-run", "Launch version, after Run all"), bs("checks", "My design, after the same test")),
         },
         {
           area: "Review",
@@ -2863,16 +2853,18 @@ const blockStudio: CaseStudy = {
       },
       patterns: [
         { title: "Chat", body: "Suggestions, sent messages, question cards and the message box. Each question shows an answer already picked." },
-        { title: "Approval", body: "The spec, rules that fold, and one card for every change waiting for a yes." },
+        { title: "Approval", body: "The spec with its key points, rules that fold, and one card for every change waiting for a yes." },
         { title: "Phone preview", body: "One phone with a clear state for empty, building and finished, so nobody wonders whether the agent is still working." },
       ],
       gallery: [
-        bsRow(
-          "New parts for Block Studio. The chat has a suggestion, a sent message, a question card and the message box. The approvals have an approved spec, folding rules and the list of proposed changes.",
-          bs("ds-chat", "Chat"),
-          bs("ds-choices", "Approval"),
+        bsLines(
+          "The new parts in place on full screens. A chat with a question card, a spec with key points and folding rules, the phone while a block is building, and the finished block with its list of changes.",
+          [2, 2],
+          bs("ds-chat", "Chat, a question card"),
+          bs("ds-approval", "Approval, the spec"),
+          bs("building", "Phone preview, building"),
+          bs("proposed", "Approval, the finished changes"),
         ),
-        { ...bsShot("The three states of the phone preview. No block yet, building your block, and the finished bundle builder.", "ds-preview"), browser: false, wide: true },
       ],
       tokens: [
         { sample: "type", label: "Type", value: "Figtree, mostly at 12px and 14px to suit a narrow chat" },
@@ -2921,14 +2913,14 @@ const blockStudio: CaseStudy = {
           body: "Before refining any screen, I put the whole path in order, from the first message to the published block. Every screen had to answer one question, what does the person need to decide here?",
           details: ["One product bundle runs through all eight steps, with the same products, prices and discount. If a total or a name changed between two screens, I could spot the mistake straight away."],
           flow: [
-            { title: "Describe", body: "Say what the block should do.", shot: bs("start") },
-            { title: "Answer", body: "Fill in what the message left out.", shot: bs("asks") },
-            { title: "Pick a design", body: "Compare two looks on the phone.", shot: bs("grid") },
-            { title: "Approve the rules", body: "Check the offer before the build.", shot: bs("spec") },
-            { title: "Accept the block", body: "Read each change in plain words.", shot: bs("proposed") },
-            { title: "Edit", body: "Change words, products and discounts.", shot: bs("settings") },
-            { title: "Test", body: "Try the block against every rule.", shot: bs("checks") },
-            { title: "Publish", body: "Choose the page and who sees it.", shot: bs("save") },
+            { icon: "describe", title: "Describe", body: "Say what the block should do.", then: "Checks the brand's store" },
+            { icon: "answer", title: "Answer", body: "Fill in what the message left out.", then: "Suggests a likely answer" },
+            { icon: "design", title: "Pick a design", body: "Compare two looks on the phone.", then: "Writes the rules for it" },
+            { icon: "approve", title: "Approve the rules", body: "Check the offer before the build.", then: "Builds the block" },
+            { icon: "accept", title: "Accept the block", body: "Read each change in plain words.", then: "Saves the changes" },
+            { icon: "edit", title: "Edit", body: "Change words, products and discounts.", then: "Updates the phone" },
+            { icon: "test", title: "Test", body: "See which rules pass.", then: "Fixes one that fails" },
+            { icon: "publish", title: "Publish", body: "Choose the page and who sees it.", then: "Adds it to the app" },
           ],
         },
         {
@@ -2941,9 +2933,9 @@ const blockStudio: CaseStudy = {
         {
           label: "Simplify",
           title: "Taking out what people would have to work out",
-          body: "I went back over my own layouts and reworked five of them. The tabs went down to three, the spec moved its key points to the top, and saving and publishing became one step.",
-          details: ["The spec was the longest part. The launch version opens every setting, colour code and effect at once, with some of the text cut off. Mine starts with the key points, and each group of rules opens only when someone needs it."],
-          media: bsRow("The launch spec with settings in two narrow columns, colour codes and effects. My spec with its key points and one group of rules open.", bs("launch-spec", "Launch version"), bs("rules", "My design, one group open")),
+          body: "I went back over my own layouts and reworked five of them. The tabs went down to three, the spec got shorter, and saving and publishing became one step.",
+          details: ["The spec was the longest part. Both versions start with key points and fold the rules. The launch version then adds every setting, colour code and effect below them, so the button to approve sits far down. Mine folds those too, so the whole spec fits on one screen."],
+          media: bsRow("The launch spec with its last rules open and the settings starting below them. My spec with its key points, every group folded and the approve button in view.", bs("launch-spec-end", "Launch version, part of the spec"), bs("spec", "My design, the whole spec")),
         },
         {
           label: "Team review",
@@ -2955,7 +2947,7 @@ const blockStudio: CaseStudy = {
         {
           label: "Launch version",
           title: "Bringing the ideas to the version going out first",
-          body: "I went through my design and the working version side by side and listed what could move across without changing its layout. The test results and a short publish form are now drawn for that version too.",
+          body: "I went through my design and the working version side by side and listed what could move across without changing its layout. Clearer test results and a shorter publish form are now drawn for that version too.",
           details: ["I found the working version very detailed for someone who doesn't code, and I wanted something closer to a simple chat. The team wanted to launch soon, so the first release keeps its five tabs, and the simpler layout is the direction after that."],
           media: bsRow("Two screens drawn for the launch version. The results after Run all, and a short publish form.", bs("live-checks", "Results after Run all"), bs("live-publish", "Publish form")),
         },
@@ -2973,7 +2965,7 @@ const blockStudio: CaseStudy = {
         { title: "Choose the page first", body: "An idea from the team's review. If the agent knows the page before it starts, it can ask fewer questions." },
         { title: "An agent that fixes itself", body: "Another idea from the team. A debug mode where the agent finds a problem, tries a few fixes and shows what worked." },
       ],
-      media: [{ caption: "", alt: "The voice option. Pressing the mic opens a listening panel with a moving sound wave, the words appear as they are spoken, and Stop and send turns them into a message.", src: `/assets/videos/block-studio-voice.mp4?v=${BS_VERSION}`, poster: `/assets/videos/block-studio-voice.webp?v=${BS_VERSION}`, size: [1200, 800], browser: false }],
+      media: [{ caption: "", alt: "The voice option. Pressing the mic opens a listening panel with a moving sound wave, the words appear as they are spoken, and Stop and send puts them in the chat as a message.", src: `/assets/videos/block-studio-voice.mp4?v=${BS_VERSION}`, poster: `/assets/videos/block-studio-voice.webp?v=${BS_VERSION}`, size: [1794, 1306] }],
     },
     {
       kind: "learnings",

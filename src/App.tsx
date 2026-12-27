@@ -66,6 +66,13 @@ import {
   Books,
   NotePencil,
   Pill,
+  Question,
+  Layout,
+  ListChecks,
+  SlidersHorizontal,
+  Flask,
+  RocketLaunch,
+  Sparkle,
 } from "@phosphor-icons/react";
 import {
   caseStudies,
@@ -1196,59 +1203,65 @@ function StatStrip({ stats }: { stats: Stat[] }) {
   );
 }
 
-// The live product behind the work: who it is, its public numbers and a button to its page.
-function ProductStrip({ product }: { product: NonNullable<CaseStudy["product"]> }) {
+// The live product behind the work: one line with its public numbers, then links to its pages.
+function ProductNote({ product }: { product: NonNullable<CaseStudy["product"]> }) {
   return (
-    <div className="product-strip">
-      <div className="product-strip__card">
-        <img alt="" className="product-strip__logo" height={56} src={resolveSrc(product.logo)} width={56} />
-        <div className="product-strip__name">
-          <strong>{product.name}</strong>
-          <span>{product.about}</span>
-        </div>
-        <a className="product-strip__button" href={product.href} rel="noreferrer" target="_blank">
-          {product.cta}
-          <ArrowUpRight aria-hidden="true" size={18} weight="bold" />
-        </a>
-      </div>
-      <dl className="product-strip__stats">
-        {product.stats.map((stat) => (
-          <div key={stat.label}>
-            <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
-          </div>
+    <div className="product-note">
+      <p>
+        <RichText text={product.text} />
+      </p>
+      <div className="product-note__links">
+        {product.links.map((link) => (
+          <a href={link.href} key={link.href} rel="noreferrer" target="_blank">
+            {link.label}
+            <ArrowUpRight aria-hidden="true" size={18} weight="bold" />
+          </a>
         ))}
-      </dl>
+      </div>
     </div>
   );
 }
 
-// A numbered path: each step has a small screenshot, and an arrow leads to the next one.
+const FLOW_ICONS = {
+  describe: ChatCircleDots,
+  answer: Question,
+  design: Layout,
+  approve: ListChecks,
+  accept: CheckCircle,
+  edit: SlidersHorizontal,
+  test: Flask,
+  publish: RocketLaunch,
+};
+
+// A user flow: what the person does at each step, then what the agent does before the next one.
 function FlowSteps({ steps }: { steps: NonNullable<Extract<CaseSection, { kind: "process" }>["steps"][number]["flow"]> }) {
-  const [open, setOpen] = useState<MediaFrame | null>(null);
   return (
-    <>
-      <ol className="flow-steps">
-        {steps.map((step, index) => (
+    <ol className="flow-steps">
+      {steps.map((step, index) => {
+        const Icon = FLOW_ICONS[step.icon];
+        return (
           <li key={step.title}>
-            <div className="flow-steps__shot">
-              <ShotImage caption={step.title} frame={{ ...step.shot, label: step.title }} onOpen={setOpen} />
-            </div>
-            <div className="flow-steps__text">
-              <span aria-hidden="true" className="flow-steps__num">{index + 1}</span>
-              <h4>{step.title}</h4>
-              <p>{step.body}</p>
-            </div>
+            <span aria-hidden="true" className="flow-steps__icon">
+              <Icon size={28} weight="duotone" />
+            </span>
+            <h4>
+              {index + 1}. {step.title}
+            </h4>
+            <p>{step.body}</p>
+            <p className="flow-steps__then">
+              <Sparkle aria-hidden="true" size={16} weight="fill" />
+              <span className="sr-only">The agent: </span>
+              {step.then}
+            </p>
             {index < steps.length - 1 ? (
               <span aria-hidden="true" className="flow-steps__arrow">
-                <ArrowRight size={16} weight="bold" />
+                <ArrowRight size={18} weight="bold" />
               </span>
             ) : null}
           </li>
-        ))}
-      </ol>
-      {open ? <ShotLightbox caption={open.label ?? ""} frame={open} onClose={() => setOpen(null)} /> : null}
-    </>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -2863,7 +2876,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
                 <span className="case-topic-nav__num" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="case-topic-nav__label">{topic.label}</span>
+                <span className="case-topic-nav__label" data-label={topic.label}>{topic.label}</span>
               </a>
             );
           })}
@@ -2932,6 +2945,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
                 <RichText text={text} />
               </p>
             ))}
+            {project.product ? <ProductNote product={project.product} /> : null}
           </div>
           {project.heroHidden ? null : project.hero.kind === "video" && project.hero.src ? (
             <CaseHeroVideo coverImage={resolveSrc(project.image)} title={project.cardTitle} videoSrc={resolveSrc(project.hero.src)} />
@@ -2951,8 +2965,8 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
               )}
             </figure>
           )}
-          <div className="case-facts">
-            {project.product ? <ProductStrip product={project.product} /> : <StatStrip stats={project.stats} />}
+          <div className="case-facts" hidden={Boolean(project.product) && !project.meta.length}>
+            {project.product ? null : <StatStrip stats={project.stats} />}
             {project.meta.length ? (
               <dl className="case-meta">
                 {project.meta.map(([label, value]) => (

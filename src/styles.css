@@ -6406,9 +6406,47 @@ button.pg-preview {
   }
 }
 
+/* Names always stay on one line and keep room for their bold version, so no row changes height
+   and the menu doesn't resize as sections change. */
+.case-topic-nav a.case-topic-nav__item {
+  padding: 5px 8px;
+}
+
+.case-topic-nav a.case-topic-nav__item:hover,
+.case-topic-nav a.case-topic-nav__item:focus-visible {
+  opacity: 1;
+}
+
+.case-topic-nav a.case-topic-nav__item .case-topic-nav__label {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+.case-topic-nav__label::after {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--font-weight-semibold);
+  content: attr(data-label);
+}
+
+.case-topic-nav:hover .case-topic-nav__label,
+.case-topic-nav:focus-within .case-topic-nav__label,
+.case-topic-nav.is-scrolling .case-topic-nav__item.is-active .case-topic-nav__label {
+  max-width: 200px;
+  padding-right: 8px;
+}
+
+/* The rail runs through the centre of the number circles. */
+.case-topic-nav__rail {
+  left: 30px;
+}
+
 /* Start the rail level with "← All case studies": the first number circle lines up with the link. */
 .case-topic-nav {
-  top: 161px;
+  top: 159px;
+  gap: 2px;
   transform: none;
 }
 
@@ -11601,55 +11639,31 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   text-wrap: pretty;
 }
 
-/* The live product behind a case study: its card on the left, its public numbers on the right. */
-.product-strip {
+/* The live product behind a case study: its numbers in one line, then links to its pages. */
+.product-note {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
 }
 
-.product-strip__card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 28px;
-  background: color-mix(in srgb, var(--brand) 9%, #fff);
-}
-
-.product-strip__logo {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-}
-
-.product-strip__name {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.product-strip__name strong {
-  font-size: 22px;
+.product-note strong {
+  color: var(--color-ink);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.2;
 }
 
-.product-strip__name span,
-.product-strip__stats dt {
-  color: var(--color-muted);
-  font-size: 15px;
-  line-height: 1.4;
-  text-wrap: pretty;
+.product-note__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.product-strip__button {
+.case-lead .product-note__links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 48px;
   padding: 0 20px;
+  border: 1px solid var(--color-neutral-900);
   border-radius: 999px;
   background: var(--color-neutral-900);
   color: #fff;
@@ -11660,46 +11674,29 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   transition: background-color 160ms ease;
 }
 
-.product-strip__button:hover {
+.case-lead .product-note__links a + a {
+  background: transparent;
+  color: var(--color-neutral-900);
+}
+
+.case-lead .product-note__links a:hover {
   background: var(--color-neutral-700);
 }
 
-.product-strip__button:focus-visible {
+.case-lead .product-note__links a + a:hover {
+  background: color-mix(in srgb, var(--brand) 9%, #fff);
+}
+
+.product-note__links a:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
 
-.product-strip__stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-}
-
-.product-strip__stats div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: center;
-  gap: 4px;
-  padding: 24px 20px;
-}
-
-.product-strip__stats div + div {
-  border-left: 1px solid var(--color-border);
-}
-
-.product-strip__stats dd {
-  margin: 0;
-  font-size: 28px;
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-/* A numbered path of small screenshots, joined by arrows. */
+/* A user flow: one card per step, joined by arrows. */
 .flow-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 36px;
+  gap: 36px;
   margin: 0;
   padding: clamp(18px, 3vw, 36px);
   border-radius: var(--radius-card);
@@ -11711,54 +11708,58 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 8px;
   min-width: 0;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff;
 }
 
-.flow-steps__shot {
-  position: relative;
-}
-
-.flow-steps__shot .shot-image {
-  width: 100%;
-  border-radius: 10px;
-}
-
-.flow-steps__text {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 4px 10px;
-}
-
-.flow-steps__num {
+.flow-steps__icon {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--brand);
-  color: #fff;
-  font-size: 14px;
-  font-weight: var(--font-weight-semibold);
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand) 12%, #fff);
+  color: var(--brand);
 }
 
-.flow-steps__text h4 {
+.flow-steps h4 {
   margin: 0;
   font-size: 17px;
   font-weight: var(--font-weight-semibold);
   line-height: 1.3;
 }
 
-.flow-steps__text p {
-  grid-column: 2;
+.flow-steps p {
   margin: 0;
   color: var(--color-body-muted);
   font-size: 15px;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
-/* The arrow sits in the gap, level with the middle of the screenshot. */
+/* What the agent does before the next step. */
+.flow-steps .flow-steps__then {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+.flow-steps__then svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--brand);
+}
+
 .flow-steps__arrow {
   position: absolute;
   top: 0;
@@ -11766,58 +11767,53 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   display: grid;
   place-items: center;
   width: 36px;
-  height: calc(100cqw * 0.7275);
+  height: 100%;
   color: var(--brand);
 }
 
-.flow-steps li {
-  container-type: inline-size;
+@media (min-width: 1200px) {
+  .flow-steps li:nth-child(4n) .flow-steps__arrow {
+    display: none;
+  }
 }
 
 @media (max-width: 1199px) {
-  .product-strip {
-    grid-template-columns: 1fr;
-  }
-
   .flow-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (min-width: 768px) and (max-width: 1199px) {
+  .flow-steps li:nth-child(2n) .flow-steps__arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
-  .product-strip__card {
-    grid-template-columns: auto minmax(0, 1fr);
-    padding: 20px;
-  }
-
-  .product-strip__button {
-    grid-column: 1 / -1;
-  }
-
-  .product-strip__stats div {
-    padding: 16px 12px;
-  }
-
-  .product-strip__stats dd {
-    font-size: 20px;
-  }
-
-  .product-strip__stats dt {
-    font-size: 13px;
+  .case-lead .product-note__links a {
+    flex: 1 1 auto;
   }
 
   .flow-steps {
     grid-template-columns: 1fr;
-    gap: 44px;
   }
 
   .flow-steps__arrow {
     top: auto;
-    right: auto;
-    bottom: -44px;
-    left: 0;
+    right: 0;
+    bottom: -36px;
     width: 100%;
-    height: 44px;
+    height: 36px;
     rotate: 90deg;
   }
+
+  .flow-steps__arrow svg {
+    display: block;
+  }
+}
+
+/* Two-word section names stay on one line in the phone contents button */
+button.mobile-toc-button .mobile-toc-button__label {
+  text-wrap: nowrap;
+  white-space: nowrap;
 }

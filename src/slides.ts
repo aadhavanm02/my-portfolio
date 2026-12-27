@@ -1,6 +1,6 @@
 // The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
 // exported from Figma, and [section, title] here is what a screen reader hears for it.
-export const slidesVersion = "2026-12-26j";
+export const slidesVersion = "2026-12-27a";
 
 const decision = (n: number, of = 4) => `Critical Decision ${n} of ${of}`;
 
@@ -14,14 +14,14 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     ["Solution Explanation", "Where my design differs from the first release"],
     [decision(1), "How can people approve work they can’t read?"],
     [decision(1), "I ask twice, before the build and after it"],
-    [decision(2), "Sample products, or the brand’s own?"],
-    [decision(2), "The design is judged first, then the real products"],
-    [decision(3), "Does the preview need an iOS and Android switch?"],
-    [decision(3), "I removed the switch, because it changed nothing people could see"],
+    [decision(2), "Grey boxes, or the brand’s own photos?"],
+    [decision(2), "Every photo is sized to fit, so the whole bundle stays in view"],
+    [decision(3), "Does the preview need an iOS and Android dropdown?"],
+    [decision(3), "I left the dropdown out, because it changed nothing people could see"],
     [decision(4), "How do pre-sales and developers share one screen?"],
     [decision(4), "Three tabs, with the code tools kept together"],
     ["Design System", "Supernova, with new parts for an AI agent"],
-    ["Process", "It started with a suggestion and six rough layouts"],
+    ["Process", "It started with a few ideas and six rough layouts"],
     ["Process", "Then I designed the whole path, including the parts that go wrong"],
     ["Future Scope", "What could come next"],
     ["Learnings", "What designing around an AI agent taught me"],
