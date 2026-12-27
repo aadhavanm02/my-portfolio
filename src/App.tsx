@@ -849,7 +849,7 @@ function ShotImage({ frame, caption, onOpen, browser }: { frame: MediaFrame; cap
     return (
       <div className={`shot-image shot-image--video${browser ? " shot-image--browser" : ""}`}>
         {browser ? <BrowserBar /> : null}
-        <InViewVideo aria-label={frame.label ?? caption} src={src} width={frame.size[0]} height={frame.size[1]} />
+        <InViewVideo aria-label={frame.label ?? caption} poster={frame.poster ? resolveSrc(frame.poster) : undefined} src={src} width={frame.size[0]} height={frame.size[1]} />
       </div>
     );
   }
@@ -903,7 +903,7 @@ function StatusTag({ status }: { status?: MediaItem["status"] }) {
 
 function ShotMedia({ item, thumb }: { item: MediaItem; thumb?: boolean }) {
   const [open, setOpen] = useState<MediaFrame | null>(null);
-  const frames: MediaFrame[] = item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full }] : []);
+  const frames: MediaFrame[] = item.row ?? (item.src && item.size ? [{ src: item.src, size: item.size, full: item.full, poster: item.poster }] : []);
 
   // Usually one line of screenshots. With `lines`, the row is split so each screenshot shows larger.
   const lines: MediaFrame[][] = [];
@@ -1193,6 +1193,62 @@ function StatStrip({ stats }: { stats: Stat[] }) {
         ),
       )}
     </div>
+  );
+}
+
+// The live product behind the work: who it is, its public numbers and a button to its page.
+function ProductStrip({ product }: { product: NonNullable<CaseStudy["product"]> }) {
+  return (
+    <div className="product-strip">
+      <div className="product-strip__card">
+        <img alt="" className="product-strip__logo" height={56} src={resolveSrc(product.logo)} width={56} />
+        <div className="product-strip__name">
+          <strong>{product.name}</strong>
+          <span>{product.about}</span>
+        </div>
+        <a className="product-strip__button" href={product.href} rel="noreferrer" target="_blank">
+          {product.cta}
+          <ArrowUpRight aria-hidden="true" size={18} weight="bold" />
+        </a>
+      </div>
+      <dl className="product-strip__stats">
+        {product.stats.map((stat) => (
+          <div key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+// A numbered path: each step has a small screenshot, and an arrow leads to the next one.
+function FlowSteps({ steps }: { steps: NonNullable<Extract<CaseSection, { kind: "process" }>["steps"][number]["flow"]> }) {
+  const [open, setOpen] = useState<MediaFrame | null>(null);
+  return (
+    <>
+      <ol className="flow-steps">
+        {steps.map((step, index) => (
+          <li key={step.title}>
+            <div className="flow-steps__shot">
+              <ShotImage caption={step.title} frame={{ ...step.shot, label: step.title }} onOpen={setOpen} />
+            </div>
+            <div className="flow-steps__text">
+              <span aria-hidden="true" className="flow-steps__num">{index + 1}</span>
+              <h4>{step.title}</h4>
+              <p>{step.body}</p>
+            </div>
+            {index < steps.length - 1 ? (
+              <span aria-hidden="true" className="flow-steps__arrow">
+                <ArrowRight size={16} weight="bold" />
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      {open ? <ShotLightbox caption={open.label ?? ""} frame={open} onClose={() => setOpen(null)} /> : null}
+    </>
   );
 }
 
@@ -1639,6 +1695,11 @@ function ProcessView({ section }: { section: Extract<CaseSection, { kind: "proce
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {step.flow ? (
+                <div className="case-process__media">
+                  <FlowSteps steps={step.flow} />
+                </div>
               ) : null}
               {step.media ? (
                 // A second image joins the first on one shared backdrop, so they read as one figure.
@@ -2891,7 +2952,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
             </figure>
           )}
           <div className="case-facts">
-            <StatStrip stats={project.stats} />
+            {project.product ? <ProductStrip product={project.product} /> : <StatStrip stats={project.stats} />}
             {project.meta.length ? (
               <dl className="case-meta">
                 {project.meta.map(([label, value]) => (

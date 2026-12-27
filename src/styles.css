@@ -11035,9 +11035,9 @@ canvas {
 }
 
 
-/* Section titles: balanced lines on small screens, so none ends on a lone word. */
+/* Section titles fill each line before they break, and never end on a lone word. */
 .case-section-heading h2 {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* Two images in one process step share one backdrop, like a single figure. */
@@ -11583,12 +11583,14 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   }
 }
 
-/* Block Studio and CartFlows AI: no line ends on a lone word. Headings split evenly,
-   and longer text pulls a second word down to the last line. */
-:is([data-study="superfans-block-studio"], [data-study="cartflows-ai"]) :is(h1, h2, h3, h4) {
-  text-wrap: balance;
+/* Case study headings, for every study: a line fills up before the text moves to the next one,
+   and the last line never holds a lone word. Never use "balance" here. It splits a heading into
+   two even halves and leaves the first line short. */
+[data-study] :is(h1, h2, h3, h4) {
+  text-wrap: pretty;
 }
 
+/* Block Studio and CartFlows AI: longer text also pulls a second word down to the last line. */
 :is([data-study="superfans-block-studio"], [data-study="cartflows-ai"]) :is(p, li, dd, td, figcaption, strong, span) {
   text-wrap: pretty;
 }
@@ -11597,4 +11599,225 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 .skill-detail__definition,
 .skill-proof__text {
   text-wrap: pretty;
+}
+
+/* The live product behind a case study: its card on the left, its public numbers on the right. */
+.product-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.product-strip__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+  background: color-mix(in srgb, var(--brand) 9%, #fff);
+}
+
+.product-strip__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.product-strip__name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product-strip__name strong {
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.product-strip__name span,
+.product-strip__stats dt {
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.product-strip__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--color-neutral-900);
+  color: #fff;
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+.product-strip__button:hover {
+  background: var(--color-neutral-700);
+}
+
+.product-strip__button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.product-strip__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.product-strip__stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 4px;
+  padding: 24px 20px;
+}
+
+.product-strip__stats div + div {
+  border-left: 1px solid var(--color-border);
+}
+
+.product-strip__stats dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* A numbered path of small screenshots, joined by arrows. */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 36px;
+  margin: 0;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--brand) 9%, #fff);
+  list-style: none;
+}
+
+.flow-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.flow-steps__shot {
+  position: relative;
+}
+
+.flow-steps__shot .shot-image {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.flow-steps__text {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.flow-steps__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.flow-steps__text h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.flow-steps__text p {
+  grid-column: 2;
+  margin: 0;
+  color: var(--color-body-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* The arrow sits in the gap, level with the middle of the screenshot. */
+.flow-steps__arrow {
+  position: absolute;
+  top: 0;
+  right: -36px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: calc(100cqw * 0.7275);
+  color: var(--brand);
+}
+
+.flow-steps li {
+  container-type: inline-size;
+}
+
+@media (max-width: 1199px) {
+  .product-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .product-strip__card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 20px;
+  }
+
+  .product-strip__button {
+    grid-column: 1 / -1;
+  }
+
+  .product-strip__stats div {
+    padding: 16px 12px;
+  }
+
+  .product-strip__stats dd {
+    font-size: 20px;
+  }
+
+  .product-strip__stats dt {
+    font-size: 13px;
+  }
+
+  .flow-steps {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .flow-steps__arrow {
+    top: auto;
+    right: auto;
+    bottom: -44px;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    rotate: 90deg;
+  }
 }

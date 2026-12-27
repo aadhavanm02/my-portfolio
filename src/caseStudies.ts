@@ -19,6 +19,8 @@ export type MediaFrame = {
   size: [number, number];
   label?: string;
   full?: FullShot;
+  // The still shown before a looping recording starts.
+  poster?: string;
   // Tags one screenshot in a row as a dropped version or the one that shipped.
   status?: "dropped" | "shipped" | "final";
   // Draws a browser window bar on top. Full desktop screenshots get one automatically.
@@ -124,6 +126,8 @@ export type ProcessStep = {
   // A plain bullet list under the text.
   bullets?: string[];
   media?: MediaItem;
+  // A numbered path with a small screenshot for each step, joined by arrows.
+  flow?: Array<{ title: string; body: string; shot: MediaFrame }>;
   // A second image under the first, for example screenshots under a comparison table.
   moreMedia?: MediaItem;
 };
@@ -189,6 +193,9 @@ export type CaseStudy = {
   // The case study's brand color. Every accent inside it (tags, numbers, highlights, the
   // contents rail, the contact panel) uses it. Left out, it falls back to the site's black.
   brand?: string;
+  // The live product behind the case study: its numbers and a button to its public page.
+  // Shown in place of the plain metrics strip.
+  product?: { name: string; about: string; logo: string; href: string; cta: string; stats: Stat[] };
   cardTitle: string;
   // Phone screenshots sit inside an iPhone frame.
   iphoneFrames?: boolean;
@@ -2471,8 +2478,9 @@ const expenzo: CaseStudy = {
 };
 
 // ---------- Block Studio screenshots ----------
-// Exported from the project's Figma file at 2x. Bump when replaced. "live-" is the live layout, from the Code Editor file.
-const BS_VERSION = "2026-12-26p";
+// Exported from the project's Figma file at 2x. Bump when replaced. "launch-" is a real screenshot of the working product,
+// "live-" is drawn in the launch layout, and "dropped-" shows an idea that was set aside in a decision.
+const BS_VERSION = "2026-12-27a";
 
 const bsSizes = {
   "custom": [2000, 1455],
@@ -2515,12 +2523,27 @@ const bsSizes = {
   "stopped": [2000, 1455],
   "style": [2000, 1455],
   "voice": [2000, 1455],
+  "idea-app": [2016, 1467],
+  "idea-block": [2016, 1467],
+  "dropped-full-photos": [2000, 1455],
+  "dropped-no-approval": [2000, 1455],
+  "dropped-os-switch": [2000, 1455],
+  "launch-changes": [1440, 1048],
+  "launch-designs": [1440, 1048],
+  "launch-edit": [1440, 1048],
+  "launch-files": [1440, 1048],
+  "launch-proposed": [1440, 1048],
+  "launch-spec": [1440, 1048],
+  "launch-test": [1440, 1048],
 } as const;
 
 type BsShot = keyof typeof bsSizes;
 
-const bs = (name: BsShot, label?: string): MediaFrame => ({ src: `/assets/block-studio/${name}.webp?v=${BS_VERSION}`, size: [...bsSizes[name]] as [number, number], label, ...(/^(ds|flow)-/.test(name) ? { browser: false } : {}) });
+const bs = (name: BsShot, label?: string): MediaFrame => ({ src: `/assets/block-studio/${name}.webp?v=${BS_VERSION}`, size: [...bsSizes[name]] as [number, number], label, ...(/^(ds|flow|idea)-/.test(name) ? { browser: false } : {}) });
 const bsRow = (alt: string, ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row });
+const bsDropped = (name: BsShot, label: string): MediaFrame => ({ ...bs(name, label), status: "dropped" });
+const bsFinal = (name: BsShot, label: string): MediaFrame => ({ ...bs(name, label), status: "final" });
+const bsLines = (alt: string, lines: number[], ...row: MediaFrame[]): MediaItem => ({ caption: "", alt, row, lines });
 const bsShot = (alt: string, name: BsShot): MediaItem => ({ caption: "", alt, src: bs(name).src, size: bs(name).size });
 
 const blockStudioDecisions: DecisionItem[] = [
@@ -2556,39 +2579,39 @@ const blockStudioDecisions: DecisionItem[] = [
       "For the second, I replaced the five file names with four short lines, such as “Adds every picked product in one tap”. Accepting isn't final either, because Undo stays beside every accepted change.",
     ],
     result: ["A wrong discount can be caught while it is still a sentence, before it becomes a block in the brand's app."],
-    media: [bsRow("The spec with four key points and folded rules, and the finished changes listed in plain words with a link to the code.", bs("spec", "Before the build"), bs("proposed", "After the build"))],
+    media: [bsLines("Two dropped versions and the final one. A finished build listed as five files marked pending. A finished block with nothing to approve. The final design, with four key points to approve before the build and plain changes to accept after it.", [2, 2], bsDropped("launch-proposed", "A. The files, marked pending"), bsDropped("dropped-no-approval", "B. No approval at all"), bsFinal("spec", "C. The rules, before the build"), bsFinal("proposed", "C. The changes, after the build"))],
   },
   {
-    title: "Sample products or the brand's own",
-    hook: "Both previews are useful, but they answer different questions.",
+    title: "Which product photos the preview should use",
+    hook: "A grey box can't show a brand how its own products will look.",
     before: [
-      "A bundle needs products in it before anyone can judge it. In a review with the team, someone asked for the store's real products in the preview, so people could see exactly what shoppers would get.",
+      "In the launch version, a finished bundle shows grey boxes where the product photos should be, each with one letter in it. The layout is clear, but people have to imagine the rest.",
     ],
-    turningIntro: "Real products bring real problems. A new store may have two items, a missing photo or a very long name, and it's hard to tell if the design is wrong or the product is.",
+    turningIntro: "The brand already has photos of its products in Shopify, so the block can use them. Those photos are often uploaded large, though. Used as they are, they take over the phone, and large files are slower to load.",
     options: [
       {
-        title: "Real products everywhere",
-        body: "Closest to what shoppers see.",
-        dropped: "A half-filled store would make a good block look broken on the first try.",
+        title: "Grey boxes",
+        body: "Quick to load, and the layout always looks tidy.",
+        dropped: "Nobody can tell how the block will look with real products in it.",
       },
       {
-        title: "Sample products everywhere",
-        body: "Tidy and predictable.",
-        dropped: "A block could go live before anyone saw the brand's products in it.",
+        title: "The brand's photos at full size",
+        body: "Real products, with nothing extra to build.",
+        dropped: "One photo fills most of the phone, and the other products drop out of view.",
       },
       {
-        title: "Sample first, then the brand's own",
-        body: "Preview uses sample products while the design is being decided. Edit switches to the collection picked for the block.",
+        title: "The brand's photos, sized to fit",
+        body: "Each photo is resized for the space it's shown in, so it stays sharp, loads quickly and leaves room for the rest.",
         chosen: true,
       },
     ],
-    reasoning: ["This is worse for a brand that wants to see its own products straight away, because they are one tab further."],
+    reasoning: ["This is worse for a brand with poor photos, because the preview shows them as they are. It's still better to notice that here than in the app."],
     next: [
-      "I put a line under the phone that always says which products are showing, such as “With your products from Daily routine”. The bundle, the prices and the discount stay the same in both tabs, so only the products can differ.",
-      "In the Test view, developers can also pick an empty collection, to see how the block behaves with nothing in it.",
+      "I gave each photo a small square beside the name and price, so four products fit on one screen. In the two column design, the same photo is shown larger.",
+      "Preview borrows sample products while the design is still being decided. In Edit, the brand's own products take their place, and a line under the phone says so, “With your products from Daily routine”.",
     ],
-    result: ["The design gets judged on its own first, and the real products are still checked before the block is published."],
-    media: [bsRow("The Preview tab with sample products, and the Edit tab with products from the brand's own collection.", bs("accepted", "Preview, sample products"), bs("settings", "Edit, the brand's products"))],
+    result: ["Before publishing, people see the block with the same products and photos their shoppers will see."],
+    media: [bsLines("Two dropped versions and the final one. Grey boxes with one letter in place of photos. A full size photo that fills the phone. The final design, with four products and a small photo beside each.", [2, 1], bsDropped("launch-proposed", "A. Grey boxes"), bsDropped("dropped-full-photos", "B. Photos at full size"), bsFinal("settings", "C. Photos sized to fit"))],
   },
   {
     title: "Why the preview has no iOS and Android switch",
@@ -2614,7 +2637,7 @@ const blockStudioDecisions: DecisionItem[] = [
     ],
     next: ["I took the switch out of all three tabs, so nobody goes looking for it. Zoom, preview data and undo stayed, because each one changes what is on the phone."],
     result: ["Every control left in the toolbar does something people can see."],
-    media: [bsShot("The Style view with the add to cart button selected. The toolbar has zoom, preview data and undo, with one phone in the middle.", "layout")],
+    media: [bsRow("The Style view with and without the switch. The dropped version has iOS and Android buttons in the toolbar. The final one has zoom, preview data and undo.", bsDropped("dropped-os-switch", "A. With the switch"), bsFinal("layout", "B. One phone for both"))],
   },
   {
     title: "One workspace for pre-sales and developers",
@@ -2646,7 +2669,7 @@ const blockStudioDecisions: DecisionItem[] = [
       "In Test, Run all tries the block against every rule approved in the spec. In the example, 16 of 17 pass, and the failed one explains what happened and offers to fix it.",
     ],
     result: ["In my design, a block can be finished in two tabs, and the same screen can be handed to a developer. The first release keeps all five, because the team wanted to launch soon. The plan is to move to the simpler layout later."],
-    media: [bsRow("The same step in both layouts. The launch version has Preview, Design, Playground, Files and Diff. My design has Preview, Edit and Code.", bs("live-preview", "Launch version, five tabs"), bs("proposed", "My design, three tabs"))],
+    media: [bsLines("Two dropped layouts and the final one. The first design with the code open in place of the chat. The launch version with five tabs. The final design with three tabs, showing the preview and the tests inside Code.", [2, 2], bsDropped("first-code", "A. Chat or code, one at a time"), bsDropped("launch-files", "B. Five tabs"), bsFinal("accepted", "C. Three tabs, open on Preview"), bsFinal("checks", "C. The tests, inside Code"))],
   },
 ];
 
@@ -2654,25 +2677,32 @@ const blockStudio: CaseStudy = {
   slug: "superfans-block-studio",
   brand: "#915EE9",
   cardTitle: "Block Studio for Superfans",
-  cardSummary: "An AI agent that builds custom app blocks from a sentence, and shows every change in plain words before shoppers see it.",
+  cardSummary: "An AI agent that builds custom blocks from a sentence, and shows every change in plain words before shoppers see it.",
   proof: "Built by the development team and getting ready for launch",
   tone: "violet",
   image: `/assets/block-studio/overview.webp?v=${BS_VERSION}`,
   imageClass: "project-image--framed",
   browserUrl: "superfans.io/dashboard · Block Studio",
-  headline: "An AI agent that builds app blocks for people who don't code",
+  headline: "An AI agent that builds custom blocks for people who don't code",
   summary:
     "Superfans turns Shopify stores into shopping apps. When a brand signs up, the pre-sales team designs its app and adds custom blocks, such as a product bundle or a discount popup. Block Studio lets them describe a block in a chat, and an AI agent writes the code.",
   lead: [
-    "The team was already looking for ways to bring AI into the product, and I suggested an editor that builds blocks. I designed the path from the first message to the published block, with the chat on the left and the block taking shape on a phone beside it.",
+    "The team was discussing several ways to bring AI into the product, and I was part of those discussions. The block editor was the idea that could launch first. I designed the path from the first message to the published block, with the chat on the left and the block taking shape on a phone beside it.",
     "The development team has built a working version, and it is getting ready for launch. The screens here are the design I suggest, so some details differ from the version going out first.",
   ],
-  stats: [
-    { value: "5,000+", label: "Shopify brands use Superfans" },
-    { value: "4 steps", label: "From sentence to block" },
-    { value: "50+", label: "Design notes I wrote" },
-    { value: "4.9 / 5", label: "Superfans, live on Shopify", href: "https://apps.shopify.com/vajro" },
-  ],
+  stats: [],
+  product: {
+    name: "Superfans",
+    about: "Turns Shopify stores into shopping apps",
+    logo: "/assets/companies/superfans.png",
+    href: "https://apps.shopify.com/vajro",
+    cta: "See it on Shopify",
+    stats: [
+      { value: "5,000+", label: "Shopify brands use it" },
+      { value: "4.9 / 5", label: "Shopify App Store rating" },
+      { value: "890+", label: "Reviews from merchants" },
+    ],
+  },
   meta: [],
   heroHidden: true,
   hero: {
@@ -2686,12 +2716,12 @@ const blockStudio: CaseStudy = {
       id: "the-problem",
       nav: "The Problem",
       eyebrow: "The Problem",
-      title: "AI-written blocks didn't look like the brand's app",
+      title: "AI-written blocks didn't feel like the brand's own app",
       story: [
         {
           text: [
-            "Some brands want something their app doesn't have yet. Developers used to write each custom block by hand, and one block could take half a day or a full day. Later, AI coding tools wrote the code, and it was pasted into the dashboard's code editor.",
-            "But those tools knew nothing about the brand's app. The colours, fonts and spacing came out different, and developers still had to step in to fix a block or connect it to other screens.",
+            "Some brands want something their app doesn't have yet. Developers used to code each custom block manually, and one block could take half a day or a full day. Later, AI coding tools wrote the code, and it was pasted into the dashboard's code editor.",
+            "But those tools knew nothing about the brand's app, so the experience changed. A shopper scrolling through a polished app would reach a block that looked and behaved like it came from somewhere else. The fonts, colours and spacing were off, the buttons worked differently, and developers still had to step in to fix it.",
             "An agent inside the dashboard can start from the app's own style. It still has to understand the request, though. “Pick 3 products and save more” doesn't say what the discount is, or what happens when a product sells out, so the agent has to ask.",
           ],
         },
@@ -2702,7 +2732,7 @@ const blockStudio: CaseStudy = {
       ],
       mapping: [
         ["One sentence leaves a lot unsaid", "Ask for what's missing before building", "Too many questions and people give up"],
-        ["Pasted code ignores the app's style", "Start from the app's own colours, fonts and buttons", "Some brands want a different look"],
+        ["Pasted blocks feel like a different app", "Start from the app's own colours, fonts and buttons", "Some brands want a different look"],
         ["Pre-sales can't check code", "Describe every change in plain words", "Developers still need every line"],
         ["Builds can stop or fail", "Always say what happened and what to do next", "Only part of the screen is free for messages"],
         ["Chat and preview share one screen", "Keep both visible the whole time", "Each gets a narrow space"],
@@ -2740,23 +2770,23 @@ const blockStudio: CaseStudy = {
       eyebrow: "Solution Explanation",
       title: "One clear choice at a time, from message to Publish",
       intro:
-        "The version going out first and the screens I suggest follow the same four steps. Where I chose something different, both are shown. The launch screens have a discount popup and mine have a product bundle, so the layout is the part to compare.",
+        "The version going out first and the screens I suggest follow the same four steps. Where I chose something different, both are shown. The launch screenshots come from the working product, and both sides show a product bundle.",
       items: [
         {
           area: "Ask",
           title: "A few questions, with an answer already picked",
           noticed: "A request like “pick 3 and save more” never says how much more. A blank text box would hand that problem back to the person asking.",
-          did: "I gave each question a short list of answers with a likely one selected. If an answer isn't clear, the agent asks once more about that point only.",
+          did: "I gave each question a short list of answers with a likely one selected.",
           why: "Choosing from a list takes a second, and it also shows what the agent can do.",
           media: bsRow("The start of a chat with three suggestions, and the agent asking how the discount should work, with one answer selected.", bs("start", "First message"), bs("asks", "Questions")),
         },
         {
           area: "Design",
-          title: "Two designs side by side, one shown large",
-          noticed: "The launch version places its previews one above the other. That suits a wide popup, but a bundle is a tall list, so the next one would drop out of view.",
-          did: "I put both designs next to each other in the chat, and the selected one fills the phone. “Use store theme” builds it with the app's own colours, fonts and buttons, and “Customize” is there for a different look.",
-          why: "Two designs can be compared by looking, without remembering the first one or knowing any design words.",
-          media: bsRow("Picking a design. The launch version stacks its popup previews, and my design places two bundle previews side by side.", bs("live-options", "Launch version, a popup"), bs("grid", "My design, a bundle")),
+          title: "Less to read before picking a design",
+          noticed: "The launch version shows four designs side by side. Every card also has tags, a description, colour dots, font details and contrast scores. That's a lot to take in, and the phone beside them stays empty.",
+          did: "I cut it down to two designs. Each one has a picture, a name and a short line, and the selected design fills the phone.",
+          why: "People can choose by looking, without knowing what a contrast score means. There is less choice at first, so “Suggest designs” brings more.",
+          media: bsRow("Picking a design. The launch version has four detailed cards and an empty phone. My design has two simple cards, with the selected one on the phone.", bs("launch-designs", "Launch version"), bs("grid", "My design")),
         },
         {
           area: "Recover",
@@ -2769,26 +2799,26 @@ const blockStudio: CaseStudy = {
         {
           area: "Edit",
           title: "One tab for every edit",
-          noticed: "In the launch version, Design sets how a block looks and Playground sets the words and values inside it. Someone fixing a heading may need both.",
-          did: "I brought them together in Edit. Style is for colours, text and spacing. Settings is for words, products and discounts, and the phone updates with every letter typed.",
-          why: "Changing 10% to 12% takes one field, and nobody has to work out which tab holds it.",
-          media: bsRow("Changing a button. The launch version uses the Design tab, and my design uses Style inside the Edit tab.", bs("live-design", "Launch version, Design"), bs("style", "My design, Edit")),
+          noticed: "The launch Design tab lists the parts of a block by their code names, such as h2.bundle-title, beside a long panel of pixel values. Products and discounts are set in another tab, Playground.",
+          did: "I brought both into Edit and gave every part a plain name, such as Heading or Product card. Style changes how a part looks. Settings holds the words, products and discounts.",
+          why: "People can find a part by what they see on the phone, and nobody has to work out which tab holds it.",
+          media: bsRow("Editing a block. The launch Design tab lists code names and pixel values. My Edit tab lists plain names such as Heading and Product card.", bs("launch-edit", "Launch version, Design"), bs("style", "My design, Edit")),
         },
         {
           area: "Test",
-          title: "Test tools move next to the code",
-          noticed: "A block gets tested before it goes live. In the launch version this happens in Playground, where test data, the event log and Run all sit beside the everyday fields.",
-          did: "I kept the fields in Edit, and gave Data, Events & log and the results of Run all their own Test view inside Code.",
-          why: "Filling in a heading doesn't need test tools beside it. The cost falls on developers, who switch tabs between tests.",
-          media: bsRow("The launch Playground tab with fields and test tools together, and the Test view in my design with the results of a run.", bs("live-playground", "Launch version, Playground"), bs("checks", "My design, Test")),
+          title: "Everyday fields in one place, tests in another",
+          noticed: "The launch Playground tab does two jobs. It has the fields people fill in, such as the heading and the button label. It also has the tools for testing, such as Data, Events & log and Run all.",
+          did: "I split the two. The fields moved to Edit, under Settings. The testing tools moved to Code, under Test, where the results have the space to themselves.",
+          why: "Someone changing a heading never has to look past test tools. The cost falls on developers, who switch tabs to change a field between tests.",
+          media: bsRow("Testing a block. The launch Playground tab has the fields and the test tools together. The Test view in my design has only Data, Events and log, and Checks.", bs("launch-test", "Launch version, Playground"), bs("checks", "My design, Code and Test")),
         },
         {
           area: "Review",
-          title: "Old and new code in one column",
-          noticed: "The launch Diff tab puts old code on the left and new code on the right. When a block is new there is no old code, so half the space stays empty.",
-          did: "I used one column. A removed line is red, and the line that replaces it sits close by in green.",
-          why: "The code gets the full width, and a small change reads from top to bottom. Two columns are still better for comparing a long rewrite.",
-          media: bsRow("The launch Diff tab with two columns, and the Changes view in my design with one.", bs("live-diff", "Launch version, Diff"), bs("changes", "My design, Changes")),
+          title: "What changed, before the code",
+          noticed: "The launch Diff tab opens on lines of code spread over five files. For a new block nearly every line is green, and nothing says what the code does.",
+          did: "I put a plain sentence above the code, such as “Adds a third discount tier for 4 products”, and listed only the files that changed. A removed line is red, and the line replacing it is green.",
+          why: "A developer knows what to look for before reading. A new block still has every file to go through, so this helps most with later edits.",
+          media: bsRow("Reviewing code. The launch Diff tab shows a new block in green across five files. My Changes view has one sentence above a short edit in two files.", bs("launch-changes", "Launch version, a new block"), bs("changes", "My design, a later edit")),
         },
         {
           area: "Publish",
@@ -2815,18 +2845,35 @@ const blockStudio: CaseStudy = {
       eyebrow: "Design System",
       title: "Supernova, with new parts for an AI agent",
       intro:
-        "Block Studio sits inside the Superfans dashboard, so it uses Supernova, the design system I built. The sidebar, buttons, inputs, sliders, chips and tabs came straight from the library. A conversation with an agent needed parts the library didn't have, so I designed those with the same type, colours and spacing.",
-      levelsMedia: bsRow(
-        "New parts for Block Studio. The chat has a suggestion, a sent message, a question card and the message box. The approvals have an approved spec, folding rules and the list of proposed changes.",
-        bs("ds-chat", "Chat"),
-        bs("ds-choices", "Approval"),
-      ),
+        "The Superfans dashboard runs on Supernova, the design system I built alone, with around 1,500 components and variants. Block Studio's sidebar, buttons, inputs, chips and tabs came straight from it.",
+      story: [
+        {
+          label: "What Block Studio added",
+          text: "A conversation with an agent needed parts Supernova didn't have yet, such as a question card and a list of changes to approve. I designed those with the same type, colours and spacing, so they look like they were always there.",
+        },
+      ],
+      levelsMedia: {
+        caption: "",
+        alt: "Pages from the Supernova library in Figma. The color scales with contrast ratings, the Figtree type scale, and every button variant.",
+        row: [
+          { src: "/assets/superfans/supernova/colors.webp?v=2026-12-13", size: [2400, 1207], label: "Colors" },
+          { src: "/assets/superfans/supernova/type.webp?v=2026-12-13", size: [1586, 972], label: "Type scale" },
+          { src: "/assets/superfans/supernova/buttons.webp?v=2026-12-13", size: [2400, 1790], label: "Buttons" },
+        ],
+      },
       patterns: [
         { title: "Chat", body: "Suggestions, sent messages, question cards and the message box. Each question shows an answer already picked." },
         { title: "Approval", body: "The spec, rules that fold, and one card for every change waiting for a yes." },
         { title: "Phone preview", body: "One phone with a clear state for empty, building and finished, so nobody wonders whether the agent is still working." },
       ],
-      gallery: [{ ...bsShot("The three states of the phone preview. No block yet, building your block, and the finished bundle builder.", "ds-preview"), browser: false, wide: true }],
+      gallery: [
+        bsRow(
+          "New parts for Block Studio. The chat has a suggestion, a sent message, a question card and the message box. The approvals have an approved spec, folding rules and the list of proposed changes.",
+          bs("ds-chat", "Chat"),
+          bs("ds-choices", "Approval"),
+        ),
+        { ...bsShot("The three states of the phone preview. No block yet, building your block, and the finished bundle builder.", "ds-preview"), browser: false, wide: true },
+      ],
       tokens: [
         { sample: "type", label: "Type", value: "Figtree, mostly at 12px and 14px to suit a narrow chat" },
         { sample: "color", label: "Colours", value: "Brand purple for the selected answer and the main button, grays for the rest" },
@@ -2838,26 +2885,26 @@ const blockStudio: CaseStudy = {
       id: "process",
       nav: "Process",
       eyebrow: "Process",
-      title: "From one suggestion to a version ready to launch",
+      title: "From a few early ideas to a version ready to launch",
       steps: [
         {
           label: "The idea",
-          title: "An editor that already knows the app",
-          body: "The product team was discussing where AI could help. I suggested an editor where people describe a block and AI builds it. The agent would read the app's colours, fonts, buttons and products first, so a new block starts in the brand's own style.",
-          details: ["Anyone who wants a different look can still change it. I also suggested an onboarding step, where an agent reads a brand's website and builds the first version of its app."],
-          media: bsRow("How the idea looks in the final design. Both options start in the app's own theme, and a window lets people change the colours, type, shape and effects.", bs("theme", "Starts in the app's theme"), bs("custom", "Change the look")),
+          title: "Several ideas, and the one that could launch first",
+          body: "The team was discussing different ways to bring AI into the product. I was part of those discussions and suggested a few ideas. In one, an agent reads a brand's website and builds the first version of its whole app. In another, people describe a single block and the agent builds just that.",
+          details: ["The block editor could launch soonest and still be done properly. One block is small enough to check in one look, while a whole app has to get every screen right. So it went ahead first."],
+          media: bsRow("Two early ideas as rough wireframes. One turns a website into a whole app. The other has a chat on the left and one block taking shape on a phone.", bs("idea-app", "The whole app, from a website"), bs("idea-block", "One block, the idea that went first")),
         },
         {
           label: "Wireframes",
           title: "Six ways to arrange the same four things",
-          body: "A block editor needs a chat, a preview, the code and its files. Other code editors each fit them together differently. I compared six rough layouts, made as quick wireframes with an AI tool, so the discussion was about real screens and not descriptions.",
+          body: "A block editor needs a chat, a preview, the code and its files. Other code editors each fit them together differently. I compared six rough layouts as quick wireframes, so the discussion was about real screens and not descriptions.",
           details: ["Putting everything in one window was too cramped at 1280px wide. The fourth layout worked best because it keeps the preview large, and one side switches between chat and code."],
           media: bsShot("Six wireframes for the block editor. Everything at once, chat beside the code, preview in the centre, chat or code, which is marked as chosen, code and preview, and a full screen editor.", "flow-wireframes"),
         },
         {
           label: "Chat first",
           title: "The first design was mostly a conversation",
-          body: "The first full screens followed that layout. People asked for a change, saw it on the phone, and pressed Keep or Undo. The files opened from a switch beside the chat.",
+          body: "The first full screens followed that layout. People asked for a change, saw it on the phone, and pressed Keep or Undo. The code opened from a switch above the chat.",
           details: ["The development team wanted people to customise a block themselves and to see its code more easily. A chat with one switch didn't leave room for that, so the approach had to change."],
           media: bsRow("The first design. A chat with a finished change and the buttons Undo and Keep, and the same block with the code open in place of the chat.", bs("first-chat", "Chat"), bs("first-code", "Code")),
         },
@@ -2871,9 +2918,18 @@ const blockStudio: CaseStudy = {
         {
           label: "Flow",
           title: "Following one block from start to finish",
-          body: "I set out the screens in the order people meet them, from finding Block Studio to editing a block weeks later. That became seven flows, and the last one shows what the shopper sees.",
-          details: ["One bundle builder runs through all of them, with the same products, prices and discount. If a total or a name changed between two screens, I could spot the mistake straight away."],
-          media: bsShot("The build and review flow in Figma. The top row goes from building to accepted changes, and the bottom row has a stopped build, rejected changes and a failed build.", "flow-build"),
+          body: "Before refining any screen, I put the whole path in order, from the first message to the published block. Every screen had to answer one question, what does the person need to decide here?",
+          details: ["One product bundle runs through all eight steps, with the same products, prices and discount. If a total or a name changed between two screens, I could spot the mistake straight away."],
+          flow: [
+            { title: "Describe", body: "Say what the block should do.", shot: bs("start") },
+            { title: "Answer", body: "Fill in what the message left out.", shot: bs("asks") },
+            { title: "Pick a design", body: "Compare two looks on the phone.", shot: bs("grid") },
+            { title: "Approve the rules", body: "Check the offer before the build.", shot: bs("spec") },
+            { title: "Accept the block", body: "Read each change in plain words.", shot: bs("proposed") },
+            { title: "Edit", body: "Change words, products and discounts.", shot: bs("settings") },
+            { title: "Test", body: "Try the block against every rule.", shot: bs("checks") },
+            { title: "Publish", body: "Choose the page and who sees it.", shot: bs("save") },
+          ],
         },
         {
           label: "Edge cases",
@@ -2886,8 +2942,8 @@ const blockStudio: CaseStudy = {
           label: "Simplify",
           title: "Taking out what people would have to work out",
           body: "I went back over my own layouts and reworked five of them. The tabs went down to three, the spec moved its key points to the top, and saving and publishing became one step.",
-          details: ["The spec was the longest part. All 17 rules matter to a developer, but most people would stop reading halfway. It now folds down to one line, and each group of rules opens only when someone needs it."],
-          media: bsRow("The spec folded to one line with the approve button, and the same spec with one group of rules open.", bs("spec-short", "Folded"), bs("rules", "One group open")),
+          details: ["The spec was the longest part. The launch version opens every setting, colour code and effect at once, with some of the text cut off. Mine starts with the key points, and each group of rules opens only when someone needs it."],
+          media: bsRow("The launch spec with settings in two narrow columns, colour codes and effects. My spec with its key points and one group of rules open.", bs("launch-spec", "Launch version"), bs("rules", "My design, one group open")),
         },
         {
           label: "Team review",
@@ -2913,11 +2969,11 @@ const blockStudio: CaseStudy = {
       title: "What could come next",
       tag: "Not built yet",
       items: [
-        { title: "Say it instead of typing it", body: "I designed a voice option that shows the words as they are heard, so people can check them before sending." },
+        { title: "Say it instead of typing it", body: "I designed a voice option. The mic opens a listening panel, and the words appear as they are heard, so people can check them before sending." },
         { title: "Choose the page first", body: "An idea from the team's review. If the agent knows the page before it starts, it can ask fewer questions." },
         { title: "An agent that fixes itself", body: "Another idea from the team. A debug mode where the agent finds a problem, tries a few fixes and shows what worked." },
       ],
-      media: [{ ...bsShot("The voice option. The message box shows a timer, a sound wave and the words heard so far, with buttons to cancel or stop and send.", "voice") }],
+      media: [{ caption: "", alt: "The voice option. Pressing the mic opens a listening panel with a moving sound wave, the words appear as they are spoken, and Stop and send turns them into a message.", src: `/assets/videos/block-studio-voice.mp4?v=${BS_VERSION}`, poster: `/assets/videos/block-studio-voice.webp?v=${BS_VERSION}`, size: [1200, 800], browser: false }],
     },
     {
       kind: "learnings",
@@ -2939,10 +2995,10 @@ const blockStudio: CaseStudy = {
       eyebrow: "Outcome",
       title: "A complete design and a version ready to launch",
       intro: "The development team has built and tested Block Studio, and the launch comes next. My design covers everyone the block touches, from the person who asks for it to the shopper who uses it.",
-      before: "Written by hand or pasted from an AI tool, then corrected to match the brand's app",
+      before: "Coded manually or pasted from an AI tool, then corrected to match the brand's app",
       beforeStat: { value: "1 day", label: "At most, for one custom block" },
       after: "Built in the app's own style, with the rules agreed first and every change in plain words",
-      stat: { value: "4 steps", label: "From sentence to block" },
+      stat: { value: "Under 3 min", label: "For the agent to build a test bundle, before checks and edits" },
     },
   ],
 };

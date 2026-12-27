@@ -268,7 +268,7 @@ export const skills: Skill[] = [
     definition: "Designing products where AI does the heavy work, and asks when it isn't sure.",
     visual: "ai",
     proofs: [
-      { study: "superfans-block-studio", section: "solution", sectionLabel: "Solution", text: "Designed an agent that turns a sentence into an app block, after a few questions with answers already picked." },
+      { study: "superfans-block-studio", section: "solution", sectionLabel: "Solution", text: "Designed an agent that turns a sentence into a custom block, after a few questions with answers already picked." },
       { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 01", text: "Added a seven-line brief before the build, so a wrong guess is caught before six pages are written from it." },
       { study: "strip", section: "", sectionLabel: "Playground", text: "A photo of a prescription becomes a plan, and anything unclear is asked as one question." },
     ],
