@@ -2796,7 +2796,7 @@ const blockStudio: CaseStudy = {
         kind: "video",
         caption: "",
         alt: "Block Studio walkthrough. Naveen describes a bundle builder, answers the agent's questions, picks a design, approves the rules, accepts the finished block, checks it with his own products and publishes it.",
-        src: `/assets/videos/block-studio-walkthrough.mp4?v=${BS_VERSION}`,
+        src: `/assets/videos/block-studio-walkthrough.mp4?v=2026-12-27v`,
         poster: `/assets/videos/block-studio-walkthrough.webp?v=${BS_VERSION}`,
       },
       lanes: [],
