@@ -200,7 +200,13 @@ export type CaseStudy = {
   brand?: string;
   // The live product behind the case study: one line with its numbers, then buttons to its public pages.
   // It closes the overview text, in place of the metrics strip.
-  product?: { text: string; links: Array<{ label: string; href: string }> };
+  product?: {
+    name: string;
+    about: string;
+    logo: string;
+    stats: Array<{ value: string; label: string }>;
+    links: Array<{ label: string; href: string }>;
+  };
   cardTitle: string;
   // Phone screenshots sit inside an iPhone frame.
   iphoneFrames?: boolean;
@@ -2693,7 +2699,14 @@ const blockStudio: CaseStudy = {
   ],
   stats: [],
   product: {
-    text: "**5,000+ Shopify brands** use Superfans, and it's rated **4.9 out of 5** from **890+ reviews** on Shopify.",
+    name: "Superfans",
+    about: "Turns Shopify stores into shopping apps",
+    logo: "/assets/companies/superfans.png",
+    stats: [
+      { value: "5,000+", label: "Shopify brands" },
+      { value: "4.9 / 5", label: "Shopify App Store rating" },
+      { value: "890+", label: "Reviews from merchants" },
+    ],
     links: [
       { label: "See it on Shopify", href: "https://apps.shopify.com/vajro" },
       { label: "Visit Superfans", href: "https://superfans.io" },

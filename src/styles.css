@@ -11639,24 +11639,97 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   text-wrap: pretty;
 }
 
-/* The live product behind a case study: its numbers in one line, then links to its pages. */
-.product-note {
-  display: grid;
-  gap: 20px;
+/* The live product behind a case study: logo and links on top, its numbers below. */
+.product-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 24px;
+  margin-top: 12px;
+  padding: 32px;
+  border-radius: 28px;
+  background: #fff;
 }
 
-.product-note strong {
+.product-box__name {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.product-box__name img {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+}
+
+.product-box__name strong,
+.product-box__stats dd {
+  display: block;
   color: var(--color-ink);
+  font-family: var(--font-display);
   font-weight: var(--font-weight-semibold);
 }
 
-.product-note__links {
+.product-box__name strong {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.product-box__name span,
+.product-box__stats dt {
+  display: block;
+  color: var(--color-neutral-600);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.product-box__name span {
+  margin-top: 2px;
+}
+
+.product-box__stats dt {
+  text-wrap: balance;
+}
+
+.product-box__stats {
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 24px 0;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--brand) 10%, #fff);
+}
+
+.product-box__stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 28px;
+}
+
+.product-box__stats > div + div {
+  border-left: 1px solid color-mix(in srgb, var(--brand) 28%, #fff);
+}
+
+.product-box__stats dd {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.15;
+}
+
+.product-box__links {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.case-lead .product-note__links a {
+.case-lead .product-box__links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -11674,20 +11747,20 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   transition: background-color 160ms ease;
 }
 
-.case-lead .product-note__links a + a {
+.case-lead .product-box__links a + a {
   background: transparent;
   color: var(--color-neutral-900);
 }
 
-.case-lead .product-note__links a:hover {
+.case-lead .product-box__links a:hover {
   background: var(--color-neutral-700);
 }
 
-.case-lead .product-note__links a + a:hover {
+.case-lead .product-box__links a + a:hover {
   background: color-mix(in srgb, var(--brand) 9%, #fff);
 }
 
-.product-note__links a:focus-visible {
+.product-box__links a:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
@@ -11790,8 +11863,61 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 }
 
 @media (max-width: 767px) {
-  .case-lead .product-note__links a {
-    flex: 1 1 auto;
+  .product-box {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .product-box__name {
+    gap: 14px;
+  }
+
+  .product-box__name img {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .product-box__name strong {
+    font-size: 21px;
+  }
+
+  .product-box__name span,
+  .product-box__stats dt {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .product-box__links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-box__stats {
+    flex: none;
+    grid-template-columns: 1fr;
+    padding: 4px 16px;
+  }
+
+  .product-box__stats > div {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .product-box__stats > div + div {
+    border-top: 1px solid color-mix(in srgb, var(--brand) 28%, #fff);
+    border-left: 0;
+  }
+
+  .product-box__stats dd {
+    font-size: 22px;
   }
 
   .flow-steps {

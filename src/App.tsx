@@ -1204,13 +1204,17 @@ function StatStrip({ stats }: { stats: Stat[] }) {
 }
 
 // The live product behind the work: one line with its public numbers, then links to its pages.
-function ProductNote({ product }: { product: NonNullable<CaseStudy["product"]> }) {
+function ProductBox({ product }: { product: NonNullable<CaseStudy["product"]> }) {
   return (
-    <div className="product-note">
-      <p>
-        <RichText text={product.text} />
-      </p>
-      <div className="product-note__links">
+    <div className="product-box">
+      <div className="product-box__name">
+        <img alt="" height={60} src={resolveSrc(product.logo)} width={60} />
+        <div>
+          <strong>{product.name}</strong>
+          <span>{product.about}</span>
+        </div>
+      </div>
+      <div className="product-box__links">
         {product.links.map((link) => (
           <a href={link.href} key={link.href} rel="noreferrer" target="_blank">
             {link.label}
@@ -1218,6 +1222,14 @@ function ProductNote({ product }: { product: NonNullable<CaseStudy["product"]> }
           </a>
         ))}
       </div>
+      <dl className="product-box__stats">
+        {product.stats.map((stat) => (
+          <div key={stat.label}>
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -2945,7 +2957,7 @@ function CaseStudyPage({ project }: { project: CaseStudy }) {
                 <RichText text={text} />
               </p>
             ))}
-            {project.product ? <ProductNote product={project.product} /> : null}
+            {project.product ? <ProductBox product={project.product} /> : null}
           </div>
           {project.heroHidden ? null : project.hero.kind === "video" && project.hero.src ? (
             <CaseHeroVideo coverImage={resolveSrc(project.image)} title={project.cardTitle} videoSrc={resolveSrc(project.hero.src)} />
