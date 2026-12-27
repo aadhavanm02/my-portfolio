@@ -205,6 +205,7 @@ export type CaseStudy = {
     about: string;
     logo: string;
     stats: Array<{ value: string; label: string }>;
+    // Empty for a concept with nothing live to visit.
     links: Array<{ label: string; href: string }>;
   };
   cardTitle: string;
@@ -752,12 +753,22 @@ const cartAbandonment: CaseStudy = {
     "In May 2025 we set out to change that, with a better product and Pro features worth paying for. The team studied competing plugins and agreed on one list of improvements. I was the only designer.",
     "The plugin gained a dashboard, searchable reports, new channels like SMS and WhatsApp, and a popup that asks for an email without making Add to Cart feel like a login.",
   ],
-  stats: [
-    { value: "300K+", label: "Active installs" },
-    { value: "2 months", label: "May to June 2025" },
-    { value: "Designer", label: "With a PM and developers" },
-    { value: "4.8 / 5", label: "Live on WordPress.org", href: "https://wordpress.org/plugins/woo-cart-abandonment-recovery/" },
-  ],
+  stats: [],
+  product: {
+    name: "Cart Abandonment Recovery",
+    about: "Brings shoppers back to the carts they left",
+    logo: "/assets/products/cart-abandonment.webp",
+    stats: [
+      { value: "300K+", label: "Active installs" },
+      { value: "4.8 / 5", label: "WordPress.org rating" },
+      { value: "2 months", label: "May to June 2025" },
+      { value: "Designer", label: "With a PM and developers" },
+    ],
+    links: [
+      { label: "See it on WordPress", href: "https://wordpress.org/plugins/woo-cart-abandonment-recovery/" },
+      { label: "Visit CartFlows", href: "https://cartflows.com" },
+    ],
+  },
   meta: [],
   hero: {
     caption: "The plugin's new admin, clicking through the dashboard, an email being edited, the follow up report, integrations and settings.",
@@ -1108,12 +1119,22 @@ const modernCart: CaseStudy = {
     "As the only designer, with a PM and developers, I had it ready on time. Then came the bigger work. I designed a dashboard around the tasks store owners do, and a cart that suggests products instead of sitting empty.",
     "The hardest call came last. When ModernCart split into Free and Pro, some features that people already used were about to disappear from their settings.",
   ],
-  stats: [
-    { value: "60K+", label: "Active installs" },
-    { value: "3 months", label: "April to June 2025" },
-    { value: "Only designer", label: "With a PM and developers" },
-    { value: "4.9 / 5", label: "Live on WordPress.org", href: "https://wordpress.org/plugins/modern-cart/" },
-  ],
+  stats: [],
+  product: {
+    name: "ModernCart",
+    about: "A side cart for WooCommerce stores",
+    logo: "/assets/products/modern-cart.webp",
+    stats: [
+      { value: "60K+", label: "Active installs" },
+      { value: "4.9 / 5", label: "WordPress.org rating" },
+      { value: "3 months", label: "April to June 2025" },
+      { value: "Only designer", label: "With a PM and developers" },
+    ],
+    links: [
+      { label: "See it on WordPress", href: "https://wordpress.org/plugins/modern-cart/" },
+      { label: "Visit CartFlows", href: "https://cartflows.com" },
+    ],
+  },
   meta: [],
   hero: {
     caption: "The ModernCart dashboard, clicking through each settings tab and the Free vs Pro page.",
@@ -1706,12 +1727,22 @@ const superfansSocialFeed: CaseStudy = {
     "Social Feed brought those videos home. It's a short video feed inside each brand's app, where shoppers watch, buy and post their own videos, and the brand decides what stays up. I was the only designer, from the PM's spec to QA on the built app.",
     "Three months later, both releases were designed, and the design had become the sales pitch. We showed it to more than 30 brands, each in its own branding, and more than 20 signed up.",
   ],
-  stats: [
-    { value: "3 months", label: "Both releases designed" },
-    { value: "20+", label: "Brands signed up after the demo" },
-    { value: "Only designer", label: "Spec to QA" },
-    { value: "4.9 / 5", label: "Superfans, live on Shopify", href: "https://apps.shopify.com/vajro" },
-  ],
+  stats: [],
+  product: {
+    name: "Superfans",
+    about: "Turns Shopify stores into shopping apps",
+    logo: "/assets/companies/superfans.png",
+    stats: [
+      { value: "20+", label: "Brands signed up after the demo" },
+      { value: "4.9 / 5", label: "Shopify App Store rating" },
+      { value: "3 months", label: "Both releases designed" },
+      { value: "Only designer", label: "Spec to QA" },
+    ],
+    links: [
+      { label: "See it on Shopify", href: "https://apps.shopify.com/vajro" },
+      { label: "Visit Superfans", href: "https://superfans.io" },
+    ],
+  },
   meta: [],
   hero: {
     caption: "The merchant's Social Feed dashboard, opening a post, importing from Instagram, reviewing a reported post and the feed settings.",
@@ -2203,12 +2234,19 @@ const expenzo: CaseStudy = {
     "I designed it on my own over three months in 2024, from picking the problem out of 18 options to a tested prototype. I interviewed five owners, studied five competing apps and tested the first version with three of those owners.",
     "The hard part was trust. One owner had tried scanning apps and found that fixing their mistakes took as long as typing. So the main question wasn't how to scan. It was how much of the scanning to show.",
   ],
-  stats: [
-    { value: "Concept", label: "Self-initiated, not shipped" },
-    { value: "3 months", label: "Sep to Nov 2024" },
-    { value: "5 owners", label: "Interviewed for research" },
-    { value: "Designer", label: "Solo, research to prototype" },
-  ],
+  stats: [],
+  product: {
+    name: "Expenzo",
+    about: "A concept app for small business owners",
+    logo: "/assets/products/expenzo.webp",
+    stats: [
+      { value: "Concept", label: "Self-initiated, not shipped" },
+      { value: "3 months", label: "Sep to Nov 2024" },
+      { value: "5 owners", label: "Interviewed for research" },
+      { value: "Designer", label: "Solo, research to prototype" },
+    ],
+    links: [],
+  },
   meta: [],
   hero: {
     caption: "Four Expenzo screens, left to right. A receipt is photographed, scanned, saved as an expense and exported.",
@@ -3158,12 +3196,21 @@ const cartflowsAi: CaseStudy = {
     "I worked on the CartFlows family of plugins at Brainstorm Force. The first AI design was a short wizard. The owner described the funnel in one text box and picked a page template. The team felt it was too basic, so I designed a builder that knows the store, makes every page and stays useful after launch.",
     "I have since left the company, and this is work in progress. It hasn't been built from these designs as far as I know, so there are no results to share.",
   ],
-  stats: [
-    { value: "48", label: "Screens designed so far" },
-    { value: "6", label: "Pages in every funnel" },
-    { value: "12", label: "Screens for edge cases" },
-    { value: "In progress", label: "Design not final yet" },
-  ],
+  stats: [],
+  product: {
+    name: "CartFlows",
+    about: "Sales funnels for WooCommerce stores",
+    logo: "/assets/products/cartflows.webp",
+    stats: [
+      { value: "200K+", label: "Active installs" },
+      { value: "4.8 / 5", label: "WordPress.org rating" },
+      { value: "520+", label: "Reviews from store owners" },
+    ],
+    links: [
+      { label: "See it on WordPress", href: "https://wordpress.org/plugins/cartflows/" },
+      { label: "Visit CartFlows", href: "https://cartflows.com" },
+    ],
+  },
   meta: [],
   heroHidden: true,
   hero: {

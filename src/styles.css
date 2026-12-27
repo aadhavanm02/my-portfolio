@@ -11691,6 +11691,7 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   margin-top: 2px;
 }
 
+.product-box__name span,
 .product-box__stats dt {
   text-wrap: balance;
 }
@@ -11763,6 +11764,29 @@ details.job-page__answers .answer-card { margin-top: 12px; }
 .product-box__links a:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
+}
+
+.product-box__stats--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.product-box__stats--four > div {
+  padding: 0 24px;
+}
+
+.product-box__stats--four dd {
+  font-size: 30px;
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .product-box__stats--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+  }
+
+  .product-box__stats--four > div:nth-child(3) {
+    border-left: 0;
+  }
 }
 
 /* A user flow: one card per step, joined by arrows. */
@@ -11903,6 +11927,10 @@ details.job-page__answers .answer-card { margin-top: 12px; }
     padding: 4px 16px;
   }
 
+  .product-box__stats dt {
+    text-align: right;
+  }
+
   .product-box__stats > div {
     flex-direction: row-reverse;
     align-items: center;
@@ -11917,6 +11945,7 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   }
 
   .product-box__stats dd {
+    flex: none;
     font-size: 22px;
   }
 

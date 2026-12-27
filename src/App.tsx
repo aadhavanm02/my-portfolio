@@ -1214,15 +1214,17 @@ function ProductBox({ product }: { product: NonNullable<CaseStudy["product"]> })
           <span>{product.about}</span>
         </div>
       </div>
-      <div className="product-box__links">
-        {product.links.map((link) => (
-          <a href={link.href} key={link.href} rel="noreferrer" target="_blank">
-            {link.label}
-            <ArrowUpRight aria-hidden="true" size={18} weight="bold" />
-          </a>
-        ))}
-      </div>
-      <dl className="product-box__stats">
+      {product.links.length ? (
+        <div className="product-box__links">
+          {product.links.map((link) => (
+            <a href={link.href} key={link.href} rel="noreferrer" target="_blank">
+              {link.label}
+              <ArrowUpRight aria-hidden="true" size={18} weight="bold" />
+            </a>
+          ))}
+        </div>
+      ) : null}
+      <dl className={`product-box__stats${product.stats.length > 3 ? " product-box__stats--four" : ""}`}>
         {product.stats.map((stat) => (
           <div key={stat.label}>
             <dt>{stat.label}</dt>
