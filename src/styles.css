@@ -11960,6 +11960,19 @@ details.job-page__answers .answer-card { margin-top: 12px; }
   }
 }
 
+/* On phones the line under the product name runs to two lines: fill the first one, and let the logo match the height of the text */
+@media (min-width: 340px) and (max-width: 459px) {
+  .product-box__name img {
+    width: 70px;
+    height: 70px;
+    border-radius: 18px;
+  }
+
+  .product-box__name span {
+    text-wrap: pretty;
+  }
+}
+
 /* Two-word section names stay on one line in the phone contents button */
 button.mobile-toc-button .mobile-toc-button__label {
   text-wrap: nowrap;
