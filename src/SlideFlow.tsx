@@ -67,12 +67,12 @@ const flows: Record<string, { screen: number; steps: Shot[][] }> = {
   "cartflows-ai": {
     screen: 844,
     steps: [
-      [{ src: "cartflows-ai/flow/start", hold: 400, clicks: [[0.342, 0.675]] }, { src: "cartflows-ai/flow/reading" }, { src: "cartflows-ai/flow/found", clicks: [[0.662, 0.557]] }],
-      [{ src: "cartflows-ai/flow/confirm", hold: 400, clicks: [[0.685, 0.809]] }, { src: "cartflows-ai/flow/product", hold: 300, clicks: [[0.885, 0.965]] }],
-      [{ src: "cartflows-ai/flow/questions", hold: 1200, clicks: [[0.514, 0.596]] }],
-      [{ src: "cartflows-ai/flow/brief", hold: 1200, clicks: [[0.672, 0.708]] }],
-      [{ src: "cartflows-ai/flow/layout", hold: 400, clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/checkout", clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/bump", clicks: [[0.883, 0.935]] }, { src: "cartflows-ai/flow/upsell" }],
-      [{ src: "cartflows-ai/flow/review", hold: 600, clicks: [[0.895, 0.966]] }, { src: "cartflows-ai/flow/live", hold: 600 }],
+      [{ src: "cartflows-ai/flow/business", hold: 300, clicks: [[0.692, 0.71]] }, { src: "cartflows-ai/flow/add-products", hold: 200, clicks: [[0.66, 0.333]] }],
+      [{ src: "cartflows-ai/flow/products", hold: 300, clicks: [[0.703, 0.67]] }, { src: "cartflows-ai/flow/questions", hold: 500, clicks: [[0.52, 0.595]] }],
+      [{ src: "cartflows-ai/flow/designs", hold: 500, clicks: [[0.745, 0.927]] }, { src: "cartflows-ai/flow/preview", clicks: [[0.917, 0.108]] }],
+      [{ src: "cartflows-ai/flow/colours-before", clicks: [[0.088, 0.375]] }, { src: "cartflows-ai/flow/colours", hold: 300, clicks: [[0.925, 0.108]] }, { src: "cartflows-ai/flow/logo", hold: 150 }, { src: "cartflows-ai/flow/photos", hold: 300, clicks: [[0.173, 0.862]] }, { src: "cartflows-ai/flow/photo-picked", hold: 300 }],
+      [{ src: "cartflows-ai/flow/brief", hold: 600, clicks: [[0.682, 0.646]] }, { src: "cartflows-ai/flow/layout", hold: 300, clicks: [[0.873, 0.932]] }, { src: "cartflows-ai/flow/offers", hold: 300 }],
+      [{ src: "cartflows-ai/flow/review", hold: 300, clicks: [[0.462, 0.653]] }, { src: "cartflows-ai/flow/lines", hold: 400, clicks: [[0.962, 0.965]] }, { src: "cartflows-ai/flow/live", hold: 350 }],
     ],
   },
   expenzo: {
@@ -99,7 +99,15 @@ const wide = (value: number) => `${(value / 1920) * 100}cqw`;
 const isPhone = (shot: Shot) => /^expenzo\/|\/(p-|u-|pdp-|rohan-)/.test(shot.src);
 
 // A move takes the pointer to a click, a press makes it, and a look gives time to read.
-type Beat = { shot: number; do: "look" | "move" | "press" | "scroll"; at?: Spot; ms: number };
+// While close, the screen is zoomed in around that spot.
+type Beat = { shot: number; do: "look" | "move" | "press" | "scroll"; at?: Spot; close?: boolean; ms: number };
+
+const CLOSE = 1.7;
+const CLOSE_PHONE = 1.35;
+const near = (a: Spot | undefined, b: Spot) => !!a && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.05;
+// How far the zoomed picture moves. It aims halfway between the spot and the middle of the screen, so what's around
+// a button in the corner stays in view, and it never shows past the edges.
+const shift = (at: number, zoom: number) => Math.min(0, Math.max(1 - zoom, 0.5 - ((at + 0.5) / 2) * zoom));
 
 export default function SlideFlow({ slug, base, running, paused }: { slug: string; base: string; running: boolean; paused: boolean }) {
   const { screen, steps } = flows[slug];
@@ -107,13 +115,17 @@ export default function SlideFlow({ slug, base, running, paused }: { slug: strin
     const all: Array<Shot & { step: number }> = [];
     const list: Beat[] = [];
     steps.forEach((step, n) => {
+      let clicked: Spot | undefined;
       const from = list.length;
       step.forEach((shot) => {
         const at = all.push({ ...shot, step: n }) - 1;
-        list.push({ shot: at, do: "look", ms: (shot.clicks ? 750 : 1400) + (shot.hold ?? 0) });
+        list.push({ shot: at, do: "look", ms: (shot.clicks ? 1050 : 1500) + (shot.hold ?? 0) });
         shot.clicks?.forEach((spot, i) => {
-          if (i) list.push({ shot: at, do: "look", at: shot.clicks![i - 1], ms: 350 });
-          list.push({ shot: at, do: "move", at: spot, ms: 750 }, { shot: at, do: "press", at: spot, ms: 340 });
+          if (i) list.push({ ...list[list.length - 1], do: "look", ms: 350 });
+          // Clicking the same button again and again would zoom in and out each time, so only the first one does.
+          const close = !near(clicked, spot);
+          clicked = spot;
+          list.push({ shot: at, do: "move", at: spot, close, ms: 950 }, { shot: at, do: "press", at: spot, close, ms: 480 });
         });
         if (shot.scroll) list.push({ shot: at, do: "scroll", ms: 3200 });
       });
@@ -149,6 +161,8 @@ export default function SlideFlow({ slug, base, running, paused }: { slug: strin
   const from = last ? sizeOf(shots[last.shot]) : box;
   const spot = last?.at ?? [0.6, 0.62];
   const phone = isPhone(now);
+  const zoom = beat.close ? (phone ? CLOSE_PHONE : CLOSE) : 1;
+  const [left, top] = [shift(spot[0], zoom), shift(spot[1], zoom)];
 
   return (
     <div aria-hidden="true" className={`flow${running ? " is-running" : ""}`} data-deck={slug} data-step={now.step + 1}>
@@ -164,14 +178,16 @@ export default function SlideFlow({ slug, base, running, paused }: { slug: strin
               key={i}
               style={{ left: wide(x), top: wide(y), width: wide(w), height: wide(h) }}
             >
-              <img alt="" className={shot.scroll && on && beat.do === "scroll" ? "is-scrolled" : ""} draggable={false} src={`${base}/assets/${shot.src}.webp?v=${slidesVersion}`} />
-              {shot.side ? <img alt="" className="flow__side" draggable={false} src={`${base}/assets/${shot.side}.webp?v=${slidesVersion}`} /> : null}
+              <div className="flow__zoom" style={{ transform: `translate(${left * 100}%, ${top * 100}%) scale(${zoom})` }}>
+                <img alt="" className={shot.scroll && on && beat.do === "scroll" ? "is-scrolled" : ""} draggable={false} src={`${base}/assets/${shot.src}.webp?v=${slidesVersion}`} />
+                {shot.side ? <img alt="" className="flow__side" draggable={false} src={`${base}/assets/${shot.side}.webp?v=${slidesVersion}`} /> : null}
+              </div>
             </div>
           );
         })}
         <span
           className={`flow__pointer${phone ? " is-finger" : ""}${beat.do === "press" ? " is-pressing" : ""}${phone && beat.do !== "move" && beat.do !== "press" ? " is-away" : ""}`}
-          style={{ left: wide(from.x + spot[0] * from.w), top: wide(from.y + spot[1] * from.h) }}
+          style={{ left: wide(from.x + (left + spot[0] * zoom) * from.w), top: wide(from.y + (top + spot[1] * zoom) * from.h) }}
         >
           <i />
           <svg viewBox="0 0 16 22">

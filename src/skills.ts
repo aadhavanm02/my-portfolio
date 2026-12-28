@@ -174,7 +174,7 @@ const allSkills: Skill[] = [
     definition: "Designing what happens when things go wrong, not only when they go right.",
     visual: "states",
     proofs: [
-      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 02", text: "When one of six pages fails, the other five stay as they are and the message names the cause." },
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 03", text: "When one of six pages fails, the other five stay as they are and the message names the cause." },
       { study: "expenzo", section: "solution", sectionLabel: "Solution", text: "When a receipt won't scan, the owner can retake it or type it in, with the photo already attached." },
       { study: "superfans-social-feed", section: "process", sectionLabel: "Process", text: "Covered files that are too large or the wrong type, and every state a post goes through after sharing." },
       { study: "shortlist", section: "", sectionLabel: "Playground", text: "Mapped more than 40 edge cases for a job app, like a referral that never gets a reply." },
@@ -198,7 +198,7 @@ const allSkills: Skill[] = [
     definition: "Helping people start, or discover something new, right where they already are.",
     visual: "onboarding",
     proofs: [
-      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Made the first step read the store, so owners aren't asked for what WooCommerce already knows." },
+      { study: "cartflows-ai", section: "solution", sectionLabel: "Solution", text: "Let owners start with no logo, colours or good photos, because the AI helps make them on the way." },
       { study: "superfans-social-feed", section: "solution", sectionLabel: "Solution", text: "Put a feed icon on the product page, so shoppers can post with the product already tagged." },
       { study: "expenzo", section: "process", sectionLabel: "Process", text: "Added short tutorial videos after an owner with no finance background didn't know where to start." },
     ],
@@ -271,7 +271,7 @@ const allSkills: Skill[] = [
     visual: "ai",
     proofs: [
       { study: "superfans-block-studio", section: "solution", sectionLabel: "Solution", text: "Designed an agent that turns a sentence into a custom block, after a few questions with answers already picked." },
-      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 01", text: "Added a seven-line brief before the build, so a wrong guess is caught before six pages are written from it." },
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 02", text: "Added a six-line brief before the build, so a wrong guess is caught before six pages are written from it." },
       { study: "strip", section: "", sectionLabel: "Playground", text: "A photo of a prescription becomes a plan, and anything unclear is asked as one question." },
     ],
   },
@@ -283,7 +283,7 @@ const allSkills: Skill[] = [
     visual: "control",
     proofs: [
       { study: "superfans-block-studio", section: "critical-decisions", sectionLabel: "Decision 01", text: "People approve the rules before the build and the changes after it, both in plain words." },
-      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 03", text: "AI writes the offer and leaves the price empty, because only the owner decides what to charge." },
+      { study: "cartflows-ai", section: "critical-decisions", sectionLabel: "Decision 04", text: "AI writes the offer and leaves the price empty, because only the owner decides what to charge." },
       { study: "shortlist", section: "", sectionLabel: "Playground", text: "AI suggests resume edits that people accept or reject one by one, and it never invents experience." },
       { study: "quanvas", section: "", sectionLabel: "Playground", text: "Nothing is searched until the person taps Look up, so the app never guesses wrong on a private note." },
     ],

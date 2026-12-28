@@ -1,6 +1,6 @@
 // The slide decks opened from the Work page. Each slide is an image in public/assets/slides/<slug>,
 // exported from Figma, and [section, title] here is what a screen reader hears for it.
-export const slidesVersion = "2026-12-27c";
+export const slidesVersion = "2026-12-28n";
 
 const decision = (n: number, of = 4) => `Critical Decision ${n} of ${of}`;
 
@@ -32,19 +32,19 @@ export const slideDecks: Record<string, Array<[section: string, title: string]>>
     ["Overview", "An AI builder that makes the whole funnel, not one page"],
     ["The Problem", "A template gives you a page, not a funnel"],
     ["The Problem", "What the design had to do"],
-    ["Final Solution", "How one serum becomes a complete funnel"],
-    ["Solution Explanation", "The AI reads the store, then asks only what it can’t see"],
-    ["Solution Explanation", "The owner decides while the AI writes, and can undo any edit"],
-    [decision(1, 3), "When should the owner check the AI’s work?"],
-    [decision(1, 3), "The AI writes a brief before it writes a page"],
-    [decision(2, 3), "What happens when one page out of six fails?"],
-    [decision(2, 3), "One failure costs one page and one decision"],
-    [decision(3, 3), "How much can the AI do without asking?"],
-    [decision(3, 3), "The AI suggests, and the owner keeps the decision"],
+    ["Final Solution", "How one bag of coffee becomes a complete funnel"],
+    ["Solution Explanation", "The owner gives a few answers, then picks a design"],
+    ["Solution Explanation", "The owner checks the work, and can undo any edit"],
+    [decision(1, 4), "Should the AI join blocks or make the whole page?"],
+    [decision(1, 4), "The AI makes the whole page"],
+    [decision(2, 4), "When should the owner check the AI’s work?"],
+    [decision(2, 4), "The AI writes a brief before it writes a page"],
+    [decision(3, 4), "What happens when one page out of six fails?"],
+    [decision(3, 4), "One failure costs one page and one decision"],
+    [decision(4, 4), "How much can the AI do without asking?"],
+    [decision(4, 4), "The AI suggests, and the owner keeps the decision"],
     ["Design System", "ForceUI, with new parts for AI"],
-    ["Process", "It started with a much smaller design"],
-    ["Process", "The jobs the first design left out became the plan"],
-    ["Process", "I designed the whole funnel, not one good screen"],
+    ["Process", "My first version was much smaller"],
     ["Future Scope", "What I’d like to do next"],
     ["Learnings", "What designing an AI builder taught me"],
     ["Outcome", "A full plan for AI in CartFlows"],

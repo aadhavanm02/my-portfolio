@@ -2376,7 +2376,7 @@ function usePlayingCard() {
 // Cards that show the product as a video instead of a screenshot.
 const cardVideos: Record<string, { poster: string; src: string }> = {
   "superfans-block-studio": { poster: "/assets/videos/block-studio-card.jpg?v=2026-12-26n", src: "/assets/videos/block-studio-card.mp4?v=2026-12-26n" },
-  "cartflows-ai": { poster: "/assets/videos/cartflows-ai-card.jpg?v=2026-12-26a", src: "/assets/videos/cartflows-ai-card.mp4?v=2026-12-26a" },
+  "cartflows-ai": { poster: "/assets/videos/cartflows-ai-card.jpg?v=2026-12-28i", src: "/assets/videos/cartflows-ai-card.mp4?v=2026-12-28i" },
   "modern-cart": { poster: "/assets/videos/modern-cart-card.jpg?v=2026-11-21", src: "/assets/videos/modern-cart-card.mp4?v=2026-12-26" },
 };
 
@@ -3398,7 +3398,7 @@ function SkillArt({ type }: { type: SkillVisual }) {
       }
       return (
         <div className="art art-sheet">
-          <p><span>Offer</span><b>Lip mask</b></p>
+          <p><span>Offer</span><b>Enamel mug</b></p>
           <p><span>Headline</span><b>Written by AI</b></p>
           <p className="is-accent"><span>Price</span><b>Set by owner</b></p>
         </div>

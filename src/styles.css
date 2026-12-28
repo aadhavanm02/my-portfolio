@@ -11073,7 +11073,8 @@ canvas {
 }
 
 
-/* Section titles fill each line before they break, and never end on a lone word. */
+/* Section titles fill the full width of the section before they break. On small screens
+   the lines are balanced, so none ends on a lone word. */
 .case-section-heading h2 {
   text-wrap: pretty;
 }
