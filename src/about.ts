@@ -30,7 +30,7 @@ export const about = {
   // Shown large at the top of the page.
   headline: "I design products people can understand at a glance, and systems teams can build on.",
   intro:
-    "I'm Aadhavan, a Product Designer at Superfans.io with 4+ years of experience. Before that, I spent three years at Brainstorm Force designing WordPress and WooCommerce products used by hundreds of thousands of stores, from Astra and Spectra to CartFlows, ModernCart and Cart Abandonment Recovery.",
+    "I'm Aadhavan, a Product Designer at Superfans.io with 4+ years of experience. Before that, I spent nearly three years at Brainstorm Force designing WordPress and WooCommerce products used by hundreds of thousands of stores, from Astra and Spectra to CartFlows, ModernCart and Cart Abandonment Recovery.",
   // Put a photo in public/assets (e.g. /assets/aadhavan.webp) and set it here.
   photo: "/assets/aadhavan.webp" as string | null,
   facts: [
@@ -56,7 +56,7 @@ export const about = {
       ],
     },
     {
-      period: "Sep 2022 to Aug 2025",
+      period: "Sep 2022 to Jun 2025",
       title: "Product Designer",
       place: "Brainstorm Force",
       color: "#0279BB",
